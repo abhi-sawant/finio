@@ -10,6 +10,7 @@ import { useAppLockStore } from '@/store/useAppLockStore';
 import { useAutoLock } from '@/hooks/useAutoLock';
 import { useAutoHide } from '@/hooks/useAutoHide';
 import { UnhidePinDialogs } from '@/components/UnhidePinDialogs';
+import { BackupUnlockPrompt } from '@/components/BackupUnlockPrompt';
 
 const Onboarding = lazy(() =>
   import('@/components/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
@@ -194,6 +195,7 @@ export default function App() {
             <AppRoutes />
           </Suspense>
           <UnhidePinDialogs />
+          <BackupUnlockPrompt />
           <Toaster
             position="top-center"
             theme={theme}

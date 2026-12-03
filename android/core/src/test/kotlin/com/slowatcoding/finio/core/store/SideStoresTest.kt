@@ -190,6 +190,23 @@ class SideStoresTest {
         assertEquals(1, cryptoWritten.size)
     }
 
+    @Test fun persistsTheDailyPromptDateAndKeepsItWhenEncryptionIsTurnedOff() {
+        crypto.setConfig(cryptoConfig())
+        crypto.setLastUnlockPromptDate("2026-12-03")
+        assertEquals("2026-12-03", cryptoWritten.last().lastUnlockPromptDate)
+        crypto.setLastUnlockPromptDate("2026-12-03") // unchanged → no redundant write
+        val writes = cryptoWritten.size
+        crypto.setLastUnlockPromptDate("2026-12-03")
+        assertEquals(writes, cryptoWritten.size)
+
+        crypto.clearConfig() // a once-a-day throttle, not part of the encryption setup
+        assertNull(crypto.current.config)
+        assertEquals("2026-12-03", crypto.current.lastUnlockPromptDate)
+
+        val reloaded = BackupCryptoState().apply { hydrate(cryptoWritten.last()) }
+        assertEquals("2026-12-03", reloaded.current.lastUnlockPromptDate)
+    }
+
     @Test fun everySessionStartsWithoutACachedKey() {
         val reloaded = BackupCryptoState().apply { hydrate(PersistedBackupCrypto(cryptoConfig())) }
         assertNull(reloaded.current.sessionKey)

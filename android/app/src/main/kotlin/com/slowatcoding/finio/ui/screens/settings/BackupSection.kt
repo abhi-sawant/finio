@@ -753,7 +753,7 @@ fun BackupSection(nav: FinioNavigator) {
 
 /** The passphrase input + error + submit button every passphrase phase shows. */
 @Composable
-private fun PassphraseForm(
+internal fun PassphraseForm(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,

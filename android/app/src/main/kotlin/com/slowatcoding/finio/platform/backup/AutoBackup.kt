@@ -109,6 +109,25 @@ object AutoBackup {
     }
 
     /**
+     * `backupAfterUnlock()`: the upload that follows the daily unlock prompt — the user just typed
+     * their passphrase, so back up now. Shares [backupInProgress] with [autoBackupIfNeeded] so the
+     * two (and the worker) can never upload concurrently. Returns false if one was already running.
+     */
+    suspend fun backupAfterUnlock(
+        source: BackupDataSource,
+        session: CloudBackupSession,
+        api: FinioApi,
+    ): Boolean {
+        if (!backupInProgress.compareAndSet(false, true)) return false
+        try {
+            uploadBackup(source, session, api)
+            return true
+        } finally {
+            backupInProgress.set(false)
+        }
+    }
+
+    /**
      * `autoBackupIfNeeded()`: at most once per 24h, never prompting. Returns true if it
      * uploaded. Errors from the upload itself propagate (the worker treats them as best-effort).
      */

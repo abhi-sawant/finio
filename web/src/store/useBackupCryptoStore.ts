@@ -14,9 +14,17 @@ interface BackupCryptoStore {
    *  detected as "locked" rather than silently reused. */
   sessionKeySalt: string | null;
 
+  /** `yyyy-MM-dd` of the last day the daily "unlock cloud backup" prompt was shown, so it greets
+   *  the user once per day rather than on every reload. Not secret, and never in `Settings`. */
+  lastUnlockPromptDate: string | null;
+  /** Transient — whether the daily unlock prompt is on screen. Excluded by `partialize`. */
+  unlockPromptOpen: boolean;
+
+  setUnlockPromptOpen: (open: boolean) => void;
   setConfig: (config: BackupCryptoConfig) => void;
   clearConfig: () => void;
   setSessionKey: (key: CryptoKey | null, salt: string | null) => void;
+  setLastUnlockPromptDate: (date: string) => void;
 }
 
 /**
@@ -33,12 +41,18 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       config: null,
       sessionKey: null,
       sessionKeySalt: null,
+      lastUnlockPromptDate: null,
+      unlockPromptOpen: false,
+
+      setUnlockPromptOpen: (open) => set({ unlockPromptOpen: open }),
 
       setConfig: (config) => set({ config }),
 
       clearConfig: () => set({ config: null, sessionKey: null, sessionKeySalt: null }),
 
       setSessionKey: (key, salt) => set({ sessionKey: key, sessionKeySalt: salt }),
+
+      setLastUnlockPromptDate: (date) => set({ lastUnlockPromptDate: date }),
     }),
     {
       name: 'finio-backup-crypto',
@@ -48,7 +62,10 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       // forgets to exclude gets dropped (fail-safe) rather than persisted (fail-open) — same
       // reasoning as `useAppLockStore`. `sessionKey`/`sessionKeySalt` are excluded here, and a
       // `CryptoKey` couldn't be persisted anyway since it isn't JSON-serializable.
-      partialize: (state) => ({ config: state.config }),
+      partialize: (state) => ({
+        config: state.config,
+        lastUnlockPromptDate: state.lastUnlockPromptDate,
+      }),
     },
   ),
 );

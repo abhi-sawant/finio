@@ -282,6 +282,34 @@ export async function autoLocalBackupIfNeeded(): Promise<void> {
   }
 }
 
+/** False for a brand-new, empty app — there is nothing worth uploading yet. */
+export function hasBackupData(): boolean {
+  const { accounts, transactions, budgets, recurring, goals, people } = useFinanceStore.getState();
+  return (
+    accounts.length > 0 ||
+    transactions.length > 0 ||
+    budgets.length > 0 ||
+    recurring.length > 0 ||
+    goals.length > 0 ||
+    people.length > 0
+  );
+}
+
+/**
+ * The upload that follows the daily unlock prompt: the user just typed their passphrase, so run
+ * the backup now rather than leaving it for the next launch. Shares `backupInProgress` with
+ * `autoBackupIfNeeded` so the two can never upload concurrently.
+ */
+export async function backupAfterUnlock(): Promise<void> {
+  if (backupInProgress) return;
+  backupInProgress = true;
+  try {
+    await uploadBackup();
+  } finally {
+    backupInProgress = false;
+  }
+}
+
 export async function autoBackupIfNeeded(): Promise<void> {
   if (backupInProgress) return;
 
@@ -297,16 +325,7 @@ export async function autoBackupIfNeeded(): Promise<void> {
   const { config: cryptoConfig } = useBackupCryptoStore.getState();
   if (cryptoConfig?.enabled && !hasUsableSessionKey(cryptoConfig.salt)) return;
 
-  const { accounts, transactions, budgets, recurring, goals, people } = useFinanceStore.getState();
-  if (
-    accounts.length === 0 &&
-    transactions.length === 0 &&
-    budgets.length === 0 &&
-    recurring.length === 0 &&
-    goals.length === 0 &&
-    people.length === 0
-  )
-    return;
+  if (!hasBackupData()) return;
 
   if (!lastBackupAt) {
     backupInProgress = true;

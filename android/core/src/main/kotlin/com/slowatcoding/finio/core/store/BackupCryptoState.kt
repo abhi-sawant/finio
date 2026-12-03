@@ -13,7 +13,12 @@ import javax.crypto.SecretKey
 
 /** What is persisted — the web `partialize` allow-list. */
 @Serializable
-data class PersistedBackupCrypto(val config: BackupCryptoConfig? = null)
+data class PersistedBackupCrypto(
+    val config: BackupCryptoConfig? = null,
+    /** `yyyy-MM-dd` of the last day the daily "unlock cloud backup" prompt was shown, so it greets
+     *  the user once per day rather than on every launch. Not secret, and never in `Settings`. */
+    val lastUnlockPromptDate: String? = null,
+)
 
 data class BackupCryptoUiState(
     /** Null when backup encryption has never been set up, or has been disabled. */
@@ -22,6 +27,8 @@ data class BackupCryptoUiState(
     val sessionKey: SecretKey? = null,
     /** The salt [sessionKey] was derived from, so a rotated passphrase reads as "locked". */
     val sessionKeySalt: String? = null,
+    /** See [PersistedBackupCrypto.lastUnlockPromptDate]. */
+    val lastUnlockPromptDate: String? = null,
 )
 
 class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {}) {
@@ -34,17 +41,26 @@ class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {
         val before = _state.value
         val after = f(before)
         _state.value = after
-        if (after.config != before.config) persist(PersistedBackupCrypto(after.config))
+        if (after.config != before.config || after.lastUnlockPromptDate != before.lastUnlockPromptDate) {
+            persist(PersistedBackupCrypto(after.config, after.lastUnlockPromptDate))
+        }
     }
 
     /** Load the persisted config. Every session starts with no cached key. */
     fun hydrate(persisted: PersistedBackupCrypto?) = synchronized(lock) {
-        _state.value = BackupCryptoUiState(config = persisted?.config)
+        _state.value = BackupCryptoUiState(
+            config = persisted?.config,
+            lastUnlockPromptDate = persisted?.lastUnlockPromptDate,
+        )
     }
 
     fun setConfig(config: BackupCryptoConfig) = update { it.copy(config = config) }
 
-    fun clearConfig() = update { BackupCryptoUiState() }
+    /** Turning encryption off drops the config and key but keeps the prompt date — it is a
+     *  once-a-day throttle, not part of the encryption setup. */
+    fun clearConfig() = update { BackupCryptoUiState(lastUnlockPromptDate = it.lastUnlockPromptDate) }
+
+    fun setLastUnlockPromptDate(date: String) = update { it.copy(lastUnlockPromptDate = date) }
 
     fun setSessionKey(key: SecretKey?, salt: String?) = update { it.copy(sessionKey = key, sessionKeySalt = salt) }
 

@@ -296,7 +296,13 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   with no local config can still derive the key and self-heal its config from it. Automatic
   background uploads **skip silently** when no session key is cached (never prompt unattended);
   Settings shows a "Cloud backup locked" banner instead. There is deliberately no passphrase
-  recovery.
+  recovery. To keep encrypted users from silently never backing up, the web app greets the first
+  open of each local day with [`BackupUnlockPrompt`](web/src/components/BackupUnlockPrompt.tsx)
+  (decision in the pure `shouldPromptForBackupUnlock`): it asks for the passphrase and uploads
+  immediately on success. It is shown at most once per day (`lastUnlockPromptDate`, persisted in
+  the crypto store, never in `Settings`), only when signed in, encrypted, locked, non-empty and
+  today has no backup yet. "Remember the key on this device" was considered and rejected — it
+  defeats the point of the passphrase.
 - **A split transaction has no `categoryId`.** When `Transaction.splits` is present, `categoryId`
   is `''` — every aggregation must go through `transactionCategoryAmounts()` in
   [`web/src/utils/calculations.ts`](web/src/utils/calculations.ts) rather than reading `categoryId`.

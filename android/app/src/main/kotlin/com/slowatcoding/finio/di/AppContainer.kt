@@ -31,7 +31,11 @@ import com.slowatcoding.finio.core.update.ReleaseInfo
 import com.slowatcoding.finio.core.update.shouldPromptUpdate
 import com.slowatcoding.finio.core.store.encodePersisted
 import com.slowatcoding.finio.platform.api.FinioApi
+import com.slowatcoding.finio.core.format.todayKey
+import com.slowatcoding.finio.core.util.getErrorMessage
+import com.slowatcoding.finio.platform.api.ApiException
 import com.slowatcoding.finio.platform.backup.AutoBackup
+import com.slowatcoding.finio.platform.backup.shouldPromptForBackupUnlock
 import com.slowatcoding.finio.platform.backup.AutoBackupScheduler
 import com.slowatcoding.finio.platform.backup.BackupDataSource
 import com.slowatcoding.finio.platform.backup.CloudBackupSession
@@ -334,6 +338,71 @@ class AppContainer(private val app: Application) {
         scope.launch(Dispatchers.IO) {
             runCatching { AutoBackup.autoBackupIfNeeded(backupDataSource, cloudBackupSession, api) }
             runCatching { AutoBackup.autoLocalBackupIfNeeded(app, backupDataSource) }
+        }
+        maybePromptBackupUnlock()
+    }
+
+    // ---- Daily "unlock cloud backup" prompt (web BackupUnlockPrompt) ------------------------
+
+    private val _backupUnlockPrompt = MutableStateFlow(false)
+
+    /** True while the daily passphrase prompt should be on screen (hosted in FinioRoot's shell branch). */
+    val backupUnlockPrompt: StateFlow<Boolean> = _backupUnlockPrompt.asStateFlow()
+
+    fun dismissBackupUnlockPrompt() {
+        _backupUnlockPrompt.value = false
+    }
+
+    /**
+     * The session key is memory-only, so every process start is locked and the silent upload above
+     * skips. Ask once per local day instead — only after the gates lift (this runs from the
+     * foreground pass), so it can never appear over the lock screen or onboarding.
+     */
+    private fun maybePromptBackupUnlock() {
+        scope.launch {
+            val crypto = backupCrypto.current
+            val config = crypto.config
+            val login = auth.current
+            val show = shouldPromptForBackupUnlock(
+                hasToken = !login.token.isNullOrEmpty(),
+                sessionExpired = login.sessionExpired,
+                cryptoEnabled = config?.enabled == true,
+                hasSessionKey = config != null && backupCrypto.cachedKey(config.salt) != null,
+                hasData = backupDataSource.hasBackupWorthyData(),
+                lastBackupAt = login.lastBackupAt,
+                lastPromptDate = crypto.lastUnlockPromptDate,
+                now = java.time.Instant.now(),
+            )
+            if (!show) return@launch
+            // Stamped when shown, not when answered: dismissing must not bring it back until tomorrow.
+            backupCrypto.setLastUnlockPromptDate(todayKey())
+            _backupUnlockPrompt.value = true
+        }
+    }
+
+    /**
+     * Called by the prompt dialog once the passphrase checked out and the key is cached: back up
+     * right now, toasting the outcome. Runs on the container's scope so closing the dialog (or
+     * leaving the screen) doesn't cancel the upload.
+     */
+    fun backupAfterUnlock() {
+        scope.launch {
+            toast.info("Backing up to the cloud…")
+            try {
+                val ran = withContext(Dispatchers.IO) {
+                    AutoBackup.backupAfterUnlock(backupDataSource, cloudBackupSession, api)
+                }
+                if (ran) toast.success("Cloud backup complete")
+            } catch (e: Exception) {
+                if ((e as? ApiException)?.status == 401) {
+                    toast.error(
+                        "Cloud backup stopped — your session expired",
+                        description = "Sign in again to resume automatic backups.",
+                    )
+                } else {
+                    toast.error(getErrorMessage(e, "Cloud backup failed"))
+                }
+            }
         }
     }
 

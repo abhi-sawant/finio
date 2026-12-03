@@ -101,6 +101,13 @@ android/
   auto backups. Runs on cold start **and** on every return to the foreground, but only once the
   gates are down (hydrated, unlocked, onboarded) — on the web it lives in `Layout`, which only
   mounts behind them. (The web runs it only on hydration — improvements.md §1.4; Android fixes it.)
+- **Daily unlock prompt** (web `BackupUnlockPrompt`): the backup key is memory-only, so every process
+  start is locked and the silent upload skips. `AppContainer.maybePromptBackupUnlock()` runs at the end
+  of the foreground pass and, via the pure `shouldPromptForBackupUnlock` (`AutoBackupPolicy.kt`), raises
+  `backupUnlockPrompt` at most once per local day (`BackupCryptoState.lastUnlockPromptDate`, persisted
+  beside the config, never in `Settings`). `BackupUnlockDialog` (hosted in `FinioRoot`'s unlocked branch)
+  verifies the passphrase, caches the key and calls `AppContainer.backupAfterUnlock()` — the upload
+  happens straight away, sharing `AutoBackup`'s in-progress guard with the workers.
 - **Launch targets**: `MainActivity` parses `ACTION_SEND` / `finio://open?path=…` in `onCreate`
   (fresh launches only) and `onNewIntent`, and parks the `LaunchTarget` on the container. `AppShell`
   — which only exists once the gates have lifted — navigates to it and consumes it. Deep links are
