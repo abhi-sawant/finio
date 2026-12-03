@@ -3,6 +3,26 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 3.4.1 — 2026-12-03
+
+### Added
+
+- **Encrypted cloud backups now ask for your passphrase once a day.** Your backup passphrase is
+  never stored on the device, so after every launch encrypted backups stayed locked and quietly
+  stopped unless you happened to open Settings. Finio now greets the first open of each day with a
+  prompt for the passphrase and backs up to the cloud the moment you enter it, with no extra tap.
+  It asks at most once a day, only when you are signed in, encryption is on and today has no backup
+  yet, and "Not now" dismisses it until tomorrow. On web and Android.
+
+### Fixed
+
+- **Signing up and signing in on the web reached the wrong server in some builds.** When the
+  build had no API address configured, requests went to the web host itself instead of the Finio
+  backend, so registration looked successful but never completed. It now falls back to the default
+  backend.
+
+The backup format is unchanged ([spec/backup-format.md](spec/backup-format.md)).
+
 ## 3.4.0 — 2026-11-24
 
 ### Changed
