@@ -1,6 +1,9 @@
 import { useAuthStore } from '@/store/useAuthStore';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'https://api.finio.slowatcoding.com';
+// `||`, not `??`: CI passes `VITE_API_URL: ${{ vars.VITE_API_URL }}`, which is an empty string
+// (not undefined) when the repo variable is unset. `??` would keep "" and send every request to
+// the web host's own origin, where the SPA rewrite answers with index.html and a 200.
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.finio.slowatcoding.com';
 
 interface ApiFetchOptions extends Omit<RequestInit, 'headers'> {
   token?: string;
