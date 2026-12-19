@@ -215,7 +215,7 @@ entry) — a screen that deletes its own entity just calls `nav.back()`.
 
 ## Visual themes
 
-Five worlds — Mudra (default), Gulal, Shunya, Bagh, Naksha —
+Six worlds — Mudra (default), Shunya, Bidri, Khilona, Dabba, Patang —
 ported from `web/src/themes/*.css`
 (see [web/CLAUDE.md](../web/CLAUDE.md) for what each one is). Picker: Settings → Profile & preferences
 → Style (`VisualThemePicker`); Light/dark/system is the separate **Mode** row.
@@ -233,35 +233,37 @@ ported from `web/src/themes/*.css`
   tiles). Everything else must come from the palette/spec/scales so a new theme is data, not `if`s.
   The pieces that belong to one theme (`BurstBadge`, `MonthLine`, `SunArc`, `GoalPlant`, `HeroFigure`
   in `mudra/ThemeExtras.kt`) draw nothing in the others, so call sites place them unconditionally.
-- **Naksha is a kit.** It lives in `ui/theme/kits/NakshaKit.kt` implementing `ThemeKit` (palette, type and
-  shape scales, coin, FAB lift, progress track, hero surface/figure/scene/footer, tab bar). The shared files
-  ask `kitFor(visual)` in their `else` branch, so a new theme is a new kit plus an enum entry — no new `when`
-  arms. Prefer this pattern for any future theme; Gulal, Shunya and Bagh still use the `when`s.
+- **Bidri, Khilona, Dabba and Patang are kits.** Each lives in `ui/theme/kits/<Name>Kit.kt` implementing
+  `ThemeKit` (palette, type and shape scales, coin, FAB lift, progress track, hero surface/figure/scene/footer,
+  tab bar); `kits/KitSupport.kt` holds their shared helpers (`KitTones` → `ThemePalette`, font-family and
+  brush builders). The shared files ask `kitFor(visual)` in their `else` branch, so a new theme is a new kit
+  plus an enum entry — no new `when` arms. Prefer this pattern for any future theme; only Shunya still uses
+  the `when`s. A kit whose `HeroFooter` stands in for the bar sets `replacesHeroBar`; the Dashboard then
+  leaves the "Spent … of …" caption readable to TalkBack, since the bar that carried the value is gone.
 - **Retired themes fall back to Mudra.** `VisualTheme.fromId` returns Mudra for any id it doesn't know, and
   `VisualThemeStore.load()` also rewrites a stale stored id, so a user who was wearing a removed theme
   (Khata, Parchi, Mahal, Ganak, Akhbaar, Khel, Tareekh, Safar, Ajrakh, Kolam, Maidan, Sector, Daak, Sargam,
-  Takhti) opens on Mudra. Mirrors the web store's v2 `migrate`.
+  Takhti; Gulal, Bagh, Naksha in 3.5) opens on Mudra. Mirrors the web store's v3 `migrate`.
 - **Day counters read `LocalHeroPeriod`.** The kit hero hooks only receive `elapsed` and `daysLeft`, which
   cannot tell a 28-day month from a 31-day one near its end. `DashboardScreen.Hero` therefore provides
   `LocalHeroPeriod` (`kits/HeroPeriod.kt`: `totalDays`, `dayOfPeriod`, from `DashboardData.periodTotalDays` /
   `periodDay`) around the hero card; a kit that draws "Day n of N" or a mark per day reads it, with the
-  elapsed/daysLeft estimate only as the fallback when it is null. Sector's hero is flat yellow in both
-  modes, so `ThemedNoteCard` re-points the text tokens to ink inside it, the way it does for Gulal's sticker.
-- **Outlines** go through `Modifier.themeBorder(shape)` (`FinioSpec.borderWidth`: Gulal 2.5dp, Bagh 0,
-  others 1dp) — not a hand-written `border(1.dp, glassBorder)`.
+  elapsed/daysLeft estimate only as the fallback when it is null.
+- **Outlines** go through `Modifier.themeBorder(shape)` (`FinioSpec.borderWidth`, 1dp unless a kit sets otherwise) — not a hand-written `border(1.dp, glassBorder)`.
 - **Keep `gradPrimary` deep enough for white text** in every theme and mode (the palette test checks
   the primary pair); call sites hardcode white on it.
-- **Fonts** are variable TTFs in `res/font/` (Bricolage Grotesque, Geist, Gabarito, Figtree, plus Naksha's
-  `naksha_azeret_mono` and `naksha_sofia_sans`); the weight axis is driven by `FontVariation`, opsz/wdth stay at
-  their defaults. A `FontFamily` cannot fall back per glyph, so where a face has no ₹ (Azeret Mono, Sofia Sans)
-  the rupee sign resolves through the system font; the web falls back to Instrument Sans or Overpass Mono.
-  A subsetted font would shrink the APK.
-- **Compromises.** Gulal/Bagh's floating tab bar lifts the coin to 106dp; the Bagh hills sit under the hero
-  content rather than behind the budget bar; `FinioRadius` follows the theme but a few picker cells
-  still use it for their own corner shapes.
-- **Naksha gaps** (what the shared files give a kit no hook for): the drafting grid and corner crop marks.
-- Not verified on a device yet — no emulator was available when this was ported. Run the debug build
-  through each theme (light and dark, phone and tablet) before shipping.
+- **Fonts** are TTFs in `res/font/` (Familjen Grotesk, Instrument Sans, Geist, plus each kit's own, prefixed with
+  its id: `bidri_marcellus`/`bidri_albert_sans`, `khilona_baloo_bhai`/`khilona_hanken_grotesk`, `dabba_archivo`/
+  `dabba_saira_stencil`, `patang_yatra_one`/`patang_onest`); the weight axis is driven by `FontVariation`
+  (Dabba also sets Archivo's width). A `FontFamily` cannot fall back per glyph, so where a face has no ₹
+  (Marcellus, Hanken Grotesk, Onest, Instrument Sans) the rupee sign resolves through the system font — Bidri's
+  `HeroFigure` sets the ₹ in Albert Sans instead; the web falls back to Albert Sans. A subsetted font would
+  shrink the APK.
+- **Compromises.** `FinioRadius` follows the theme but a few picker cells still use it for their own corner
+  shapes. The kits only reach the hero, coin, tab bar and progress tracks: Dabba's painted codes on rows,
+  Khilona's ring medallions and Patang's kite-string budget rows (all in the prototypes) need hooks in the
+  shared row components that don't exist yet.
+- Checked on a phone (portrait, light and dark) for every theme in 3.5; tablets and landscape were not.
 
 ---
 

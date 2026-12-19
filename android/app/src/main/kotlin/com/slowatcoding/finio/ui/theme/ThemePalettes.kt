@@ -43,11 +43,7 @@ fun finioPalette(visual: VisualTheme, dark: Boolean, amoled: Boolean): ThemePale
             spec = FinioSpec(),
         )
         else -> {
-            val p = when (visual) {
-                VisualTheme.Gulal -> if (dark) GulalDark else GulalLight
-                VisualTheme.Shunya -> if (dark) ShunyaDark else ShunyaLight
-                else -> if (dark) BaghDark else BaghLight
-            }
+            val p = if (dark) ShunyaDark else ShunyaLight
             if (black) p.amoled() else p
         }
     }
@@ -65,7 +61,6 @@ private fun ThemePalette.amoled() = ThemePalette(
 
 private fun c(rgb: Long) = Color(0xFF000000 or rgb)
 private fun solid(rgb: Long): Brush = SolidColor(c(rgb))
-private fun grad(a: Long, b: Long): Brush = CssLinearGradient(135f, listOf(Stop(0f, c(a)), Stop(1f, c(b))))
 
 private fun colorsOf(
     dark: Boolean,
@@ -119,88 +114,8 @@ private fun brushesOf(
     gradSurface = surface, paper = SolidColor(Color.Transparent), coin = coin, register = register, thread = thread,
 )
 
-/** A repeating tick pattern across the fill: [inkWidth] on, the rest of [period] off (in dp). */
-private fun ticks(ink: Long, period: Float, inkWidth: Float): (Float) -> Brush = { density ->
-    CssRepeatingLinearGradient(
-        angleDegrees = 90f,
-        periodPx = period * density,
-        stops = listOf(
-            Stop(0f, c(ink)), Stop(inkWidth / period, c(ink)),
-            Stop(inkWidth / period, Color.Transparent), Stop(1f, Color.Transparent),
-        ),
-    )
-}
-
-private fun hatch(a: Long, b: Long): (Float) -> Brush = { density ->
-    CssRepeatingLinearGradient(
-        angleDegrees = 45f,
-        periodPx = 18f * density,
-        stops = listOf(Stop(0f, c(a)), Stop(0.5f, c(a)), Stop(0.5f, c(b)), Stop(1f, c(b))),
-    )
-}
-
-private fun hard(color: Color, d: Float) = listOf(CssShadow(x = d.dp, y = d.dp, color = color))
-
 private fun notes(vararg tints: Triple<Denomination, Pair<Long, Long>, Long>) =
     tints.associate { (d, bg, ink) -> d to NoteStyle(c(bg.first), c(bg.second), c(ink)) }
-
-// ───────────────────────────── Gulal ─────────────────────────────
-
-private val GulalNotes = notes(
-    Triple(Denomination.Rs100, 0xBDA9FFL to 0xAD97FBL, 0x1B1230L),
-    Triple(Denomination.Rs500, 0x72E8C2L to 0x5DDCB2L, 0x1B1230L),
-    Triple(Denomination.Rs2000, 0xFFAB5CL to 0xFF9A3DL, 0x1B1230L),
-    Triple(Denomination.Rs200, 0xFFD23FL to 0xFFC21AL, 0x1B1230L),
-    Triple(Denomination.Rs10, 0xFF9FCDL to 0xFF8AC2L, 0x1B1230L),
-    Triple(Denomination.Rs50, 0x82DCFFL to 0x6FD0FFL, 0x1B1230L),
-    Triple(Denomination.Rs20, 0xCBF47FL to 0xB9EA5EL, 0x1B1230L),
-)
-
-private val GulalBlue = grad(0x5568FF, 0x3A4BF0)
-
-private val GulalLight = ThemePalette(
-    colors = colorsOf(
-        false, 0xFFE14D, 0x1B1230, 0xFFFFFF, 0xFFFFFF, 0x4457FF, 0xFFFFFF, 0xFFF3A6, 0xFFF3A6, 0x5A4780,
-        0xFFB8DC, 0x1B1230, 0xD6154F, 0xFFFFFF, 0x05714A, 0x8A4B00,
-        border = rgba(27, 18, 48, 0.3f), input = c(0x1B1230),
-        charts = listOf(0x4457FF, 0xFF5FA8, 0xFF9A3D, 0x1FB386, 0x8B5CFF),
-        warningBand = 0x1B1230, warningBandFg = 0xFFE14D, warningBandAccent = 0xFF9A3D,
-        glass = c(0xFFFFFF), glassStrong = c(0xFFFFFF), glassBorder = c(0x1B1230),
-        shadowTint = Color(27, 18, 48), scrim = rgba(27, 18, 48, 0.45f),
-    ),
-    brushes = brushesOf(
-        GulalBlue, grad(0xE3E6FF, 0xD3D8FF), grad(0x17B982, 0x079468), grad(0xC9F7E3, 0xB3F0D4),
-        grad(0xF0306B, 0xD6154F), grad(0xFFD3DF, 0xFFBDD0), grad(0x5AB6FF, 0x3A9BE8), grad(0xFFAA4D, 0xF08A1C),
-        solid(0xFFFFFF), GulalBlue, hatch(0x4457FF, 0x6B7AFF), hatch(0xFF5FA8, 0xFF8CC2)(3f),
-    ),
-    shadows = shadowsOf(
-        card = hard(c(0x1B1230), 4f), float = hard(c(0x1B1230), 6f), glow = hard(c(0x1B1230), 3f),
-        coin = hard(c(0x1B1230), 4f), tile = hard(c(0x1B1230), 4f), tabBar = hard(c(0x1B1230), 4f), tint = Color(27, 18, 48),
-    ),
-    spec = FinioSpec(VisualTheme.Gulal, 2.5.dp, GulalNotes),
-)
-
-private val GulalDark = ThemePalette(
-    colors = colorsOf(
-        true, 0x1C1233, 0xFFF3D6, 0x2B1E4B, 0x2B1E4B, 0x9AA6FF, 0x1C1233, 0x3A2A63, 0x33255A, 0xC8B9EC,
-        0x4B3480, 0xFFF3D6, 0xFF7A8A, 0x2B0A14, 0x5BE0A8, 0xFFC83D,
-        border = rgba(255, 243, 214, 0.25f), input = rgba(255, 243, 214, 0.6f),
-        charts = listOf(0x9AA6FF, 0xFF7FBB, 0xFFC83D, 0x5BE0A8, 0x6FD0FF),
-        warningBand = 0xFFF3D6, warningBandFg = 0x1C1233, warningBandAccent = 0xD6154F,
-        glass = c(0x2B1E4B), glassStrong = c(0x2B1E4B), glassBorder = c(0xFFF3D6),
-        shadowTint = Color(0, 0, 0), scrim = rgba(8, 4, 20, 0.62f),
-    ),
-    brushes = brushesOf(
-        GulalBlue, grad(0x3A2F78, 0x2F2565), grad(0x17B982, 0x079468), grad(0x17463A, 0x11382E),
-        grad(0xF0306B, 0xD6154F), grad(0x532244, 0x431A37), grad(0x5AB6FF, 0x3A9BE8), grad(0xFFAA4D, 0xF08A1C),
-        solid(0x2B1E4B), GulalBlue, hatch(0x4457FF, 0x6B7AFF), hatch(0xFF5FA8, 0xFF8CC2)(3f),
-    ),
-    shadows = shadowsOf(
-        card = hard(c(0xFF5FA8), 4f), float = hard(c(0xFF5FA8), 6f), glow = hard(c(0xFF5FA8), 3f),
-        coin = hard(c(0xFF5FA8), 4f), tile = hard(c(0xFF5FA8), 4f), tabBar = hard(c(0xFF5FA8), 4f), tint = Color(0, 0, 0),
-    ),
-    spec = FinioSpec(VisualTheme.Gulal, 2.5.dp, GulalNotes),
-)
 
 // ───────────────────────────── Shunya ─────────────────────────────
 
@@ -257,99 +172,3 @@ private val ShunyaDark = ThemePalette(
         shunyaNotes(0xF3F3EF, 0x15161F, 0x141A14, 0x1F1413, 0x1E1A10, 0x1C1712, 0x111A1C, 0x171B0F),
     ),
 )
-
-// ───────────────────────────── Bagh ─────────────────────────────
-
-private val BaghNotesLight = notes(
-    Triple(Denomination.Rs100, 0xD4ECF0L to 0xC3E0E6L, 0x16301FL),
-    Triple(Denomination.Rs500, 0xDCEDC4L to 0xCCE2ACL, 0x16301FL),
-    Triple(Denomination.Rs2000, 0xF8D8C6L to 0xF1C4ADL, 0x3A1F12L),
-    Triple(Denomination.Rs200, 0xF9E7B0L to 0xF3D88AL, 0x4D3A00L),
-    Triple(Denomination.Rs10, 0xEFDFCAL to 0xE3CDB0L, 0x4A2F15L),
-    Triple(Denomination.Rs50, 0xD0E8E8L to 0xBDDEDEL, 0x0D4F50L),
-    Triple(Denomination.Rs20, 0xE2F0B8L to 0xD3E69AL, 0x3D5008L),
-)
-private val BaghNotesDark = notes(
-    Triple(Denomination.Rs100, 0x1F4048L to 0x19353CL, 0xE4F2F4L),
-    Triple(Denomination.Rs500, 0x27472DL to 0x203B25L, 0xE6F3DDL),
-    Triple(Denomination.Rs2000, 0x4C2F23L to 0x3D251BL, 0xFBE6DAL),
-    Triple(Denomination.Rs200, 0x4A3D12L to 0x3A300DL, 0xFFE9A8L),
-    Triple(Denomination.Rs10, 0x3D2E1EL to 0x2F2317L, 0xF2DCC2L),
-    Triple(Denomination.Rs50, 0x1C424AL to 0x15333AL, 0xC8EEF5L),
-    Triple(Denomination.Rs20, 0x3A4818L to 0x2E3A12L, 0xE8F5B8L),
-)
-
-private val GoldCoin = grad(0xFFC83D, 0xF4A000)
-
-private val BaghLight = ThemePalette(
-    colors = colorsOf(
-        false, 0xE6EFDC, 0x16301F, 0xF8FAF1, 0xF8FAF1, 0x3A7A36, 0xFFFFFF, 0xD4E8BD, 0xDBE8CF, 0x4B6652,
-        0xD4E8BD, 0x2A5A2D, 0xC4552F, 0xFFFFFF, 0x16683A, 0x8A5A00,
-        border = c(0xD3DFC4), input = rgba(22, 48, 31, 0.28f),
-        charts = listOf(0x3A7A36, 0xF4B21B, 0xC4552F, 0x6BB5C9, 0xB58AD9),
-        warningBand = 0xF5D9CC, warningBandFg = 0x4A1D0D, warningBandAccent = 0xC4552F,
-        glass = c(0xF8FAF1), glassStrong = c(0xF8FAF1), glassBorder = Color.Transparent,
-        shadowTint = Color(35, 75, 40), scrim = rgba(22, 48, 31, 0.35f),
-    ),
-    brushes = brushesOf(
-        grad(0x4A9244, 0x2F6B3A), grad(0xE3F0D3, 0xD4E8BD), grad(0x2F9A5C, 0x16683A), grad(0xDBF0E2, 0xC8E8D4),
-        grad(0xD9693F, 0xB4451F), grad(0xFBE3D8, 0xF5CFBD), grad(0x7CC3D6, 0x4F9FB5), grad(0xF4B21B, 0xE08A1A),
-        CssLinearGradient(180f, listOf(Stop(0f, c(0xCDE8EE)), Stop(1f, c(0xEAF3D4)))), GoldCoin,
-        { _ -> CssLinearGradient(90f, listOf(Stop(0f, c(0x7FB069)), Stop(1f, c(0x4F9A4A)))) },
-        CssLinearGradient(90f, listOf(Stop(0f, c(0x7FB069)), Stop(1f, c(0x3F8A45)))),
-    ),
-    shadows = shadowsOf(
-        card = listOf(CssShadow(y = 14.dp, blur = 26.dp, spread = (-16).dp, color = rgba(35, 75, 40, 0.45f))),
-        float = listOf(CssShadow(y = 24.dp, blur = 44.dp, spread = (-18).dp, color = rgba(25, 60, 30, 0.5f))),
-        glow = listOf(CssShadow(y = 12.dp, blur = 20.dp, spread = (-12).dp, color = rgba(40, 100, 45, 0.6f))),
-        coin = listOf(
-            CssShadow(y = 4.dp, color = rgba(150, 95, 0, 0.45f)),
-            CssShadow(y = 16.dp, blur = 24.dp, spread = (-10).dp, color = rgba(190, 120, 0, 0.6f)),
-        ),
-        tile = listOf(CssShadow(y = 14.dp, blur = 26.dp, spread = (-16).dp, color = rgba(35, 75, 40, 0.45f))),
-        tabBar = listOf(CssShadow(y = 20.dp, blur = 34.dp, spread = (-14).dp, color = rgba(25, 60, 30, 0.5f))),
-        tint = Color(35, 75, 40),
-    ),
-    spec = FinioSpec(VisualTheme.Bagh, 0.dp, BaghNotesLight),
-)
-
-private val BaghDark = ThemePalette(
-    colors = colorsOf(
-        true, 0x0E1A12, 0xE9F3E0, 0x172A1D, 0x1B3022, 0x7FCF7A, 0x0E1A12, 0x1F3A27, 0x1F3A27, 0xA3BBA8,
-        0x27472D, 0xE9F3E0, 0xFF8E68, 0x2A0F06, 0x7FE0A3, 0xFFC83D,
-        border = rgba(233, 243, 224, 0.1f), input = rgba(233, 243, 224, 0.25f),
-        charts = listOf(0x7FCF7A, 0xFFC83D, 0xFF8E68, 0x7CC3D6, 0xCFA6EE),
-        warningBand = 0x3A1F14, warningBandFg = 0xFFE2D4, warningBandAccent = 0xFF8E68,
-        glass = c(0x172A1D), glassStrong = c(0x172A1D), glassBorder = Color.Transparent,
-        shadowTint = Color(0, 0, 0), scrim = rgba(2, 8, 4, 0.62f),
-    ),
-    brushes = brushesOf(
-        grad(0x3F8A45, 0x2A6A34), grad(0x27472D, 0x1F3A27), grad(0x2F9A5C, 0x16683A), grad(0x1C3D2A, 0x153021),
-        grad(0xD9693F, 0xB4451F), grad(0x4A2418, 0x3A1B12), grad(0x7CC3D6, 0x4F9FB5), grad(0xF4B21B, 0xE08A1A),
-        CssLinearGradient(180f, listOf(Stop(0f, c(0x12303A)), Stop(1f, c(0x1A3523)))), GoldCoin,
-        { _ -> CssLinearGradient(90f, listOf(Stop(0f, c(0x5FAE5A)), Stop(1f, c(0x9BE08F)))) },
-        CssLinearGradient(90f, listOf(Stop(0f, c(0x5FAE5A)), Stop(1f, c(0x9BE08F)))),
-    ),
-    shadows = shadowsOf(
-        card = listOf(CssShadow(y = 14.dp, blur = 26.dp, spread = (-16).dp, color = rgba(0, 0, 0, 0.7f))),
-        float = listOf(CssShadow(y = 24.dp, blur = 44.dp, spread = (-18).dp, color = rgba(0, 0, 0, 0.8f))),
-        glow = listOf(CssShadow(y = 12.dp, blur = 20.dp, spread = (-12).dp, color = rgba(20, 60, 25, 0.7f))),
-        coin = listOf(
-            CssShadow(y = 4.dp, color = rgba(150, 95, 0, 0.45f)),
-            CssShadow(y = 16.dp, blur = 24.dp, spread = (-10).dp, color = rgba(190, 120, 0, 0.45f)),
-        ),
-        tile = listOf(CssShadow(y = 14.dp, blur = 26.dp, spread = (-16).dp, color = rgba(0, 0, 0, 0.7f))),
-        tabBar = listOf(CssShadow(y = 20.dp, blur = 34.dp, spread = (-14).dp, color = rgba(0, 0, 0, 0.7f))),
-        tint = Color(0, 0, 0),
-    ),
-    spec = FinioSpec(VisualTheme.Bagh, 0.dp, BaghNotesDark),
-)
-
-/** The Bagh hero's sky/hill colours (web `--bagh-sky-*`, `--bagh-hill-*`). */
-object BaghScene {
-    fun skyTop(dark: Boolean) = if (dark) c(0x12303A) else c(0xCDE8EE)
-    fun skyBottom(dark: Boolean) = if (dark) c(0x1A3523) else c(0xEAF3D4)
-    fun hillBack(dark: Boolean) = if (dark) c(0x2C6038) else c(0x7FB069)
-    fun hillFront(dark: Boolean) = if (dark) c(0x17391F) else c(0x2F6B3A)
-    val sun = c(0xF4B21B)
-}

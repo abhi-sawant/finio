@@ -1,0 +1,714 @@
+/*
+ * Dabba — the steel tiffin and the codes Mumbai's dabbawalas paint on its lid.
+ *
+ * Brushed steel: a pale steel ground with a faint horizontal grain (the subject's own material),
+ * and every card a rounded steel tier with a rim under it, so a screen stacks like a tiffin.
+ * Rows inside a tier stay plain lists. Enamel paint is the colour system: signal red for
+ * actions and money owed, marigold for warnings, green for money in, blue for links, white for
+ * cash. Account tiles carry a painted band in their type's enamel (the denomination tints).
+ * Dark is gunmetal, never black. Archivo set wide (wdth 118–122) for figures and titles,
+ * normal width for reading; Saira Stencil One only inside painted codes.
+ *
+ * Signature (extras/dabba.tsx): the hero lid's route code (the period, e.g. DEC26) and budget
+ * progress as an enamel stripe brushed along the tier rim, with a painted tick for today.
+ */
+html[data-visual-theme='dabba'] {
+  --ff-heading: 'Archivo Variable', system-ui, sans-serif;
+  --ff-money: 'Archivo Variable', system-ui, sans-serif;
+  --ff-sans: 'Archivo Variable', system-ui, sans-serif;
+  --db-code: 'Saira Stencil One', 'Archivo Variable', sans-serif;
+
+  /* Steel and enamel. */
+  --db-tier: #f3f4f5;
+  --db-rim: #c3c8cc;
+  --db-rimhi: #ffffff;
+  --db-red: #c62a22;
+  --db-marigold: #e9a21b;
+  --db-green: #1f9a5a;
+  --db-blue: #1d64b3;
+  --db-white: #f7f7f2;
+  --db-paint-ink: #ffffff;
+  --db-tier-shadow: 0 10px 22px -16px rgb(30 40 50 / 0.45);
+  --db-groove: inset 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 0 var(--db-rimhi);
+
+  --background: #e6e8e9;
+  --foreground: #15191c;
+  --card: #f3f4f5;
+  --card-foreground: #15191c;
+  --popover: #f3f4f5;
+  --popover-foreground: #15191c;
+  --primary: #1d64b3;
+  --primary-foreground: #ffffff;
+  --secondary: #dde1e3;
+  --secondary-foreground: #15191c;
+  --muted: #dde1e3;
+  --muted-foreground: #545d65;
+  --accent: #e6e8e9;
+  --accent-foreground: #15191c;
+  --destructive: #c62a22;
+  --destructive-foreground: #ffffff;
+  --positive: #137a46;
+  --warning: #8f5d00;
+  --border: #d4d8db;
+  --input: #bfc5c9;
+  --ring: #1d64b3;
+  --chart-1: #1d64b3;
+  --chart-2: #1f9a5a;
+  --chart-3: #e9a21b;
+  --chart-4: #c62a22;
+  --chart-5: #59626a;
+  --radius: 0.875rem;
+  --sidebar: #f3f4f5;
+  --sidebar-foreground: #15191c;
+  --sidebar-primary: #c62a22;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6e8e9;
+  --sidebar-accent-foreground: #15191c;
+  --sidebar-border: #d4d8db;
+  --sidebar-ring: #1d64b3;
+
+  --warning-band: #f5e1de;
+  --warning-band-foreground: #4a1310;
+  --warning-band-accent: #c62a22;
+
+  /* The brushed grain: fine horizontal strokes over the steel ground. */
+  --paper:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgb(0 20 40 / 0.025) 0 1px, transparent 1px 5px);
+  --engraving: transparent;
+  --glass: #f3f4f5;
+  --glass-strong: rgb(236 238 239 / 0.96);
+  --glass-border: #d4d8db;
+  --glass-highlight: #ffffff;
+
+  --grad-primary: linear-gradient(#c62a22, #c62a22);
+  --grad-primary-soft: linear-gradient(#f3dcda, #f3dcda);
+  --grad-success: linear-gradient(#137a46, #137a46);
+  --grad-success-soft: linear-gradient(#dcefe3, #dcefe3);
+  --grad-danger: linear-gradient(#c62a22, #c62a22);
+  --grad-danger-soft: linear-gradient(#f6dfdc, #f6dfdc);
+  --grad-info: linear-gradient(#1d64b3, #1d64b3);
+  --grad-warning: linear-gradient(#a86e00, #a86e00);
+  --grad-surface: linear-gradient(#f3f4f5, #f3f4f5);
+  /* The FAB is a steel lid knob with a red painted centre. */
+  --coin:
+    radial-gradient(circle, #c62a22 0 18px, transparent 18.6px),
+    radial-gradient(circle at 35% 30%, #ffffff 0, #d9dde0 35%, #9aa3aa 100%);
+  --coin-ink: #ffffff;
+  --register: linear-gradient(#1f9a5a, #1f9a5a);
+  --thread: linear-gradient(#1d64b3, #1d64b3);
+
+  --shadow-tint: 30 40 50;
+  --scrim: rgb(21 25 28 / 0.4);
+  --shadow-card: 0 10px 22px -16px rgb(30 40 50 / 0.45);
+  --shadow-float: 0 18px 40px -20px rgb(30 40 50 / 0.5);
+  --shadow-primary: 0 8px 18px -10px rgb(198 42 34 / 0.55);
+  --shadow-danger: 0 8px 18px -10px rgb(198 42 34 / 0.55);
+  --shadow-success: 0 8px 18px -10px rgb(19 122 70 / 0.5);
+
+  /* Account tiles: steel with a band painted in the type's enamel along the top edge. */
+  --note-100: linear-gradient(180deg, #1d64b3 0 6px, #f3f4f5 6px);
+  --note-100-ink: #15191c;
+  --note-500: linear-gradient(180deg, #1f9a5a 0 6px, #f3f4f5 6px);
+  --note-500-ink: #15191c;
+  --note-2000: linear-gradient(180deg, #c62a22 0 6px, #f3f4f5 6px);
+  --note-2000-ink: #15191c;
+  --note-200: linear-gradient(180deg, #e9a21b 0 6px, #f3f4f5 6px);
+  --note-200-ink: #15191c;
+  --note-10: linear-gradient(180deg, #59626a 0 6px, #f3f4f5 6px);
+  --note-10-ink: #15191c;
+  --note-50: linear-gradient(180deg, #2a8fa8 0 6px, #f3f4f5 6px);
+  --note-50-ink: #15191c;
+  --note-20: linear-gradient(180deg, #7a8f1f 0 6px, #f3f4f5 6px);
+  --note-20-ink: #15191c;
+}
+
+html.dark[data-visual-theme='dabba'] {
+  --db-tier: #1a1e21;
+  --db-rim: #0a0c0d;
+  --db-rimhi: #2b3135;
+  --db-red: #ff6a5c;
+  --db-marigold: #f2b63c;
+  --db-green: #3fb874;
+  --db-blue: #6aa8ee;
+  --db-white: #eef0f1;
+  --db-paint-ink: #15191c;
+  --db-tier-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.7);
+
+  --background: #111416;
+  --foreground: #eef0f1;
+  --card: #1a1e21;
+  --card-foreground: #eef0f1;
+  --popover: #1d2225;
+  --popover-foreground: #eef0f1;
+  --primary: #7cb4f2;
+  --primary-foreground: #111416;
+  --secondary: #23282c;
+  --secondary-foreground: #eef0f1;
+  --muted: #23282c;
+  --muted-foreground: #a3acb3;
+  --accent: #23282c;
+  --accent-foreground: #eef0f1;
+  --destructive: #ff7a6c;
+  --destructive-foreground: #15191c;
+  --positive: #5fd08f;
+  --warning: #f2b63c;
+  --border: #2a3035;
+  --input: #3a4147;
+  --ring: #7cb4f2;
+  --chart-1: #7cb4f2;
+  --chart-2: #5fd08f;
+  --chart-3: #f2b63c;
+  --chart-4: #ff7a6c;
+  --chart-5: #a3acb3;
+  --sidebar: #1a1e21;
+  --sidebar-foreground: #eef0f1;
+  --sidebar-primary: #ff6a5c;
+  --sidebar-primary-foreground: #15191c;
+  --sidebar-accent: #111416;
+  --sidebar-accent-foreground: #eef0f1;
+  --sidebar-border: #2a3035;
+  --sidebar-ring: #7cb4f2;
+
+  --warning-band: #2a1a18;
+  --warning-band-foreground: #ffe1dc;
+  --warning-band-accent: #ff7a6c;
+
+  --paper: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+  --glass: #1a1e21;
+  --glass-strong: rgb(20 24 26 / 0.96);
+  --glass-border: #2a3035;
+  --glass-highlight: #2b3135;
+
+  /* Still deep enough for white text: the call sites print white on it. */
+  --grad-primary: linear-gradient(#b8322a, #b8322a);
+  --grad-primary-soft: linear-gradient(#2e1d1b, #2e1d1b);
+  --grad-success: linear-gradient(#1c7a48, #1c7a48);
+  --grad-success-soft: linear-gradient(#142a1f, #142a1f);
+  --grad-danger: linear-gradient(#b8322a, #b8322a);
+  --grad-danger-soft: linear-gradient(#2e1b19, #2e1b19);
+  --grad-info: linear-gradient(#2c6cb3, #2c6cb3);
+  --grad-warning: linear-gradient(#9a6400, #9a6400);
+  --grad-surface: linear-gradient(#1a1e21, #1a1e21);
+  --coin:
+    radial-gradient(circle, #ff6a5c 0 18px, transparent 18.6px),
+    radial-gradient(circle at 35% 30%, #8a949c 0, #5a636a 40%, #353c42 100%);
+  --coin-ink: #15191c;
+  --register: linear-gradient(#3fb874, #3fb874);
+  --thread: linear-gradient(#6aa8ee, #6aa8ee);
+
+  --shadow-tint: 0 0 0;
+  --scrim: rgb(0 0 0 / 0.6);
+  --shadow-card: 0 12px 24px -16px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 18px 40px -20px rgb(0 0 0 / 0.8);
+  --shadow-primary: 0 8px 18px -10px rgb(0 0 0 / 0.7);
+  --shadow-danger: 0 8px 18px -10px rgb(0 0 0 / 0.7);
+  --shadow-success: 0 8px 18px -10px rgb(0 0 0 / 0.7);
+
+  --note-100: linear-gradient(180deg, #6aa8ee 0 6px, #1a1e21 6px);
+  --note-100-ink: #eef0f1;
+  --note-500: linear-gradient(180deg, #3fb874 0 6px, #1a1e21 6px);
+  --note-500-ink: #eef0f1;
+  --note-2000: linear-gradient(180deg, #ff6a5c 0 6px, #1a1e21 6px);
+  --note-2000-ink: #eef0f1;
+  --note-200: linear-gradient(180deg, #f2b63c 0 6px, #1a1e21 6px);
+  --note-200-ink: #eef0f1;
+  --note-10: linear-gradient(180deg, #a3acb3 0 6px, #1a1e21 6px);
+  --note-10-ink: #eef0f1;
+  --note-50: linear-gradient(180deg, #5fc3d8 0 6px, #1a1e21 6px);
+  --note-50-ink: #eef0f1;
+  --note-20: linear-gradient(180deg, #b6cc4a 0 6px, #1a1e21 6px);
+  --note-20-ink: #eef0f1;
+}
+
+/* ── Type: wide Archivo for titles and figures, normal width for reading ── */
+html[data-visual-theme='dabba'] ::selection {
+  background: var(--db-marigold);
+  color: #15191c;
+}
+html[data-visual-theme='dabba'] h1 {
+  font-weight: 700;
+  font-stretch: 122%;
+  letter-spacing: -0.02em;
+}
+html[data-visual-theme='dabba'] [data-slot='dialog-title'],
+html[data-visual-theme='dabba'] [data-slot='alert-dialog-title'] {
+  font-weight: 700;
+  font-stretch: 118%;
+}
+html[data-visual-theme='dabba'] main h2 {
+  font-stretch: 116%;
+  font-weight: 700;
+}
+html[data-visual-theme='dabba'] .font-money {
+  font-weight: 750;
+  font-stretch: 116%;
+  letter-spacing: -0.01em;
+}
+
+/* ── Tiers: every card is a rounded steel tier with a rim ridge under it ── */
+html[data-visual-theme='dabba'] .card-elevated {
+  position: relative;
+  background-color: var(--db-tier);
+  border: 0;
+  border-radius: 14px;
+  box-shadow:
+    var(--db-tier-shadow),
+    inset 0 1px 0 var(--db-rimhi);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='dabba'] .card-elevated:not(.note-card)::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -5px;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: var(--db-rim);
+  pointer-events: none;
+}
+html[data-visual-theme='dabba'] .glass-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='dabba'] .shadow-glow-primary,
+html[data-visual-theme='dabba'] .shadow-glow-success,
+html[data-visual-theme='dabba'] .shadow-glow-danger {
+  box-shadow: 0 6px 14px -10px rgb(var(--shadow-tint) / 0.6);
+}
+html[data-visual-theme='dabba'] :is(button, a).bg-grad-primary {
+  border-radius: 12px;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+html[data-visual-theme='dabba'] :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Icon buttons: small round steel lids. */
+html[data-visual-theme='dabba'] [data-slot='button'][class*='glass-border'] {
+  background: var(--db-tier);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 var(--db-rimhi),
+    0 2px 5px -3px rgb(var(--shadow-tint) / 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='dabba'] [data-slot='button'][class*='glass-border']:hover {
+  background: var(--muted);
+}
+
+/* Segmented controls: an inset steel channel, the chosen segment inked solid. */
+html[data-visual-theme='dabba'] .bg-muted.p-1:has(> button[aria-pressed]) {
+  background: var(--db-tier);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+}
+html[data-visual-theme='dabba'] .bg-muted.p-1:has(> button[aria-pressed]) > button {
+  border-radius: 9px;
+  font-weight: 600;
+}
+html[data-visual-theme='dabba']
+  .bg-muted.p-1:has(> button[aria-pressed])
+  > button[aria-pressed='true'] {
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: none;
+}
+html[data-visual-theme='dabba'] button[aria-pressed='true'].rounded-full.text-xs {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+/* Progress: an enamel stripe painted into a pressed groove. */
+html[data-visual-theme='dabba'] [role='progressbar'] {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--background);
+  box-shadow: var(--db-groove);
+}
+html[data-visual-theme='dabba'] [role='progressbar'] > div {
+  border-radius: 4px;
+  margin: 2px 0;
+  height: calc(100% - 4px);
+}
+html[data-visual-theme='dabba'] .bg-muted.overflow-hidden:has(> .thread-fill) {
+  background: var(--background);
+  box-shadow: var(--db-groove);
+}
+html[data-visual-theme='dabba'] .thread-fill {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 4px;
+}
+
+/* ── Hero: the top tier, its lid carrying the route code ── */
+html[data-visual-theme='dabba'] .note-card-stage {
+  position: relative;
+}
+html[data-visual-theme='dabba'] .note-card-stage::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -5px;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: var(--db-rim);
+  pointer-events: none;
+}
+html[data-visual-theme='dabba'] .note-card {
+  background-image: none;
+  background-color: var(--db-tier);
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    var(--db-tier-shadow),
+    inset 0 1px 0 var(--db-rimhi);
+  padding: 16px 18px 20px;
+}
+html[data-visual-theme='dabba'] .note-card-body {
+  padding-right: 0;
+}
+html[data-visual-theme='dabba'] .note-card-body > p:first-child {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+html[data-visual-theme='dabba'] .hero-fig {
+  font-size: clamp(2.75rem, 13.5vw, 3.375rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+html[data-visual-theme='dabba'] .hero-left {
+  color: var(--foreground);
+}
+/* The enamel stripe (extras/dabba.tsx) stands in for the bar; the bar stays for screen readers. */
+html[data-visual-theme='dabba'] .hero-bar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-visual-theme='dabba'] .hero-budget {
+  display: none;
+}
+
+/* Painted codes. */
+html[data-visual-theme='dabba'] .dabba-code {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  font-family: var(--db-code);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 6px 7px 5px;
+  border-radius: 5px;
+  background: var(--db-white);
+  color: #15191c;
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
+  transform: rotate(-1.5deg);
+}
+html[data-visual-theme='dabba'] .dabba-code i {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.85;
+}
+html.dark[data-visual-theme='dabba'] .dabba-code {
+  box-shadow: none;
+}
+html[data-visual-theme='dabba'] .dabba-lid {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html[data-visual-theme='dabba'] .dabba-day {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+/* The rim stripe. */
+html[data-visual-theme='dabba'] .dabba-rim {
+  margin-top: 16px;
+  width: 100%;
+}
+html[data-visual-theme='dabba'] .dabba-track {
+  position: relative;
+  height: 12px;
+  border-radius: 7px;
+  background: var(--background);
+  box-shadow: var(--db-groove);
+}
+html[data-visual-theme='dabba'] .dabba-paint {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 5px;
+  background: var(--db-green);
+  transform-origin: left;
+  animation: dabba-brush 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 10px), rgb(0 0 0 / 0.55));
+  mask: linear-gradient(90deg, #000 calc(100% - 10px), rgb(0 0 0 / 0.55));
+}
+html[data-visual-theme='dabba'] .dabba-rim[data-state='ahead'] .dabba-paint {
+  background: var(--db-marigold);
+}
+html[data-visual-theme='dabba'] .dabba-rim[data-state='over'] .dabba-paint {
+  background: var(--db-red);
+}
+html[data-visual-theme='dabba'] .dabba-tick {
+  position: absolute;
+  top: -5px;
+  width: 3px;
+  height: 22px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--db-red);
+  transform: rotate(4deg);
+}
+html[data-visual-theme='dabba'] .dabba-rim-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+html[data-visual-theme='dabba'] .dabba-rim-label b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+html[data-visual-theme='dabba'] .dabba-pace {
+  font-weight: 600;
+  color: var(--positive);
+  white-space: nowrap;
+}
+html[data-visual-theme='dabba'] .dabba-rim[data-state='ahead'] .dabba-pace {
+  color: var(--warning);
+}
+html[data-visual-theme='dabba'] .dabba-rim[data-state='over'] .dabba-pace {
+  color: var(--destructive);
+}
+@keyframes dabba-brush {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-theme='dabba'] .dabba-paint {
+    animation: none;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-visual-theme='dabba'] .note-card {
+    padding: 22px 28px 26px;
+  }
+  html[data-visual-theme='dabba'] .dabba-lid {
+    top: 20px;
+    right: 26px;
+  }
+  html[data-visual-theme='dabba'] .hero-fig {
+    font-size: 4rem;
+  }
+}
+
+/* ── Account tiles: steel tiers with the type's enamel band painted on top ── */
+html[data-visual-theme='dabba'] .note-tile {
+  border: 0;
+  border-radius: 14px;
+  padding-top: 18px;
+  box-shadow:
+    var(--db-tier-shadow),
+    inset 0 -1px 0 rgb(var(--shadow-tint) / 0.08);
+}
+html[data-visual-theme='dabba'] .note-tile .font-money {
+  font-weight: 800;
+  font-stretch: 120%;
+}
+/* The little note chip on rows becomes a solid enamel paint swatch. */
+html[data-visual-theme='dabba'] .note-chip {
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  background-size: 100% 6px;
+  background-repeat: repeat;
+  box-shadow: none;
+  transform: rotate(-2deg);
+}
+html[data-visual-theme='dabba'] .bg-warning-band {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ── Add transaction: an amount on a steel lid, a keypad of pressed steel keys ── */
+html[data-visual-theme='dabba'] .bg-grad-surface.min-h-16 {
+  border: 0;
+  border-radius: 14px;
+  box-shadow:
+    var(--db-tier-shadow),
+    inset 0 1px 0 var(--db-rimhi);
+}
+html[data-visual-theme='dabba'] .bg-grad-surface.min-h-16 > .text-3xl,
+html[data-visual-theme='dabba'] .bg-grad-surface.min-h-16 > .text-2xl {
+  font-weight: 800;
+  font-stretch: 122%;
+}
+html[data-visual-theme='dabba'] .bg-grad-surface.min-h-16 + .grid > button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--db-tier);
+  box-shadow:
+    inset 0 1px 0 var(--db-rimhi),
+    0 2px 4px -2px rgb(0 0 0 / 0.25);
+  font-weight: 600;
+  font-stretch: 115%;
+}
+html[data-visual-theme='dabba'] .bg-grad-surface.min-h-16 + .grid > button:active {
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25);
+}
+html[data-visual-theme='dabba'] .grid-cols-4 > button[data-selected] {
+  border-radius: 12px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-visual-theme='dabba'] .grid-cols-4 > button[data-selected='true'] {
+  background: var(--db-tier);
+  box-shadow: inset 0 0 0 2px var(--foreground);
+}
+html[data-visual-theme='dabba'] .grid-cols-4 > button[data-selected='true'] > span {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+/* ── Chrome: a steel tab bar, a lid-knob FAB, a steel side panel ── */
+html[data-visual-theme='dabba'] [data-slot='page-header'].glass-chrome {
+  background: var(--glass-strong);
+  border-bottom-color: var(--border);
+}
+html[data-visual-theme='dabba'] [data-slot='tab-bar'] {
+  background: var(--db-tier);
+  border-top: 0;
+  box-shadow:
+    0 -1px 0 var(--border),
+    inset 0 1px 0 var(--db-rimhi);
+}
+html[data-visual-theme='dabba'] [data-slot='tab'] {
+  color: var(--muted-foreground);
+}
+html[data-visual-theme='dabba'] [data-slot='tab'][aria-current='page'] {
+  color: var(--foreground);
+}
+html[data-visual-theme='dabba'] [data-slot='tab'][aria-current='page'] svg {
+  color: var(--primary);
+}
+html[data-visual-theme='dabba'] [data-slot='tab'][aria-current='page'] span {
+  font-weight: 700;
+}
+html[data-visual-theme='dabba'] [data-slot='fab'] {
+  width: 3.75rem;
+  height: 3.75rem;
+  color: var(--coin-ink);
+  background-image: var(--coin);
+  box-shadow:
+    0 12px 22px -10px rgb(20 30 40 / 0.6),
+    inset 0 -2px 3px rgb(0 0 0 / 0.2);
+}
+html[data-visual-theme='dabba'] .bg-coin {
+  color: var(--coin-ink);
+  box-shadow:
+    0 8px 16px -8px rgb(20 30 40 / 0.55),
+    inset 0 -2px 3px rgb(0 0 0 / 0.2);
+}
+html[data-visual-theme='dabba'] [data-slot='sidebar'] {
+  background: var(--db-tier);
+  border-right: 0;
+  box-shadow:
+    1px 0 0 var(--border),
+    inset -1px 0 0 var(--db-rimhi);
+}
+html[data-visual-theme='dabba'] [data-slot='sidebar'] [data-slot='nav-item'] {
+  border-radius: 10px;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+html[data-visual-theme='dabba'] [data-slot='sidebar'] [data-slot='nav-item'][aria-current='page'] {
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 700;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+html[data-visual-theme='dabba']
+  [data-slot='sidebar']
+  [data-slot='nav-item'][aria-current='page']
+  svg {
+  color: var(--primary);
+}
+html[data-visual-theme='dabba'] [data-slot='sidebar'] [data-slot='add-button'] {
+  border-radius: 12px;
+  font-weight: 700;
+  font-stretch: 112%;
+  box-shadow: 0 6px 14px -10px rgb(var(--shadow-tint) / 0.6);
+}
+/* The brand mark: a small steel lid with a painted rim. */
+html[data-visual-theme='dabba'] [data-slot='brand-mark'] {
+  color: transparent;
+  background-image: radial-gradient(circle at 35% 30%, #ffffff, #9aa3aa);
+  box-shadow: 0 0 0 2px var(--foreground);
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.375rem;
+}
+html.dark[data-visual-theme='dabba'] [data-slot='brand-mark'] {
+  background-image: radial-gradient(circle at 35% 30%, #8a949c, #353c42);
+}
+html[data-visual-theme='dabba'] [data-slot='brand-mark'] + span {
+  font-weight: 800;
+  font-stretch: 122%;
+}
+
+/* ── Toasts ── */
+html[data-visual-theme='dabba'] [data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-border: var(--border);
+  --border-radius: 14px;
+}
+html[data-visual-theme='dabba'] [data-sonner-toaster] [data-sonner-toast] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Wide hero: the figure on the left, the rim stripe across the right half, as on a long lid. */
+@media (min-width: 1024px) {
+  html[data-visual-theme='dabba'] .note-card-body:has(> .dabba-rim) {
+    max-width: none;
+  }
+  html[data-visual-theme='dabba'] .note-card-body:has(> .dabba-rim) > :not(.dabba-rim) {
+    max-width: 50%;
+  }
+  html[data-visual-theme='dabba'] .dabba-rim {
+    position: absolute;
+    left: 56%;
+    right: 0;
+    bottom: 2px;
+    margin: 0;
+    width: auto;
+  }
+}

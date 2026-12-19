@@ -4,8 +4,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Shape
 import com.slowatcoding.finio.ui.theme.VisualTheme
 import androidx.compose.foundation.combinedClickable
@@ -48,16 +46,13 @@ fun Coin(modifier: Modifier = Modifier, size: Dp = 56.dp, content: @Composable B
     val visual = FinioTheme.visual
     val dark = FinioTheme.colors.isDark
     val kit = com.slowatcoding.finio.ui.theme.kits.kitFor(visual)
-    // Each world's add button: Mudra's lavender coin, Gulal's cobalt sticker,
-    // Shunya's ink dot, Bagh's gold leaf.
+    // Each world's add button: Mudra's lavender coin, Shunya's ink dot, or the kit's own.
     val ink = when (visual) {
         VisualTheme.Mudra -> CoinInk
-        VisualTheme.Gulal -> Color.White
         VisualTheme.Shunya -> if (dark) Color(0xFF0A0A0B) else Color(0xFFFCFCFA)
-        VisualTheme.Bagh -> Color(0xFF16301F)
         else -> kit?.coinInk(dark) ?: CoinInk
     }
-    val shape: Shape = if (visual == VisualTheme.Bagh) RoundedCornerShape(50, 50, 50, 14) else kit?.coinShape ?: FinioShapes.full
+    val shape: Shape = kit?.coinShape ?: FinioShapes.full
     CompositionLocalProvider(LocalContentColor provides ink) {
         Box(
             modifier
@@ -66,10 +61,7 @@ fun Coin(modifier: Modifier = Modifier, size: Dp = 56.dp, content: @Composable B
                 .clip(shape)
                 .background(FinioTheme.brushes.coin)
                 .cssInsetShadow(shape, shadows.coin)
-                .then(
-                    if (visual == VisualTheme.Gulal) Modifier.border(2.5.dp, Color(0xFF1B1230), shape)
-                    else kit?.coinDecoration(shape) ?: Modifier,
-                ),
+                .then(kit?.coinDecoration(shape) ?: Modifier),
             contentAlignment = Alignment.Center,
             content = content,
         )

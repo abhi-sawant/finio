@@ -4,6 +4,7 @@ import {
   THEME_COLORS,
   VISUAL_THEMES,
   isVisualTheme,
+  useVisualThemeStore,
 } from './useVisualThemeStore';
 
 describe('visual themes', () => {
@@ -21,13 +22,14 @@ describe('visual themes', () => {
     expect(VISUAL_THEMES[0].value).toBe('mudra');
   });
 
-  it('offers exactly Mudra, Gulal, Shunya, Bagh and Naksha', () => {
+  it('offers exactly Mudra, Shunya, Bidri, Khilona, Dabba and Patang', () => {
     expect(VISUAL_THEMES.map((t) => t.value)).toEqual([
       'mudra',
-      'gulal',
       'shunya',
-      'bagh',
-      'naksha',
+      'bidri',
+      'khilona',
+      'dabba',
+      'patang',
     ]);
   });
 
@@ -48,8 +50,20 @@ describe('visual themes', () => {
       'daak',
       'sargam',
       'takhti',
+      'gulal',
+      'bagh',
+      'naksha',
     ];
     for (const id of retired) expect(isVisualTheme(id)).toBe(false);
     expect(DEFAULT_VISUAL_THEME).toBe('mudra');
+  });
+
+  it('migrates a stored Gulal, Bagh or Naksha to Mudra and keeps a live theme', () => {
+    const { migrate, version } = useVisualThemeStore.persist.getOptions();
+    expect(version).toBe(3);
+    for (const id of ['gulal', 'bagh', 'naksha']) {
+      expect(migrate?.({ visualTheme: id }, 2)).toEqual({ visualTheme: 'mudra' });
+    }
+    expect(migrate?.({ visualTheme: 'shunya' }, 2)).toEqual({ visualTheme: 'shunya' });
   });
 });

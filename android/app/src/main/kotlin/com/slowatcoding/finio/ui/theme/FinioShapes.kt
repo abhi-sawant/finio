@@ -20,7 +20,7 @@ class FinioShapeScale(
     val base: Dp,
     /** Buttons, icon buttons, nav items, coin, progress tracks. Mudra: a circle. */
     val full: Shape = CircleShape,
-    /** Bagh's leaf corners: three big radii and one tight one (the tight one is [leafTight]). */
+    /** Optional leaf corners: three big radii and one tight one (the tight one is [leafTight]). */
     val leafTight: Dp? = null,
 ) {
     private fun shape(r: Dp): CornerBasedShape =
@@ -42,15 +42,11 @@ val MudraShapeScale = FinioShapeScale(22.dp)
 
 fun shapeScaleFor(visual: VisualTheme): FinioShapeScale = when (visual) {
     VisualTheme.Mudra -> MudraShapeScale
-    VisualTheme.Gulal -> GulalShapeScale
     VisualTheme.Shunya -> ShunyaShapeScale
-    VisualTheme.Bagh -> BaghShapeScale
     else -> com.slowatcoding.finio.ui.theme.kits.kitFor(visual)?.shapes ?: MudraShapeScale
 }
 
-private val GulalShapeScale = FinioShapeScale(base = 24.dp)
 private val ShunyaShapeScale = FinioShapeScale(base = 14.dp)
-private val BaghShapeScale = FinioShapeScale(base = 24.dp, leafTight = 10.dp)
 
 val LocalFinioShapes = staticCompositionLocalOf { MudraShapeScale }
 

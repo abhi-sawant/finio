@@ -36,13 +36,7 @@ import {
 import { accountDisplayValue, isDepositAccount } from '@/utils/deposit';
 import { BudgetProgressBar } from '@/components/budgets/BudgetHealthBadge';
 import { NoteCard } from '@/components/ui/note-card';
-import {
-  BurstBadge,
-  GoalPlant,
-  MonthLine,
-  HeroThemeExtras,
-  SunArc,
-} from '@/components/ui/theme-extras';
+import { MonthLine, HeroThemeExtras } from '@/components/ui/theme-extras';
 import { noteFigureClass } from '@/components/ui/note-figure';
 import { Guilloche } from '@/components/ui/guilloche';
 import { ACCOUNT_TYPE_LABEL, noteStyle } from '@/components/accounts/note';
@@ -170,13 +164,13 @@ export default function Dashboard() {
   const safePerDay = overallBudget
     ? Math.floor(Math.max(overallBudget.remaining - upcomingBillsTotal, 0) / daysLeftInPeriod)
     : 0;
-  // How far through the budget's period today is — Shunya's month line and Bagh's sun read it.
+  // How far through the budget's period today is — Shunya's month line reads it.
   const periodElapsed = useMemo(() => {
     const range = periodRange(overallBudget?.budget.period ?? 'monthly', new Date(), monthStartDay);
     const span = range.end.getTime() - range.start.getTime();
     return span > 0 ? Math.min(Math.max((Date.now() - range.start.getTime()) / span, 0), 1) : 0;
   }, [overallBudget?.budget.period, monthStartDay]);
-  // What Naksha's hero pieces draw from (ui/extras/hero-info.ts).
+  // What the themes' hero pieces draw from (ui/extras/hero-info.ts).
   const heroInfo = useMemo(() => {
     if (!overallBudget) return null;
     const range = periodRange(overallBudget.budget.period, new Date(), monthStartDay);
@@ -327,18 +321,8 @@ export default function Dashboard() {
         {/* Hero */}
         <NoteCard
           className="lg:col-span-2 lg:row-start-1"
-          badge={
-            overallBudget && overallBudget.spent > 0 ? (
-              <BurstBadge text={`${Math.round(overallBudget.percent)}%`} />
-            ) : undefined
-          }
           scene={
-            overallBudget ? (
-              <>
-                <SunArc elapsed={periodElapsed} />
-                {heroInfo && <HeroThemeExtras slot="scene" info={heroInfo} />}
-              </>
-            ) : undefined
+            overallBudget && heroInfo ? <HeroThemeExtras slot="scene" info={heroInfo} /> : undefined
           }
         >
           {overallBudget ? (
@@ -721,7 +705,6 @@ export default function Dashboard() {
                       {topGoals.map((s) => (
                         <div key={s.goal.id}>
                           <div className="mb-1 flex items-center justify-between gap-2">
-                            <GoalPlant percent={s.percent} className="goal-plant-sm" />
                             <span className="flex min-w-0 flex-1 items-center gap-1.5 text-xs font-medium">
                               <span className="shrink-0">
                                 <GoalIcon icon={s.goal.icon} size={12} color={s.goal.color} />

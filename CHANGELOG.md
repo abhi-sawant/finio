@@ -3,6 +3,37 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 3.5.0 — 2026-12-19
+
+### Added
+
+- **Four new looks in Settings → Profile & preferences → Style**, on web and Android:
+  - **Bidri** — Bidar's blackened metalware inlaid with silver. Dark mode is near-black, lit only
+    by silver hairlines; light mode is the reverse, pewter with oxidised ink. Your budget is a
+    silver wire laid into an engraved groove, with a notch for every day of the month.
+  - **Khilona** — Channapatna lacquered toys: turned maple, glossy lac colours and bead-shaped
+    buttons. The month's budget stacks up as beads on a spindle, and the add button is a spinning
+    top.
+  - **Dabba** — the steel tiffin and the dabbawala's painted lid codes. Sections stack like tiers,
+    the hero carries the month's code, and budget progress is an enamel stripe painted along the
+    rim.
+  - **Patang** — kite day over winter rooftops: see-through tissue colour against a clear sky
+    (a night-indigo sky in dark mode). The budget left is string on a spool, paying out to a kite
+    that flies higher the more days are left.
+
+### Removed
+
+- **The Gulal, Bagh and Naksha looks.** If you were using one, Finio switches you to Mudra the
+  next time it opens; nothing else about your data changes. Mudra and Shunya stay.
+
+### Fixed
+
+- **Screen readers on Android read the month's spending in Shunya and the new looks.** Where a
+  look draws its own budget piece instead of the bar, the "Spent … of …" line is now read out.
+
+The look is a per-device preference, so the backup format is unchanged
+([spec/backup-format.md](spec/backup-format.md)).
+
 ## 3.4.1 — 2026-12-03
 
 ### Added

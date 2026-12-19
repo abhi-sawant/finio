@@ -80,11 +80,7 @@ fun AppShell(navController: NavHostController, graph: NavGraph, navigator: Finio
                         .windowInsetsPadding(WindowInsets.navigationBars)
                         .padding(
                             end = 16.dp,
-                            bottom = com.slowatcoding.finio.ui.theme.FinioTheme.visual.let {
-                                if (it == com.slowatcoding.finio.ui.theme.VisualTheme.Gulal ||
-                                    it == com.slowatcoding.finio.ui.theme.VisualTheme.Bagh
-                                ) 106.dp else com.slowatcoding.finio.ui.theme.kits.kitFor(it)?.fabBottom ?: 88.dp
-                            },
+                            bottom = com.slowatcoding.finio.ui.theme.kits.kitFor(com.slowatcoding.finio.ui.theme.FinioTheme.visual)?.fabBottom ?: 88.dp,
                         ),
                 )
             }

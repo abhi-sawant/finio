@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-export type VisualTheme = 'mudra' | 'gulal' | 'shunya' | 'bagh' | 'naksha';
+export type VisualTheme = 'mudra' | 'shunya' | 'bidri' | 'khilona' | 'dabba' | 'patang';
 
 export const DEFAULT_VISUAL_THEME: VisualTheme = 'mudra';
 
@@ -21,14 +21,6 @@ export const VISUAL_THEMES: readonly {
     swatchDark: ['#161236', '#eeeaff', '#b9adff', '#5fe0ae'],
   },
   {
-    value: 'gulal',
-    label: 'Gulal',
-    tagline:
-      'Holi-powder pop. Sticker-bright, chunky outlines, hard shadows, a colour per category.',
-    swatch: ['#ffe14d', '#1b1230', '#ff5fa8', '#4457ff'],
-    swatchDark: ['#1c1233', '#fff3d6', '#ff5fa8', '#ffe14d'],
-  },
-  {
     value: 'shunya',
     label: 'Shunya',
     tagline:
@@ -37,19 +29,36 @@ export const VISUAL_THEMES: readonly {
     swatchDark: ['#0a0a0b', '#f3f3ef', '#8f9dff', '#5fd3a0'],
   },
   {
-    value: 'bagh',
-    label: 'Bagh',
-    tagline: 'A kitchen garden. Leaf corners, soft and tactile; goals grow as plants.',
-    swatch: ['#e6efdc', '#16301f', '#3a7a36', '#f4b21b'],
-    swatchDark: ['#0e1a12', '#e9f3e0', '#7fcf7a', '#ffc83d'],
+    value: 'bidri',
+    label: 'Bidri',
+    tagline:
+      'Bidar metalware. Near-black oxidised metal with silver wire inlay; the budget is a wire laid in a groove.',
+    swatch: ['#ecebe7', '#161615', '#2a2c2e', '#2f6b55'],
+    swatchDark: ['#0a0a09', '#e6e5e0', '#dfe1e3', '#8fb5a2'],
   },
   {
-    value: 'naksha',
-    label: 'Naksha',
+    value: 'khilona',
+    label: 'Khilona',
     tagline:
-      'The architect’s plan. Prussian-blue cyanotype or tracing paper, 1px linework with crop marks, hatched selections, red-pencil revisions, and every budget dimensioned to scale.',
-    swatch: ['#f6f9fc', '#0d2c6b', '#1647a6', '#c4271b'],
-    swatchDark: ['#12397a', '#f4f8ff', '#ffe98a', '#ff9684'],
+      'Channapatna lacquer toys. Glossy beads on turned maple; the month’s budget stacks up on a spindle.',
+    swatch: ['#f6efe2', '#2b1d3a', '#d8401f', '#2f8a4a'],
+    swatchDark: ['#170d09', '#f5e9d8', '#ff6a45', '#5ec27a'],
+  },
+  {
+    value: 'dabba',
+    label: 'Dabba',
+    tagline:
+      'The steel tiffin. Sections stack like tiers, and every category wears a dabbawala’s painted lid code.',
+    swatch: ['#e6e8e9', '#15191c', '#d8322a', '#1f6fc2'],
+    swatchDark: ['#111416', '#eef0f1', '#ff6a5c', '#6aa8ee'],
+  },
+  {
+    value: 'patang',
+    label: 'Patang',
+    tagline:
+      'Kite day. Tissue-paper colour on a winter sky; the budget is manja paying out from a firki.',
+    swatch: ['#eef5fa', '#14204a', '#e0287a', '#19a7d9'],
+    swatchDark: ['#0b0e24', '#f1f3ff', '#ff5ea8', '#4cc9f0'],
   },
 ];
 
@@ -62,10 +71,11 @@ export function isVisualTheme(value: unknown): value is VisualTheme {
 /** The page chrome colour (PWA status bar) each theme paints behind the app, per scheme. */
 export const THEME_COLORS: Record<VisualTheme, { light: string; dark: string }> = {
   mudra: { light: '#f1edff', dark: '#1b1546' },
-  gulal: { light: '#ffe14d', dark: '#1c1233' },
   shunya: { light: '#fcfcfa', dark: '#0a0a0b' },
-  bagh: { light: '#e6efdc', dark: '#0e1a12' },
-  naksha: { light: '#f6f9fc', dark: '#12397a' },
+  bidri: { light: '#ecebe7', dark: '#0a0a09' },
+  khilona: { light: '#f6efe2', dark: '#170d09' },
+  dabba: { light: '#e6e8e9', dark: '#111416' },
+  patang: { light: '#e8f1f8', dark: '#0b0e24' },
 };
 
 interface VisualThemeStore {
@@ -91,10 +101,11 @@ export const useVisualThemeStore = create<VisualThemeStore>()(
     {
       name: 'finio-visual-theme',
       storage: createJSONStorage(() => localStorage),
-      version: 2,
+      version: 3,
       // v2 retired fifteen themes (Khata, Parchi, Mahal, Ganak, Akhbaar, Khel, Tareekh, Safar,
-      // Ajrakh, Kolam, Maidan, Sector, Daak, Sargam, Takhti). Anyone wearing one is moved to
-      // Mudra; persist writes the migrated value back, so the stale id doesn't linger on disk.
+      // Ajrakh, Kolam, Maidan, Sector, Daak, Sargam, Takhti); v3 retired Gulal, Bagh and Naksha.
+      // Anyone wearing a retired theme is moved to Mudra; persist writes the migrated value back,
+      // so the stale id doesn't linger on disk.
       migrate: (persisted) => {
         const stored = (persisted as Partial<VisualThemeStore> | undefined)?.visualTheme;
         return { visualTheme: isVisualTheme(stored) ? stored : DEFAULT_VISUAL_THEME };

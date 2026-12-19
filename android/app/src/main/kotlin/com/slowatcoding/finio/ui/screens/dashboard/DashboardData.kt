@@ -77,7 +77,7 @@ data class DashboardData(
     val stats: DashboardQuickStats,
     val overallBudget: BudgetStatus?,
     val daysLeftInPeriod: Int,
-    /** 0–1: how far through the budget's period today is (Shunya's month line, Bagh's sun). */
+    /** 0–1: how far through the budget's period today is (Shunya's month line, the kits' hero pieces). */
     val periodElapsed: Float,
     /** Whole days in the budget's period, and which of them today is (1-based) — the themes' day counters. */
     val periodTotalDays: Int,

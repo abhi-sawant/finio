@@ -5,22 +5,25 @@
 @import '@fontsource-variable/familjen-grotesk';
 /* Faces for the alternative visual themes (src/themes/*.css). Declared only — the browser fetches
    a family's file the first time something is set in it. */
-@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/geist';
-@import '@fontsource-variable/gabarito';
-@import '@fontsource-variable/figtree';
-@import '@fontsource-variable/overpass-mono';
-@import '@fontsource-variable/azeret-mono';
-@import '@fontsource-variable/sofia-sans-semi-condensed';
+@import '@fontsource/marcellus';
+@import '@fontsource-variable/albert-sans';
+@import '@fontsource-variable/baloo-bhai-2';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/saira-stencil-one';
+@import '@fontsource/yatra-one';
+@import '@fontsource-variable/onest';
 
 /* Alternative visual themes — each file overrides the tokens below and restyles the shared
    utilities for html[data-visual-theme='…']. Mudra (no attribute) is this file. Unlayered, so they
    beat the utilities layer; selectors carry the attribute for the specificity to beat :root/.dark. */
 @import './themes/base.css';
-@import './themes/gulal.css';
 @import './themes/shunya.css';
-@import './themes/bagh.css';
-@import './themes/naksha.css';
+@import './themes/bidri.css';
+@import './themes/khilona.css';
+@import './themes/dabba.css';
+@import './themes/patang.css';
 
 @custom-variant dark (&:is(.dark *));
 

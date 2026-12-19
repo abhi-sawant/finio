@@ -15,10 +15,10 @@ import com.slowatcoding.finio.ui.theme.ThemePalette
 import com.slowatcoding.finio.ui.theme.VisualTheme
 
 /**
- * Everything one of the round-two themes (Parchi, Mahal, Ganak, Akhbaar, Khel) brings, in one
- * place. The round-one themes are threaded through the shared files with `when (visual)`; from
- * round two on a theme is a single [ThemeKit] in this package and the shared files ask
- * [kitFor] — so adding a theme never means editing ten `when`s. Mirrors `web/src/themes/<id>.css`.
+ * Everything one kit theme (Bidri, Khilona, Dabba, Patang) brings, in one place. Mudra and Shunya
+ * are threaded through the shared files with `when (visual)`; every other theme is a single
+ * [ThemeKit] in this package and the shared files ask [kitFor] — so adding a theme never means
+ * editing ten `when`s. Mirrors `web/src/themes/<id>.css`. Shared helpers live in KitSupport.kt.
  *
  * Every member has the Mudra-ish default, so a kit only overrides what its world changes.
  */
@@ -59,10 +59,10 @@ interface ThemeKit {
     @Composable
     fun HeroFigure(text: String, style: TextStyle, color: Color, whole: Boolean, modifier: Modifier): Boolean = false
 
-    /** Drawn in the hero's scene slot, above the label (Mahal's sunburst). */
+    /** Drawn in the hero's scene slot, above the label. */
     @Composable fun HeroScene(elapsed: Float, spentPercent: Float, isOver: Boolean) {}
 
-    /** Drawn in the hero under the budget bar and its caption (Parchi's barcode, Akhbaar's halftone pace). */
+    /** Drawn in the hero under the budget bar and its caption. */
     @Composable fun HeroFooter(elapsed: Float, spentPercent: Float, isOver: Boolean, daysLeft: Int) {}
 
     /** True when [HeroFooter] stands in for the shared budget bar. */
@@ -72,8 +72,11 @@ interface ThemeKit {
     @Composable fun TabBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier)
 }
 
-/** The kit for a round-two or round-three theme, or null for Mudra and the round-one themes. */
+/** The kit for a kit theme, or null for Mudra and Shunya. */
 fun kitFor(visual: VisualTheme): ThemeKit? = when (visual) {
-    VisualTheme.Naksha -> NakshaKit
+    VisualTheme.Bidri -> BidriKit
+    VisualTheme.Khilona -> KhilonaKit
+    VisualTheme.Dabba -> DabbaKit
+    VisualTheme.Patang -> PatangKit
     else -> null
 }

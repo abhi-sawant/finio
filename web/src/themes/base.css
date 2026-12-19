@@ -1,5 +1,5 @@
 /*
- * Shared plumbing for the alternative visual themes (gulal, shunya, bagh, naksha).
+ * Shared plumbing for the alternative visual themes (shunya, bidri, khilona, dabba, patang).
  *
  * Mudra is the default and lives in src/index.css with no attribute. A theme is active when
  * <html data-visual-theme="…"> is set (ThemeProvider; index.html does it before first paint).
@@ -12,14 +12,18 @@
  */
 
 /* Theme-only pieces (ui/theme-extras.tsx) are always in the DOM and hidden unless their theme is on. */
-.only-gulal,
 .only-shunya,
-.only-bagh {
+.only-bidri,
+.only-khilona,
+.only-dabba,
+.only-patang {
   display: none;
 }
-html[data-visual-theme='gulal'] .only-gulal,
 html[data-visual-theme='shunya'] .only-shunya,
-html[data-visual-theme='bagh'] .only-bagh {
+html[data-visual-theme='bidri'] .only-bidri,
+html[data-visual-theme='khilona'] .only-khilona,
+html[data-visual-theme='dabba'] .only-dabba,
+html[data-visual-theme='patang'] .only-patang {
   display: block;
 }
 

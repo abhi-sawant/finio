@@ -27,9 +27,12 @@ class ThemePalettesTest {
     }
 
     @Test
-    fun `only the five kept themes exist and retired ids fall back to Mudra`() {
-        assertEquals(listOf("mudra", "gulal", "shunya", "bagh", "naksha"), VisualTheme.entries.map { it.id })
-        for (id in listOf("khata", "parchi", "mahal", "ganak", "akhbaar", "khel", "tareekh", "safar", "ajrakh", "kolam", "maidan", "sector", "daak", "sargam", "takhti")) {
+    fun `only the six live themes exist and retired ids fall back to Mudra`() {
+        assertEquals(listOf("mudra", "shunya", "bidri", "khilona", "dabba", "patang"), VisualTheme.entries.map { it.id })
+        for (id in listOf(
+            "khata", "parchi", "mahal", "ganak", "akhbaar", "khel", "tareekh", "safar", "ajrakh", "kolam", "maidan",
+            "sector", "daak", "sargam", "takhti", "gulal", "bagh", "naksha",
+        )) {
             assertEquals(VisualTheme.Mudra, VisualTheme.fromId(id))
         }
     }
@@ -51,6 +54,15 @@ class ThemePalettesTest {
             assertTrue(contrast(c.foreground, c.card.compositeOver(c.background)) >= 7f, "$v dark=$dark foreground/card")
             assertTrue(contrast(c.mutedForeground, c.background) >= 4.5f, "$v dark=$dark muted/background")
             assertTrue(contrast(c.mutedForeground, c.card.compositeOver(c.background)) >= 4.5f, "$v dark=$dark muted/card")
+        }
+    }
+
+    @Test
+    fun `every theme but Mudra and Shunya is a kit`() {
+        for (v in VisualTheme.entries) {
+            val kit = com.slowatcoding.finio.ui.theme.kits.kitFor(v)
+            if (v == VisualTheme.Mudra || v == VisualTheme.Shunya) assertTrue(kit == null, "$v")
+            else assertEquals(v, kit?.visual, "$v")
         }
     }
 

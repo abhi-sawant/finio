@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,17 +50,14 @@ import com.slowatcoding.finio.ui.theme.cssShadow
  *
  * - **Mudra** — strong glass, a glass-border hairline, the lavender lift shadow; icon, a 16×4dp
  *   gradient pill (invisible when inactive) and a 12sp label, primary when active.
- * - **Gulal** — a floating ink pill; the active tab is a yellow chip.
  * - **Shunya** — text only, a hairline above, a dot under the current page.
- * - **Bagh** — a floating sheet with leaf corners; the active tab is a soft pebble.
+ * - **Kit themes** — the kit's own [com.slowatcoding.finio.ui.theme.kits.ThemeKit.TabBar].
  */
 @Composable
 fun FinioTabBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier = Modifier) {
     when (FinioTheme.visual) {
         VisualTheme.Mudra -> MudraBar(active, onSelect, modifier)
-        VisualTheme.Gulal -> GulalBar(active, onSelect, modifier)
         VisualTheme.Shunya -> ShunyaBar(active, onSelect, modifier)
-        VisualTheme.Bagh -> BaghBar(active, onSelect, modifier)
         else -> com.slowatcoding.finio.ui.theme.kits.kitFor(FinioTheme.visual)?.TabBar(active, onSelect, modifier)
             ?: MudraBar(active, onSelect, modifier)
     }
@@ -69,8 +65,9 @@ fun FinioTabBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modif
 
 // ─────────────────────────────── Mudra ───────────────────────────────
 
+/** Mudra's bar; also the default a kit can delegate to. */
 @Composable
-private fun MudraBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier) {
+internal fun MudraBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier) {
     val colors = FinioTheme.colors
     Row(
         modifier
@@ -154,38 +151,6 @@ internal fun ThemedTab(
     }
 }
 
-// ─────────────────────────────── Gulal ───────────────────────────────
-
-@Composable
-private fun GulalBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier) {
-    val colors = FinioTheme.colors
-    val ink = colors.foreground // ink in light, cream in dark — the bar inverts with the page
-    val shape = CircleShape
-    Row(
-        modifier
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
-            .fillMaxWidth()
-            .cssShadow(shape, FinioTheme.shadows.tabBar)
-            .background(ink, shape)
-            .padding(horizontal = 6.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FinioTab.entries.forEach { tab ->
-            val selected = tab == active
-            ThemedTab(
-                tab, selected, { onSelect(tab) }, Modifier,
-                tint = if (selected) Color(0xFF1B1230) else colors.background,
-                shape = shape,
-                background = if (selected) Color(0xFFFFE14D) else Color.Transparent,
-                showLabel = selected,
-                horizontal = true,
-            )
-        }
-    }
-}
-
 // ─────────────────────────────── Shunya ───────────────────────────────
 
 @Composable
@@ -215,35 +180,6 @@ private fun ShunyaBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier:
                 )
                 Box(Modifier.size(4.dp).clip(CircleShape).background(if (selected) colors.primary else Color.Transparent))
             }
-        }
-    }
-}
-
-// ─────────────────────────────── Bagh ───────────────────────────────
-
-@Composable
-private fun BaghBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier) {
-    val colors = FinioTheme.colors
-    val shape = RoundedCornerShape(32.dp, 32.dp, 32.dp, 12.dp)
-    Row(
-        modifier
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
-            .fillMaxWidth()
-            .cssShadow(shape, FinioTheme.shadows.tabBar)
-            .background(colors.card, shape)
-            .padding(6.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FinioTab.entries.forEach { tab ->
-            val selected = tab == active
-            ThemedTab(
-                tab, selected, { onSelect(tab) }, Modifier.weight(1f),
-                tint = if (selected) colors.accentForeground else colors.mutedForeground,
-                shape = RoundedCornerShape(22.dp),
-                background = if (selected) colors.accent else Color.Transparent,
-            )
         }
     }
 }

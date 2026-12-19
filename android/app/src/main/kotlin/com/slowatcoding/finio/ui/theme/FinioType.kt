@@ -39,22 +39,9 @@ val FamiljenGrotesk = FontFamily(
 
 // ── Faces for the alternative visual themes (web: the web theme stylesheets). Variable fonts; the weight axis
 // is driven by FontVariation, any other axis (opsz, wdth) stays at its default. ──
-val BricolageGrotesque = FontFamily(
-    variable(R.font.bricolage_grotesque, 400), variable(R.font.bricolage_grotesque, 500),
-    variable(R.font.bricolage_grotesque, 600), variable(R.font.bricolage_grotesque, 700),
-    variable(R.font.bricolage_grotesque, 800),
-)
 val Geist = FontFamily(
     variable(R.font.geist, 200), variable(R.font.geist, 300), variable(R.font.geist, 400),
     variable(R.font.geist, 500), variable(R.font.geist, 600),
-)
-val Gabarito = FontFamily(
-    variable(R.font.gabarito, 400), variable(R.font.gabarito, 500),
-    variable(R.font.gabarito, 600), variable(R.font.gabarito, 700),
-)
-val Figtree = FontFamily(
-    variable(R.font.figtree, 400), variable(R.font.figtree, 500),
-    variable(R.font.figtree, 600), variable(R.font.figtree, 700),
 )
 
 /** `font-variant-numeric: tabular-nums` is set on <body>, so every body style carries it. */
@@ -79,7 +66,7 @@ class FinioTypeScale(
     displayWeight: Int = 600, displayTracking: Float = -0.02f,
     pageTitleWeight: Int = 700, screenTitleWeight: Int = 600, headlineWeight: Int = 600,
     moneyWeight: Int = 600, dialogTitleWeight: Int = 500,
-    /** Added to every reading style's weight (Gulal sets body at 500). */
+    /** Added to every reading style's weight (a theme that sets body heavier). */
     private val sansBoost: Int = 0,
     /** Weight of section headings and other `title` text. */
     titleWeight: Int = 600,
@@ -126,26 +113,14 @@ val MudraTypeScale = FinioTypeScale(FamiljenGrotesk, FamiljenGrotesk, Instrument
 
 fun typeScaleFor(visual: VisualTheme): FinioTypeScale = when (visual) {
     VisualTheme.Mudra -> MudraTypeScale
-    VisualTheme.Gulal -> gulalScale
     VisualTheme.Shunya -> shunyaScale
-    VisualTheme.Bagh -> baghScale
     else -> com.slowatcoding.finio.ui.theme.kits.kitFor(visual)?.type ?: MudraTypeScale
 }
 
-private val gulalScale = FinioTypeScale(
-    BricolageGrotesque, BricolageGrotesque, BricolageGrotesque,
-    displayWeight = 800, displayTracking = -0.04f, pageTitleWeight = 800, screenTitleWeight = 800,
-    headlineWeight = 800, moneyWeight = 800, dialogTitleWeight = 700, sansBoost = 100, titleWeight = 700,
-)
 private val shunyaScale = FinioTypeScale(
     Geist, Geist, Geist,
     displayWeight = 200, displayTracking = -0.05f, pageTitleWeight = 300, screenTitleWeight = 400,
     headlineWeight = 300, moneyWeight = 400, dialogTitleWeight = 400, titleWeight = 500,
-)
-private val baghScale = FinioTypeScale(
-    Gabarito, Gabarito, Figtree,
-    displayWeight = 700, displayTracking = -0.035f, pageTitleWeight = 700, screenTitleWeight = 700,
-    headlineWeight = 700, moneyWeight = 700, dialogTitleWeight = 600,
 )
 
 val LocalFinioType = staticCompositionLocalOf { MudraTypeScale }

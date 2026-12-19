@@ -1,0 +1,685 @@
+/*
+ * Khilona — Channapatna lacquered toys. Turned maple, glossy lac colour (vermilion, turmeric,
+ * leaf green, indigo), bead and capsule controls with one soft highlight. Dark is lacquered walnut,
+ * never black. Signature: the budget as beads on a spindle (extras/khilona.tsx), and the add button
+ * as a lacquered spinning top that turns once when the app opens.
+ *
+ * Spec: design-prototypes/themes/src/khilona.mjs.
+ */
+html[data-visual-theme='khilona'] {
+  --ff-heading: 'Baloo Bhai 2 Variable', 'Albert Sans Variable', system-ui, sans-serif;
+  --ff-money: 'Baloo Bhai 2 Variable', 'Albert Sans Variable', system-ui, sans-serif;
+  --ff-sans: 'Hanken Grotesk Variable', 'Albert Sans Variable', system-ui, sans-serif;
+
+  /* The lac, the wood, and the panel. */
+  --kh-ver: #d8401f;
+  --kh-tur: #e9a91a;
+  --kh-leaf: #2f8a4a;
+  --kh-ind: #33459c;
+  --kh-wood: #ead9bd;
+  --kh-wood-2: #dcc29b;
+  --kh-panel: #fffaf1;
+  --kh-on-tur: #2b1d3a;
+  --kh-gloss: inset 0 2px 0 rgb(255 255 255 / 0.55), inset 0 -3px 6px rgb(60 20 0 / 0.18);
+  --kh-bead-wood: inset 0 2px 0 rgb(255 255 255 / 0.35), inset 0 -4px 6px rgb(120 70 20 / 0.18);
+  --kh-lift: 0 6px 10px -6px rgb(80 30 0 / 0.5);
+
+  --background: #f6efe2;
+  --foreground: #2b1d3a;
+  --card: #fffaf1;
+  --card-foreground: #2b1d3a;
+  --popover: #fffaf1;
+  --popover-foreground: #2b1d3a;
+  --primary: #33459c;
+  --primary-foreground: #ffffff;
+  --secondary: #ead9bd;
+  --secondary-foreground: #2b1d3a;
+  --muted: #efe2cc;
+  --muted-foreground: #6e5b52;
+  --accent: #f1e4cf;
+  --accent-foreground: #2b1d3a;
+  --destructive: #b9321a;
+  --destructive-foreground: #ffffff;
+  --positive: #1f7a3e;
+  --warning: #8a5a00;
+  --border: #e6d7bf;
+  --input: #d8c3a2;
+  --ring: #33459c;
+  --chart-1: #d8401f;
+  --chart-2: #33459c;
+  --chart-3: #2f8a4a;
+  --chart-4: #e9a91a;
+  --chart-5: #8a4a2a;
+  --radius: 1.25rem;
+  --sidebar: #fffaf1;
+  --sidebar-foreground: #2b1d3a;
+  --sidebar-primary: #33459c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1e4cf;
+  --sidebar-accent-foreground: #2b1d3a;
+  --sidebar-border: #e6d7bf;
+  --sidebar-ring: #33459c;
+
+  --warning-band: #fbe4d9;
+  --warning-band-foreground: #4a1a0c;
+  --warning-band-accent: #b9321a;
+
+  --paper: none;
+  --engraving: transparent;
+  --glass: #fffaf1;
+  --glass-strong: #fffaf1;
+  --glass-border: transparent;
+  --glass-highlight: rgb(255 255 255 / 0.7);
+
+  --grad-primary: linear-gradient(#3a4dab, #2d3d8c);
+  --grad-primary-soft: linear-gradient(#e6e8f6, #e6e8f6);
+  --grad-success: linear-gradient(#2f8a4a, #23733c);
+  --grad-success-soft: linear-gradient(#e2f0e2, #e2f0e2);
+  --grad-danger: linear-gradient(#d8401f, #b9321a);
+  --grad-danger-soft: linear-gradient(#fbe4d9, #fbe4d9);
+  --grad-info: linear-gradient(#33459c, #33459c);
+  --grad-warning: linear-gradient(#e9a91a, #d0920c);
+  --grad-surface: linear-gradient(#fffaf1, #fffaf1);
+  --coin: linear-gradient(#e04a27, #c0361a);
+  --coin-ink: #ffffff;
+  --register: linear-gradient(#d8401f, #d8401f);
+  --thread: linear-gradient(#2f8a4a, #2f8a4a);
+
+  --shadow-tint: 110 60 20;
+  --scrim: rgb(43 29 58 / 0.35);
+  --shadow-card: 0 14px 26px -18px rgb(110 60 20 / 0.45);
+  --shadow-float: 0 18px 34px -18px rgb(110 60 20 / 0.5);
+  --shadow-primary: 0 12px 20px -12px rgb(30 40 120 / 0.7);
+  --shadow-danger: 0 12px 20px -12px rgb(150 40 10 / 0.6);
+  --shadow-success: 0 12px 20px -12px rgb(20 90 40 / 0.6);
+
+  /* Denomination tints are lac colours, decided by the account's type (components/accounts/note.ts):
+     savings indigo, card vermilion, deposits leaf, cash turmeric. */
+  --note-500: linear-gradient(160deg, #3d50ad, #2d3d8c);
+  --note-500-ink: #ffffff;
+  --note-2000: linear-gradient(160deg, #d6421f, #b5321a);
+  --note-2000-ink: #ffffff;
+  --note-200: linear-gradient(160deg, #2c8448, #226d39);
+  --note-200-ink: #ffffff;
+  --note-10: linear-gradient(160deg, #f0b52a, #dc9b12);
+  --note-10-ink: #2b1d3a;
+  --note-100: linear-gradient(160deg, #3d50ad, #2d3d8c);
+  --note-100-ink: #ffffff;
+  --note-50: linear-gradient(160deg, #8a4a2a, #713a1f);
+  --note-50-ink: #ffffff;
+  --note-20: linear-gradient(160deg, #2c8448, #226d39);
+  --note-20-ink: #ffffff;
+}
+
+html.dark[data-visual-theme='khilona'] {
+  --kh-ver: #ff6a45;
+  --kh-tur: #f4bd3a;
+  --kh-leaf: #5ec27a;
+  --kh-ind: #8495ff;
+  --kh-wood: #3f281b;
+  --kh-wood-2: #4c3021;
+  --kh-panel: #22140e;
+  --kh-gloss: inset 0 2px 0 rgb(255 255 255 / 0.35), inset 0 -3px 6px rgb(0 0 0 / 0.3);
+  --kh-bead-wood: inset 0 2px 0 rgb(255 255 255 / 0.12), inset 0 -4px 6px rgb(0 0 0 / 0.35);
+  --kh-lift: 0 6px 10px -6px rgb(0 0 0 / 0.7);
+
+  --background: #170d09;
+  --foreground: #f5e9d8;
+  --card: #22140e;
+  --card-foreground: #f5e9d8;
+  --popover: #2a1911;
+  --popover-foreground: #f5e9d8;
+  --primary: #9aa8ff;
+  --primary-foreground: #170d09;
+  --secondary: #3f281b;
+  --secondary-foreground: #f5e9d8;
+  --muted: #2c1a12;
+  --muted-foreground: #bfa38d;
+  --accent: #2f1d14;
+  --accent-foreground: #f5e9d8;
+  --destructive: #ff8a6b;
+  --destructive-foreground: #170d09;
+  --positive: #7fd697;
+  --warning: #f6c65a;
+  --border: #36231a;
+  --input: #4c3021;
+  --ring: #9aa8ff;
+  --chart-1: #ff6a45;
+  --chart-2: #8495ff;
+  --chart-3: #5ec27a;
+  --chart-4: #f4bd3a;
+  --chart-5: #d99a6c;
+  --sidebar: #22140e;
+  --sidebar-foreground: #f5e9d8;
+  --sidebar-primary: #9aa8ff;
+  --sidebar-primary-foreground: #170d09;
+  --sidebar-accent: #2f1d14;
+  --sidebar-accent-foreground: #f5e9d8;
+  --sidebar-border: #36231a;
+  --sidebar-ring: #9aa8ff;
+
+  --warning-band: #3a1a10;
+  --warning-band-foreground: #ffe6dc;
+  --warning-band-accent: #ff6a45;
+
+  --glass: #22140e;
+  --glass-strong: #22140e;
+  --glass-border: transparent;
+  --glass-highlight: rgb(255 255 255 / 0.05);
+
+  --grad-primary: linear-gradient(#4f60d6, #3f4fc0);
+  --grad-primary-soft: linear-gradient(#262040, #262040);
+  --grad-success: linear-gradient(#2f8a4a, #23733c);
+  --grad-success-soft: linear-gradient(#18291a, #18291a);
+  --grad-danger: linear-gradient(#d8401f, #b9321a);
+  --grad-danger-soft: linear-gradient(#3a1a10, #3a1a10);
+  --grad-surface: linear-gradient(#22140e, #22140e);
+  --coin: linear-gradient(#ff6a45, #e2482a);
+  --coin-ink: #ffffff;
+  --register: linear-gradient(#ff6a45, #ff6a45);
+  --thread: linear-gradient(#5ec27a, #5ec27a);
+
+  --shadow-tint: 0 0 0;
+  --scrim: rgb(0 0 0 / 0.6);
+  --shadow-card: 0 16px 28px -16px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 20px 36px -18px rgb(0 0 0 / 0.7);
+  --shadow-primary: 0 12px 20px -12px rgb(0 0 0 / 0.7);
+  --shadow-danger: 0 12px 20px -12px rgb(0 0 0 / 0.7);
+  --shadow-success: 0 12px 20px -12px rgb(0 0 0 / 0.7);
+
+  --note-500: linear-gradient(160deg, #4255bd, #33439d);
+  --note-2000: linear-gradient(160deg, #d84a26, #b8381c);
+  --note-200: linear-gradient(160deg, #2f8a4a, #24733d);
+  --note-10: linear-gradient(160deg, #f4bd3a, #dea21c);
+  --note-100: linear-gradient(160deg, #4255bd, #33439d);
+  --note-50: linear-gradient(160deg, #96553a, #7a4128);
+  --note-20: linear-gradient(160deg, #2f8a4a, #24733d);
+}
+
+html[data-visual-theme='khilona'] ::selection {
+  background: var(--kh-tur);
+  color: var(--kh-on-tur);
+}
+
+/* ── Type: round, warm Baloo for titles and headline money; Hanken for rows ── */
+html[data-visual-theme='khilona'] body {
+  font-variant-numeric: tabular-nums;
+}
+html[data-visual-theme='khilona'] h1,
+html[data-visual-theme='khilona'] h2 {
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html[data-visual-theme='khilona'] .font-money {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ── Panels: 16px maple with one soft lacquer shadow, no hairline ── */
+html[data-visual-theme='khilona'] .card-elevated {
+  background-color: var(--kh-panel);
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='khilona'] .glass-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='khilona'] [data-slot='page-header'].glass-chrome {
+  background-color: var(--background);
+  border-bottom-color: transparent;
+}
+
+/* ── Beads and capsules: every filled control carries the one glossy highlight ── */
+html[data-visual-theme='khilona'] .shadow-glow-primary {
+  box-shadow: var(--kh-gloss), var(--shadow-primary);
+}
+html[data-visual-theme='khilona'] .shadow-glow-success {
+  box-shadow: var(--kh-gloss), var(--shadow-success);
+}
+html[data-visual-theme='khilona'] .shadow-glow-danger {
+  box-shadow: var(--kh-gloss), var(--shadow-danger);
+}
+html[data-visual-theme='khilona'] [data-slot='button'] {
+  font-weight: 600;
+}
+/* Icon and outline buttons are maple beads sitting on the page. */
+html[data-visual-theme='khilona'] [data-slot='button'][class*='glass-border'] {
+  border-color: transparent;
+  background: var(--kh-panel);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='khilona'] [data-slot='button'][class*='glass-border']:hover {
+  background: var(--accent);
+}
+/* Segmented type pickers and tabs: a wooden channel with a lacquered bead for the choice. */
+html[data-visual-theme='khilona'] [data-slot='tabs-list'],
+html[data-visual-theme='khilona'] [role='tablist'] {
+  background: var(--kh-wood);
+}
+html[data-visual-theme='khilona'] .bg-coin {
+  color: var(--coin-ink);
+  box-shadow:
+    var(--kh-gloss),
+    0 12px 20px -10px rgb(150 40 10 / 0.6);
+}
+
+/* Progress: a turned groove; the fill is lacquer. */
+html[data-visual-theme='khilona'] [role='progressbar'] {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--kh-wood);
+  box-shadow: inset 0 2px 3px rgb(80 40 10 / 0.18);
+}
+html[data-visual-theme='khilona'] [role='progressbar'] > div {
+  border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4);
+}
+html[data-visual-theme='khilona'] .thread-fill {
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Category picker: wooden beads, the chosen one lacquered turmeric. */
+html[data-visual-theme='khilona'] .grid-cols-4 > button[data-selected='true'] {
+  border-color: transparent;
+  background: var(--accent);
+}
+html[data-visual-theme='khilona'] .grid-cols-4 > button[data-selected='true'] > :first-child {
+  box-shadow: var(--kh-gloss), var(--kh-lift);
+}
+
+/* ── Hero: a maple panel; the bead spindle replaces the plain bar ── */
+html[data-visual-theme='khilona'] .note-card {
+  background-image: none;
+  background-color: var(--kh-panel);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px 14px;
+  transform: none;
+}
+html[data-visual-theme='khilona'] .note-card-body {
+  display: flex;
+  flex-direction: column;
+  padding-right: 0;
+}
+html[data-visual-theme='khilona'] .note-card-body > button {
+  align-self: flex-start;
+  justify-self: start;
+}
+html[data-visual-theme='khilona'] .hero-fig {
+  align-self: flex-start;
+  font-size: clamp(2.75rem, 14vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+/* The shared bar stays for screen readers (it carries the spent value); the spindle is what shows. */
+html[data-visual-theme='khilona'] .hero-bar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-visual-theme='khilona'] .hero-budget {
+  display: none;
+}
+
+html[data-visual-theme='khilona'] .kh-spindle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 50px;
+  margin-top: 18px;
+  padding: 0 14px;
+}
+html[data-visual-theme='khilona'] .kh-rod {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: var(--kh-wood-2);
+}
+html[data-visual-theme='khilona'] .kh-cap {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 6px;
+  background: var(--kh-ind);
+  box-shadow: var(--kh-gloss);
+}
+html[data-visual-theme='khilona'] .kh-cap[data-end='l'] {
+  left: 0;
+}
+html[data-visual-theme='khilona'] .kh-cap[data-end='r'] {
+  right: 0;
+}
+html[data-visual-theme='khilona'] .kh-bead {
+  position: relative;
+  flex: 1;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--kh-wood);
+  box-shadow: var(--kh-bead-wood);
+}
+html[data-visual-theme='khilona'] .kh-bead::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  top: 12%;
+  width: 30%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.3);
+}
+html[data-visual-theme='khilona'] .kh-bead[data-on] {
+  background: var(--c);
+  box-shadow: var(--kh-gloss), var(--kh-lift);
+  animation: kh-slide 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+html[data-visual-theme='khilona'] .kh-bead[data-on]::after {
+  background: rgb(255 255 255 / 0.55);
+}
+html[data-visual-theme='khilona'] .kh-peg {
+  position: absolute;
+  top: -8px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--foreground);
+  z-index: 2;
+}
+html[data-visual-theme='khilona'] .kh-peg::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+html[data-visual-theme='khilona'] .kh-peg span {
+  position: absolute;
+  left: 9px;
+  top: -8px;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Past the middle of the period the label sits on the left of the peg so it never runs off. */
+html[data-visual-theme='khilona'] .kh-peg[data-late] span {
+  left: auto;
+  right: 9px;
+}
+html[data-visual-theme='khilona'] .kh-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+html[data-visual-theme='khilona'] .kh-foot b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+html[data-visual-theme='khilona'] .kh-pace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--positive);
+  white-space: nowrap;
+}
+html[data-visual-theme='khilona'] .kh-pace[data-pace='over'] {
+  color: var(--warning);
+}
+html[data-visual-theme='khilona'] .kh-pace::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes kh-slide {
+  from {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+
+html[data-visual-theme='khilona'] .bg-warning-band {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+/* Accounts: each a lacquered tile in its type's lac, with a turned ring in the corner. */
+html[data-visual-theme='khilona'] .note-tile {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--kh-gloss), var(--shadow-card);
+}
+html[data-visual-theme='khilona'] .note-tile::before {
+  content: '';
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 0 22%,
+    rgb(255 255 255 / 0.22) 23% 34%,
+    transparent 35% 52%,
+    rgb(255 255 255 / 0.16) 53% 62%,
+    transparent 63%
+  );
+  pointer-events: none;
+}
+/* The account chip becomes a turned-ring disc in the same lac. */
+html[data-visual-theme='khilona'] .note-chip {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow:
+    var(--kh-gloss),
+    0 4px 8px -4px rgb(80 30 0 / 0.5);
+}
+html[data-visual-theme='khilona'] .note-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--kh-panel) 0 18%,
+    transparent 19% 38%,
+    var(--kh-tur) 39% 47%,
+    transparent 48%
+  );
+}
+
+/* ── Chrome: a maple tab bar with a turmeric capsule for the current tab ── */
+html[data-visual-theme='khilona'] [data-slot='tab-bar'] {
+  background: var(--kh-panel);
+  border-top: 0;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 24px -18px rgb(80 40 10 / 0.45);
+}
+html.dark[data-visual-theme='khilona'] [data-slot='tab-bar'] {
+  box-shadow: 0 -10px 24px -14px rgb(0 0 0 / 0.7);
+}
+html[data-visual-theme='khilona'] [data-slot='tab'] {
+  color: var(--muted-foreground);
+}
+html[data-visual-theme='khilona'] [data-slot='tab'] svg {
+  box-sizing: content-box;
+  padding: 3px 16px;
+  border-radius: 999px;
+}
+html[data-visual-theme='khilona'] [data-slot='tab'][aria-current='page'] {
+  color: var(--foreground);
+}
+html[data-visual-theme='khilona'] [data-slot='tab'][aria-current='page'] svg {
+  background: var(--kh-tur);
+  color: var(--kh-on-tur);
+  box-shadow: var(--kh-gloss);
+}
+html[data-visual-theme='khilona'] [data-slot='tab'][aria-current='page'] span {
+  font-weight: 700;
+}
+
+/* The add button: a lacquered top with a turmeric ring that spins once on arrival. */
+html[data-visual-theme='khilona'] [data-slot='fab'] {
+  width: 3.75rem;
+  height: 3.75rem;
+  background-image: var(--coin);
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.45),
+    inset 0 -6px 10px rgb(90 10 0 / 0.35),
+    0 14px 22px -10px rgb(150 40 10 / 0.7);
+}
+html.dark[data-visual-theme='khilona'] [data-slot='fab'] {
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.4),
+    inset 0 -6px 10px rgb(90 10 0 / 0.35),
+    0 14px 22px -10px rgb(0 0 0 / 0.8);
+}
+html[data-visual-theme='khilona'] [data-slot='fab']::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 3px solid var(--kh-tur);
+  pointer-events: none;
+}
+html[data-visual-theme='khilona'] [data-slot='fab'] svg {
+  animation: kh-spin 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+@keyframes kh-spin {
+  from {
+    transform: rotate(-540deg);
+  }
+}
+
+html[data-visual-theme='khilona'] [data-slot='sidebar'] {
+  background: var(--kh-panel);
+  border-right: 0;
+  box-shadow: 10px 0 30px -26px rgb(80 40 10 / 0.5);
+}
+html.dark[data-visual-theme='khilona'] [data-slot='sidebar'] {
+  box-shadow: 10px 0 30px -20px rgb(0 0 0 / 0.8);
+}
+html[data-visual-theme='khilona'] [data-slot='sidebar'] [data-slot='nav-item'] {
+  border-radius: 999px;
+  font-weight: 500;
+}
+html[data-visual-theme='khilona']
+  [data-slot='sidebar']
+  [data-slot='nav-item'][aria-current='page'] {
+  background: var(--kh-tur);
+  color: var(--kh-on-tur);
+  font-weight: 700;
+  box-shadow: var(--kh-gloss);
+}
+html[data-visual-theme='khilona'] [data-slot='sidebar'] [data-slot='add-button'] {
+  background-image: var(--coin);
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow:
+    var(--kh-gloss),
+    0 10px 18px -10px rgb(150 40 10 / 0.7);
+}
+/* The brand mark is a turned-ring disc in indigo lac. */
+html[data-visual-theme='khilona'] [data-slot='brand-mark'] {
+  background-image: radial-gradient(
+    circle,
+    var(--kh-panel) 0 18%,
+    var(--kh-ind) 19% 38%,
+    var(--kh-tur) 39% 46%,
+    var(--kh-ind) 47% 100%
+  );
+  color: transparent;
+  box-shadow:
+    var(--kh-gloss),
+    0 5px 9px -5px rgb(80 30 0 / 0.5);
+}
+
+/* ── Dialogs and toasts: maple sheets ── */
+html[data-visual-theme='khilona']
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='sheet-content'],
+    [data-slot='drawer-content']
+  ) {
+  background-color: var(--popover);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='khilona'] [data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-border: transparent;
+  --border-radius: 16px;
+}
+html[data-visual-theme='khilona'] [data-sonner-toaster] [data-sonner-toast] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--shadow-float);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-theme='khilona'] .kh-bead[data-on],
+  html[data-visual-theme='khilona'] [data-slot='fab'] svg {
+    animation: none;
+  }
+}
+
+/* Desktop: the figure on the left, the spindle and its caption filling the right. */
+@media (min-width: 1024px) {
+  html[data-visual-theme='khilona'] .note-card {
+    padding: 18px 28px;
+  }
+  html[data-visual-theme='khilona'] .note-card-body:has(.kh-hero) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: center;
+    max-width: none;
+  }
+  html[data-visual-theme='khilona'] .note-card-body:has(.kh-hero) > * {
+    grid-column: 1;
+  }
+  html[data-visual-theme='khilona'] .note-card-body > .kh-hero {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+  }
+  html[data-visual-theme='khilona'] .hero-fig {
+    font-size: 4.5rem;
+  }
+}

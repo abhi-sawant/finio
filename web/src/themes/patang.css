@@ -1,0 +1,614 @@
+/*
+ * Patang — kite day over Ahmedabad rooftops. Translucent tissue-paper colour (magenta, saffron,
+ * parrot green, sky cyan, violet) that multiplies where it overlaps, on a clear winter sky; dark is a
+ * night-indigo sky, never black. Soft 14px panels; the only sharp shapes are diamonds — the hero
+ * kite, the add button and one small kite mark per account type.
+ *
+ * Signature (extras/patang.tsx): the hero's tissue kite in the scene slot, and the firki and manja
+ * in the footer — the ring around the spool is the budget still left, the string runs to a kite
+ * flying as high as the days still to go.
+ */
+html[data-visual-theme='patang'] {
+  /* Onest has no ₹ glyph, so Albert Sans follows it; Yatra One has its own. */
+  --ff-heading: 'Yatra One', 'Albert Sans Variable', system-ui, sans-serif;
+  --ff-money: 'Yatra One', 'Albert Sans Variable', system-ui, sans-serif;
+  --ff-sans: 'Onest Variable', 'Albert Sans Variable', system-ui, sans-serif;
+
+  /* The tissue inks, and how they mix where they overlap. */
+  --pt-mag: #e0287a;
+  --pt-saff: #f59e0b;
+  --pt-green: #3fae2a;
+  --pt-cyan: #19a7d9;
+  --pt-vio: #7b4fd6;
+  --pt-blend: multiply;
+  --pt-tissue: 0.78;
+  --pt-tint: rgb(25 167 217 / 0.14);
+  --pt-shadow: 0 14px 30px -22px rgb(20 32 74 / 0.45);
+  --pt-control-shadow: 0 6px 14px -12px rgb(20 32 74 / 0.6);
+
+  --background: #e8f1f8;
+  --foreground: #14204a;
+  --card: #fbfdff;
+  --card-foreground: #14204a;
+  --popover: #fbfdff;
+  --popover-foreground: #14204a;
+  --primary: #b8185c;
+  --primary-foreground: #ffffff;
+  --secondary: #e3ecf5;
+  --secondary-foreground: #14204a;
+  --muted: #e3ecf5;
+  --muted-foreground: #4f5a85;
+  --accent: #dcebf6;
+  --accent-foreground: #14204a;
+  --destructive: #c01a61;
+  --destructive-foreground: #ffffff;
+  --positive: #1d7612;
+  --warning: #975500;
+  --border: #dbe5ef;
+  --input: #c6d3e2;
+  --ring: #b8185c;
+  --chart-1: #e0287a;
+  --chart-2: #19a7d9;
+  --chart-3: #3fae2a;
+  --chart-4: #f59e0b;
+  --chart-5: #7b4fd6;
+  --radius: 0.875rem;
+  --sidebar: #fbfdff;
+  --sidebar-foreground: #14204a;
+  --sidebar-primary: #b8185c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dcebf6;
+  --sidebar-accent-foreground: #14204a;
+  --sidebar-border: #dbe5ef;
+  --sidebar-ring: #b8185c;
+
+  /* The alert band is saffron tissue over the panel. */
+  --warning-band: #fbeed6;
+  --warning-band-foreground: #4a2c00;
+  --warning-band-accent: #975500;
+
+  /* Open winter sky, lighter towards the ground. */
+  --paper: linear-gradient(180deg, #e8f1f8 0%, #f4f8fb 60%);
+  --engraving: transparent;
+  --glass: #fbfdff;
+  --glass-strong: #fbfdff;
+  --glass-border: #dbe5ef;
+  --glass-highlight: transparent;
+
+  /* Filled actions: deep magenta so white text reads. */
+  --grad-primary: linear-gradient(#c01a61, #c01a61);
+  --grad-primary-soft: linear-gradient(#fbe3ee, #fbe3ee);
+  --grad-success: linear-gradient(#1d7612, #1d7612);
+  --grad-success-soft: linear-gradient(#e3f4dc, #e3f4dc);
+  --grad-danger: linear-gradient(#c01a61, #c01a61);
+  --grad-danger-soft: linear-gradient(#fbe3ee, #fbe3ee);
+  --grad-info: linear-gradient(#0f7fa8, #0f7fa8);
+  --grad-warning: linear-gradient(#975500, #975500);
+  --grad-surface: linear-gradient(#fbfdff, #fbfdff);
+  --coin: linear-gradient(#e0287a, #e0287a);
+  --coin-ink: #ffffff;
+  --register: linear-gradient(#e0287a, #e0287a);
+  --thread: linear-gradient(90deg, #19a7d9, #3fae2a);
+
+  --shadow-tint: 20 32 74;
+  --scrim: rgb(20 32 74 / 0.3);
+  --shadow-card: 0 14px 30px -22px rgb(20 32 74 / 0.45);
+  --shadow-float: 0 22px 44px -22px rgb(20 32 74 / 0.5);
+  --shadow-primary: 0 12px 22px -12px rgb(192 26 97 / 0.65);
+  --shadow-danger: 0 12px 22px -12px rgb(192 26 97 / 0.55);
+  --shadow-success: 0 12px 22px -12px rgb(29 118 18 / 0.5);
+
+  /* One kite colour per account type: savings parrot green, card magenta, deposits saffron, cash
+     violet. The tile is a pale tissue of the hue; the ink is the hue at reading depth. */
+  --note-100: linear-gradient(#e2f3fb, #e2f3fb);
+  --note-100-ink: #0b5e7d;
+  --note-500: linear-gradient(#e6f5df, #e6f5df);
+  --note-500-ink: #1d6412;
+  --note-2000: linear-gradient(#fce4ef, #fce4ef);
+  --note-2000-ink: #a3164f;
+  --note-200: linear-gradient(#fdf0d9, #fdf0d9);
+  --note-200-ink: #7f4700;
+  --note-10: linear-gradient(#eee7fb, #eee7fb);
+  --note-10-ink: #55309f;
+  --note-50: linear-gradient(#e2f3fb, #e2f3fb);
+  --note-50-ink: #0b5e7d;
+  --note-20: linear-gradient(#e6f5df, #e6f5df);
+  --note-20-ink: #1d6412;
+}
+
+html.dark[data-visual-theme='patang'] {
+  --pt-mag: #ff5ea8;
+  --pt-saff: #ffb938;
+  --pt-green: #7ddc5a;
+  --pt-cyan: #4cc9f0;
+  --pt-vio: #a98bff;
+  --pt-blend: screen;
+  --pt-tissue: 0.62;
+  --pt-tint: rgb(76 201 240 / 0.05);
+  --pt-shadow: 0 16px 32px -22px rgb(6 8 30 / 0.8);
+  --pt-control-shadow: 0 6px 14px -10px rgb(0 0 0 / 0.7);
+
+  --background: #0b0e24;
+  --foreground: #f1f3ff;
+  --card: #161b40;
+  --card-foreground: #f1f3ff;
+  --popover: #1a2049;
+  --popover-foreground: #f1f3ff;
+  --primary: #ff86bb;
+  --primary-foreground: #0b0e24;
+  --secondary: #1d2350;
+  --secondary-foreground: #f1f3ff;
+  --muted: #1d2350;
+  --muted-foreground: #aab1d8;
+  --accent: #1c2654;
+  --accent-foreground: #f1f3ff;
+  --destructive: #ff86bb;
+  --destructive-foreground: #0b0e24;
+  --positive: #8be36b;
+  --warning: #ffc35a;
+  --border: #262c5a;
+  --input: #343b70;
+  --ring: #ff86bb;
+  --chart-1: #ff5ea8;
+  --chart-2: #4cc9f0;
+  --chart-3: #7ddc5a;
+  --chart-4: #ffb938;
+  --chart-5: #a98bff;
+  --sidebar: #161b40;
+  --sidebar-foreground: #f1f3ff;
+  --sidebar-primary: #ff86bb;
+  --sidebar-primary-foreground: #0b0e24;
+  --sidebar-accent: #1c2654;
+  --sidebar-accent-foreground: #f1f3ff;
+  --sidebar-border: #262c5a;
+  --sidebar-ring: #ff86bb;
+
+  --warning-band: #2a2633;
+  --warning-band-foreground: #ffe9c4;
+  --warning-band-accent: #ffc35a;
+
+  --paper: linear-gradient(180deg, #0b0e24 0%, #0e1231 60%);
+  --glass: #161b40;
+  --glass-strong: #161b40;
+  --glass-border: #262c5a;
+
+  --grad-primary: linear-gradient(#c01a61, #c01a61);
+  --grad-primary-soft: linear-gradient(#2c1c4a, #2c1c4a);
+  --grad-success: linear-gradient(#2a7d1d, #2a7d1d);
+  --grad-success-soft: linear-gradient(#17301f, #17301f);
+  --grad-danger: linear-gradient(#c01a61, #c01a61);
+  --grad-danger-soft: linear-gradient(#2c1838, #2c1838);
+  --grad-info: linear-gradient(#0f7fa8, #0f7fa8);
+  --grad-warning: linear-gradient(#8a5200, #8a5200);
+  --grad-surface: linear-gradient(#161b40, #161b40);
+  --coin: linear-gradient(#ff5ea8, #ff5ea8);
+  --coin-ink: #0b0e24;
+  --register: linear-gradient(#ff5ea8, #ff5ea8);
+  --thread: linear-gradient(90deg, #4cc9f0, #7ddc5a);
+
+  --shadow-tint: 6 8 30;
+  --scrim: rgb(4 6 20 / 0.6);
+  --shadow-card: 0 16px 32px -22px rgb(6 8 30 / 0.8);
+  --shadow-float: 0 22px 44px -20px rgb(0 0 0 / 0.75);
+  --shadow-primary: 0 12px 22px -12px rgb(255 94 168 / 0.45);
+  --shadow-danger: 0 12px 22px -12px rgb(255 94 168 / 0.4);
+  --shadow-success: 0 12px 22px -12px rgb(125 220 90 / 0.35);
+
+  --note-100: linear-gradient(#13284a, #13284a);
+  --note-100-ink: #8fdcf5;
+  --note-500: linear-gradient(#152a2c, #152a2c);
+  --note-500-ink: #a2e88a;
+  --note-2000: linear-gradient(#2a1840, #2a1840);
+  --note-2000-ink: #ff9cc8;
+  --note-200: linear-gradient(#2a2335, #2a2335);
+  --note-200-ink: #ffcf72;
+  --note-10: linear-gradient(#211d4c, #211d4c);
+  --note-10-ink: #c6b3ff;
+  --note-50: linear-gradient(#13284a, #13284a);
+  --note-50-ink: #8fdcf5;
+  --note-20: linear-gradient(#152a2c, #152a2c);
+  --note-20-ink: #a2e88a;
+}
+
+html.dark.amoled[data-visual-theme='patang'] {
+  --card: #0b0d1c;
+  --glass: #0b0d1c;
+  --glass-strong: #0b0d1c;
+  --sidebar: #0b0d1c;
+  --popover: #10132a;
+  --grad-surface: linear-gradient(#0b0d1c, #0b0d1c);
+}
+
+/* ── Browser surfaces ── */
+html[data-visual-theme='patang'] {
+  caret-color: var(--pt-mag);
+  accent-color: var(--primary);
+  scrollbar-color: color-mix(in srgb, var(--pt-cyan) 45%, transparent) transparent;
+}
+html[data-visual-theme='patang'] ::selection {
+  background: var(--pt-mag);
+  color: #fff;
+}
+
+/* ── Type: Yatra One for page titles and headline money; Onest, tabular, for everything else ── */
+html[data-visual-theme='patang'] h1,
+html[data-visual-theme='patang'] .font-heading {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+html[data-visual-theme='patang'] .font-money {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ── Panels: soft 14px sheets on open sky, no glass ── */
+html[data-visual-theme='patang'] .card-elevated {
+  background-color: var(--card);
+  border: 0;
+  box-shadow: var(--pt-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='patang'] .glass-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-visual-theme='patang'] [data-slot='page-header'].glass-chrome {
+  background-color: color-mix(in srgb, var(--background) 92%, transparent);
+  border-bottom-color: transparent;
+}
+html[data-visual-theme='patang'] [data-slot='button'][class*='glass-border'] {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html[data-visual-theme='patang'] [data-slot='button'][class*='glass-border']:hover {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+html[data-visual-theme='patang'] .bg-coin {
+  color: var(--coin-ink);
+  box-shadow: var(--shadow-primary);
+}
+html[data-visual-theme='patang'] [role='progressbar'] {
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+html[data-visual-theme='patang'] .thread-fill {
+  -webkit-mask: none;
+  mask: none;
+}
+html[data-visual-theme='patang'] .bg-warning-band {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+/* ── Hero: a tissue panel with the kite in its corner and the manja along its foot ── */
+html[data-visual-theme='patang'] .note-card {
+  isolation: isolate;
+  background-image: none;
+  background-color: var(--card);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--pt-shadow);
+  padding: 18px 18px 14px;
+}
+html[data-visual-theme='patang'] .note-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pt-tint);
+  pointer-events: none;
+  z-index: -1;
+}
+html[data-visual-theme='patang'] .note-card-body {
+  padding-right: 7.5rem;
+}
+html[data-visual-theme='patang'] .hero-fig {
+  font-size: clamp(2.75rem, 14vw, 3.75rem);
+  line-height: 1.05;
+}
+html[data-visual-theme='patang'] .hero-left {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+/* The manja replaces the drawn bar and its caption; the real progressbar stays for screen
+   readers, clipped out of sight. */
+html[data-visual-theme='patang'] .hero-bar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-visual-theme='patang'] .hero-budget {
+  display: none;
+}
+
+html[data-visual-theme='patang'] .patang-kite {
+  position: absolute;
+  top: -34px;
+  right: -44px;
+  width: 176px;
+  height: 176px;
+  z-index: 0;
+  pointer-events: none;
+}
+.patang-kite .patang-tissue path {
+  mix-blend-mode: var(--pt-blend);
+  opacity: var(--pt-tissue);
+}
+.patang-kite .patang-tissue-two path {
+  opacity: calc(var(--pt-tissue) - 0.1);
+}
+.patang-kite .pt-mag {
+  fill: var(--pt-mag);
+}
+.patang-kite .pt-saff {
+  fill: var(--pt-saff);
+}
+.patang-kite .pt-vio {
+  fill: var(--pt-vio);
+}
+.patang-kite .pt-cyan {
+  fill: var(--pt-cyan);
+}
+.patang-kite .pt-green {
+  fill: var(--pt-green);
+}
+.patang-kite .patang-spine {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+.patang-kite .patang-edge {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+/* The firki and manja. The body keeps clear of the kite with padding; the manja may run under it. */
+html[data-visual-theme='patang'] .patang-manja {
+  margin: -1.25rem -7.5rem 0 0;
+}
+.patang-manja svg {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  overflow: visible;
+}
+.patang-manja .pm-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 5;
+}
+.patang-manja .pm-ring {
+  fill: none;
+  stroke: var(--pt-mag);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.patang-manja .pm-hub {
+  fill: var(--pt-saff);
+}
+.patang-manja .pm-axle {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.patang-manja .pm-string {
+  fill: none;
+  stroke: var(--pt-mag);
+  stroke-width: 1.4;
+  stroke-dasharray: 100;
+  animation: patang-pay 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.patang-manja .pm-fly {
+  animation: patang-settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.patang-manja .pm-kite {
+  fill: var(--pt-cyan);
+  stroke: var(--foreground);
+  stroke-width: 1;
+}
+.patang-manja .pm-sticks {
+  stroke: var(--foreground);
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+.patang-manja .pm-tail {
+  fill: none;
+  stroke: var(--pt-mag);
+  stroke-width: 1.2;
+}
+.patang-manja-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.patang-manja-cap span:first-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
+@keyframes patang-pay {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes patang-settle {
+  from {
+    opacity: 0;
+    transform: translate(-30px, 10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .patang-manja .pm-string,
+  .patang-manja .pm-fly {
+    animation: none;
+  }
+}
+
+/* Desktop: the kite grows into the wide panel's corner, the manja runs the width. */
+@media (min-width: 1024px) {
+  html[data-visual-theme='patang'] .note-card {
+    padding: 22px 26px 16px;
+  }
+  html[data-visual-theme='patang'] .note-card-body {
+    padding-right: 0;
+  }
+  html[data-visual-theme='patang'] .patang-kite {
+    top: -50px;
+    right: -40px;
+    width: 250px;
+    height: 250px;
+  }
+  html[data-visual-theme='patang'] .patang-manja {
+    margin-right: 0;
+  }
+  html[data-visual-theme='patang'] .hero-fig {
+    font-size: 4.125rem;
+  }
+}
+
+/* ── Accounts: a pale tissue of the type's colour with a small kite mark ── */
+html[data-visual-theme='patang'] .note-tile {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--pt-shadow);
+  padding-right: 14px;
+}
+html[data-visual-theme='patang'] .note-tile::after {
+  display: block;
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 1;
+  transform: rotate(45deg);
+  -webkit-mask: none;
+  mask: none;
+}
+html[data-visual-theme='patang'] .note-tile > span:first-of-type {
+  padding-right: 1.25rem;
+}
+/* In lists the account chip becomes the kite mark itself, in the type's ink. */
+html[data-visual-theme='patang'] .note-chip {
+  width: 11px;
+  height: 11px;
+  margin: 0 4px;
+  border-radius: 2px;
+  background-image: none !important;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  box-shadow: none;
+}
+
+/* ── Chrome ── */
+html[data-visual-theme='patang'] [data-slot='tab-bar'] {
+  background: var(--card);
+  border-top: 0;
+  box-shadow: 0 -10px 26px -20px rgb(var(--shadow-tint) / 0.5);
+}
+html[data-visual-theme='patang'] [data-slot='tab'] {
+  gap: 0.25rem;
+}
+html[data-visual-theme='patang'] [data-slot='tab'] svg {
+  color: var(--muted-foreground);
+}
+html[data-visual-theme='patang'] [data-slot='tab'][aria-current='page'] {
+  color: var(--foreground);
+}
+html[data-visual-theme='patang'] [data-slot='tab'][aria-current='page'] svg {
+  color: var(--primary);
+}
+html[data-visual-theme='patang'] [data-slot='tab'][aria-current='page'] span {
+  font-weight: 600;
+}
+
+/* The add button is a magenta diamond. */
+html[data-visual-theme='patang'] [data-slot='fab'] {
+  isolation: isolate;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--coin-ink);
+}
+html[data-visual-theme='patang'] [data-slot='fab']::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--pt-mag);
+  transform: rotate(45deg);
+  box-shadow: var(--shadow-primary);
+}
+html[data-visual-theme='patang'] [data-slot='fab']:focus-visible {
+  outline: none;
+}
+html[data-visual-theme='patang'] [data-slot='fab']:focus-visible::before {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+html[data-visual-theme='patang'] [data-slot='sidebar'] {
+  background: var(--card);
+  border-right: 0;
+  box-shadow: 10px 0 30px -26px rgb(var(--shadow-tint) / 0.5);
+}
+html[data-visual-theme='patang'] [data-slot='sidebar'] [data-slot='nav-item'] {
+  border-radius: 10px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+html[data-visual-theme='patang'] [data-slot='sidebar'] [data-slot='nav-item'][aria-current='page'] {
+  background: color-mix(in srgb, var(--pt-cyan) 16%, transparent);
+  color: var(--foreground);
+}
+html[data-visual-theme='patang']
+  [data-slot='sidebar']
+  [data-slot='nav-item'][aria-current='page']
+  svg {
+  color: var(--primary);
+}
+html[data-visual-theme='patang'] [data-slot='sidebar'] [data-slot='add-button'] {
+  border-radius: 12px;
+}
+html[data-visual-theme='patang'] [data-slot='brand-mark'] {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.4rem 0 0.35rem;
+  border-radius: 3px;
+  background-image: none;
+  background-color: var(--pt-mag);
+  color: transparent;
+  box-shadow: 5px -5px 0 -1px var(--pt-cyan);
+  transform: rotate(45deg);
+}
+
+/* ── Toasts ── */
+html[data-visual-theme='patang'] [data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-border: var(--border);
+  --border-radius: 0.875rem;
+}
+html[data-visual-theme='patang'] [data-sonner-toaster] [data-sonner-toast] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

@@ -77,12 +77,9 @@ import com.slowatcoding.finio.ui.components.SectionHeader
 import com.slowatcoding.finio.ui.components.TransactionRow
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.icons.LucideIcons
-import com.slowatcoding.finio.ui.mudra.BurstBadge
-import com.slowatcoding.finio.ui.mudra.GoalPlant
 import com.slowatcoding.finio.ui.mudra.HeroFigure
 import com.slowatcoding.finio.ui.mudra.MonthLine
 import com.slowatcoding.finio.ui.mudra.NoteCard
-import com.slowatcoding.finio.ui.mudra.SunArc
 import com.slowatcoding.finio.ui.mudra.NoteTile
 import com.slowatcoding.finio.ui.mudra.RegisterBar
 import com.slowatcoding.finio.ui.mudra.ThreadProgressBar
@@ -299,18 +296,14 @@ private fun Hero(data: DashboardData, money: MoneyFormatter, hasAccounts: Boolea
     ) {
     NoteCard(
         Modifier.fillMaxWidth(),
-        badge = if (heroOverall != null && heroOverall.spent > 0) {
-            { BurstBadge("${jsRound(heroOverall.percent)}%") }
-        } else null,
         scene = if (heroOverall != null) {
             {
-                SunArc(data.periodElapsed)
                 com.slowatcoding.finio.ui.theme.kits.kitFor(FinioTheme.visual)
                     ?.HeroScene(data.periodElapsed, heroOverall.percent.toFloat(), heroOverall.isOver)
             }
         } else null,
     ) {
-        // Read inside the card: Gulal re-inks its hero, which only shows through its own scope.
+        // Read inside the card, so a theme that re-inks its hero applies here.
         val colors = FinioTheme.colors
         val overall = data.overallBudget
         if (overall != null) {
@@ -355,15 +348,18 @@ private fun Hero(data: DashboardData, money: MoneyFormatter, hasAccounts: Boolea
                 MonthLine(data.periodElapsed, overall.percent.toFloat(), Modifier.padding(top = 20.dp))
                 // Shunya replaces the bar with its month line (which draws nothing in other themes).
                 val kit = com.slowatcoding.finio.ui.theme.kits.kitFor(FinioTheme.visual)
-                if (FinioTheme.visual != com.slowatcoding.finio.ui.theme.VisualTheme.Shunya && kit?.replacesHeroBar != true) RegisterBar(
+                val showsBar = FinioTheme.visual != com.slowatcoding.finio.ui.theme.VisualTheme.Shunya && kit?.replacesHeroBar != true
+                if (showsBar) RegisterBar(
                     percent = overall.percent.toFloat(),
                     isOver = overall.isOver,
                     modifier = Modifier.padding(top = 12.dp),
                     valueText = "${money(overall.spent, compact = true)} of ${money(overall.limit, compact = true)} spent",
                 )
+                // The bar carries the spent value for TalkBack; when a theme draws its own piece
+                // instead, this caption is the only place the amounts are read out.
                 Text(
                     "Spent ${money(overall.spent, compact = true)} of ${money(overall.limit, compact = true)}",
-                    Modifier.padding(top = 6.dp).clearAndSetSemantics { },
+                    Modifier.padding(top = 6.dp).then(if (showsBar) Modifier.clearAndSetSemantics { } else Modifier),
                     style = FinioType.caption,
                     color = colors.mutedForeground,
                 )
@@ -699,7 +695,6 @@ private fun AlsoTracking(data: DashboardData, money: MoneyFormatter, nav: FinioN
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    GoalPlant(s.percent.toFloat(), size = 28.dp)
                                     Row(
                                         Modifier.weight(1f),
                                         horizontalArrangement = Arrangement.spacedBy(6.dp),
