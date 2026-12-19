@@ -4,7 +4,8 @@ import {
   THEME_COLORS,
   VISUAL_THEMES,
   isVisualTheme,
-  useVisualThemeStore,
+  VISUAL_THEME_STORE_VERSION,
+  resolveStoredVisualTheme,
 } from './useVisualThemeStore';
 
 describe('visual themes', () => {
@@ -59,11 +60,11 @@ describe('visual themes', () => {
   });
 
   it('migrates a stored Gulal, Bagh or Naksha to Mudra and keeps a live theme', () => {
-    const { migrate, version } = useVisualThemeStore.persist.getOptions();
-    expect(version).toBe(3);
+    expect(VISUAL_THEME_STORE_VERSION).toBe(3);
     for (const id of ['gulal', 'bagh', 'naksha']) {
-      expect(migrate?.({ visualTheme: id }, 2)).toEqual({ visualTheme: 'mudra' });
+      expect(resolveStoredVisualTheme({ visualTheme: id })).toBe('mudra');
     }
-    expect(migrate?.({ visualTheme: 'shunya' }, 2)).toEqual({ visualTheme: 'shunya' });
+    expect(resolveStoredVisualTheme({ visualTheme: 'shunya' })).toBe('shunya');
+    expect(resolveStoredVisualTheme(undefined)).toBe('mudra');
   });
 });

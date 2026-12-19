@@ -92,6 +92,19 @@ interface VisualThemeStore {
  * should be free to wear different themes. `index.html` reads this key too, to avoid a flash of
  * the wrong theme before first paint, so keep the key and the `visualTheme` field name stable.
  */
+/** Persisted schema version; bump when a theme id is retired. */
+export const VISUAL_THEME_STORE_VERSION = 3;
+
+/**
+ * The stored theme to wear: the persisted id if it is still offered, otherwise Mudra. Exported so
+ * the migration is testable without the persist API, which zustand only attaches when
+ * `localStorage` exists (it does not under Node 22, where CI runs the suite).
+ */
+export function resolveStoredVisualTheme(persisted: unknown): VisualTheme {
+  const stored = (persisted as Partial<VisualThemeStore> | undefined)?.visualTheme;
+  return isVisualTheme(stored) ? stored : DEFAULT_VISUAL_THEME;
+}
+
 export const useVisualThemeStore = create<VisualThemeStore>()(
   persist(
     (set) => ({
@@ -101,20 +114,17 @@ export const useVisualThemeStore = create<VisualThemeStore>()(
     {
       name: 'finio-visual-theme',
       storage: createJSONStorage(() => localStorage),
-      version: 3,
+      version: VISUAL_THEME_STORE_VERSION,
       // v2 retired fifteen themes (Khata, Parchi, Mahal, Ganak, Akhbaar, Khel, Tareekh, Safar,
       // Ajrakh, Kolam, Maidan, Sector, Daak, Sargam, Takhti); v3 retired Gulal, Bagh and Naksha.
       // Anyone wearing a retired theme is moved to Mudra; persist writes the migrated value back,
       // so the stale id doesn't linger on disk.
-      migrate: (persisted) => {
-        const stored = (persisted as Partial<VisualThemeStore> | undefined)?.visualTheme;
-        return { visualTheme: isVisualTheme(stored) ? stored : DEFAULT_VISUAL_THEME };
-      },
+      migrate: (persisted) => ({ visualTheme: resolveStoredVisualTheme(persisted) }),
       // Anything unrecognised (a downgrade, a hand-edited value) falls back to the default.
-      merge: (persisted, current) => {
-        const stored = (persisted as Partial<VisualThemeStore> | undefined)?.visualTheme;
-        return { ...current, visualTheme: isVisualTheme(stored) ? stored : DEFAULT_VISUAL_THEME };
-      },
+      merge: (persisted, current) => ({
+        ...current,
+        visualTheme: resolveStoredVisualTheme(persisted),
+      }),
     },
   ),
 );
