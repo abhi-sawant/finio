@@ -89,6 +89,9 @@ class JsRegex private constructor(val source: String, val flags: String, private
     }
 }
 
+/** A pattern compiled on first use. For file-level patterns, which would otherwise all compile together, on whatever thread touches the file first. */
+fun lazyJsRegex(source: String, flags: String = ""): Lazy<JsRegex> = lazy { JsRegex.compile(source, flags) }
+
 // ── Code units ↔ code points ───────────────────────────────────────────────────────────────────
 
 private const val UNIT_BASE = 0xF0000
@@ -117,7 +120,7 @@ private fun hexCp(cp: Int): String = "\\x{" + Integer.toHexString(cp) + "}"
 
 // ── Case folding: JS Canonicalize (ES2024 22.2.2.7.3, non-unicode branch) ───────────────────────
 
-private object JsCase {
+internal object JsCase {
     /** canon[c] = Canonicalize(c). */
     val canon: CharArray by lazy {
         CharArray(0x10000) { i ->
@@ -139,7 +142,29 @@ private object JsCase {
         m.filterValues { it.length > 1 }.mapValues { it.value.toString().toCharArray() }
     }
 
-    fun equivalents(c: Char): CharArray? = classes[canon[c.code]]
+    /**
+     * Every char that matches [c] when case is ignored, or null when that is only [c] itself. The
+     * tables cost hundreds of milliseconds on a phone, and nearly every pattern is ASCII, so they are
+     * built only for a char that needs them: JS never folds between ASCII and the rest.
+     */
+    fun equivalents(c: Char): CharArray? = when {
+        c in 'a'..'z' -> charArrayOf(c.uppercaseChar(), c)
+        c in 'A'..'Z' -> charArrayOf(c, c.lowercaseChar())
+        c.code < 128 || isCaseless(c) -> null
+        else -> classes[canon[c.code]]
+    }
+
+    /** Spaces, punctuation, digits, currency signs and the like. Some marks and symbols do have case. */
+    private fun isCaseless(c: Char): Boolean = when (Character.getType(c).toByte()) {
+        Character.SPACE_SEPARATOR, Character.LINE_SEPARATOR, Character.PARAGRAPH_SEPARATOR, Character.CONTROL,
+        Character.FORMAT, Character.CURRENCY_SYMBOL, Character.DECIMAL_DIGIT_NUMBER, Character.DASH_PUNCTUATION,
+        Character.START_PUNCTUATION, Character.END_PUNCTUATION, Character.OTHER_PUNCTUATION,
+        Character.INITIAL_QUOTE_PUNCTUATION, Character.FINAL_QUOTE_PUNCTUATION -> true
+        else -> false
+    }
+
+    /** Test seam: [equivalents] as the full tables give it. */
+    fun tableEquivalents(c: Char): CharArray? = classes[canon[c.code]]
 
     /** { ch : Canonicalize(ch) ∈ Canonicalize(set) }. */
     fun close(set: BitSet): BitSet {
@@ -426,7 +451,7 @@ private class Translator(val src: String, ignoreCase: Boolean, multiline: Boolea
         if (pos >= len) fail("\\ at end of pattern")
         val e = src[pos]
         when {
-            e in "dDsSwW" -> { pos++; emitSet(classEscape(e).let { if (f.i) JsCase.close(it) else it }) }
+            e in "dDsSwW" -> { pos++; emitSet(classEscape(e)) /* each of these sets already holds both cases */ }
             e == 'k' && hasNamedGroups -> {
                 pos++
                 if (pos >= len || src[pos] != '<') fail("Invalid named reference")

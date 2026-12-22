@@ -1510,7 +1510,11 @@
         ]
       ],
       "out": {
-        "ret": 3,
+        "ret": [
+          "f5000000-0000-4000-8000-000000000008",
+          "f5000000-0000-4000-8000-000000000009",
+          "f5000000-0000-4000-8000-000000000010"
+        ],
         "changed": {
           "accounts": [
             {
@@ -36207,6 +36211,1117 @@
             }
           ],
           "goals": []
+        }
+      }
+    },
+    {
+      "fn": "addAccount",
+      "name": "156",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        {
+          "name": "Main",
+          "type": "savings",
+          "color": "#4b36c7",
+          "icon": "landmark",
+          "balance": 1000
+        }
+      ],
+      "out": {
+        "ret": "f5000000-0000-4000-8000-000000000123",
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 1000,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "addAccount",
+      "name": "157",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        {
+          "name": "Fund",
+          "type": "investment",
+          "color": "#4b36c7",
+          "icon": "trending-up",
+          "balance": 5000,
+          "investment": {
+            "kind": "mutual-fund",
+            "valuations": [
+              {
+                "date": "2026-09-02T04:30:00.000Z",
+                "value": 5200
+              }
+            ]
+          }
+        }
+      ],
+      "out": {
+        "ret": "f5000000-0000-4000-8000-000000000124",
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 1000,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5000,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-09-02T04:30:00.000Z",
+                    "value": 5200
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "addValuation",
+      "name": "158",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000124",
+        {
+          "date": "2026-09-03T04:30:00.000Z",
+          "value": 5400.5
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 1000,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5000,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-09-02T04:30:00.000Z",
+                    "value": 5200
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "addValuation",
+      "name": "159",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000124",
+        {
+          "date": "2026-03-10T03:30:00.000Z",
+          "value": 5000
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 1000,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5000,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-02T04:30:00.000Z",
+                    "value": 5200
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "addValuation",
+      "name": "160",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000123",
+        {
+          "date": "2026-09-03T04:30:00.000Z",
+          "value": 1
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {}
+      }
+    },
+    {
+      "fn": "deleteValuation",
+      "name": "161",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000124",
+        "2026-09-02T04:30:00.000Z"
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 1000,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5000,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "bulkAddTransactions",
+      "name": "162",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        []
+      ],
+      "out": {
+        "ret": [],
+        "changed": {}
+      }
+    },
+    {
+      "fn": "bulkAddTransactions",
+      "name": "163",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        [
+          {
+            "type": "expense",
+            "amount": 400,
+            "accountId": "f5000000-0000-4000-8000-000000000123",
+            "categoryId": "cat-25",
+            "date": "2026-09-02T04:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "clearedFor": [
+              "f5000000-0000-4000-8000-000000000123"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "f5000000-0000-4000-8000-000000000123",
+            "categoryId": "cat-25",
+            "date": "2026-09-02T04:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "toAccountId": "f5000000-0000-4000-8000-000000000124"
+          }
+        ]
+      ],
+      "out": {
+        "ret": [
+          "f5000000-0000-4000-8000-000000000125",
+          "f5000000-0000-4000-8000-000000000126"
+        ],
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 100,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "setCleared",
+      "name": "164",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        [
+          "f5000000-0000-4000-8000-000000000125",
+          "f5000000-0000-4000-8000-000000000126",
+          "nope"
+        ],
+        "f5000000-0000-4000-8000-000000000123",
+        true
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "setCleared",
+      "name": "165",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        [
+          "f5000000-0000-4000-8000-000000000125",
+          "f5000000-0000-4000-8000-000000000126"
+        ],
+        "f5000000-0000-4000-8000-000000000124",
+        true
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123",
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "setCleared",
+      "name": "166",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        [
+          "f5000000-0000-4000-8000-000000000126"
+        ],
+        "f5000000-0000-4000-8000-000000000123",
+        false
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "addTransaction",
+      "name": "167",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        {
+          "type": "income",
+          "amount": 150,
+          "accountId": "f5000000-0000-4000-8000-000000000123",
+          "categoryId": "cat-25",
+          "date": "2026-09-02T04:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "refundOf": "f5000000-0000-4000-8000-000000000125"
+        }
+      ],
+      "out": {
+        "ret": "f5000000-0000-4000-8000-000000000127",
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 250,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "income",
+              "amount": 150,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "refundOf": "f5000000-0000-4000-8000-000000000125",
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "updateTransaction",
+      "name": "168",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000125",
+        {
+          "note": "Shirt"
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "transactions": [
+            {
+              "type": "income",
+              "amount": 150,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "refundOf": "f5000000-0000-4000-8000-000000000125",
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 400,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "Shirt",
+              "labels": [],
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000123"
+              ],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "updateTransaction",
+      "name": "169",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000125",
+        {
+          "amount": 450
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 200,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "income",
+              "amount": 150,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "refundOf": "f5000000-0000-4000-8000-000000000125",
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "Shirt",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "updateTransaction",
+      "name": "170",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000127",
+        {
+          "amount": 160
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 210,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "income",
+              "amount": 160,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "refundOf": "f5000000-0000-4000-8000-000000000125",
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "Shirt",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "updateTransaction",
+      "name": "171",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000127",
+        {
+          "type": "expense"
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": -110,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 160,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "Shirt",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "updateTransaction",
+      "name": "172",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000126",
+        {
+          "date": "2026-09-03T04:30:00.000Z"
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 160,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "Shirt",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000125",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-03T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "deleteTransaction",
+      "name": "173",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        "f5000000-0000-4000-8000-000000000125"
+      ],
+      "out": {
+        "ret": {
+          "type": "expense",
+          "amount": 450,
+          "accountId": "f5000000-0000-4000-8000-000000000123",
+          "categoryId": "cat-25",
+          "date": "2026-09-02T04:30:00.000Z",
+          "note": "Shirt",
+          "labels": [],
+          "id": "f5000000-0000-4000-8000-000000000125",
+          "createdAt": "2026-09-03T04:30:00.000Z"
+        },
+        "changed": {
+          "accounts": [
+            {
+              "name": "Main",
+              "type": "savings",
+              "color": "#4b36c7",
+              "icon": "landmark",
+              "balance": 340,
+              "openingBalance": 1000,
+              "id": "f5000000-0000-4000-8000-000000000123",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "name": "Fund",
+              "type": "investment",
+              "color": "#4b36c7",
+              "icon": "trending-up",
+              "balance": 5500,
+              "investment": {
+                "kind": "mutual-fund",
+                "valuations": [
+                  {
+                    "date": "2026-03-10T03:30:00.000Z",
+                    "value": 5000
+                  },
+                  {
+                    "date": "2026-09-03T04:30:00.000Z",
+                    "value": 5400.5
+                  }
+                ]
+              },
+              "openingBalance": 5000,
+              "id": "f5000000-0000-4000-8000-000000000124",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
+          "transactions": [
+            {
+              "type": "expense",
+              "amount": 160,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-02T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "id": "f5000000-0000-4000-8000-000000000127",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "type": "transfer",
+              "amount": 500,
+              "accountId": "f5000000-0000-4000-8000-000000000123",
+              "categoryId": "cat-25",
+              "date": "2026-09-03T04:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "toAccountId": "f5000000-0000-4000-8000-000000000124",
+              "id": "f5000000-0000-4000-8000-000000000126",
+              "createdAt": "2026-09-03T04:30:00.000Z",
+              "clearedFor": [
+                "f5000000-0000-4000-8000-000000000124"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "resetToDefaults",
+      "name": "174",
+      "args": [
+        "2026-09-03T04:30:00.000Z"
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "accounts": [],
+          "transactions": []
         }
       }
     },

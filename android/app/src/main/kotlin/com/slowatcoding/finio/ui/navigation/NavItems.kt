@@ -28,11 +28,14 @@ val MoreNavItems: List<MoreNavItem> = listOf(
     MoreNavItem(Routes.ManageLabels, LucideIcons.Tag, "Labels", "Tag transactions your way"),
     MoreNavItem(Routes.Budgets, LucideIcons.Target, "Budgets", "Spending limits by category or label"),
     MoreNavItem(Routes.Recurring, LucideIcons.Repeat, "Recurring", "Bills, subscriptions and income that repeat"),
+    MoreNavItem(Routes.BillCalendar, LucideIcons.CalendarDays, "Bill calendar", "Card dues, EMIs, rules and maturities by day"),
     MoreNavItem(Routes.Goals, LucideIcons.PiggyBank, "Goals", "Savings targets and contributions"),
     MoreNavItem(Routes.Templates, LucideIcons.LayoutTemplate, "Templates", "Saved transactions, ready to reuse"),
     MoreNavItem(Routes.Debts, LucideIcons.HandCoins, "Debts", "Money you've lent or owe"),
     MoreNavItem(Routes.Loans, LucideIcons.Landmark, "Loans", "EMIs, schedule and prepayments"),
     MoreNavItem(Routes.Merchants, LucideIcons.Store, "Merchants", "Where your money goes, grouped by name"),
+    MoreNavItem(Routes.ImportStatement(), LucideIcons.FileUp, "Import statement", "Add transactions from your bank's CSV or Excel file"),
+    MoreNavItem(Routes.PaymentInbox, LucideIcons.BellRing, "Payment inbox", "Payments spotted in your notifications, to check and add"),
     MoreNavItem(Routes.YearInReview, LucideIcons.PartyPopper, "Year in review", "Your financial year, looked back on"),
 )
 

@@ -184,7 +184,7 @@ export default function cases(): GoldenCase[] {
       gc(
         'accountDisplayValue[]',
         [account, dates],
-        each((d) => accountDisplayValue(account, d)),
+        each((d) => accountDisplayValue(account, [], d)),
         name,
       ),
     );

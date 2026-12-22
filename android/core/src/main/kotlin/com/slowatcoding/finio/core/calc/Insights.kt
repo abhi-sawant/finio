@@ -342,7 +342,8 @@ fun buildInsights(input: InsightInput, formatAmount: (Double) -> String): List<I
 
     // ── Impossible balances ── (any non-credit type — fd/rd included — going negative)
     val negativeAccounts = activeAccounts(input.accounts ?: emptyList())
-        .filter { it.type != AccountType.Credit && it.balance < 0 }
+        // An investment's book balance goes below zero once more was taken out than put in.
+        .filter { it.type != AccountType.Credit && it.type != AccountType.Investment && it.balance < 0 }
         .sortedWith { a, b -> jsCompare(a.balance - b.balance) }
 
     for (account in negativeAccounts.take(2)) {

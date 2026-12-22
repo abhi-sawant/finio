@@ -5,4 +5,8 @@
     <color name="paper_middle">#FFEBF6F1</color>
     <color name="paper_bottom">#FFFFF1E3</color>
     <color name="paper_background">#FFF1EEFB</color>
+    <!-- Home-screen widget: foreground, muted foreground and the deep primary (white sits on it). -->
+    <color name="widget_text">#FF1D1838</color>
+    <color name="widget_muted">#FF5E5880</color>
+    <color name="widget_accent">#FF4B36C7</color>
 </resources>

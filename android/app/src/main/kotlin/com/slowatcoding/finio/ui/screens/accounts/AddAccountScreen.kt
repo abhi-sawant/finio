@@ -35,12 +35,20 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.slowatcoding.finio.core.calc.INVESTMENT_KINDS
+import com.slowatcoding.finio.core.calc.INVESTMENT_KIND_LABEL
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.isLiquidAccount
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.data.COLOR_PALETTE
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatInputAmount
+import com.slowatcoding.finio.core.js.nowInstant
+import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.AccountType
+import com.slowatcoding.finio.core.model.InvestmentKind
+import com.slowatcoding.finio.core.model.InvestmentTerms
+import com.slowatcoding.finio.core.model.InvestmentValuation
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.store.DepositUpdate
 import com.slowatcoding.finio.core.store.NewAccount
@@ -60,6 +68,7 @@ import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
 import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
@@ -68,6 +77,7 @@ import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
 import com.slowatcoding.finio.ui.components.NumberPad
 import com.slowatcoding.finio.ui.components.ScreenTitle
+import com.slowatcoding.finio.ui.components.SelectOption
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
@@ -88,6 +98,7 @@ private val accountTypes: List<AccountTypeOption>
         AccountTypeOption(AccountType.Credit, "Credit card", "credit-card", LucideIcons.CreditCard),
         AccountTypeOption(AccountType.Fd, "Fixed deposit", "vault", LucideIcons.LockKeyhole),
         AccountTypeOption(AccountType.Rd, "Recurring deposit", "calendar-clock", LucideIcons.CalendarClock),
+        AccountTypeOption(AccountType.Investment, "Investment", "trending-up", LucideIcons.TrendingUp),
     )
 
 /**
@@ -129,6 +140,9 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
     var statementCloseDay by rememberSaveable { mutableStateOf(initial?.statementCloseDay?.toString() ?: "") }
     var paymentDueDays by rememberSaveable { mutableStateOf(initial?.paymentDueDays?.toString() ?: "") }
     var minimumDuePercent by rememberSaveable { mutableStateOf(initial?.minimumDuePercent?.let(::jsNumberString) ?: "") }
+    var kind by rememberSaveable { mutableStateOf(initial?.investment?.kind ?: InvestmentKind.MutualFund) }
+    var worthToday by rememberSaveable { mutableStateOf("0") }
+    var investmentFieldIsWorth by rememberSaveable { mutableStateOf(false) }
     var showReconcile by rememberSaveable { mutableStateOf(false) }
     var nameError by rememberSaveable { mutableStateOf<String?>(null) }
     var creditFieldIsDue by rememberSaveable { mutableStateOf(true) }
@@ -152,7 +166,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
     // The type alone is one tap, not something to lose. An untyped balance follows the store.
     val entered = listOf(
         name, creditLimit, statementCloseDay, paymentDueDays, minimumDuePercent,
-        if (balanceDirty) listOf(balance, due) else null, depositForm,
+        if (balanceDirty) listOf(balance, due) else null, depositForm, worthToday, if (initial != null) kind else null,
     ).toString()
     val untouched = rememberSaveable { entered }
     val requestLeave = rememberUnsavedGuard(entered != untouched) { nav.back() }
@@ -239,6 +253,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
         submitting = true
 
         val isCredit = type == AccountType.Credit
+        val worth = jsParseFloat(worthToday) ?: 0.0
         val data = NewAccount(
             name = cleanText(name, MAX_NAME_LENGTH),
             type = type,
@@ -254,6 +269,13 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
             statementCloseDay = if (isCredit && statementCloseDay.isNotBlank()) jsParseInt(statementCloseDay)?.coerceIn(1, 28) else null,
             paymentDueDays = if (isCredit && paymentDueDays.isNotBlank()) jsParseInt(paymentDueDays)?.let { max(0, it) } else null,
             minimumDuePercent = if (isCredit && minimumDuePercent.isNotBlank()) jsParseFloat(minimumDuePercent)?.let { max(0.0, it) } else null,
+            investment = if (type == AccountType.Investment) {
+                InvestmentTerms(
+                    kind = kind,
+                    valuations = existing?.investment?.valuations
+                        ?: if (worth > 0) listOf(InvestmentValuation(date = nowInstant().toIso(), value = worth)) else emptyList(),
+                )
+            } else null,
         )
 
         if (existing != null) {
@@ -269,6 +291,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
                     statementCloseDay = data.statementCloseDay,
                     paymentDueDays = data.paymentDueDays,
                     minimumDuePercent = data.minimumDuePercent,
+                    investment = data.investment,
                 )
             }
             toast.success("Account updated")
@@ -339,13 +362,26 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
                 locked = initial != null,
                 money = money,
             )
+            type == AccountType.Investment -> InvestmentFields(
+                kind = kind,
+                onKindChange = { kind = it },
+                worthSelected = investmentFieldIsWorth,
+                onSelect = { investmentFieldIsWorth = it },
+                invested = shownBalance,
+                onInvestedChange = {
+                    balanceDirty = true
+                    balance = it
+                },
+                worth = if (existing?.type == AccountType.Investment) null else worthToday,
+                onWorthChange = { worthToday = it },
+            )
             trackerMode -> Unit
             type == AccountType.Credit -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                CreditFieldToggle(
-                    dueSelected = creditFieldIsDue,
-                    dueValue = shownDue,
-                    limitValue = creditLimit,
-                    onSelect = { creditFieldIsDue = it },
+                AmountFieldToggle(
+                    first = "Current due" to shownDue,
+                    second = "Credit limit" to creditLimit,
+                    firstSelected = creditFieldIsDue,
+                    onSelectFirst = { creditFieldIsDue = it },
                 )
                 if (creditFieldIsDue) {
                     NumberPad(shownDue, {
@@ -390,7 +426,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
             size = ButtonSize.Lg,
         )
 
-        if (existing != null && !isDepositAccount(existing) && !trackerMode) {
+        if (existing != null && isPaymentAccount(existing) && !trackerMode) {
             FinioButton(
                 "Reconcile balance",
                 onClick = { showReconcile = true },
@@ -430,9 +466,59 @@ private fun TypeTile(option: AccountTypeOption, selected: Boolean, onClick: () -
     }
 }
 
-/** The Current due / Credit limit pill switch (`bg-muted grid grid-cols-2 rounded-full p-1`). */
+/** What the investment is, what was put in and, on a new account, what it is worth (InvestmentFields.tsx). */
 @Composable
-private fun CreditFieldToggle(dueSelected: Boolean, dueValue: String, limitValue: String, onSelect: (Boolean) -> Unit) {
+private fun InvestmentFields(
+    kind: InvestmentKind,
+    onKindChange: (InvestmentKind) -> Unit,
+    worthSelected: Boolean,
+    onSelect: (Boolean) -> Unit,
+    invested: String,
+    onInvestedChange: (String) -> Unit,
+    /** Null hides the field. */
+    worth: String?,
+    onWorthChange: (String) -> Unit,
+) {
+    Column {
+        FieldLabel("Kind")
+        FinioSelect(
+            value = kind,
+            options = INVESTMENT_KINDS.map { SelectOption(it, INVESTMENT_KIND_LABEL.getValue(it)) },
+            onValueChange = onKindChange,
+            label = "Kind",
+        )
+    }
+    if (worth == null) {
+        Column {
+            FieldLabel("Money put in")
+            NumberPad(invested, onInvestedChange)
+        }
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AmountFieldToggle(
+            first = "Money put in" to invested,
+            second = "Worth today" to worth,
+            firstSelected = !worthSelected,
+            onSelectFirst = { onSelect(!it) },
+        )
+        if (worthSelected) NumberPad(worth, onWorthChange) else NumberPad(invested, onInvestedChange)
+        Text(
+            "Leave \"Worth today\" at 0 to use the money put in. To add an SIP later, record a transfer into this account.",
+            style = FinioType.caption,
+            color = FinioTheme.colors.mutedForeground,
+        )
+    }
+}
+
+/** Two amounts sharing one pad, as a pill switch (`bg-muted grid grid-cols-2 rounded-full p-1`). */
+@Composable
+private fun AmountFieldToggle(
+    first: Pair<String, String>,
+    second: Pair<String, String>,
+    firstSelected: Boolean,
+    onSelectFirst: (Boolean) -> Unit,
+) {
     val colors = FinioTheme.colors
     Row(
         Modifier
@@ -442,8 +528,9 @@ private fun CreditFieldToggle(dueSelected: Boolean, dueValue: String, limitValue
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        listOf(Triple(true, "Current due", dueValue), Triple(false, "Credit limit", limitValue)).forEach { (isDue, label, value) ->
-            val active = dueSelected == isDue
+        listOf(true to first, false to second).forEach { (isFirst, field) ->
+            val (label, value) = field
+            val active = firstSelected == isFirst
             Column(
                 Modifier
                     .weight(1f)
@@ -451,7 +538,7 @@ private fun CreditFieldToggle(dueSelected: Boolean, dueValue: String, limitValue
                     .cssShadow(FinioShapes.full, if (active) FinioTheme.shadows.glowPrimary else emptyList())
                     .clip(FinioShapes.full)
                     .then(if (active) Modifier.background(FinioTheme.brushes.gradPrimary) else Modifier)
-                    .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) { onSelect(isDue) }
+                    .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) { onSelectFirst(isFirst) }
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {

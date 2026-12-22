@@ -17,7 +17,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
         nav,
         "Privacy Policy",
         AnnotatedString(
-            "Last updated: 13 August 2026. This policy covers the hosted Finio app and the optional cloud backup " +
+            "Last updated: 22 December 2026. This policy covers the hosted Finio app and the optional cloud backup " +
                 "service. If you are using a self-hosted deployment, the person or organization operating that server " +
                 "— not us — controls your data; ask them for their policy.",
         ),
@@ -27,7 +27,10 @@ fun PrivacyScreen(nav: FinioNavigator) {
                 "Finio is built to work entirely on your device. Accounts, transactions, budgets, categories, goals, " +
                     "debts, and every other record you create are stored in the app's private storage on this device. " +
                     "None of this data is transmitted anywhere unless you explicitly turn on cloud backup or cloud sync. " +
-                    "Uninstalling the app or clearing its storage deletes it, since we never receive a copy in the first place.",
+                    "Uninstalling the app or clearing its storage deletes it, since we never receive a copy in the first place. " +
+                    "Bank statements you import are read on your device and are not kept. The optional payment inbox (off until " +
+                    "you turn it on) reads notifications to find payments. What it finds stays on your phone, is never part of a " +
+                    "backup, and is never sent to us.",
             )
         }
 

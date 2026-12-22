@@ -1,4 +1,6 @@
-import type { AccountType } from '@/types';
+import { depositCaption, isDepositAccount } from '@/utils/deposit';
+import { investmentKindLabel, isInvestmentAccount } from '@/utils/investment';
+import type { Account, AccountType } from '@/types';
 
 /**
  * Every account is printed like a rupee denomination, and the denomination is decided by the
@@ -14,12 +16,20 @@ export const ACCOUNT_DENOMINATION: Record<AccountType, Denomination> = {
   fd: '200', // yellow
   rd: '200',
   cash: '10', // chocolate
+  investment: '50', // blue
 };
 
 /** Inline style that paints an element in its account type's note tint. */
 export function noteStyle(type: AccountType): React.CSSProperties {
   const d = ACCOUNT_DENOMINATION[type] ?? '100';
   return { backgroundImage: `var(--note-${d})`, color: `var(--note-${d}-ink)` };
+}
+
+/** The caption under an account's name. */
+export function accountCaption(account: Account): string {
+  if (isDepositAccount(account)) return depositCaption(account);
+  if (isInvestmentAccount(account)) return investmentKindLabel(account);
+  return ACCOUNT_TYPE_LABEL[account.type];
 }
 
 /** Human labels for account types — the row captions and note tiles show these, never the raw key. */
@@ -29,4 +39,5 @@ export const ACCOUNT_TYPE_LABEL: Record<AccountType, string> = {
   credit: 'Credit card',
   fd: 'Fixed deposit',
   rd: 'Recurring deposit',
+  investment: 'Investment',
 };

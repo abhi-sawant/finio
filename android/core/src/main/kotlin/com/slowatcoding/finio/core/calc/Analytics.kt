@@ -5,7 +5,10 @@ import com.slowatcoding.finio.core.js.endOfDay
 import com.slowatcoding.finio.core.js.addDays
 import com.slowatcoding.finio.core.js.endOfWeek
 import com.slowatcoding.finio.core.js.format
+import com.slowatcoding.finio.core.js.fullYear
 import com.slowatcoding.finio.core.js.isSameDay
+import com.slowatcoding.finio.core.js.localDate
+import com.slowatcoding.finio.core.js.month0
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.startOfDay
 import com.slowatcoding.finio.core.js.startOfWeek
@@ -321,16 +324,38 @@ data class YearInReviewInput(
     val monthStartDay: Int? = null,
     /** 0 = the financial year in progress, negative = that many years back. */
     val yearOffset: Int? = null,
+    /** Which twelve months make a year. */
+    val yearStart: YearStart = YearStart.January,
 )
+
+/**
+ * [January] follows the user's own financial months. [April] is the tax year, 1 April to 31 March,
+ * whatever day their month starts on.
+ */
+enum class YearStart(val wire: String) { January("january"), April("april") }
+
+/** The year [yearOffset] years away from the one holding [now]. */
+fun reviewYearRange(now: Instant, monthStartDay: Int, yearOffset: Int, yearStart: YearStart): PeriodRange {
+    val thisYear = if (yearStart == YearStart.April) {
+        shiftPeriod(PeriodRange(PeriodType.Yearly, localDate(now.fullYear - (if (now.month0 < 3) 1 else 0), 3), now), 0)
+    } else {
+        periodRange(PeriodType.Yearly, now, monthStartDay)
+    }
+    return if (yearOffset == 0) thisYear else shiftPeriod(thisYear, yearOffset)
+}
+
+/** "2026", "FY 2026–27", or the exact dates when months start mid-month. */
+fun reviewYearLabel(range: PeriodRange, monthStartDay: Int, yearStart: YearStart): String =
+    if (yearStart == YearStart.April) "FY ${format(range.start, "yyyy")}–${format(range.end, "yy")}"
+    else periodLabel(range, monthStartDay)
 
 /** A one-screen annual summary, built entirely from period math and net-worth reconstruction. */
 fun buildYearInReview(input: YearInReviewInput): YearInReview {
     val now = input.now ?: nowInstant()
-    val monthStartDay = input.monthStartDay ?: DEFAULT_MONTH_START_DAY
-    val yearOffset = input.yearOffset ?: 0
+    val yearStart = input.yearStart
+    val monthStartDay = if (yearStart == YearStart.April) DEFAULT_MONTH_START_DAY else input.monthStartDay ?: DEFAULT_MONTH_START_DAY
 
-    val thisYear = periodRange(PeriodType.Yearly, now, monthStartDay)
-    val range = if (yearOffset == 0) thisYear else shiftPeriod(thisYear, yearOffset)
+    val range = reviewYearRange(now, monthStartDay, input.yearOffset ?: 0, yearStart)
     val previousRange = shiftPeriod(range, -1)
 
     // Every date is read once and its row dropped into the windows it belongs to, rather than asking
@@ -386,7 +411,7 @@ fun buildYearInReview(input: YearInReviewInput): YearInReview {
 
     return YearInReview(
         range = range,
-        label = periodLabel(range, monthStartDay),
+        label = reviewYearLabel(range, monthStartDay, yearStart),
         current = current,
         previous = previous,
         topCategories = current.categoryTotals.take(5),

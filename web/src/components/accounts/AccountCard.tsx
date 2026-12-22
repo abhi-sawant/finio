@@ -3,10 +3,11 @@ import { useFinanceStore } from '@/store/useFinanceStore';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { formatCurrency } from '@/utils/formatters';
 import { getCreditCardDueInfo, getCreditUtilization } from '@/utils/calculations';
-import { accountDisplayValue, depositCaption, isDepositAccount } from '@/utils/deposit';
+import { accountDisplayValue, isDepositAccount } from '@/utils/deposit';
+import { isInvestmentAccount } from '@/utils/investment';
 import { cn } from '@/lib/utils';
 import type { Account, Transaction } from '@/types';
-import { ACCOUNT_TYPE_LABEL, noteStyle } from './note';
+import { accountCaption, noteStyle } from './note';
 
 function dueLabel(daysUntilDue: number): string {
   if (daysUntilDue < 0) {
@@ -46,11 +47,13 @@ export const AccountCard = memo(function AccountCard({
   const isArchived = !!account.archivedAt;
   const utilization = getCreditUtilization(account);
   // Card dues and the amount shown are derived from the balance, which transactions-only mode
-  // doesn't keep. An open deposit's accrued value comes from its terms, so it stays.
+  // doesn't keep. A deposit's value comes from its terms and an investment's is entered by hand, so
+  // those stay.
   const dueInfo = trackerMode ? null : getCreditCardDueInfo(account, transactions);
-  const isDeposit = isDepositAccount(account);
-  const shownBalance = accountDisplayValue(account);
-  const showAmount = !trackerMode || (isDeposit && !isArchived);
+  // Shown at what it is worth, not at what was put in.
+  const isValued = isDepositAccount(account) || isInvestmentAccount(account);
+  const shownBalance = accountDisplayValue(account, transactions);
+  const showAmount = !trackerMode || (isValued && !isArchived);
 
   return (
     <button onClick={onClick} className="flex w-full items-center gap-3 py-3 text-left">
@@ -64,9 +67,7 @@ export const AccountCard = memo(function AccountCard({
         <p className="text-muted-foreground line-clamp-2 text-xs">
           {isArchived
             ? `Closed · ${transactionCount} transaction${transactionCount === 1 ? '' : 's'}`
-            : isDeposit
-              ? depositCaption(account)
-              : ACCOUNT_TYPE_LABEL[account.type]}
+            : accountCaption(account)}
         </p>
         {dueInfo && (
           <p
@@ -93,7 +94,7 @@ export const AccountCard = memo(function AccountCard({
           <p className={cn('text-sm font-semibold', shownBalance < 0 && 'text-destructive')}>
             {formatCurrency(shownBalance, true, hideAmounts, { forceCompact })}
           </p>
-          {isDeposit && !isArchived && (
+          {isValued && !isArchived && (
             <p className="text-muted-foreground mt-0.5 text-xs">Current value</p>
           )}
           {!trackerMode && isCredit && account.creditLimit && (

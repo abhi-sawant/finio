@@ -13,7 +13,12 @@ import {
   emiCoversInterest,
   tenureForEmi,
 } from '@/utils/loan';
-import { activeAccounts, isCategoryValidForType, miscLast } from '@/utils/calculations';
+import {
+  activeAccounts,
+  isPaymentAccount,
+  isCategoryValidForType,
+  miscLast,
+} from '@/utils/calculations';
 import { MAX_NAME_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 import { formatCurrency, formatShortDate, localDayKey, todayKey } from '@/utils/formatters';
 import { CategoryPicker } from '@/components/categories/CategoryPicker';
@@ -84,7 +89,7 @@ export default function AddLoan() {
   const bulkDeleteTransactions = useFinanceStore((s) => s.bulkDeleteTransactions);
 
   const existing = id ? loans.find((l) => l.id === id) : null;
-  const openAccounts = useMemo(() => activeAccounts(accounts), [accounts]);
+  const openAccounts = useMemo(() => activeAccounts(accounts).filter(isPaymentAccount), [accounts]);
   const expenseCategories = useMemo(
     () => miscLast(categories.filter((c) => isCategoryValidForType(c, 'expense'))),
     [categories],

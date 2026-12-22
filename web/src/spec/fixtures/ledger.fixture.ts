@@ -47,6 +47,9 @@ export default function cases(): GoldenCase[] {
     row('next-month', 'expense', 999, at(2026, 7, 2, 9).toISOString()),
     row('settled', 'income', 500, at(2026, 6, 9, 9).toISOString()),
     row('settling', 'expense', 60, at(2026, 6, 20, 9).toISOString()),
+    { ...row('bought', 'expense', 800, at(2026, 5, 9, 9).toISOString()) },
+    { ...row('refund', 'income', 300, at(2026, 6, 9, 9).toISOString()), refundOf: 'bought' },
+    { ...row('refund-later', 'income', 100, at(2026, 6, 29).toISOString()), refundOf: 'bought' },
     row('junk', 'expense', 1, 'not a date'),
   ];
   const entry = (id: string, settledTransactionId?: string): DebtEntry => ({

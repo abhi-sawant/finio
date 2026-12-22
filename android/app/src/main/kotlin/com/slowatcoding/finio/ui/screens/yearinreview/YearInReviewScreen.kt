@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -29,16 +30,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.slowatcoding.finio.core.calc.YearInReviewInput
+import com.slowatcoding.finio.core.calc.YearStart
 import com.slowatcoding.finio.core.calc.buildYearInReview
+import com.slowatcoding.finio.core.calc.reviewYearRange
 import com.slowatcoding.finio.core.format.formatPercentChange
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.shouldCompactGroup
 import com.slowatcoding.finio.core.js.jsRound
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseJsDate
-import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
-import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.period.shiftPeriod
 import com.slowatcoding.finio.ui.charts.CardTitle
 import com.slowatcoding.finio.ui.charts.ChartCard
@@ -56,6 +57,7 @@ import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
+import com.slowatcoding.finio.ui.components.SegmentedPills
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.screens.analytics.MonthStepper
@@ -113,21 +115,23 @@ fun YearInReviewScreen(nav: FinioNavigator) {
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
     var yearOffset by rememberSaveable { mutableIntStateOf(0) }
 
-    val review = rememberDerived(ledger, loans, loanPrepayments, monthStartDay, yearOffset) {
+    var yearStart by rememberSaveable { mutableStateOf(YearStart.January) }
+
+    val review = rememberDerived(ledger, loans, loanPrepayments, monthStartDay, yearOffset, yearStart) {
         buildYearInReview(
             YearInReviewInput(
                 transactions = transactions, allTransactions = ledger.posted, accounts = accounts, loans = loans,
-                loanPrepayments = loanPrepayments, monthStartDay = monthStartDay, yearOffset = yearOffset,
+                loanPrepayments = loanPrepayments, monthStartDay = monthStartDay, yearOffset = yearOffset, yearStart = yearStart,
             ),
         )
     }
     // How far back the year navigation may go: the financial year holding the oldest transaction.
-    val minYearOffset = rememberDerived(transactions, monthStartDay) {
+    val minYearOffset = rememberDerived(transactions, monthStartDay, yearStart) {
         val earliest = transactions.minOfOrNull { it.date }?.let(::parseJsDate)
         if (earliest == null) {
             0
         } else {
-            var range = periodRange(PeriodType.Yearly, nowInstant(), monthStartDay)
+            var range = reviewYearRange(nowInstant(), monthStartDay, 0, yearStart)
             var offset = 0
             // Bounded — a corrupt far-past date shouldn't spin this loop.
             while (range.start.isAfter(earliest) && offset > -100) {
@@ -148,6 +152,14 @@ fun YearInReviewScreen(nav: FinioNavigator) {
             SectionLoader()
             return@FinioScreen
         }
+        SegmentedPills(
+            options = listOf(YearStart.January to "January to December", YearStart.April to "April to March"),
+            selected = yearStart,
+            onSelect = {
+                yearStart = it
+                yearOffset = 0
+            },
+        )
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             MonthStepper(
                 label = review.label,

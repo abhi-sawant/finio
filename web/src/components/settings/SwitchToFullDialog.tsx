@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { sumTransactionDeltas } from '@/store/balance';
-import { activeAccounts } from '@/utils/calculations';
-import { isDepositAccount } from '@/utils/deposit';
+import { activeAccounts, isPaymentAccount } from '@/utils/calculations';
 import { formatCurrency } from '@/utils/formatters';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,7 +23,7 @@ interface SwitchToFullDialogProps {
 /**
  * Leaving transactions-only mode: ask what each account really holds today, so its opening
  * balance can be set to `current − Σ transactions` and the books come out straight. Deposits are
- * left out — they are funded by transfers, so their balance is already right.
+ * and investments are left out — transfers fund them, so their balance is already right.
  */
 export function SwitchToFullDialog({ open, onOpenChange }: SwitchToFullDialogProps) {
   const { accounts, posted: transactions } = useLedger();
@@ -36,7 +35,7 @@ export function SwitchToFullDialog({ open, onOpenChange }: SwitchToFullDialogPro
   const rows = useMemo(() => {
     const deltas = sumTransactionDeltas(transactions);
     return activeAccounts(accounts)
-      .filter((a) => !isDepositAccount(a))
+      .filter(isPaymentAccount)
       .map((account) => ({ account, logged: deltas.get(account.id) ?? 0 }));
   }, [accounts, transactions]);
 

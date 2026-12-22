@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.PersonBalance
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.computePersonBalance
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.data.COLOR_PALETTE
 import com.slowatcoding.finio.core.format.formatDayMonth
 import com.slowatcoding.finio.core.format.formatShortDate
@@ -155,7 +156,7 @@ fun DebtsScreen(nav: FinioNavigator) {
     var settleAccountId by rememberSaveable { mutableStateOf("") }
     var settleNote by rememberSaveable { mutableStateOf("") }
 
-    val openAccounts = remember(accounts) { activeAccounts(accounts) }
+    val openAccounts = remember(accounts) { activeAccounts(accounts).filter { isPaymentAccount(it) } }
     val balances = remember(people, debtEntries) { people.map { computePersonBalance(it, debtEntries) } }
     // Anyone with an open balance first (bigger balances first), settled-up people trail behind.
     val sortedBalances = remember(balances) {

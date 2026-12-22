@@ -19,10 +19,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.getCreditCardDueInfo
 import com.slowatcoding.finio.core.calc.getCreditUtilization
+import com.slowatcoding.finio.core.calc.investmentKindLabel
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
 import com.slowatcoding.finio.core.deposit.accountDeleteBlockers
 import com.slowatcoding.finio.core.deposit.accountDisplayValue
 import com.slowatcoding.finio.core.deposit.depositCaption
 import com.slowatcoding.finio.core.deposit.isDepositAccount
+import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.Transaction
@@ -43,6 +46,13 @@ private fun dueLabel(daysUntilDue: Int): String = when {
     daysUntilDue == 0 -> "Due today"
     daysUntilDue == 1 -> "Due tomorrow"
     else -> "Due in $daysUntilDue days"
+}
+
+/** The line under an account's name: a deposit's terms, what an investment is, or the type. */
+fun accountCaption(account: Account): String = when {
+    isDepositAccount(account) -> depositCaption(account)
+    isInvestmentAccount(account) -> investmentKindLabel(account)
+    else -> account.type.label
 }
 
 /**
@@ -67,11 +77,13 @@ fun AccountRow(
     val trackerMode = rememberTrackerMode()
     val utilization = getCreditUtilization(account)
     // Card dues and the amount shown come from the balance, which transactions-only mode doesn't
-    // keep. An open deposit's accrued value comes from its terms, so it stays.
+    // keep. An open deposit's accrued value comes from its terms and an investment's from what was
+    // entered, so they stay.
     val dueInfo = if (trackerMode) null else remember(account, transactions, rememberToday()) { getCreditCardDueInfo(account, transactions) }
-    val isDeposit = isDepositAccount(account)
-    val shownBalance = accountDisplayValue(account)
-    val showAmount = !trackerMode || (isDeposit && !isArchived)
+    val isValued = isDepositAccount(account) || isInvestmentAccount(account)
+    val today = rememberToday()
+    val shownBalance = remember(account, transactions, today) { accountDisplayValue(account, transactions, nowInstant()) }
+    val showAmount = !trackerMode || (isValued && !isArchived)
 
     Row(
         modifier.fillMaxWidth().padding(vertical = 12.dp),
@@ -97,8 +109,7 @@ fun AccountRow(
                 Text(
                     when {
                         isArchived -> "Closed · $transactionCount transaction${if (transactionCount == 1) "" else "s"}"
-                        isDeposit -> depositCaption(account)
-                        else -> account.type.label
+                        else -> accountCaption(account)
                     },
                     style = FinioType.caption,
                     color = colors.mutedForeground,
@@ -128,7 +139,7 @@ fun AccountRow(
                     maxLines = 1,
                     textAlign = TextAlign.End,
                 )
-                if (isDeposit && !isArchived) {
+                if (isValued && !isArchived) {
                     Text("Current value", Modifier.padding(top = 2.dp), style = FinioType.caption, color = colors.mutedForeground)
                 }
                 if (!trackerMode && isCredit && (account.creditLimit ?: 0.0) != 0.0) {

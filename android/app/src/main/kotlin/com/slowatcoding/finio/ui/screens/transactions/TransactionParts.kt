@@ -80,7 +80,7 @@ internal fun TransactionItem(
     val secondary = if (t.type == TransactionType.Transfer && toAccount != null) {
         "${account?.name ?: "?"} → ${toAccount.name}"
     } else {
-        "${splitTitle ?: category?.name ?: "Uncategorized"} · ${account?.name ?: "Unknown account"}"
+        "${if (!t.refundOf.isNullOrEmpty()) "Refund" else splitTitle ?: category?.name ?: "Uncategorized"} · ${account?.name ?: "Unknown account"}"
     }
     val rowLabels = remember(t.labels, labels) {
         t.labels.mapNotNull { id -> labels[id]?.let { RowLabel(it.name, parseHexColor(it.color)) } }

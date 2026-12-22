@@ -18,8 +18,7 @@ describe('golden fixtures', () => {
     const name = path.replace('./fixtures/', '').replace('.fixture.ts', '');
     it(`${name} is current`, async () => {
       const cases = await (await load()).default();
-      const json =
-        JSON.stringify({ module: name, tz: process.env.TZ, cases }, null, 2) + '\n';
+      const json = JSON.stringify({ module: name, tz: process.env.TZ, cases }, null, 2) + '\n';
       const file = `${OUT_DIR}${name}.json`;
       if (UPDATE) {
         mkdirSync(OUT_DIR, { recursive: true });

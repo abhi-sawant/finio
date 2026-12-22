@@ -28,6 +28,8 @@ class EntryDefaultsGoldenTest {
             "frequentCategoryIds" -> json(frequentCategoryIds(rows(), Golden.decode(c.arg(1))))
             "frequentLabelIds" -> json(frequentLabelIds(rows()))
             "shortList" -> json(shortList(strings(c.arg(0)), strings(c.arg(1)), strings(c.arg(2)), c.arg(3).i) { it })
+            "categorySuggester" ->
+                JsonPrimitive(categorySuggester(rows(), Golden.decode(c.arg(1)), strings(c.arg(2)).toSet())(c.arg(3).s))
             "duplicateOf" -> Golden.encode(duplicateOf(Golden.decode(c.arg(0)), c.arg(1).instantArg))
             "templateFieldsOf" -> Golden.encode(templateFieldsOf(Golden.decode(c.arg(0))))
             else -> null

@@ -33,6 +33,32 @@ fun lastUsedAccounts(transactions: List<Transaction>, type: TransactionType, usa
     return LastUsedAccounts(last.accountId, last.toAccountId.takeIf { isTransfer })
 }
 
+/** Shorter names than this are too common inside other words to be looked for in a bank's text. */
+private const val MIN_CONTAINED_KEY = 4
+
+/**
+ * The category last chosen for this merchant (or note), or null. The name counts as the same when
+ * it differs only in digits and punctuation; failing that, a merchant known from before that appears
+ * as whole words inside the name ("UPI-SWIGGY-PAYMENT") decides, the longest one first.
+ *
+ * The newest entry wins, so correcting a category once is enough. Split rows and refunds say nothing
+ * about a single category and are skipped.
+ */
+fun categorySuggester(transactions: List<Transaction>, type: TransactionType, usableCategoryIds: Set<String>): (String) -> String? {
+    val byKey = LinkedHashMap<String, String>()
+    for (t in recentEntries(transactions, type)) {
+        if (!t.splits.isNullOrEmpty() || !t.refundOf.isNullOrEmpty() || t.categoryId !in usableCategoryIds) continue
+        val key = merchantKey(t.merchant, t.note)
+        if (key.isNotEmpty()) byKey.putIfAbsent(key, t.categoryId)
+    }
+    val contained = byKey.keys.filter { it.length >= MIN_CONTAINED_KEY }.sortedWith(compareByDescending<String> { it.length }.thenBy { it })
+    return suggest@{ name ->
+        val key = merchantKey(name, "")
+        if (key.isEmpty()) return@suggest null
+        byKey[key] ?: contained.find { " $it " in " $key " }?.let(byKey::get)
+    }
+}
+
 /** Ids by how often they appear, the more recently used first on a tie. */
 private fun rankByUse(lists: List<List<String>>): List<String> =
     // groupingBy keeps first-seen order, which is newest first, and the sort is stable.
@@ -64,7 +90,10 @@ fun <T> shortList(rows: List<T>, frequentIds: List<String>, selectedIds: List<St
     return shown.filter { it !in dropped } + missing
 }
 
-/** A new entry with everything the original has except its date and its link to a rule. */
+/**
+ * A new entry with everything the original has except its date and its links: to a rule, to the
+ * expense it refunded, and to a bank statement.
+ */
 fun duplicateOf(transaction: Transaction, now: Instant): NewTransaction = with(templateFieldsOf(transaction)) {
     NewTransaction(
         type = type, amount = amount, accountId = accountId, toAccountId = toAccountId, categoryId = categoryId,

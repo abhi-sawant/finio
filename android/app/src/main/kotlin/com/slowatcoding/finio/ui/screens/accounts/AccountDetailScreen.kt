@@ -20,10 +20,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.accountHistory
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.calc.isUpcoming
 import com.slowatcoding.finio.core.deposit.accountDisplayValue
-import com.slowatcoding.finio.core.deposit.depositCaption
-import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatDate
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.localDayKey
@@ -37,6 +37,7 @@ import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -48,7 +49,6 @@ import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.LocalConfirm
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
-import com.slowatcoding.finio.ui.mudra.label
 import com.slowatcoding.finio.ui.mudra.NoteCard
 import com.slowatcoding.finio.ui.mudra.noteFigureStyle
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
@@ -70,7 +70,8 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val trackerMode = rememberTrackerMode()
-    val accounts = rememberLedger().accounts
+    val ledger = rememberLedger()
+    val accounts = ledger.accounts
     val store = financeStore()
     val confirm = LocalConfirm.current
     val scope = rememberCoroutineScope()
@@ -89,8 +90,9 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
     val labelById = remember(state.labels) { state.labels.associateBy { it.id } }
 
     val isArchived = !account.archivedAt.isNullOrEmpty()
-    val deposit = isDepositAccount(account)
-    val value = accountDisplayValue(account)
+    // Only an account whose balance is its own money has a statement to import or match.
+    val payment = isPaymentAccount(account)
+    val value = remember(account, ledger.posted, rememberToday()) { accountDisplayValue(account, ledger.posted, nowInstant()) }
 
     FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
@@ -100,8 +102,14 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
             if (menuOpen) {
                 ActionMenu(
                     onDismissRequest = { menuOpen = false },
-                    actions = listOf(
+                    actions = listOfNotNull(
                         MenuAction("Edit account", LucideIcons.Pencil) { nav.navigate(Routes.EditAccount(accountId)) },
+                        if (payment) {
+                            MenuAction("Import statement", LucideIcons.FileUp) { nav.navigate(Routes.ImportStatement(accountId)) }
+                        } else null,
+                        if (payment && !trackerMode) {
+                            MenuAction("Match statement", LucideIcons.ListChecks) { nav.navigate(Routes.MatchStatement(accountId)) }
+                        } else null,
                         MenuAction(
                             if (isArchived) "Reopen account" else "Archive account",
                             if (isArchived) LucideIcons.ArchiveRestore else LucideIcons.Archive,
@@ -119,13 +127,12 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
             Text(
                 when {
                     isArchived -> "Closed on ${formatShortDate(account.archivedAt!!)}"
-                    deposit -> depositCaption(account)
-                    else -> account.type.label
+                    else -> accountCaption(account)
                 },
                 style = FinioType.bodyMedium,
                 color = colors.mutedForeground,
             )
-            if (!trackerMode || (deposit && !isArchived)) {
+            if (!trackerMode || (!payment && !isArchived)) {
                 val figure = money(value)
                 Text(
                     figure,
@@ -146,6 +153,8 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
                 )
             }
         }
+
+        if (isInvestmentAccount(account)) InvestmentPanel(account, ledger.posted)
 
         val colors = FinioTheme.colors
         if (history == null) {

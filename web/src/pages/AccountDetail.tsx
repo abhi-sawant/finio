@@ -1,15 +1,26 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Archive, ArchiveRestore, ArrowLeft, Pencil, Trash2 } from 'lucide-react';
+import {
+  Archive,
+  ArchiveRestore,
+  ArrowLeft,
+  FileUp,
+  ListChecks,
+  Pencil,
+  Trash2,
+} from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { useToday } from '@/hooks/useToday';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { accountHistory, type AccountHistoryRow } from '@/utils/accountHistory';
-import { accountDisplayValue, depositCaption, isDepositAccount } from '@/utils/deposit';
+import { accountDisplayValue } from '@/utils/deposit';
+import { isInvestmentAccount } from '@/utils/investment';
+import { isPaymentAccount } from '@/utils/calculations';
 import { formatCurrency, formatDate, formatShortDate, localDayKey } from '@/utils/formatters';
 import { isUpcoming } from '@/utils/ledger';
-import { ACCOUNT_TYPE_LABEL } from '@/components/accounts/note';
+import { accountCaption } from '@/components/accounts/note';
+import { InvestmentPanel } from '@/components/accounts/InvestmentPanel';
 import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
 import { useToggleArchive } from '@/components/accounts/useToggleArchive';
 import { TransactionItem } from '@/components/transactions/TransactionItem';
@@ -27,7 +38,7 @@ const PAGE_SIZE = 100;
 export default function AccountDetail() {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { accounts } = useLedger();
+  const { accounts, posted } = useLedger();
   const today = useToday();
   const trackerMode = useTrackerMode();
   const transactions = useFinanceStore((s) => s.transactions);
@@ -56,9 +67,9 @@ export default function AccountDetail() {
   }, [history, shown]);
 
   if (!account) return null;
-  const deposit = isDepositAccount(account);
-  const value = accountDisplayValue(account);
-  const showValue = !trackerMode || (deposit && !account.archivedAt);
+  const payment = isPaymentAccount(account);
+  const value = accountDisplayValue(account, posted);
+  const showValue = !trackerMode || (!payment && !account.archivedAt);
 
   return (
     <>
@@ -76,6 +87,25 @@ export default function AccountDetail() {
               icon: Pencil,
               onSelect: () => navigate(`/edit-account/${account.id}`),
             },
+            ...(payment
+              ? [
+                  {
+                    label: 'Import statement',
+                    icon: FileUp,
+                    onSelect: () => navigate(`/import-statement?account=${account.id}`),
+                  },
+                ]
+              : []),
+            // Ticking off compares balances, which transactions-only mode doesn't keep.
+            ...(payment && !trackerMode
+              ? [
+                  {
+                    label: 'Match statement',
+                    icon: ListChecks,
+                    onSelect: () => navigate(`/account/${account.id}/statement`),
+                  },
+                ]
+              : []),
             {
               label: account.archivedAt ? 'Reopen account' : 'Archive account',
               icon: account.archivedAt ? ArchiveRestore : Archive,
@@ -98,9 +128,7 @@ export default function AccountDetail() {
           <p className="text-muted-foreground text-sm font-medium">
             {account.archivedAt
               ? `Closed on ${formatShortDate(account.archivedAt)}`
-              : deposit
-                ? depositCaption(account)
-                : ACCOUNT_TYPE_LABEL[account.type]}
+              : accountCaption(account)}
           </p>
           {showValue && (
             <p
@@ -116,6 +144,10 @@ export default function AccountDetail() {
             )}
           </p>
         </NoteCard>
+
+        {isInvestmentAccount(account) && (
+          <InvestmentPanel account={account} transactions={posted} hideAmounts={hideAmounts} />
+        )}
 
         {history.length === 0 ? (
           <p className="text-muted-foreground py-10 text-center text-sm">

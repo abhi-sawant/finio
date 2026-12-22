@@ -66,21 +66,26 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.slowatcoding.finio.core.calc.TemplateFields
 import com.slowatcoding.finio.core.calc.activeAccounts
+import com.slowatcoding.finio.core.calc.categorySuggester
 import com.slowatcoding.finio.core.calc.duplicateOf
 import com.slowatcoding.finio.core.calc.findTransferCategory
 import com.slowatcoding.finio.core.calc.frequentCategoryIds
 import com.slowatcoding.finio.core.calc.frequentLabelIds
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.calc.lastUsedAccounts
 import com.slowatcoding.finio.core.calc.miscLast
+import com.slowatcoding.finio.core.calc.refundableAmount
+import com.slowatcoding.finio.core.calc.refundsFor
 import com.slowatcoding.finio.core.calc.templateFieldsOf
+import com.slowatcoding.finio.core.data.MISC_CATEGORY_ID
 import com.slowatcoding.finio.core.format.toLocalDateTimeInputValue
 import com.slowatcoding.finio.core.js.finioZone
 import com.slowatcoding.finio.core.js.jsNumberToString
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.Account
-import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionSplit
 import com.slowatcoding.finio.core.model.TransactionTemplate
@@ -96,6 +101,7 @@ import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
@@ -124,6 +130,7 @@ import com.slowatcoding.finio.ui.components.SegmentedPills
 import com.slowatcoding.finio.ui.components.SelectOption
 import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.components.chromeGlass
+import com.slowatcoding.finio.ui.components.stopTouches
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
@@ -170,12 +177,16 @@ private fun TemplateFields.seed() = FormSeed(type, amount, accountId, toAccountI
 
 private fun TransactionTemplate.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
 
-/** Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. */
-private fun Account.takesNewMoney() = archivedAt.isNullOrEmpty() && !type.isDeposit()
+/**
+ * Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. An
+ * investment takes transfers only: money goes in and out of it, but nothing is bought from it.
+ */
+private fun Account.takesNewMoney(forType: TransactionType) =
+    archivedAt.isNullOrEmpty() && (isPaymentAccount(this) || (forType == TransactionType.Transfer && isInvestmentAccount(this)))
 
 /** A template can outlive the account it was saved on: leave a closed one for the user to pick. */
 private fun TransactionTemplate.openAccountsOnly(accounts: List<Account>): FormSeed {
-    fun open(id: String?) = id?.takeIf { accounts.any { a -> a.id == it && a.takesNewMoney() } }
+    fun open(id: String?) = id?.takeIf { accounts.any { a -> a.id == it && a.takesNewMoney(type) } }
     return FormSeed(type, amount, open(accountId), open(toAccountId), categoryId, note, merchant, labels, splits)
 }
 
@@ -190,7 +201,10 @@ private fun TransactionTemplate.openAccountsOnly(accounts: List<Account>): FormS
  * @param usedTemplateId fills in a new transaction from a template ("Use" on the Templates page).
  * @param templateId non-null on `/edit-template/:id`.
  * @param templateSourceId `/add-template?from=`: starts the template from this transaction.
- * @param draft share-sheet / shortcut draft; seeds a blank form only, never an edit.
+ * @param draft share-sheet / shortcut / payment-alert draft; seeds a blank form only, never an edit.
+ * @param draftMerchant who a payment alert says it was with.
+ * @param alertId the payment alert this records; saving takes it out of the inbox.
+ * @param refundOfId `/add-transaction?refundOf=`: records money back for that expense.
  */
 @Composable
 fun AddTransactionScreen(
@@ -201,8 +215,12 @@ fun AddTransactionScreen(
     asTemplate: Boolean = false,
     templateId: String? = null,
     templateSourceId: String? = null,
+    draftMerchant: String? = null,
+    alertId: String? = null,
+    refundOfId: String? = null,
 ) {
     val store = financeStore()
+    val container = appContainer()
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
@@ -216,8 +234,24 @@ fun AddTransactionScreen(
     val editingTemplate = remember(templateId) { templateId?.let { id -> store.current.templates.find { it.id == id } } }
     val templateSource = remember(templateSourceId) { templateSourceId?.let { id -> store.current.transactions.find { it.id == id } } }
     val edited = existing != null || editingTemplate != null
-    val seed = remember(existing, editingTemplate, templateSource, usedTemplateId) {
+    val refunded = remember(refundOfId) {
+        refundOfId?.let { id -> store.current.transactions.find { it.id == id && it.type == TransactionType.Expense } }
+    }
+    val seed = remember(existing, editingTemplate, templateSource, usedTemplateId, refunded) {
         existing?.seed() ?: editingTemplate?.seed() ?: templateSource?.let { templateFieldsOf(it).seed() }
+            ?: refunded?.let { r ->
+                FormSeed(
+                    type = TransactionType.Income,
+                    amount = refundableAmount(store.current.transactions, r.id, r.amount),
+                    accountId = r.accountId.takeIf { store.current.accounts.any { a -> a.id == it && a.takesNewMoney(TransactionType.Income) } },
+                    toAccountId = null,
+                    categoryId = "",
+                    note = r.note,
+                    merchant = r.merchant,
+                    labels = r.labels,
+                    splits = null,
+                )
+            }
             ?: store.current.templates.find { it.id == usedTemplateId }?.openAccountsOnly(store.current.accounts)
     }
 
@@ -228,7 +262,7 @@ fun AddTransactionScreen(
     fun lastUsed(forType: TransactionType) = lastUsedAccounts(
         store.current.transactions,
         forType,
-        store.current.accounts.filter { it.takesNewMoney() }.mapTo(HashSet()) { it.id },
+        store.current.accounts.filter { it.takesNewMoney(forType) }.mapTo(HashSet()) { it.id },
     )
 
     var name by rememberSaveable {
@@ -239,14 +273,40 @@ fun AddTransactionScreen(
     var accountId by rememberSaveable {
         mutableStateOf(seed?.accountId
             ?: matchAccountEnding(shared?.accountEnding, activeAccounts(store.current.accounts))?.id
-            ?: lastUsed(shared?.type ?: TransactionType.Expense)?.accountId
-            ?: store.current.accounts.firstOrNull { it.takesNewMoney() }?.id ?: "")
+            ?: lastUsed(seed?.type ?: shared?.type ?: TransactionType.Expense)?.accountId
+            ?: store.current.accounts.firstOrNull { it.takesNewMoney(TransactionType.Expense) }?.id ?: "")
     }
     var toAccountId by rememberSaveable { mutableStateOf(seed?.toAccountId ?: "") }
 
     // Until the user picks an account, changing the type moves on to that type's last-used one.
     var accountPicked by rememberSaveable { mutableStateOf(seed?.accountId != null || shared?.accountEnding != null) }
-    var categoryId by rememberSaveable { mutableStateOf(seed?.categoryId ?: "") }
+    // What the same merchant or note was filed under last time, per type.
+    val suggesters = remember(state.transactions, categories) { HashMap<TransactionType, (String) -> String?>() }
+    fun suggestCategory(forType: TransactionType, forMerchant: String, forNote: String): String {
+        if (forType == TransactionType.Transfer) return ""
+        val suggest = suggesters.getOrPut(forType) {
+            categorySuggester(
+                state.transactions,
+                forType,
+                categories.filter { isCategoryValidForType(it, forType) }.mapTo(HashSet()) { it.id },
+            )
+        }
+        return suggest(forMerchant) ?: suggest(forNote) ?: ""
+    }
+    // Until the user picks a category, it follows the merchant and note.
+    var categoryPicked by rememberSaveable { mutableStateOf(!seed?.categoryId.isNullOrEmpty()) }
+    var categoryId by rememberSaveable {
+        mutableStateOf(
+            seed?.categoryId?.ifEmpty { null }
+                ?: if (shared != null && seed == null) suggestCategory(shared.type, draftMerchant.orEmpty(), shared.note) else "",
+        )
+    }
+    var refundOf by rememberSaveable { mutableStateOf(existing?.refundOf ?: refunded?.id ?: "") }
+    var refundPickerOpen by rememberSaveable { mutableStateOf(false) }
+    // An expense deleted since then leaves ordinary income behind.
+    val refundedExpense = if (asTemplate || type != TransactionType.Income || refundOf.isEmpty()) null else {
+        state.transactions.find { it.id == refundOf && it.type == TransactionType.Expense }
+    }
     var date by rememberSaveable {
         mutableStateOf(
             LocalDateTime.parse(
@@ -257,7 +317,7 @@ fun AddTransactionScreen(
         )
     }
     var note by rememberSaveable { mutableStateOf(seed?.note ?: shared?.note ?: "") }
-    var merchant by rememberSaveable { mutableStateOf(seed?.merchant ?: "") }
+    var merchant by rememberSaveable { mutableStateOf(seed?.merchant ?: draftMerchant ?: "") }
     var selectedLabels by rememberSaveable { mutableStateOf(seed?.labels ?: emptyList()) }
 
     var splitMode by rememberSaveable { mutableStateOf(!seed?.splits.isNullOrEmpty()) }
@@ -275,6 +335,7 @@ fun AddTransactionScreen(
         }
         toAccountId = t.toAccountId ?: ""
         categoryId = t.categoryId
+        categoryPicked = true
         merchant = t.merchant ?: ""
         note = t.note
         selectedLabels = t.labels
@@ -286,7 +347,14 @@ fun AddTransactionScreen(
 
     val goBack: () -> Unit = { if (!nav.back()) nav.replace(Routes.Dashboard) }
 
-    val handleNoteChange = { value: String -> note = value }
+    val handleNoteChange = { value: String ->
+        note = value
+        if (!categoryPicked) categoryId = suggestCategory(type, merchant, value)
+    }
+    val handleMerchantChange = { value: String ->
+        merchant = value
+        if (!categoryPicked) categoryId = suggestCategory(type, value, note)
+    }
 
     val handleTypeChange = { next: TransactionType ->
         if (next != type) {
@@ -296,10 +364,15 @@ fun AddTransactionScreen(
                 if (last != null) accountId = last.accountId
                 if (next == TransactionType.Transfer) toAccountId = last?.toAccountId ?: ""
             }
+            // An investment can be picked for a transfer only.
+            val inUse = setOfNotNull(existing?.accountId, editingTemplate?.accountId)
+            if (accountId !in inUse && accounts.none { it.id == accountId && it.takesNewMoney(next) }) {
+                accountId = lastUsed(next)?.accountId ?: accounts.firstOrNull { it.takesNewMoney(next) }?.id ?: ""
+            }
             // Clear anything the new type can't take.
             val isValid = { id: String -> categories.find { it.id == id }?.let { isCategoryValidForType(it, next) } == true }
-            val staleCategory = categoryId.isNotEmpty() && !isValid(categoryId)
-            if (staleCategory) categoryId = ""
+            if (!categoryPicked) categoryId = suggestCategory(next, merchant, note)
+            else if (categoryId.isNotEmpty() && !isValid(categoryId)) categoryId = ""
             for (i in splitRows.indices) {
                 val r = splitRows[i]
                 if (r.categoryId.isNotEmpty() && !isValid(r.categoryId)) splitRows[i] = r.copy(categoryId = "")
@@ -311,9 +384,9 @@ fun AddTransactionScreen(
     val merchantSuggestions = remember(state.transactions) { distinctValues(state.transactions) { it.merchant } }
 
     // Archived accounts and FD/RD deposits are hidden, but keep one that what is being edited already sits on.
-    val selectableAccounts = remember(accounts, existing, editingTemplate) {
+    val selectableAccounts = remember(accounts, existing, editingTemplate, type) {
         val inUse = setOfNotNull(existing?.accountId, existing?.toAccountId, editingTemplate?.accountId, editingTemplate?.toAccountId)
-        accounts.filter { it.id in inUse || it.takesNewMoney() }
+        accounts.filter { it.id in inUse || it.takesNewMoney(type) }
     }
 
     val filteredCategories = remember(categories, type) { miscLast(categories.filter { isCategoryValidForType(it, type) }) }
@@ -362,7 +435,7 @@ fun AddTransactionScreen(
     // Type and account on a new entry are choices the form made itself, so on their own they are not
     // something to lose.
     fun entered(): String = listOf(
-        name, amount, categoryId, date, note, merchant, selectedLabels, splitMode, splitRows.toList(),
+        name, amount, categoryId, date, note, merchant, selectedLabels, splitMode, splitRows.toList(), refundOf,
         if (edited) listOf(type, accountId, toAccountId) else null,
     ).toString()
     var untouched by rememberSaveable { mutableStateOf(entered()) }
@@ -378,6 +451,8 @@ fun AddTransactionScreen(
     fun startNextEntry() {
         amount = ""
         categoryId = ""
+        categoryPicked = false
+        refundOf = ""
         merchant = ""
         note = ""
         selectedLabels = emptyList()
@@ -423,7 +498,7 @@ fun AddTransactionScreen(
                 )
                 return
             }
-        } else if (categoryId.isEmpty() || filteredCategories.none { it.id == categoryId }) {
+        } else if (refundedExpense == null && (categoryId.isEmpty() || filteredCategories.none { it.id == categoryId })) {
             toast.error("Select a category")
             return
         }
@@ -441,6 +516,7 @@ fun AddTransactionScreen(
         val finalCategoryId = when {
             type == TransactionType.Transfer -> transferCategory?.id ?: categoryId
             useSplits -> ""
+            refundedExpense != null -> categoryId.ifEmpty { MISC_CATEGORY_ID }
             else -> categoryId
         }
         val isoDate = date.atZone(finioZone).toInstant().toIso()
@@ -472,6 +548,7 @@ fun AddTransactionScreen(
                 it.copy(
                     type = type, amount = parsedAmount, accountId = accountId, toAccountId = to,
                     categoryId = finalCategoryId, date = isoDate, note = cleanNote, merchant = cleanMerchant, labels = selectedLabels, splits = splits,
+                    refundOf = refundedExpense?.id,
                 )
             }
             toast.success("Transaction updated")
@@ -480,8 +557,10 @@ fun AddTransactionScreen(
                 NewTransaction(
                     type = type, amount = parsedAmount, accountId = accountId, toAccountId = to,
                     categoryId = finalCategoryId, date = isoDate, note = cleanNote, merchant = cleanMerchant, labels = selectedLabels, splits = splits,
+                    refundOf = refundedExpense?.id,
                 ),
             )
+            alertId?.let(container.paymentAlerts::remove)
             toast.success("Transaction added")
             if (addAnother) {
                 startNextEntry()
@@ -633,7 +712,18 @@ fun AddTransactionScreen(
                 }
             }
 
-            if (type != TransactionType.Transfer) {
+            // A refund goes back to the category the money was spent under.
+            if (refundedExpense != null) {
+                RefundOfCard(
+                    expense = refundedExpense,
+                    left = refundableAmount(state.transactions, refundedExpense.id, refundedExpense.amount, existing?.id),
+                    amount = parseFloatJs(amount).takeUnless(Double::isNaN) ?: 0.0,
+                    money = money,
+                    onRemove = { refundOf = "" },
+                )
+            }
+
+            if (type != TransactionType.Transfer && refundedExpense == null) {
                 Column {
                     Row(
                         Modifier.fillMaxWidth().padding(bottom = 6.dp),
@@ -643,6 +733,8 @@ fun AddTransactionScreen(
                         FieldLabel("Category", bottomGap = 0.dp)
                         if (type == TransactionType.Expense) {
                             FinioChip("Split", selected = splitMode, onClick = toggleSplitMode, leadingIcon = LucideIcons.Split)
+                        } else if (!asTemplate) {
+                            FinioChip("This is a refund", selected = false, onClick = { refundPickerOpen = true }, leadingIcon = LucideIcons.Undo2)
                         }
                     }
 
@@ -700,8 +792,19 @@ fun AddTransactionScreen(
                             CategoryPicker(
                                 categories = filteredCategories.map { CategoryTileData(it.id, it.name, it.icon, parseHexColor(it.color)) },
                                 selectedId = categoryId.ifEmpty { null },
-                                onSelect = { categoryId = it },
+                                onSelect = {
+                                    categoryId = it
+                                    categoryPicked = true
+                                },
                                 frequentIds = frequentCategories,
+                            )
+                        }
+                        if (!categoryPicked && categoryId.isNotEmpty()) {
+                            Text(
+                                "Chosen from last time. Tap another category to change it.",
+                                Modifier.padding(top = 6.dp),
+                                style = FinioType.caption,
+                                color = colors.mutedForeground,
                             )
                         }
                     }
@@ -715,7 +818,7 @@ fun AddTransactionScreen(
                 }
             }
 
-            SuggestingField("Merchant", "Who was it with...", merchant, merchantSuggestions) { merchant = it }
+            SuggestingField("Merchant", "Who was it with...", merchant, merchantSuggestions, onChange = handleMerchantChange)
 
             Column {
                 FieldLabel("Note")
@@ -753,6 +856,16 @@ fun AddTransactionScreen(
 
             // Both work from the saved transaction, so not while there are changes to save.
             if (existing != null) {
+                if (existing.type == TransactionType.Expense) {
+                    RefundsCard(
+                        refunds = remember(state.transactions) { refundsFor(state.transactions, existing.id) },
+                        left = refundableAmount(state.transactions, existing.id, existing.amount),
+                        money = money,
+                        enabled = !dirty,
+                        onOpen = { nav.navigate(Routes.EditTransaction(it)) },
+                        onRecord = { nav.navigate(Routes.AddTransaction(refundOf = existing.id)) },
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FinioButton(
                         "Duplicate", ::handleDuplicate, Modifier.weight(1f),
@@ -766,12 +879,29 @@ fun AddTransactionScreen(
             }
         }
 
+        if (refundPickerOpen) {
+            RefundPicker(
+                transactions = state.transactions,
+                refundId = existing?.id,
+                refundDate = date.atZone(finioZone).toInstant(),
+                merchant = merchant,
+                note = note,
+                money = money,
+                onPick = {
+                    refundOf = it.id
+                    refundPickerOpen = false
+                },
+                onDismissRequest = { refundPickerOpen = false },
+            )
+        }
+
         // Fixed glass submit bar.
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .onSizeChanged { footerHeight = it.height }
+                .stopTouches()
                 .background(colors.chromeGlass)
                 .drawBehind { drawLine(colors.glassBorder, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
                 .windowInsetsPadding(bottomEdge())
@@ -921,5 +1051,3 @@ private fun NoteSuggestions(matches: List<String>, onPick: (String) -> Unit, mod
         }
     }
 }
-
-private fun AccountType.isDeposit() = this == AccountType.Fd || this == AccountType.Rd

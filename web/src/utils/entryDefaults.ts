@@ -1,3 +1,4 @@
+import { merchantKey } from './merchants';
 import type { Transaction, TransactionTemplate, TransactionType } from '@/types';
 
 /**
@@ -30,6 +31,41 @@ export function lastUsedAccounts(
   return {
     accountId: last.accountId,
     ...(type === 'transfer' && last.toAccountId ? { toAccountId: last.toAccountId } : {}),
+  };
+}
+
+/** Shorter names than this are too common inside other words to be looked for in a bank's text. */
+const MIN_CONTAINED_KEY = 4;
+
+/**
+ * The category last chosen for this merchant (or note), or null. The name counts as the same when
+ * it differs only in digits and punctuation; failing that, a merchant known from before that appears
+ * as whole words inside `name` ("UPI-SWIGGY-PAYMENT") decides, the longest one first.
+ *
+ * The newest entry wins, so correcting a category once is enough. Split rows and refunds say nothing
+ * about a single category and are skipped.
+ */
+export function categorySuggester(
+  transactions: Transaction[],
+  type: TransactionType,
+  usableCategoryIds: ReadonlySet<string>,
+): (name: string) => string | null {
+  const byKey = new Map<string, string>();
+  for (const t of recentEntries(transactions, type)) {
+    if (t.splits?.length || t.refundOf || !usableCategoryIds.has(t.categoryId)) continue;
+    const key = merchantKey(t);
+    if (key && !byKey.has(key)) byKey.set(key, t.categoryId);
+  }
+  const contained = [...byKey.keys()]
+    .filter((key) => key.length >= MIN_CONTAINED_KEY)
+    .sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
+  return (name) => {
+    const key = merchantKey({ merchant: name, note: '' });
+    if (!key) return null;
+    const exact = byKey.get(key);
+    if (exact) return exact;
+    const known = contained.find((k) => ` ${key} `.includes(` ${k} `));
+    return known ? byKey.get(known)! : null;
   };
 }
 
@@ -81,7 +117,10 @@ export function shortList<T extends { id: string }>(
   return [...shown.filter((row) => !dropped.includes(row)), ...missing];
 }
 
-/** A new entry with everything the original has except its date and its link to a rule. */
+/**
+ * A new entry with everything the original has except its date and its links: to a rule, to the
+ * expense it refunded, and to a bank statement.
+ */
 export function duplicateOf(
   transaction: Transaction,
   now: Date,

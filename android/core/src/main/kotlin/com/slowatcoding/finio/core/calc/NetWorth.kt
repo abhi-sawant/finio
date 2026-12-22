@@ -80,7 +80,8 @@ fun accountBalancesAt(accounts: List<Account>, transactions: List<Transaction>, 
     for (a in accounts) {
         val archivedAt = a.archivedAt
         if (!archivedAt.isNullOrEmpty() && parseIso(archivedAt)?.isAfter(asOf) != true) continue
-        out[a.id] = roundMoney(a.balance - (deltas[a.id] ?: 0.0))
+        out[a.id] = if (isInvestmentAccount(a)) investmentValueAt(a, transactions, asOf)
+        else roundMoney(a.balance - (deltas[a.id] ?: 0.0))
     }
     return out
 }

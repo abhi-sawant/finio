@@ -4,6 +4,7 @@ import com.slowatcoding.finio.core.backup.BACKUP_SCHEMA_VERSION
 import com.slowatcoding.finio.core.backup.BackupMeta
 import com.slowatcoding.finio.core.backup.jsDateParses
 import com.slowatcoding.finio.core.backup.readBackupMeta
+import com.slowatcoding.finio.core.calc.withValuation
 import com.slowatcoding.finio.core.data.defaultSettings
 import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.jsNumberToString
@@ -23,6 +24,9 @@ import com.slowatcoding.finio.core.model.DepositTerms
 import com.slowatcoding.finio.core.model.Goal
 import com.slowatcoding.finio.core.model.GoalContribution
 import com.slowatcoding.finio.core.model.ImportPayload
+import com.slowatcoding.finio.core.model.InvestmentKind
+import com.slowatcoding.finio.core.model.InvestmentTerms
+import com.slowatcoding.finio.core.model.InvestmentValuation
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
@@ -146,6 +150,7 @@ const val MAX_REPORTED_ISSUES = 8
 private inline fun <reified E : Enum<E>> byWire(): Map<String, E> = enumValues<E>().associateBy { wireName(it) }
 
 private val ACCOUNT_TYPES = byWire<AccountType>()
+private val INVESTMENT_KIND_NAMES = byWire<InvestmentKind>()
 private val DEPOSIT_COMPOUNDINGS = byWire<DepositCompounding>()
 private val TRANSACTION_TYPES = byWire<TransactionType>()
 private val CATEGORY_TYPES = byWire<CategoryType>()
@@ -255,6 +260,19 @@ private fun asDepositTerms(value: JsonElement?, type: AccountType): DepositTerms
     )
 }
 
+/** Never a reason to drop the account: an unreadable kind is "other", an unreadable valuation goes. */
+private fun asInvestmentTerms(raw: JsonElement?): InvestmentTerms {
+    val terms = raw as? JsonObject ?: JsonObject(emptyMap())
+    var valuations = emptyList<InvestmentValuation>()
+    for (entry in terms["valuations"] as? JsonArray ?: JsonArray(emptyList())) {
+        if (entry !is JsonObject) continue
+        val date = asIsoDate(entry["date"]) ?: continue
+        val value = asFiniteNumber(entry["value"])?.takeIf { it >= 0 } ?: continue
+        valuations = withValuation(valuations, InvestmentValuation(date, value))
+    }
+    return InvestmentTerms(member(terms["kind"], INVESTMENT_KIND_NAMES) ?: InvestmentKind.Other, valuations)
+}
+
 private fun parseAccount(row: JsonObject, nowIso: String): ImportedAccount {
     val id = asId(row["id"]) ?: reject("missing id")
     val name = asId(row["name"]) ?: reject("missing name")
@@ -280,6 +298,7 @@ private fun parseAccount(row: JsonObject, nowIso: String): ImportedAccount {
         paymentDueDays = asFiniteNumber(row["paymentDueDays"])?.truncInt(),
         minimumDuePercent = asFiniteNumber(row["minimumDuePercent"]),
         deposit = deposit,
+        investment = if (type == AccountType.Investment) asInvestmentTerms(row["investment"]) else null,
         // An unparseable value just means "not archived" — never a reason to drop the account.
         archivedAt = asIsoDate(row["archivedAt"]),
     )
@@ -298,6 +317,9 @@ private fun parseTransaction(row: JsonObject): Transaction {
     if (type == TransactionType.Transfer && toAccountId == null) reject("transfer has no destination account")
 
     val splits = if (type == TransactionType.Expense) asSplits(row["splits"], amount) else null
+    // Only the accounts this row is on can have it on a statement.
+    val clearedFor = asStringArray(row["clearedFor"]).distinct()
+        .filter { it == accountId || (type == TransactionType.Transfer && it == toAccountId) }
     return Transaction(
         id = id,
         type = type,
@@ -313,6 +335,8 @@ private fun parseTransaction(row: JsonObject): Transaction {
         recurringId = asId(row["recurringId"]),
         splits = splits,
         merchant = asString(row["merchant"], "").trim().ifEmpty { null },
+        refundOf = if (type == TransactionType.Income) asId(row["refundOf"])?.takeIf { it != id } else null,
+        clearedFor = clearedFor.ifEmpty { null },
     )
 }
 
@@ -681,6 +705,14 @@ fun validateBackup(raw: JsonElement?, now: Instant = nowInstant()): ValidatedBac
         val orphans = transactions.rows.count { t -> t.accountId !in ids || (t.toAccountId != null && t.toAccountId !in ids) }
         if (orphans > 0) {
             warnings += "$orphans transaction${plural(orphans, "", "s")} reference an account that is not in this file"
+        }
+    }
+
+    if (transactions.rows != null) {
+        val ids = transactions.rows.mapTo(HashSet()) { it.id }
+        val orphans = transactions.rows.count { !it.refundOf.isNullOrEmpty() && it.refundOf !in ids }
+        if (orphans > 0) {
+            warnings += "$orphans refund${plural(orphans, "", "s")} reference an expense that is not in this file — they will count as income"
         }
     }
 

@@ -1,5 +1,6 @@
 import { defaultSettings } from '@/data/defaultData';
 import { MAX_NOTIFY_LEAD_DAYS } from './notifications';
+import { INVESTMENT_KINDS, withValuation } from './investment';
 import { normalizeMonthStartDay, normalizeWeekStartsOn } from './period';
 import { ruleInterval } from '@/store/recurring';
 import type {
@@ -12,6 +13,7 @@ import type {
   GoalContribution,
   ImportPayload,
   ImportedAccount,
+  InvestmentTerms,
   Label,
   Loan,
   LoanPrepayment,
@@ -113,7 +115,7 @@ export interface ValidatedBackup {
 
 const MAX_REPORTED_ISSUES = 8;
 
-const ACCOUNT_TYPES = new Set(['savings', 'cash', 'credit', 'fd', 'rd']);
+const ACCOUNT_TYPES = new Set(['savings', 'cash', 'credit', 'fd', 'rd', 'investment']);
 const DEPOSIT_COMPOUNDINGS = new Set(['monthly', 'quarterly', 'half-yearly', 'yearly', 'simple']);
 const TRANSACTION_TYPES = new Set(['expense', 'income', 'transfer']);
 const CATEGORY_TYPES = new Set(['expense', 'income', 'both']);
@@ -208,6 +210,21 @@ function asDepositTerms(value: unknown, type: string): DepositTerms | undefined 
 /** A parser returns the sanitized row, or a string explaining why the row was dropped. */
 type RowParser<T> = (row: Record<string, unknown>) => T | string;
 
+/** Never a reason to drop the account: an unreadable kind is "other", an unreadable valuation goes. */
+function asInvestmentTerms(raw: unknown): InvestmentTerms {
+  const terms = isRecord(raw) ? raw : {};
+  const kind = INVESTMENT_KINDS.find((k) => k === terms.kind) ?? 'other';
+  let valuations: InvestmentTerms['valuations'] = [];
+  for (const entry of Array.isArray(terms.valuations) ? terms.valuations : []) {
+    if (!isRecord(entry)) continue;
+    const date = asIsoDate(entry.date);
+    const value = asFiniteNumber(entry.value);
+    if (!date || value === undefined || value < 0) continue;
+    valuations = withValuation(valuations, { date, value });
+  }
+  return { kind, valuations };
+}
+
 const parseAccount: RowParser<ImportedAccount> = (row) => {
   const id = asId(row.id);
   if (!id) return 'missing id';
@@ -243,6 +260,7 @@ const parseAccount: RowParser<ImportedAccount> = (row) => {
     ...(paymentDueDays !== undefined ? { paymentDueDays } : {}),
     ...(minimumDuePercent !== undefined ? { minimumDuePercent } : {}),
     ...(deposit ? { deposit } : {}),
+    ...(type === 'investment' ? { investment: asInvestmentTerms(row.investment) } : {}),
     // An unparseable value just means "not archived" — never a reason to drop the account.
     ...(archivedAt ? { archivedAt } : {}),
   };
@@ -268,6 +286,11 @@ const parseTransaction: RowParser<Transaction> = (row) => {
   const recurringId = asId(row.recurringId);
   const splits = type === 'expense' ? asSplits(row.splits, amount) : undefined;
   const merchant = asString(row.merchant, '').trim();
+  const refundOf = type === 'income' ? asId(row.refundOf) : undefined;
+  // Only the accounts this row is on can have it on a statement.
+  const clearedFor = [...new Set(asStringArray(row.clearedFor))].filter(
+    (a) => a === accountId || (type === 'transfer' && a === toAccountId),
+  );
 
   return {
     id,
@@ -283,6 +306,8 @@ const parseTransaction: RowParser<Transaction> = (row) => {
     ...(recurringId ? { recurringId } : {}),
     ...(splits ? { splits } : {}),
     ...(merchant ? { merchant } : {}),
+    ...(refundOf && refundOf !== id ? { refundOf } : {}),
+    ...(clearedFor.length > 0 ? { clearedFor } : {}),
   };
 };
 
@@ -805,6 +830,16 @@ export function validateBackup(raw: unknown): ValidatedBackup {
     if (orphans > 0) {
       warnings.push(
         `${orphans} transaction${orphans === 1 ? '' : 's'} reference an account that is not in this file`,
+      );
+    }
+  }
+
+  if (transactions.rows) {
+    const ids = new Set(transactions.rows.map((t) => t.id));
+    const orphans = transactions.rows.filter((t) => t.refundOf && !ids.has(t.refundOf)).length;
+    if (orphans > 0) {
+      warnings.push(
+        `${orphans} refund${orphans === 1 ? '' : 's'} reference an expense that is not in this file — they will count as income`,
       );
     }
   }

@@ -14,12 +14,12 @@ Changing anything below means changing both clients and regenerating the fixture
 
 ## 1. Payload
 
-A JSON object with these 16 keys, in this order:
+A JSON object with these 15 keys, in this order:
 
 | Key                 | Type                     | Notes                                                    |
 | ------------------- | ------------------------ | -------------------------------------------------------- |
-| `accounts`          | `Account[]`              | `openingBalance` may be absent in pre-v5 data (backfilled) |
-| `transactions`      | `Transaction[]`          |                                                          |
+| `accounts`          | `Account[]`              | `openingBalance` may be absent in pre-v5 data (backfilled); `investment` on investment accounts, see §4 |
+| `transactions`      | `Transaction[]`          | optional `refundOf` and `clearedFor`, see §4             |
 | `categories`        | `Category[]`             |                                                          |
 | `labels`            | `Label[]`                |                                                          |
 | `budgets`           | `Budget[]`               |                                                          |
@@ -59,10 +59,11 @@ Field-level shapes are the interfaces in `web/src/types/index.ts`, mirrored 1:1 
 first, followed by the payload keys:
 
 ```json
-{ "version": 1, "exportedAt": "2026-10-05T14:30:00.000Z", "accounts": [], "…": "…", "settings": {} }
+{ "version": 2, "exportedAt": "2026-10-05T14:30:00.000Z", "accounts": [], "…": "…", "settings": {} }
 ```
 
-`version` is `BACKUP_SCHEMA_VERSION` (currently **1**). A reader warns, but still imports, when a
+`version` is `BACKUP_SCHEMA_VERSION` (currently **2**: investment accounts, whose rows an app that only
+knows version 1 drops). A reader warns, but still imports, when a
 file's version is newer than it understands.
 
 ## 3. Cloud upload (`POST /backup/upload`)
@@ -136,6 +137,10 @@ These rules apply to every import, whether it comes from a file or the cloud.
 
 **Per-field rules**
 - **Account:** an FD needs a valid `maturityDate`; an RD needs `tenureMonths` ≥ 1.
+  - An `investment` account carries `investment: { kind, valuations: [{ date, value }] }`, and no other
+    type does. An unknown or missing `kind` becomes `other`. A valuation without a valid date or a value
+    ≥ 0 is left out; the rest are sorted oldest first with one per moment (the later entry wins). None of
+    this ever drops the account.
 - **Transaction:**
   - `amount` must be ≥ 0.
   - A transfer needs `toAccountId`.
@@ -143,6 +148,10 @@ These rules apply to every import, whether it comes from a file or the cloud.
     when blank, and files without it import unchanged. Recurring rules and templates carry the same
     optional field. A legacy `forWhom` key is ignored.
   - `splits` are kept only on expenses that pass the split rule in §1.
+  - `refundOf` is the id of the expense an income row refunds. Kept only on income rows and never when it
+    is the row's own id. A reader that can't find the expense counts the row as ordinary income.
+  - `clearedFor` lists the accounts whose bank statement the row was ticked off against. Only the row's
+    own account, or either account of a transfer, is kept; duplicates go, and an empty list is omitted.
 - **Budget:** `amount` > 0. `rollover` is true only when the file says exactly `true`.
 - **Recurring:**
   - `maxOccurrences` is truncated and must be ≥ 1.
@@ -172,7 +181,7 @@ These rules apply to every import, whether it comes from a file or the cloud.
 
 **Warnings (the data is still imported)**
 - Orphan references: transaction or recurring → account; budget → category or label;
-  rule → category; contribution → goal; recurring → goal; debt → person;
+  refund → expense; rule → category; contribution → goal; recurring → goal; debt → person;
   deposit → linked account; loan → account or category; prepayment → loan.
 - Accounts with no opening balance.
 - A newer file `version`.
@@ -213,3 +222,9 @@ The authoritative builder is `buildNotificationSchedule` (`web/src/utils/notific
 PBKDF2-HMAC-SHA256 with **310,000** iterations, a 16-byte random salt and a 256-bit output, all
 base64url without padding. PINs are 4–8 ASCII digits; setup offers 4 or 6. Comparison is
 timing-safe. The config isn't portable between clients and doesn't need to be.
+
+## 8. Bank statements
+
+`spec/fixtures/statements/` holds real `.xls` and `.xlsx` files (made-up data) that both statement readers
+must turn into the same rows; the expected rows are in `spec/fixtures/statements.json`. Nothing about a
+statement file is stored: importing one only adds ordinary transactions.

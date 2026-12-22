@@ -1,5 +1,7 @@
 package com.slowatcoding.finio.core.deposit
 
+import com.slowatcoding.finio.core.calc.investmentValueAt
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.js.addMonths
 import com.slowatcoding.finio.core.js.differenceInCalendarDays
@@ -11,6 +13,7 @@ import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.DepositCompounding
 import com.slowatcoding.finio.core.model.DepositTerms
+import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.differenceInMonths
 import java.time.Instant
@@ -135,9 +138,14 @@ fun depositCurrentValue(type: AccountType, deposit: DepositTerms?, now: Instant 
     depositValueAt(type, deposit, now)
 fun depositCurrentValue(account: Account, now: Instant = nowInstant()): Double = depositValueAt(account, now)
 
-/** An open deposit's value today, otherwise the book balance (a paid-out deposit's 0 is the truth). */
-fun accountDisplayValue(account: Account, now: Instant = nowInstant()): Double =
-    if (isDepositAccount(account) && account.deposit != null && account.deposit.maturedAt.isNullOrEmpty()) {
+/**
+ * An open deposit's or an investment's value today, otherwise the book balance (a paid-out deposit's
+ * 0 is the truth). [transactions] are the ones the balance counts.
+ */
+fun accountDisplayValue(account: Account, transactions: List<Transaction>, now: Instant = nowInstant()): Double =
+    if (isInvestmentAccount(account)) {
+        investmentValueAt(account, transactions, now)
+    } else if (isDepositAccount(account) && account.deposit != null && account.deposit.maturedAt.isNullOrEmpty()) {
         depositCurrentValue(account, now)
     } else {
         account.balance

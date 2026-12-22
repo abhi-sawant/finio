@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useCallback, useId } from 'react';
+import { useState, useMemo, useRef, useCallback, useEffect, useId } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import {
   ArrowLeft,
@@ -7,6 +7,7 @@ import {
   LayoutTemplate,
   Trash2,
   Split,
+  Undo2,
   Plus,
   X,
 } from 'lucide-react';
@@ -16,7 +17,12 @@ import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { withUndo } from '@/store/withUndo';
 import { useUnsavedGuard } from '@/hooks/useUnsavedGuard';
+import { MISC_CATEGORY_ID } from '@/data/defaultData';
+import { isInvestmentAccount } from '@/utils/investment';
+import { refundableAmount, refundsFor } from '@/utils/refunds';
+import { RefundOfCard, RefundPicker, RefundsCard } from '@/components/transactions/Refunds';
 import {
+  categorySuggester,
   duplicateOf,
   frequentCategoryIds,
   frequentLabelIds,
@@ -26,6 +32,7 @@ import {
 import { roundMoney } from '@/store/balance';
 import {
   activeAccounts,
+  isPaymentAccount,
   findTransferCategory,
   isCategoryValidForType,
   miscLast,
@@ -74,8 +81,12 @@ const splitRowsOf = (source: Pick<Transaction, 'splits'> | null | undefined) =>
     ? source.splits.map((s) => ({ categoryId: s.categoryId, amount: s.amount.toString() }))
     : BLANK_SPLITS;
 
-/** Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. */
-const takesNewMoney = (a: Account) => !a.archivedAt && a.type !== 'fd' && a.type !== 'rd';
+/**
+ * Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. Money
+ * goes in and out of an investment by transfer only.
+ */
+const takesNewMoney = (type: TransactionType) => (a: Account) =>
+  !a.archivedAt && (isPaymentAccount(a) || (type === 'transfer' && isInvestmentAccount(a)));
 
 /**
  * The transaction form. With `asTemplate` it edits a saved template instead (`/add-template`,
@@ -83,6 +94,8 @@ const takesNewMoney = (a: Account) => !a.archivedAt && a.type !== 'fd' && a.type
  */
 export default function AddTransaction({ asTemplate = false }: { asTemplate?: boolean }) {
   const navigate = useNavigate();
+  // Duplicate and Record refund open this form from this form, which keeps the scroll position.
+  useEffect(() => window.scrollTo({ top: 0 }), []);
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const transactions = useFinanceStore((s) => s.transactions);
@@ -107,7 +120,9 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   /** A template can outlive the account it was saved on: leave a closed one for the user to pick. */
   const openAccountsOnly = (template: TransactionTemplate) => {
     const open = (accountId: string | undefined) =>
-      accounts.some((a) => a.id === accountId && takesNewMoney(a)) ? accountId : undefined;
+      accounts.some((a) => a.id === accountId && takesNewMoney(template.type)(a))
+        ? accountId
+        : undefined;
     return {
       ...template,
       accountId: open(template.accountId),
@@ -118,18 +133,40 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   // `/add-template?from=` starts a template from a transaction ("Save as template" on its screen).
   const templateSource =
     asTemplate && !id ? transactions.find((t) => t.id === searchParams.get('from')) : undefined;
+  // `/add-transaction?refundOf=` records money back for an expense ("Record refund" on its screen).
+  const refunded =
+    id || asTemplate
+      ? undefined
+      : transactions.find((t) => t.id === searchParams.get('refundOf') && t.type === 'expense');
   const seed =
     existing ??
     editingTemplate ??
     (templateSource ? templateFieldsOf(templateSource) : null) ??
-    (usedTemplate ? openAccountsOnly(usedTemplate) : null);
+    (usedTemplate ? openAccountsOnly(usedTemplate) : null) ??
+    (refunded
+      ? {
+          type: 'income' as const,
+          amount: refundableAmount(transactions, refunded),
+          accountId: accounts.some((a) => a.id === refunded.accountId && takesNewMoney('income')(a))
+            ? refunded.accountId
+            : undefined,
+          toAccountId: undefined,
+          categoryId: '',
+          note: refunded.note,
+          merchant: refunded.merchant,
+          labels: refunded.labels,
+          splits: undefined,
+        }
+      : null);
+
+  const edited = existing ?? editingTemplate;
 
   /** The account the last entry of this type used, so nobody has to change it every time. */
   const lastUsed = (forType: TransactionType) =>
     lastUsedAccounts(
       transactions,
       forType,
-      new Set(accounts.filter(takesNewMoney).map((a) => a.id)),
+      new Set(accounts.filter(takesNewMoney(forType)).map((a) => a.id)),
     );
 
   /**
@@ -160,13 +197,35 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     seed?.accountId ??
       matchAccountEnding(shared?.accountEnding, activeAccounts(accounts))?.id ??
       lastUsed(shared?.type ?? 'expense')?.accountId ??
-      accounts.find(takesNewMoney)?.id ??
+      accounts.find(takesNewMoney('expense'))?.id ??
       '',
   );
   // Until the user picks an account, changing the type moves on to that type's last-used one.
   const [accountPicked, setAccountPicked] = useState(!!seed?.accountId || !!shared?.accountEnding);
   const [toAccountId, setToAccountId] = useState(seed?.toAccountId ?? '');
-  const [categoryId, setCategoryId] = useState(seed?.categoryId ?? '');
+  /** Filed the way the same merchant was last time, until the user picks a category themselves. */
+  const suggestFor = useMemo(() => {
+    const forType = (t: TransactionType) =>
+      categorySuggester(
+        transactions,
+        t,
+        new Set(categories.filter((c) => isCategoryValidForType(c, t)).map((c) => c.id)),
+      );
+    return { expense: forType('expense'), income: forType('income'), transfer: () => null };
+  }, [transactions, categories]);
+  const suggestCategory = (forType: TransactionType, forMerchant: string, forNote: string) =>
+    suggestFor[forType](forMerchant) ?? suggestFor[forType](forNote) ?? '';
+  const [categoryPicked, setCategoryPicked] = useState(!!seed?.categoryId);
+  const [categoryId, setCategoryId] = useState(
+    seed?.categoryId || (shared && !seed ? suggestCategory(shared.type, '', shared.note) : ''),
+  );
+  const [refundOf, setRefundOf] = useState(existing?.refundOf ?? refunded?.id ?? '');
+  const [refundPickerOpen, setRefundPickerOpen] = useState(false);
+  // An expense deleted since then leaves ordinary income behind.
+  const refundedExpense =
+    type === 'income' && refundOf
+      ? transactions.find((t) => t.id === refundOf && t.type === 'expense')
+      : undefined;
   const [date, setDate] = useState(
     existing?.date
       ? toLocalDateTimeInputValue(existing.date)
@@ -195,6 +254,7 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     }
     setToAccountId(template.toAccountId ?? '');
     setCategoryId(template.categoryId);
+    setCategoryPicked(true);
     setMerchant(template.merchant ?? '');
     setNote(template.note);
     setSelectedLabels(template.labels);
@@ -222,6 +282,11 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
       if (last) setAccountId(last.accountId);
       if (next === 'transfer') setToAccountId(last?.toAccountId ?? '');
     }
+    // An investment can only be one side of a transfer.
+    const usable = takesNewMoney(next);
+    if (!accounts.some((a) => a.id === accountId && (usable(a) || a.id === edited?.accountId))) {
+      setAccountId(lastUsed(next)?.accountId ?? accounts.find(usable)?.id ?? '');
+    }
 
     // The picker hides categories of the other type, but state would still hold the old id and
     // save it. Clear anything the new type can't take.
@@ -230,7 +295,8 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
       return !!cat && isCategoryValidForType(cat, next);
     };
     const staleCategory = !!categoryId && !isValid(categoryId);
-    if (staleCategory) setCategoryId('');
+    if (!categoryPicked) setCategoryId(suggestCategory(next, merchant, note));
+    else if (staleCategory) setCategoryId('');
     if (splitRows.some((r) => r.categoryId && !isValid(r.categoryId))) {
       setSplitRows((prev) =>
         prev.map((r) => (r.categoryId && !isValid(r.categoryId) ? { ...r, categoryId: '' } : r)),
@@ -249,9 +315,8 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
 
   // Archived accounts and FD/RD deposits are hidden from the picker, but an existing transaction may already sit
   // on one — keep that account selectable so editing the row cannot silently reassign it.
-  const edited = existing ?? editingTemplate;
   const selectableAccounts = accounts.filter(
-    (a) => a.id === edited?.accountId || a.id === edited?.toAccountId || takesNewMoney(a),
+    (a) => a.id === edited?.accountId || a.id === edited?.toAccountId || takesNewMoney(type)(a),
   );
 
   const filteredCategories = useMemo(
@@ -269,6 +334,7 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   // something to lose.
   const entered = JSON.stringify([
     [name, amount, categoryId, date, note, merchant, selectedLabels, splitMode, splitRows],
+    refundOf,
     edited ? [type, accountId, toAccountId] : null,
   ]);
   const [untouched, setUntouched] = useState(entered);
@@ -335,13 +401,15 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   const startNextEntry = () => {
     setAmount('');
     setCategoryId('');
+    setCategoryPicked(false);
+    setRefundOf('');
     setMerchant('');
     setNote('');
     setSelectedLabels([]);
     setSplitMode(false);
     setSplitRows(BLANK_SPLITS);
     setAccountPicked(true);
-    setUntouched(JSON.stringify([['', '', '', date, '', '', [], false, BLANK_SPLITS], null]));
+    setUntouched(JSON.stringify([['', '', '', date, '', '', [], false, BLANK_SPLITS], '', null]));
     submitting.current = false;
     window.scrollTo({ top: 0 });
   };
@@ -380,7 +448,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         );
         return;
       }
-    } else if (!categoryId || !filteredCategories.some((c) => c.id === categoryId)) {
+    } else if (
+      !refundedExpense &&
+      (!categoryId || !filteredCategories.some((c) => c.id === categoryId))
+    ) {
       toast.error('Select a category');
       return;
     }
@@ -406,7 +477,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
           ? (transferCategory?.id ?? categoryId ?? '')
           : useSplits
             ? ''
-            : categoryId,
+            : // Its own category only counts if the expense is deleted one day.
+              refundedExpense
+              ? categoryId || MISC_CATEGORY_ID
+              : categoryId,
       note: cleanText(note, MAX_NOTE_LENGTH),
       // `undefined` (not '') when blank, so an edit clears the field and old rows stay unchanged.
       merchant: cleanText(merchant, MAX_NAME_LENGTH) || undefined,
@@ -418,16 +492,25 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
           }))
         : undefined,
     };
+    const refund = { refundOf: refundedExpense?.id };
 
     if (asTemplate) {
       if (editingTemplate) updateTemplate(editingTemplate.id, { ...txData, name: templateName });
       else addTemplate({ ...txData, name: templateName });
       toast.success(editingTemplate ? 'Template updated' : 'Template saved');
     } else if (existing) {
-      updateTransaction(existing.id, { ...txData, date: new Date(date).toISOString() });
+      updateTransaction(existing.id, {
+        ...txData,
+        ...refund,
+        date: new Date(date).toISOString(),
+      });
       toast.success('Transaction updated');
     } else {
-      addTransaction({ ...txData, date: new Date(date).toISOString() });
+      addTransaction({
+        ...txData,
+        ...(refundedExpense ? refund : {}),
+        date: new Date(date).toISOString(),
+      });
       toast.success('Transaction added');
       if (addAnother) {
         startNextEntry();
@@ -625,8 +708,19 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
           </div>
         )}
 
+        {/* A refund goes back to the category the money was spent under */}
+        {refundedExpense && (
+          <RefundOfCard
+            expense={refundedExpense}
+            left={refundableAmount(transactions, refundedExpense, existing?.id)}
+            amount={parseFloat(amount) || 0}
+            hideAmounts={hideAmounts}
+            onRemove={() => setRefundOf('')}
+          />
+        )}
+
         {/* Category */}
-        {type !== 'transfer' && (
+        {type !== 'transfer' && !refundedExpense && (
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <Label className="text-muted-foreground block text-xs font-medium">Category</Label>
@@ -716,9 +810,26 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
                 key={type}
                 categories={filteredCategories}
                 selectedId={categoryId}
-                onSelect={setCategoryId}
+                onSelect={(id) => {
+                  setCategoryId(id);
+                  setCategoryPicked(true);
+                }}
                 frequentIds={frequentCategories}
               />
+            )}
+            {!splitMode && !categoryPicked && categoryId && (
+              <p className="text-muted-foreground mt-1.5 text-xs" aria-live="polite">
+                Chosen from last time. Tap another category to change it.
+              </p>
+            )}
+            {type === 'income' && !asTemplate && (
+              <button
+                type="button"
+                onClick={() => setRefundPickerOpen(true)}
+                className="text-primary mt-1 flex min-h-11 items-center gap-1.5 text-xs font-medium"
+              >
+                <Undo2 size={14} /> This is a refund
+              </button>
             )}
           </div>
         )}
@@ -740,7 +851,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
             placeholder="Who was it with..."
             value={merchant}
             maxLength={MAX_NAME_LENGTH}
-            onChange={setMerchant}
+            onChange={(next) => {
+              setMerchant(next);
+              if (!categoryPicked) setCategoryId(suggestCategory(type, next, note));
+            }}
             suggestions={merchantSuggestions}
           />
         </div>
@@ -752,7 +866,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
             placeholder="Add a note..."
             value={note}
             maxLength={MAX_NOTE_LENGTH}
-            onChange={setNote}
+            onChange={(next) => {
+              setNote(next);
+              if (!categoryPicked) setCategoryId(suggestCategory(type, merchant, next));
+            }}
             suggestions={notesSuggestions}
           />
         </div>
@@ -768,6 +885,17 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
               frequentIds={frequentLabels}
             />
           </div>
+        )}
+
+        {existing?.type === 'expense' && (
+          <RefundsCard
+            refunds={refundsFor(transactions, existing.id)}
+            left={refundableAmount(transactions, existing)}
+            hideAmounts={hideAmounts}
+            disabled={dirty}
+            onOpen={(refundId) => navigate(`/edit-transaction/${refundId}`)}
+            onRecord={() => navigate(`/add-transaction?refundOf=${existing.id}`)}
+          />
         )}
 
         {existing && (
@@ -823,6 +951,18 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
           </div>
         </div>
       </Main>
+
+      <RefundPicker
+        open={refundPickerOpen}
+        onOpenChange={setRefundPickerOpen}
+        transactions={transactions}
+        refund={{ id: existing?.id, date: new Date(date).toISOString(), merchant, note }}
+        hideAmounts={hideAmounts}
+        onPick={(expense) => {
+          setRefundOf(expense.id);
+          setRefundPickerOpen(false);
+        }}
+      />
     </>
   );
 }

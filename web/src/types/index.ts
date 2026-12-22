@@ -1,4 +1,4 @@
-export type AccountType = 'savings' | 'cash' | 'credit' | 'fd' | 'rd';
+export type AccountType = 'savings' | 'cash' | 'credit' | 'fd' | 'rd' | 'investment';
 export type TransactionType = 'expense' | 'income' | 'transfer';
 export type CategoryType = 'expense' | 'income' | 'both';
 export type Theme = 'dark' | 'light' | 'system';
@@ -36,6 +36,34 @@ export interface Account {
   archivedAt?: string;
   /** Present exactly when `type` is `'fd'` or `'rd'` — the deposit's contract terms. */
   deposit?: DepositTerms;
+  /** Present exactly when `type` is `'investment'`. */
+  investment?: InvestmentTerms;
+}
+
+export type InvestmentKind =
+  | 'mutual-fund'
+  | 'stocks'
+  | 'ppf'
+  | 'epf'
+  | 'nps'
+  | 'gold'
+  | 'property'
+  | 'other';
+
+/**
+ * Something whose worth is updated by hand. `Account.balance` is the money put in (transfers in and
+ * out move it); what it is worth comes from the last valuation, see `src/utils/investment.ts`.
+ */
+export interface InvestmentTerms {
+  kind: InvestmentKind;
+  /** Oldest first, one per moment. Empty until the first one is entered. */
+  valuations: InvestmentValuation[];
+}
+
+export interface InvestmentValuation {
+  /** ISO timestamp the value is as of. Money moved after it counts on top. */
+  date: string;
+  value: number;
 }
 
 /** How a fixed deposit compounds. `simple` pays flat interest at maturity. RDs are always quarterly. */
@@ -101,6 +129,17 @@ export interface Transaction {
    * entries (a single entry is just an unsplit category) summing exactly to `amount`.
    */
   splits?: TransactionSplit[];
+  /**
+   * On an income row: the expense this money refunds. It then takes that much off the expense
+   * instead of counting as income (`reportableTransactions`). An id that no longer exists just
+   * means ordinary income.
+   */
+  refundOf?: string;
+  /**
+   * Accounts whose bank statement this row has been ticked off against. Per account because a
+   * transfer is on two statements. Absent when there are none.
+   */
+  clearedFor?: string[];
 }
 
 export interface TransactionSplit {
@@ -574,8 +613,13 @@ export interface FinanceStore {
   bulkRecategorize: (ids: string[], categoryId: string) => number;
   /** Add a label to every listed transaction that doesn't already carry it. */
   bulkAddLabel: (ids: string[], labelId: string) => void;
-  /** Insert many transactions at once (e.g. from a CSV import). Returns how many were added. */
-  bulkAddTransactions: (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => number;
+  /** Insert many transactions at once (e.g. from a bank statement). Returns the new ids. */
+  bulkAddTransactions: (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => string[];
+  /** Tick rows off against `accountId`'s statement, or untick them. */
+  setCleared: (ids: string[], accountId: string, cleared: boolean) => void;
+  /** Record what an investment is worth. A valuation at the same moment is replaced. */
+  addValuation: (accountId: string, valuation: InvestmentValuation) => void;
+  deleteValuation: (accountId: string, date: string) => void;
 
   /** Save a transaction's shape (everything but date) as a reusable template. */
   addTemplate: (template: Omit<TransactionTemplate, 'id' | 'createdAt'>) => string;

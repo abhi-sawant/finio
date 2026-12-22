@@ -1,0 +1,6705 @@
+{
+  "module": "statements",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "readStatementFile",
+      "name": "bank.xls",
+      "args": [
+        "bank.xls"
+      ],
+      "out": [
+        [
+          "HDFC BANK Ltd."
+        ],
+        [
+          "Statement of account From : 01/06/2026 To : 30/06/2026"
+        ],
+        [
+          "Date",
+          "Narration",
+          "Chq./Ref.No.",
+          "Value Dt",
+          "Withdrawal Amt.",
+          "Deposit Amt.",
+          "Closing Balance"
+        ],
+        [
+          "2026-06-01",
+          "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAYMENT",
+          "0000415212345678",
+          "01/06/26",
+          "450.5",
+          "",
+          "25000.25"
+        ],
+        [
+          "2026-06-02",
+          "NEFT CR-HDFC0000001-ACME CORP-SALARY JUN-N153261234",
+          "N153261234",
+          "02/06/26",
+          "",
+          "85000",
+          "110000.25"
+        ],
+        [
+          "2026-06-05",
+          "POS 416021XXXXXX1234 AMAZON",
+          "0000000000001",
+          "05/06/26",
+          "1299",
+          "",
+          "108701.25"
+        ],
+        [
+          "2026-06-15",
+          "ATW-416021XXXXXX1234-ANDHERI",
+          "0000000000002",
+          "15/06/26",
+          "2000",
+          "",
+          "106701.25"
+        ],
+        [
+          "",
+          "681:0 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:1 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:2 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:3 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:4 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:5 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:6 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:7 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:8 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "681:9 Café ₹ statement Café ₹ statement Café"
+        ],
+        [
+          "",
+          "682:10 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:11 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:12 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:13 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:14 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:15 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:16 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:17 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:18 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:19 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:20 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:21 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:22 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:23 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:24 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:25 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:26 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:27 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:28 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:29 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:30 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:31 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:32 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:33 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:34 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:35 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:36 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:37 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:38 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:39 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:40 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:41 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:42 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:43 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:44 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:45 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:46 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:47 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:48 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:49 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:50 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:51 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:52 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:53 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:54 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:55 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:56 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:57 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:58 Café ₹ statement Café ₹ statement Caf"
+        ],
+        [
+          "",
+          "682:59 Café ₹ statement Café ₹ statement Caf"
+        ]
+      ]
+    },
+    {
+      "fn": "sampleStatement",
+      "name": "bank.xls",
+      "args": [
+        "bank.xls"
+      ],
+      "out": [
+        {
+          "headerRow": 2,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        },
+        [
+          [
+            "2026-06-01",
+            "expense",
+            450.5,
+            "SWIGGY"
+          ],
+          [
+            "2026-06-02",
+            "income",
+            85000,
+            "ACME CORP"
+          ],
+          [
+            "2026-06-05",
+            "expense",
+            1299,
+            "AMAZON"
+          ],
+          [
+            "2026-06-15",
+            "expense",
+            2000,
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "fn": "readStatementFile",
+      "name": "bank.xlsx",
+      "args": [
+        "bank.xlsx"
+      ],
+      "out": [
+        [
+          "Transaction Date",
+          "Particulars",
+          "Dr / Cr",
+          "Amount (INR)",
+          "Balance (INR)"
+        ],
+        [
+          "2026-06-01",
+          "UPI/P2M/415212345678/SWIGGY & CO/Payment/YES BANK",
+          "DR",
+          "450.5",
+          "25000.25"
+        ],
+        [
+          "2026-06-02",
+          "NEFT/HDFC0000001/ACME CORP",
+          "CR",
+          "85000",
+          "110000.25"
+        ],
+        [
+          "15-06-2026",
+          "Interest credited",
+          "CR",
+          "1,234.50",
+          "111234.75"
+        ]
+      ]
+    },
+    {
+      "fn": "sampleStatement",
+      "name": "bank.xlsx",
+      "args": [
+        "bank.xlsx"
+      ],
+      "out": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 3,
+          "direction": 2
+        },
+        [
+          [
+            "2026-06-01",
+            "expense",
+            450.5,
+            "SWIGGY & CO"
+          ],
+          [
+            "2026-06-02",
+            "income",
+            85000,
+            "ACME CORP"
+          ],
+          [
+            "2026-06-15",
+            "income",
+            1234.5,
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "fn": "readStatementFile",
+      "name": "small.xls",
+      "args": [
+        "small.xls"
+      ],
+      "out": [
+        [
+          "Date"
+        ],
+        [
+          "3.25",
+          "0.333333333333333",
+          "-7",
+          "1234567.89"
+        ]
+      ]
+    },
+    {
+      "fn": "sampleStatement",
+      "name": "small.xls",
+      "args": [
+        "small.xls"
+      ],
+      "out": [
+        {
+          "headerRow": -1,
+          "date": -1,
+          "description": 0,
+          "debit": -1,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1,
+          "positiveIs": "out"
+        },
+        []
+      ]
+    },
+    {
+      "fn": "readStatementFile",
+      "name": "table.xls",
+      "args": [
+        "table.xls"
+      ],
+      "out": [
+        [
+          "Statement & summary",
+          "",
+          ""
+        ],
+        [
+          "Date",
+          "Details",
+          "Amount"
+        ],
+        [
+          "03-06-2026",
+          "UBER INDIA TRIP",
+          "312.00"
+        ],
+        [
+          "04-06-2026",
+          "PAYMENT RECEIVED ₹",
+          "5,000.00 Cr"
+        ]
+      ]
+    },
+    {
+      "fn": "sampleStatement",
+      "name": "table.xls",
+      "args": [
+        "table.xls"
+      ],
+      "out": [
+        {
+          "headerRow": 1,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        },
+        [
+          [
+            "2026-06-03",
+            "expense",
+            312,
+            ""
+          ],
+          [
+            "2026-06-04",
+            "income",
+            5000,
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "fn": "readStatementFile",
+      "name": "tabs.xls",
+      "args": [
+        "tabs.xls"
+      ],
+      "out": [
+        [
+          "Account Name",
+          ":",
+          "SAM CAFÉ"
+        ],
+        [
+          "Txn Date",
+          "Value Date",
+          "Description",
+          "Ref No./Cheque No.",
+          "Debit",
+          "Credit",
+          "Balance"
+        ],
+        [
+          "1 Jun 2026",
+          "1 Jun 2026",
+          "TO TRANSFER-UPI/DR/415212345678/SWIGGY/YESB/swiggy@y/Payment--",
+          "0012",
+          "450.50",
+          "",
+          "25,000.25"
+        ],
+        [
+          "2 Jun 2026",
+          "2 Jun 2026",
+          "BY TRANSFER-NEFT*HDFC0000001*N153*ACME CORP--",
+          "",
+          "",
+          "85,000.00",
+          "1,10,000.25"
+        ]
+      ]
+    },
+    {
+      "fn": "sampleStatement",
+      "name": "tabs.xls",
+      "args": [
+        "tabs.xls"
+      ],
+      "out": [
+        {
+          "headerRow": 1,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 2,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        },
+        [
+          [
+            "2026-06-01",
+            "expense",
+            450.5,
+            "SWIGGY"
+          ],
+          [
+            "2026-06-02",
+            "income",
+            85000,
+            "ACME CORP"
+          ]
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "name": "two columns, address above",
+      "args": [
+        "HDFC BANK LTD,,,\nStatement date,30/06/2026,,\n\nDate,Narration,Chq./Ref.No.,Value Dt,Withdrawal Amt.,Deposit Amt.,Closing Balance\n01/06/26,\"UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY\",0000,01/06/26,\"1,450.50\",,98549.50\n02/06/26,NEFT CR-CITI0000001-ACME CORP-SALARY JUN,1,02/06/26,,85000.00,183549.50\n03/06/26,OPENING ENTRY,,03/06/26,0.00,0.00,1\n04/06/26,BROKEN ROW,,04/06/26,12x4,,1\nTotal,,,,1450.50,85000,\n"
+      ],
+      "out": [
+        [
+          "HDFC BANK LTD",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Statement date",
+          "30/06/2026",
+          "",
+          ""
+        ],
+        [
+          ""
+        ],
+        [
+          "Date",
+          "Narration",
+          "Chq./Ref.No.",
+          "Value Dt",
+          "Withdrawal Amt.",
+          "Deposit Amt.",
+          "Closing Balance"
+        ],
+        [
+          "01/06/26",
+          "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+          "0000",
+          "01/06/26",
+          "1,450.50",
+          "",
+          "98549.50"
+        ],
+        [
+          "02/06/26",
+          "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+          "1",
+          "02/06/26",
+          "",
+          "85000.00",
+          "183549.50"
+        ],
+        [
+          "03/06/26",
+          "OPENING ENTRY",
+          "",
+          "03/06/26",
+          "0.00",
+          "0.00",
+          "1"
+        ],
+        [
+          "04/06/26",
+          "BROKEN ROW",
+          "",
+          "04/06/26",
+          "12x4",
+          "",
+          "1"
+        ],
+        [
+          "Total",
+          "",
+          "",
+          "",
+          "1450.50",
+          "85000",
+          ""
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "two columns, address above",
+      "args": [
+        [
+          [
+            "HDFC BANK LTD",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Statement date",
+            "30/06/2026",
+            "",
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            "Date",
+            "Narration",
+            "Chq./Ref.No.",
+            "Value Dt",
+            "Withdrawal Amt.",
+            "Deposit Amt.",
+            "Closing Balance"
+          ],
+          [
+            "01/06/26",
+            "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "0000",
+            "01/06/26",
+            "1,450.50",
+            "",
+            "98549.50"
+          ],
+          [
+            "02/06/26",
+            "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "1",
+            "02/06/26",
+            "",
+            "85000.00",
+            "183549.50"
+          ],
+          [
+            "03/06/26",
+            "OPENING ENTRY",
+            "",
+            "03/06/26",
+            "0.00",
+            "0.00",
+            "1"
+          ],
+          [
+            "04/06/26",
+            "BROKEN ROW",
+            "",
+            "04/06/26",
+            "12x4",
+            "",
+            "1"
+          ],
+          [
+            "Total",
+            "",
+            "",
+            "",
+            "1450.50",
+            "85000",
+            ""
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 3,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 4,
+        "credit": 5,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "two columns, address above",
+      "args": [
+        {
+          "headerRow": 3,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "two columns, address above",
+      "args": [
+        [
+          [
+            "HDFC BANK LTD",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Statement date",
+            "30/06/2026",
+            "",
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            "Date",
+            "Narration",
+            "Chq./Ref.No.",
+            "Value Dt",
+            "Withdrawal Amt.",
+            "Deposit Amt.",
+            "Closing Balance"
+          ],
+          [
+            "01/06/26",
+            "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "0000",
+            "01/06/26",
+            "1,450.50",
+            "",
+            "98549.50"
+          ],
+          [
+            "02/06/26",
+            "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "1",
+            "02/06/26",
+            "",
+            "85000.00",
+            "183549.50"
+          ],
+          [
+            "03/06/26",
+            "OPENING ENTRY",
+            "",
+            "03/06/26",
+            "0.00",
+            "0.00",
+            "1"
+          ],
+          [
+            "04/06/26",
+            "BROKEN ROW",
+            "",
+            "04/06/26",
+            "12x4",
+            "",
+            "1"
+          ],
+          [
+            "Total",
+            "",
+            "",
+            "",
+            "1450.50",
+            "85000",
+            ""
+          ]
+        ],
+        {
+          "headerRow": 3,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 4,
+            "date": "2026-06-01",
+            "description": "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 1450.5
+          },
+          {
+            "row": 5,
+            "date": "2026-06-02",
+            "description": "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "name": "ACME CORP",
+            "type": "income",
+            "amount": 85000
+          }
+        ],
+        "unreadable": 1
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "two columns, address above",
+      "args": [
+        [
+          [
+            "HDFC BANK LTD",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Statement date",
+            "30/06/2026",
+            "",
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            "Date",
+            "Narration",
+            "Chq./Ref.No.",
+            "Value Dt",
+            "Withdrawal Amt.",
+            "Deposit Amt.",
+            "Closing Balance"
+          ],
+          [
+            "01/06/26",
+            "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "0000",
+            "01/06/26",
+            "1,450.50",
+            "",
+            "98549.50"
+          ],
+          [
+            "02/06/26",
+            "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "1",
+            "02/06/26",
+            "",
+            "85000.00",
+            "183549.50"
+          ],
+          [
+            "03/06/26",
+            "OPENING ENTRY",
+            "",
+            "03/06/26",
+            "0.00",
+            "0.00",
+            "1"
+          ],
+          [
+            "04/06/26",
+            "BROKEN ROW",
+            "",
+            "04/06/26",
+            "12x4",
+            "",
+            "1"
+          ],
+          [
+            "Total",
+            "",
+            "",
+            "",
+            "1450.50",
+            "85000",
+            ""
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 3,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 4,
+        "credit": 5,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "two columns, address above",
+      "args": [
+        {
+          "headerRow": 3,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "two columns, address above",
+      "args": [
+        [
+          [
+            "HDFC BANK LTD",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Statement date",
+            "30/06/2026",
+            "",
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            "Date",
+            "Narration",
+            "Chq./Ref.No.",
+            "Value Dt",
+            "Withdrawal Amt.",
+            "Deposit Amt.",
+            "Closing Balance"
+          ],
+          [
+            "01/06/26",
+            "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "0000",
+            "01/06/26",
+            "1,450.50",
+            "",
+            "98549.50"
+          ],
+          [
+            "02/06/26",
+            "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "1",
+            "02/06/26",
+            "",
+            "85000.00",
+            "183549.50"
+          ],
+          [
+            "03/06/26",
+            "OPENING ENTRY",
+            "",
+            "03/06/26",
+            "0.00",
+            "0.00",
+            "1"
+          ],
+          [
+            "04/06/26",
+            "BROKEN ROW",
+            "",
+            "04/06/26",
+            "12x4",
+            "",
+            "1"
+          ],
+          [
+            "Total",
+            "",
+            "",
+            "",
+            "1450.50",
+            "85000",
+            ""
+          ]
+        ],
+        {
+          "headerRow": 3,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 4,
+          "credit": 5,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 4,
+            "date": "2026-06-01",
+            "description": "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAY",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 1450.5
+          },
+          {
+            "row": 5,
+            "date": "2026-06-02",
+            "description": "NEFT CR-CITI0000001-ACME CORP-SALARY JUN",
+            "name": "ACME CORP",
+            "type": "income",
+            "amount": 85000
+          }
+        ],
+        "unreadable": 1
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        "Txn Date;Value Date;Description;Dr/Cr;Amount (INR)\n13-Jun-2026;14-Jun-2026;TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay;DR;320.00\n14-Jun-2026;14-Jun-2026;BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC;CR;1,000.00\n"
+      ],
+      "out": [
+        [
+          "Txn Date",
+          "Value Date",
+          "Description",
+          "Dr/Cr",
+          "Amount (INR)"
+        ],
+        [
+          "13-Jun-2026",
+          "14-Jun-2026",
+          "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+          "DR",
+          "320.00"
+        ],
+        [
+          "14-Jun-2026",
+          "14-Jun-2026",
+          "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+          "CR",
+          "1,000.00"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        [
+          [
+            "Txn Date",
+            "Value Date",
+            "Description",
+            "Dr/Cr",
+            "Amount (INR)"
+          ],
+          [
+            "13-Jun-2026",
+            "14-Jun-2026",
+            "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "DR",
+            "320.00"
+          ],
+          [
+            "14-Jun-2026",
+            "14-Jun-2026",
+            "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "CR",
+            "1,000.00"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 2,
+        "debit": -1,
+        "credit": -1,
+        "amount": 4,
+        "direction": 3
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 2,
+          "debit": -1,
+          "credit": -1,
+          "amount": 4,
+          "direction": 3
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        [
+          [
+            "Txn Date",
+            "Value Date",
+            "Description",
+            "Dr/Cr",
+            "Amount (INR)"
+          ],
+          [
+            "13-Jun-2026",
+            "14-Jun-2026",
+            "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "DR",
+            "320.00"
+          ],
+          [
+            "14-Jun-2026",
+            "14-Jun-2026",
+            "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "CR",
+            "1,000.00"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 2,
+          "debit": -1,
+          "credit": -1,
+          "amount": 4,
+          "direction": 3
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-13",
+            "description": "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "name": "ZOMATO",
+            "type": "expense",
+            "amount": 320
+          },
+          {
+            "row": 2,
+            "date": "2026-06-14",
+            "description": "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "name": "RAHUL",
+            "type": "income",
+            "amount": 1000
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        [
+          [
+            "Txn Date",
+            "Value Date",
+            "Description",
+            "Dr/Cr",
+            "Amount (INR)"
+          ],
+          [
+            "13-Jun-2026",
+            "14-Jun-2026",
+            "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "DR",
+            "320.00"
+          ],
+          [
+            "14-Jun-2026",
+            "14-Jun-2026",
+            "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "CR",
+            "1,000.00"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 2,
+        "debit": -1,
+        "credit": -1,
+        "amount": 4,
+        "direction": 3
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 2,
+          "debit": -1,
+          "credit": -1,
+          "amount": 4,
+          "direction": 3
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "one amount with Dr/Cr column",
+      "args": [
+        [
+          [
+            "Txn Date",
+            "Value Date",
+            "Description",
+            "Dr/Cr",
+            "Amount (INR)"
+          ],
+          [
+            "13-Jun-2026",
+            "14-Jun-2026",
+            "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "DR",
+            "320.00"
+          ],
+          [
+            "14-Jun-2026",
+            "14-Jun-2026",
+            "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "CR",
+            "1,000.00"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 2,
+          "debit": -1,
+          "credit": -1,
+          "amount": 4,
+          "direction": 3
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-13",
+            "description": "TO TRANSFER-UPI/DR/415/ZOMATO/YESB/zomato@y/Pay",
+            "name": "ZOMATO",
+            "type": "expense",
+            "amount": 320
+          },
+          {
+            "row": 2,
+            "date": "2026-06-14",
+            "description": "BY TRANSFER-IMPS/P2A/4152/RAHUL/HDFC",
+            "name": "RAHUL",
+            "type": "income",
+            "amount": 1000
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "one signed amount",
+      "args": [
+        "Date\tDetails\tAmount\n2026-06-01\tCoffee\t-180\n2026-06-02\tInterest\t42.5\n"
+      ],
+      "out": [
+        [
+          "Date",
+          "Details",
+          "Amount"
+        ],
+        [
+          "2026-06-01",
+          "Coffee",
+          "-180"
+        ],
+        [
+          "2026-06-02",
+          "Interest",
+          "42.5"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "one signed amount",
+      "args": [
+        [
+          [
+            "Date",
+            "Details",
+            "Amount"
+          ],
+          [
+            "2026-06-01",
+            "Coffee",
+            "-180"
+          ],
+          [
+            "2026-06-02",
+            "Interest",
+            "42.5"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "in",
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "one signed amount",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "in",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "one signed amount",
+      "args": [
+        [
+          [
+            "Date",
+            "Details",
+            "Amount"
+          ],
+          [
+            "2026-06-01",
+            "Coffee",
+            "-180"
+          ],
+          [
+            "2026-06-02",
+            "Interest",
+            "42.5"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "in",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-01",
+            "description": "Coffee",
+            "name": "",
+            "type": "expense",
+            "amount": 180
+          },
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "Interest",
+            "name": "",
+            "type": "income",
+            "amount": 42.5
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "one signed amount",
+      "args": [
+        [
+          [
+            "Date",
+            "Details",
+            "Amount"
+          ],
+          [
+            "2026-06-01",
+            "Coffee",
+            "-180"
+          ],
+          [
+            "2026-06-02",
+            "Interest",
+            "42.5"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "one signed amount",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "one signed amount",
+      "args": [
+        [
+          [
+            "Date",
+            "Details",
+            "Amount"
+          ],
+          [
+            "2026-06-01",
+            "Coffee",
+            "-180"
+          ],
+          [
+            "2026-06-02",
+            "Interest",
+            "42.5"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-01",
+            "description": "Coffee",
+            "name": "",
+            "type": "income",
+            "amount": 180
+          },
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "Interest",
+            "name": "",
+            "type": "expense",
+            "amount": 42.5
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "card, credits marked Cr",
+      "args": [
+        "Date,Transaction Details,Amount (Rs.)\n05/06/2026,AMAZON PAY INDIA,1299.00\n07/06/2026,PAYMENT RECEIVED,5000.00 Cr\n"
+      ],
+      "out": [
+        [
+          "Date",
+          "Transaction Details",
+          "Amount (Rs.)"
+        ],
+        [
+          "05/06/2026",
+          "AMAZON PAY INDIA",
+          "1299.00"
+        ],
+        [
+          "07/06/2026",
+          "PAYMENT RECEIVED",
+          "5000.00 Cr"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "card, credits marked Cr",
+      "args": [
+        [
+          [
+            "Date",
+            "Transaction Details",
+            "Amount (Rs.)"
+          ],
+          [
+            "05/06/2026",
+            "AMAZON PAY INDIA",
+            "1299.00"
+          ],
+          [
+            "07/06/2026",
+            "PAYMENT RECEIVED",
+            "5000.00 Cr"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "card, credits marked Cr",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "card, credits marked Cr",
+      "args": [
+        [
+          [
+            "Date",
+            "Transaction Details",
+            "Amount (Rs.)"
+          ],
+          [
+            "05/06/2026",
+            "AMAZON PAY INDIA",
+            "1299.00"
+          ],
+          [
+            "07/06/2026",
+            "PAYMENT RECEIVED",
+            "5000.00 Cr"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-05",
+            "description": "AMAZON PAY INDIA",
+            "name": "",
+            "type": "expense",
+            "amount": 1299
+          },
+          {
+            "row": 2,
+            "date": "2026-06-07",
+            "description": "PAYMENT RECEIVED",
+            "name": "",
+            "type": "income",
+            "amount": 5000
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "card, credits marked Cr",
+      "args": [
+        [
+          [
+            "Date",
+            "Transaction Details",
+            "Amount (Rs.)"
+          ],
+          [
+            "05/06/2026",
+            "AMAZON PAY INDIA",
+            "1299.00"
+          ],
+          [
+            "07/06/2026",
+            "PAYMENT RECEIVED",
+            "5000.00 Cr"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "card, credits marked Cr",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "card, credits marked Cr",
+      "args": [
+        [
+          [
+            "Date",
+            "Transaction Details",
+            "Amount (Rs.)"
+          ],
+          [
+            "05/06/2026",
+            "AMAZON PAY INDIA",
+            "1299.00"
+          ],
+          [
+            "07/06/2026",
+            "PAYMENT RECEIVED",
+            "5000.00 Cr"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-05",
+            "description": "AMAZON PAY INDIA",
+            "name": "",
+            "type": "expense",
+            "amount": 1299
+          },
+          {
+            "row": 2,
+            "date": "2026-06-07",
+            "description": "PAYMENT RECEIVED",
+            "name": "",
+            "type": "income",
+            "amount": 5000
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "month first",
+      "args": [
+        "Date,Description,Debit,Credit\n06/13/2026,A,10,\n06/02/2026,B,,20\n"
+      ],
+      "out": [
+        [
+          "Date",
+          "Description",
+          "Debit",
+          "Credit"
+        ],
+        [
+          "06/13/2026",
+          "A",
+          "10",
+          ""
+        ],
+        [
+          "06/02/2026",
+          "B",
+          "",
+          "20"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "month first",
+      "args": [
+        [
+          [
+            "Date",
+            "Description",
+            "Debit",
+            "Credit"
+          ],
+          [
+            "06/13/2026",
+            "A",
+            "10",
+            ""
+          ],
+          [
+            "06/02/2026",
+            "B",
+            "",
+            "20"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 2,
+        "credit": 3,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "month first",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": 3,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "month first",
+      "args": [
+        [
+          [
+            "Date",
+            "Description",
+            "Debit",
+            "Credit"
+          ],
+          [
+            "06/13/2026",
+            "A",
+            "10",
+            ""
+          ],
+          [
+            "06/02/2026",
+            "B",
+            "",
+            "20"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": 3,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-13",
+            "description": "A",
+            "name": "",
+            "type": "expense",
+            "amount": 10
+          },
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "B",
+            "name": "",
+            "type": "income",
+            "amount": 20
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "month first",
+      "args": [
+        [
+          [
+            "Date",
+            "Description",
+            "Debit",
+            "Credit"
+          ],
+          [
+            "06/13/2026",
+            "A",
+            "10",
+            ""
+          ],
+          [
+            "06/02/2026",
+            "B",
+            "",
+            "20"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 2,
+        "credit": 3,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "month first",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": 3,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "month first",
+      "args": [
+        [
+          [
+            "Date",
+            "Description",
+            "Debit",
+            "Credit"
+          ],
+          [
+            "06/13/2026",
+            "A",
+            "10",
+            ""
+          ],
+          [
+            "06/02/2026",
+            "B",
+            "",
+            "20"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": 3,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-13",
+            "description": "A",
+            "name": "",
+            "type": "expense",
+            "amount": 10
+          },
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "B",
+            "name": "",
+            "type": "income",
+            "amount": 20
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "no titles",
+      "args": [
+        "01/06/2026,Rent for June,22000\n02/06/2026,Milk and bread,85\n"
+      ],
+      "out": [
+        [
+          "01/06/2026",
+          "Rent for June",
+          "22000"
+        ],
+        [
+          "02/06/2026",
+          "Milk and bread",
+          "85"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "no titles",
+      "args": [
+        [
+          [
+            "01/06/2026",
+            "Rent for June",
+            "22000"
+          ],
+          [
+            "02/06/2026",
+            "Milk and bread",
+            "85"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": -1,
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1,
+        "positiveIs": "out"
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "no titles",
+      "args": [
+        {
+          "headerRow": -1,
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "no titles",
+      "args": [
+        [
+          [
+            "01/06/2026",
+            "Rent for June",
+            "22000"
+          ],
+          [
+            "02/06/2026",
+            "Milk and bread",
+            "85"
+          ]
+        ],
+        {
+          "headerRow": -1,
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 0,
+            "date": "2026-06-01",
+            "description": "Rent for June",
+            "name": "",
+            "type": "expense",
+            "amount": 22000
+          },
+          {
+            "row": 1,
+            "date": "2026-06-02",
+            "description": "Milk and bread",
+            "name": "",
+            "type": "expense",
+            "amount": 85
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "no titles",
+      "args": [
+        [
+          [
+            "01/06/2026",
+            "Rent for June",
+            "22000"
+          ],
+          [
+            "02/06/2026",
+            "Milk and bread",
+            "85"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": -1,
+        "date": 0,
+        "description": 1,
+        "debit": -1,
+        "credit": -1,
+        "amount": 2,
+        "direction": -1,
+        "positiveIs": "out"
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "no titles",
+      "args": [
+        {
+          "headerRow": -1,
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "no titles",
+      "args": [
+        [
+          [
+            "01/06/2026",
+            "Rent for June",
+            "22000"
+          ],
+          [
+            "02/06/2026",
+            "Milk and bread",
+            "85"
+          ]
+        ],
+        {
+          "headerRow": -1,
+          "date": 0,
+          "description": 1,
+          "debit": -1,
+          "credit": -1,
+          "amount": 2,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 0,
+            "date": "2026-06-01",
+            "description": "Rent for June",
+            "name": "",
+            "type": "expense",
+            "amount": 22000
+          },
+          {
+            "row": 1,
+            "date": "2026-06-02",
+            "description": "Milk and bread",
+            "name": "",
+            "type": "expense",
+            "amount": 85
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "nothing usable",
+      "args": [
+        "hello,world\nfoo,bar\n"
+      ],
+      "out": [
+        [
+          "hello",
+          "world"
+        ],
+        [
+          "foo",
+          "bar"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "nothing usable",
+      "args": [
+        [
+          [
+            "hello",
+            "world"
+          ],
+          [
+            "foo",
+            "bar"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": -1,
+        "date": -1,
+        "description": 0,
+        "debit": -1,
+        "credit": -1,
+        "amount": -1,
+        "direction": -1,
+        "positiveIs": "out"
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "nothing usable",
+      "args": [
+        {
+          "headerRow": -1,
+          "date": -1,
+          "description": 0,
+          "debit": -1,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "parseStatement",
+      "name": "nothing usable",
+      "args": [
+        [
+          [
+            "hello",
+            "world"
+          ],
+          [
+            "foo",
+            "bar"
+          ]
+        ],
+        {
+          "headerRow": -1,
+          "date": -1,
+          "description": 0,
+          "debit": -1,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": {
+        "lines": [],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "nothing usable",
+      "args": [
+        [
+          [
+            "hello",
+            "world"
+          ],
+          [
+            "foo",
+            "bar"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": -1,
+        "date": -1,
+        "description": 0,
+        "debit": -1,
+        "credit": -1,
+        "amount": -1,
+        "direction": -1,
+        "positiveIs": "out"
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "nothing usable",
+      "args": [
+        {
+          "headerRow": -1,
+          "date": -1,
+          "description": 0,
+          "debit": -1,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "parseStatement",
+      "name": "nothing usable",
+      "args": [
+        [
+          [
+            "hello",
+            "world"
+          ],
+          [
+            "foo",
+            "bar"
+          ]
+        ],
+        {
+          "headerRow": -1,
+          "date": -1,
+          "description": 0,
+          "debit": -1,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1,
+          "positiveIs": "out"
+        }
+      ],
+      "out": {
+        "lines": [],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "name": "debit only",
+      "args": [
+        "Date,Particulars,Spent\n01/06/2026,Tea,20\n"
+      ],
+      "out": [
+        [
+          "Date",
+          "Particulars",
+          "Spent"
+        ],
+        [
+          "01/06/2026",
+          "Tea",
+          "20"
+        ]
+      ]
+    },
+    {
+      "fn": "detectColumns",
+      "name": "debit only",
+      "args": [
+        [
+          [
+            "Date",
+            "Particulars",
+            "Spent"
+          ],
+          [
+            "01/06/2026",
+            "Tea",
+            "20"
+          ]
+        ],
+        false
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 2,
+        "credit": -1,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "debit only",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "debit only",
+      "args": [
+        [
+          [
+            "Date",
+            "Particulars",
+            "Spent"
+          ],
+          [
+            "01/06/2026",
+            "Tea",
+            "20"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-01",
+            "description": "Tea",
+            "name": "",
+            "type": "expense",
+            "amount": 20
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "detectColumns",
+      "name": "debit only",
+      "args": [
+        [
+          [
+            "Date",
+            "Particulars",
+            "Spent"
+          ],
+          [
+            "01/06/2026",
+            "Tea",
+            "20"
+          ]
+        ],
+        true
+      ],
+      "out": {
+        "headerRow": 0,
+        "positiveIs": "out",
+        "date": 0,
+        "description": 1,
+        "debit": 2,
+        "credit": -1,
+        "amount": -1,
+        "direction": -1
+      }
+    },
+    {
+      "fn": "areColumnsUsable",
+      "name": "debit only",
+      "args": [
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "parseStatement",
+      "name": "debit only",
+      "args": [
+        [
+          [
+            "Date",
+            "Particulars",
+            "Spent"
+          ],
+          [
+            "01/06/2026",
+            "Tea",
+            "20"
+          ]
+        ],
+        {
+          "headerRow": 0,
+          "positiveIs": "out",
+          "date": 0,
+          "description": 1,
+          "debit": 2,
+          "credit": -1,
+          "amount": -1,
+          "direction": -1
+        }
+      ],
+      "out": {
+        "lines": [
+          {
+            "row": 1,
+            "date": "2026-06-01",
+            "description": "Tea",
+            "name": "",
+            "type": "expense",
+            "amount": 20
+          }
+        ],
+        "unreadable": 0
+      }
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        ""
+      ],
+      "out": []
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        "a"
+      ],
+      "out": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        "\"a \"\"b\"\" c\",d\r\ne,\"f\ng\"\n"
+      ],
+      "out": [
+        [
+          "a \"b\" c",
+          "d"
+        ],
+        [
+          "e",
+          "f\ng"
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        "a|b|c\n1|2|3\n"
+      ],
+      "out": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        "\"unclosed,a\nb"
+      ],
+      "out": [
+        [
+          "unclosed,a\nb"
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        " x , y \n\n , \nz"
+      ],
+      "out": [
+        [
+          " x ",
+          " y "
+        ],
+        [
+          ""
+        ],
+        [
+          " ",
+          " "
+        ],
+        [
+          "z"
+        ]
+      ]
+    },
+    {
+      "fn": "readCsv",
+      "args": [
+        "﻿Date,Amount\n1,2"
+      ],
+      "out": [
+        [
+          "﻿Date",
+          "Amount"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "fn": "decodeText",
+      "args": [
+        [
+          239,
+          187,
+          191,
+          65
+        ]
+      ],
+      "out": "A"
+    },
+    {
+      "fn": "decodeText",
+      "args": [
+        [
+          255,
+          254,
+          65,
+          0,
+          185,
+          32
+        ]
+      ],
+      "out": "A₹"
+    },
+    {
+      "fn": "decodeText",
+      "args": [
+        [
+          254,
+          255,
+          0,
+          65,
+          32,
+          185
+        ]
+      ],
+      "out": "A₹"
+    },
+    {
+      "fn": "decodeText",
+      "args": [
+        [
+          67,
+          97,
+          102,
+          233
+        ]
+      ],
+      "out": "Café"
+    },
+    {
+      "fn": "decodeText",
+      "args": [
+        [
+          67,
+          195,
+          169
+        ]
+      ],
+      "out": "Cé"
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "1,23,456.78"
+      ],
+      "out": {
+        "value": 123456.78,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "(500.00)"
+      ],
+      "out": {
+        "value": -500,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "-500"
+      ],
+      "out": {
+        "value": -500,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "- 500"
+      ],
+      "out": {
+        "value": -500,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "500-"
+      ],
+      "out": {
+        "value": -500,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "₹ 500 Cr"
+      ],
+      "out": {
+        "value": 500,
+        "mark": "cr"
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "500.00DR"
+      ],
+      "out": {
+        "value": 500,
+        "mark": "dr"
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "Rs. 1,000"
+      ],
+      "out": {
+        "value": 1000,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "INR 20.5"
+      ],
+      "out": {
+        "value": 20.5,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        ".5"
+      ],
+      "out": {
+        "value": 0.5,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "0.00"
+      ],
+      "out": {
+        "value": 0,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "-0"
+      ],
+      "out": {
+        "value": 0,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        ""
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        " "
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "12x4"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "1.2.3"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "5 D"
+      ],
+      "out": {
+        "value": 5,
+        "mark": "dr"
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "5 c."
+      ],
+      "out": {
+        "value": 5,
+        "mark": "cr"
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "Rs."
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "+75"
+      ],
+      "out": {
+        "value": 75,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "1e5"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "10.005"
+      ],
+      "out": {
+        "value": 10.01,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseAmount",
+      "args": [
+        "₹-40"
+      ],
+      "out": {
+        "value": -40,
+        "mark": null
+      }
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/26",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/26",
+        true
+      ],
+      "out": "2026-01-06"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1-6-2026",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1-6-2026",
+        true
+      ],
+      "out": "2026-01-06"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026-06-01",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026-06-01",
+        true
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026/6/1 10:22",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026/6/1 10:22",
+        true
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01 Jun 2026",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01 Jun 2026",
+        true
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01-JUN-26",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01-JUN-26",
+        true
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1June2026",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1June2026",
+        true
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "31/06/2026",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "31/06/2026",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "29/02/2024",
+        false
+      ],
+      "out": "2024-02-29"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "29/02/2024",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "29/02/2025",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "29/02/2025",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "00/01/2026",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "00/01/2026",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "13/13/2026",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "13/13/2026",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "05.06.2026",
+        false
+      ],
+      "out": "2026-06-05"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "05.06.2026",
+        true
+      ],
+      "out": "2026-05-06"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/2026 09:15:22",
+        false
+      ],
+      "out": "2026-06-01"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/2026 09:15:22",
+        true
+      ],
+      "out": "2026-01-06"
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "Jun 1, 2026",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "Jun 1, 2026",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "Total",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "Total",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/1980",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01/06/1980",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1/2/333",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "1/2/333",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01 Foo 2026",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "01 Foo 2026",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026-06-011",
+        false
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseStatementDate",
+      "args": [
+        "2026-06-011",
+        true
+      ],
+      "out": null
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-415212345678-PAYMENT"
+      ],
+      "out": "SWIGGY"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "TO TRANSFER-UPI/DR/415212345678/SWIGGY/YESB/swiggy@y/Pay--"
+      ],
+      "out": "SWIGGY"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "UPI/415212345678/Blue Tokai/bluetokai@ok/HDFC BANK"
+      ],
+      "out": "Blue Tokai"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "UPI/P2M/415212345678/ZOMATO LTD/Payment/YES BANK"
+      ],
+      "out": "ZOMATO LTD"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "NEFT CR-CITI0000001-ACME CORP-SALARY JUN-CITIN26061234"
+      ],
+      "out": "ACME CORP"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "IMPS-515112345678-RAHUL SHARMA-HDFC-XXXXXXXX1234"
+      ],
+      "out": "RAHUL SHARMA"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "POS 416021XXXXXX1234 AMAZON IN"
+      ],
+      "out": "AMAZON IN"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "ACH D- HDFC MUTUAL FUND-0001234"
+      ],
+      "out": "HDFC MUTUAL FUND"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "upi/ravi.kumar22@okaxis/415212345678"
+      ],
+      "out": "ravi kumar"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "UPI-415212345678"
+      ],
+      "out": ""
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "ATM WDL 1234 MUMBAI"
+      ],
+      "out": ""
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "Interest credit"
+      ],
+      "out": ""
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "Pay to UPISTORE"
+      ],
+      "out": ""
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "MMT/IMPS/415212345678/rent/ASHA M/ICIC0000001"
+      ],
+      "out": "rent"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        "ECOM PUR/FLIPKART/BANGALORE"
+      ],
+      "out": "FLIPKART"
+    },
+    {
+      "fn": "statementPartyName",
+      "args": [
+        ""
+      ],
+      "out": ""
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          }
+        ],
+        "bank",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        "exact",
+        "near",
+        null
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          }
+        ],
+        "cash",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "income",
+            "amount": 100
+          },
+          {
+            "row": 6,
+            "date": "2026-06-06",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "income",
+            "amount": 500
+          },
+          {
+            "row": 8,
+            "date": "2026-06-08",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 500
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 70
+          }
+        ],
+        "bank",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        "income",
+        "in-transfer",
+        "out-transfer",
+        null
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "income",
+            "amount": 100
+          },
+          {
+            "row": 6,
+            "date": "2026-06-06",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "income",
+            "amount": 500
+          },
+          {
+            "row": 8,
+            "date": "2026-06-08",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 500
+          },
+          {
+            "row": 5,
+            "date": "2026-06-05",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 70
+          }
+        ],
+        "cash",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        null,
+        "out-transfer",
+        "in-transfer",
+        "other-account"
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 16,
+            "date": "2026-06-16",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 33.33
+          },
+          {
+            "row": 17,
+            "date": "2026-06-17",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 33.33
+          },
+          {
+            "row": 12,
+            "date": "2026-06-12",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 0.3
+          }
+        ],
+        "bank",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        null,
+        "too-far",
+        "paise"
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 16,
+            "date": "2026-06-16",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 33.33
+          },
+          {
+            "row": 17,
+            "date": "2026-06-17",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 33.33
+          },
+          {
+            "row": 12,
+            "date": "2026-06-12",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 0.3
+          }
+        ],
+        "cash",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 4,
+            "date": "2026-06-04",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          }
+        ],
+        "bank",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        "near",
+        "exact"
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [
+          {
+            "row": 2,
+            "date": "2026-06-02",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          },
+          {
+            "row": 4,
+            "date": "2026-06-04",
+            "description": "UPI-SWIGGY-x",
+            "name": "SWIGGY",
+            "type": "expense",
+            "amount": 100
+          }
+        ],
+        "cash",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": [
+        null,
+        null
+      ]
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [],
+        "bank",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": []
+    },
+    {
+      "fn": "matchExisting",
+      "args": [
+        [],
+        "cash",
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ]
+      ],
+      "out": []
+    },
+    {
+      "fn": "statementTransaction",
+      "args": [
+        {
+          "row": 5,
+          "date": "2026-06-05",
+          "description": "UPI-SWIGGY-x",
+          "name": "SWIGGY",
+          "type": "expense",
+          "amount": 100
+        },
+        "bank",
+        "food",
+        false
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-05T06:30:00.000Z",
+        "note": "",
+        "merchant": "SWIGGY",
+        "labels": [],
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "statementTransaction",
+      "args": [
+        {
+          "row": 5,
+          "date": "2026-06-05",
+          "description": "UPI-SWIGGY-x",
+          "name": "SWIGGY",
+          "type": "expense",
+          "amount": 100
+        },
+        "bank",
+        "food",
+        true
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-05T06:30:00.000Z",
+        "note": "UPI-SWIGGY-x",
+        "merchant": "SWIGGY",
+        "labels": [],
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "statementTransaction",
+      "args": [
+        {
+          "row": 5,
+          "date": "2026-06-05",
+          "description": "  Interest   credit ",
+          "name": "",
+          "type": "income",
+          "amount": 12.5
+        },
+        "bank",
+        "food",
+        false
+      ],
+      "out": {
+        "type": "income",
+        "amount": 12.5,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-05T06:30:00.000Z",
+        "note": "Interest   credit",
+        "labels": [],
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "statementTransaction",
+      "args": [
+        {
+          "row": 5,
+          "date": "2026-06-05",
+          "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "name": "",
+          "type": "expense",
+          "amount": 1
+        },
+        "bank",
+        "food",
+        false
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 1,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-05T06:30:00.000Z",
+        "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "labels": [],
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        0
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 1000.1,
+        "difference": -1000.1,
+        "unclearedCount": 3
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        900.1
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 1000.1,
+        "difference": -100,
+        "unclearedCount": 3
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        -50
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 1000.1,
+        "difference": -1050.1,
+        "unclearedCount": 3
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        0
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 999.8,
+        "difference": -999.8,
+        "unclearedCount": 6
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        900.1
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 999.8,
+        "difference": -99.7,
+        "unclearedCount": 6
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        -50
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            false
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 999.8,
+        "difference": -1049.8,
+        "unclearedCount": 6
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        0
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 900.1,
+        "difference": -900.1,
+        "unclearedCount": 2
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        900.1
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 900.1,
+        "difference": 0,
+        "unclearedCount": 2
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-05T18:29:00.000Z",
+        -50
+      ],
+      "out": {
+        "rows": [
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 900.1,
+        "difference": -950.1,
+        "unclearedCount": 2
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        0
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 899.8,
+        "difference": -899.8,
+        "unclearedCount": 5
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        900.1
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 899.8,
+        "difference": 0.3,
+        "unclearedCount": 5
+      }
+    },
+    {
+      "fn": "matchStatement",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 1000.1
+        },
+        [
+          {
+            "id": "near",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-03T16:30:00.000Z"
+          },
+          {
+            "id": "exact",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          },
+          {
+            "id": "income",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "other-account",
+            "type": "expense",
+            "amount": 70,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-05T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-05T16:30:00.000Z"
+          },
+          {
+            "id": "in-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-07T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T16:30:00.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "out-transfer",
+            "type": "transfer",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-08T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T16:30:00.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "too-far",
+            "type": "expense",
+            "amount": 33.33,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-20T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-20T16:30:00.000Z"
+          },
+          {
+            "id": "paise",
+            "type": "expense",
+            "amount": 0.3,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-11T16:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-11T16:30:00.000Z",
+            "clearedFor": [
+              "bank"
+            ]
+          }
+        ],
+        "2026-06-30T18:29:00.000Z",
+        -50
+      ],
+      "out": {
+        "rows": [
+          [
+            "too-far",
+            -33.33,
+            false
+          ],
+          [
+            "paise",
+            -0.3,
+            true
+          ],
+          [
+            "out-transfer",
+            -500,
+            false
+          ],
+          [
+            "in-transfer",
+            500,
+            false
+          ],
+          [
+            "exact",
+            -100,
+            true
+          ],
+          [
+            "income",
+            100,
+            false
+          ],
+          [
+            "near",
+            -100,
+            false
+          ]
+        ],
+        "clearedBalance": 899.8,
+        "difference": -949.8,
+        "unclearedCount": 5
+      }
+    },
+    {
+      "fn": "withCleared",
+      "args": [
+        {
+          "id": "b",
+          "type": "transfer",
+          "amount": 5,
+          "accountId": "bank",
+          "categoryId": "food",
+          "date": "2026-06-01T16:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T16:30:00.000Z",
+          "toAccountId": "cash",
+          "clearedFor": [
+            "bank"
+          ]
+        },
+        "cash",
+        true
+      ],
+      "out": {
+        "id": "b",
+        "type": "transfer",
+        "amount": 5,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-01T16:30:00.000Z",
+        "note": "",
+        "labels": [],
+        "createdAt": "2026-06-01T16:30:00.000Z",
+        "toAccountId": "cash",
+        "clearedFor": [
+          "bank",
+          "cash"
+        ]
+      }
+    },
+    {
+      "fn": "withCleared",
+      "args": [
+        {
+          "id": "b",
+          "type": "transfer",
+          "amount": 5,
+          "accountId": "bank",
+          "categoryId": "food",
+          "date": "2026-06-01T16:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T16:30:00.000Z",
+          "toAccountId": "cash",
+          "clearedFor": [
+            "bank"
+          ]
+        },
+        "bank",
+        false
+      ],
+      "out": {
+        "id": "b",
+        "type": "transfer",
+        "amount": 5,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-01T16:30:00.000Z",
+        "note": "",
+        "labels": [],
+        "createdAt": "2026-06-01T16:30:00.000Z",
+        "toAccountId": "cash"
+      }
+    },
+    {
+      "fn": "withCleared",
+      "args": [
+        {
+          "id": "b",
+          "type": "transfer",
+          "amount": 5,
+          "accountId": "bank",
+          "categoryId": "food",
+          "date": "2026-06-01T16:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T16:30:00.000Z",
+          "toAccountId": "cash",
+          "clearedFor": [
+            "bank"
+          ]
+        },
+        "bank",
+        true
+      ],
+      "out": {
+        "id": "b",
+        "type": "transfer",
+        "amount": 5,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-01T16:30:00.000Z",
+        "note": "",
+        "labels": [],
+        "createdAt": "2026-06-01T16:30:00.000Z",
+        "toAccountId": "cash",
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "withCleared",
+      "args": [
+        {
+          "id": "b",
+          "type": "transfer",
+          "amount": 5,
+          "accountId": "bank",
+          "categoryId": "food",
+          "date": "2026-06-01T16:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T16:30:00.000Z",
+          "toAccountId": "cash",
+          "clearedFor": [
+            "bank"
+          ]
+        },
+        "cash",
+        false
+      ],
+      "out": {
+        "id": "b",
+        "type": "transfer",
+        "amount": 5,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-01T16:30:00.000Z",
+        "note": "",
+        "labels": [],
+        "createdAt": "2026-06-01T16:30:00.000Z",
+        "toAccountId": "cash",
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    },
+    {
+      "fn": "withCleared",
+      "args": [
+        {
+          "id": "near",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "food",
+          "date": "2026-06-03T16:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-03T16:30:00.000Z"
+        },
+        "bank",
+        true
+      ],
+      "out": {
+        "id": "near",
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "food",
+        "date": "2026-06-03T16:30:00.000Z",
+        "note": "",
+        "labels": [],
+        "createdAt": "2026-06-03T16:30:00.000Z",
+        "clearedFor": [
+          "bank"
+        ]
+      }
+    }
+  ]
+}

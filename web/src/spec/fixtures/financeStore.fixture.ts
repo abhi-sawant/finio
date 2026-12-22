@@ -753,6 +753,53 @@ export default async function cases(): Promise<GoldenCase[]> {
       { mode: 'replace' },
     );
     run('resetToDefaults', T6);
+
+    // ---- Investments, refunds and statements ------------------------------------------------
+    const main = run('addAccount', T6, {
+      name: 'Main',
+      type: 'savings',
+      color: '#4b36c7',
+      icon: 'landmark',
+      balance: 1000,
+    });
+    const fund = run('addAccount', T6, {
+      name: 'Fund',
+      type: 'investment',
+      color: '#4b36c7',
+      icon: 'trending-up',
+      balance: 5000,
+      investment: { kind: 'mutual-fund', valuations: [{ date: T5, value: 5200 }] },
+    });
+    run('addValuation', T6, fund, { date: T6, value: 5400.5 });
+    run('addValuation', T6, fund, { date: T0, value: 5000 });
+    run('addValuation', T6, main, { date: T6, value: 1 });
+    run('deleteValuation', T6, fund, T5);
+    const row = (type: string, amount: number, extra: object = {}) => ({
+      type,
+      amount,
+      accountId: main,
+      categoryId: 'cat-25',
+      date: T5,
+      note: '',
+      labels: [],
+      ...extra,
+    });
+    run('bulkAddTransactions', T6, []);
+    const [bought, moved] = run('bulkAddTransactions', T6, [
+      row('expense', 400, { clearedFor: [main] }),
+      row('transfer', 500, { toAccountId: fund }),
+    ]);
+    run('setCleared', T6, [bought, moved, 'nope'], main, true);
+    run('setCleared', T6, [bought, moved], fund, true);
+    run('setCleared', T6, [moved], main, false);
+    const back = run('addTransaction', T6, row('income', 150, { refundOf: bought }));
+    run('updateTransaction', T6, bought, { note: 'Shirt' });
+    run('updateTransaction', T6, bought, { amount: 450 });
+    run('updateTransaction', T6, back, { amount: 160 });
+    run('updateTransaction', T6, back, { type: 'expense' });
+    run('updateTransaction', T6, moved, { date: T6 });
+    run('deleteTransaction', T6, bought);
+    run('resetToDefaults', T6);
   } finally {
     vi.useRealTimers();
     uuid.mockRestore();

@@ -15,6 +15,7 @@ import {
 import { MISC_CATEGORY_ID } from '@/data/defaultData';
 import { localDayKey } from './formatters';
 import { depositCurrentValue, isDepositAccount } from './deposit';
+import { investmentValueAt, isInvestmentAccount } from './investment';
 import type {
   Transaction,
   TransactionType,
@@ -116,11 +117,16 @@ export function activeAccounts(accounts: Account[]): Account[] {
 }
 
 /**
- * Money that can actually be spent: not a credit line (a liability) and not a fixed or
- * recurring deposit (locked until maturity).
+ * Money that can actually be spent: not a credit line (a liability), not a fixed or recurring
+ * deposit (locked until maturity) and not an investment (worth something only once sold).
  */
 export function isLiquidAccount(account: Pick<Account, 'type'>): boolean {
-  return account.type !== 'credit' && account.type !== 'fd' && account.type !== 'rd';
+  return account.type === 'savings' || account.type === 'cash';
+}
+
+/** Accounts bills are paid from and income arrives in: everything but deposits and investments. */
+export function isPaymentAccount(account: Pick<Account, 'type'>): boolean {
+  return isLiquidAccount(account) || account.type === 'credit';
 }
 
 export function getTotalAccountBalance(accounts: Account[]): number {
@@ -134,6 +140,19 @@ export function getTotalDepositValue(accounts: Account[], now: Date = new Date()
   return activeAccounts(accounts)
     .filter(isDepositAccount)
     .reduce((sum, a) => sum + depositCurrentValue(a, now), 0);
+}
+
+/** What every open investment is worth today, from its last valuation. */
+export function getTotalInvestmentValue(
+  accounts: Account[],
+  transactions: Transaction[],
+  now: Date = new Date(),
+): number {
+  return roundMoney(
+    activeAccounts(accounts)
+      .filter(isInvestmentAccount)
+      .reduce((sum, a) => sum + investmentValueAt(a, transactions, now), 0),
+  );
 }
 
 export function getNetWorth(accounts: Account[]): number {

@@ -226,6 +226,7 @@ fun BackupSection(nav: FinioNavigator) {
                 store.resetToDefaults()
                 // "Erased" has to include the copy kept for undoing an import.
                 container.clearSafetyCopy()
+                container.paymentAlerts.clear()
                 undoFrom = null
                 // The reminder schedule and fired ledger live outside the store — without this a
                 // reminder would fire for a budget that no longer exists.

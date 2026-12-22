@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,8 +12,8 @@ import {
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
-import { buildYearInReview } from '@/utils/analytics';
-import { normalizeMonthStartDay, periodRange, shiftPeriod } from '@/utils/period';
+import { buildYearInReview, reviewYearRange, type YearStart } from '@/utils/analytics';
+import { normalizeMonthStartDay, shiftPeriod } from '@/utils/period';
 import {
   formatCurrency,
   formatPercentChange,
@@ -62,6 +62,13 @@ export default function YearInReview() {
 
   // 0 is the financial year in progress; negative steps walk backwards through history.
   const [yearOffset, setYearOffset] = useState(0);
+  // In the address, so Back from a transaction finds the same kind of year.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const yearStart: YearStart = searchParams.get('from') === 'april' ? 'april' : 'january';
+  const chooseYearStart = (next: YearStart) => {
+    setSearchParams(next === 'april' ? { from: 'april' } : {}, { replace: true });
+    setYearOffset(0);
+  };
 
   const review = useMemo(
     () =>
@@ -73,8 +80,9 @@ export default function YearInReview() {
         loanPrepayments,
         monthStartDay,
         yearOffset,
+        yearStart,
       }),
-    [transactions, posted, accounts, loans, loanPrepayments, monthStartDay, yearOffset],
+    [transactions, posted, accounts, loans, loanPrepayments, monthStartDay, yearOffset, yearStart],
   );
 
   const money = (value: number) => formatCurrency(value, true, hideAmounts);
@@ -94,7 +102,7 @@ export default function YearInReview() {
       transactions[0].date,
     );
     const earliestTime = new Date(earliest).getTime();
-    let range = periodRange('yearly', new Date(), monthStartDay);
+    let range = reviewYearRange(new Date(), monthStartDay, 0, yearStart);
     let offset = 0;
     // Bounded — a corrupt far-past date shouldn't spin this loop.
     while (range.start.getTime() > earliestTime && offset > -100) {
@@ -102,7 +110,7 @@ export default function YearInReview() {
       offset -= 1;
     }
     return offset;
-  }, [transactions, monthStartDay]);
+  }, [transactions, monthStartDay, yearStart]);
 
   const isEmpty = review.current.transactionCount === 0 && review.previous.transactionCount === 0;
 
@@ -139,6 +147,32 @@ export default function YearInReview() {
       </Header>
 
       <Main className="rail:max-w-2xl">
+        <div
+          className="bg-muted mx-auto grid w-full max-w-sm grid-cols-2 gap-1 rounded-full p-1"
+          role="group"
+          aria-label="Which year"
+        >
+          {(
+            [
+              { value: 'january', label: 'January to December' },
+              { value: 'april', label: 'April to March' },
+            ] as const
+          ).map((o) => (
+            <button
+              key={o.value}
+              type="button"
+              onClick={() => chooseYearStart(o.value)}
+              aria-pressed={yearStart === o.value}
+              className={`min-h-9 rounded-full px-2 text-xs font-medium transition-all ${
+                yearStart === o.value
+                  ? 'bg-grad-primary shadow-glow-primary text-white'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
         {yearNav}
 
         {isEmpty ? (

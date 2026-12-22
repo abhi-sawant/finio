@@ -47,6 +47,42 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Home-screen widget: safe to spend + add. -->
+        <receiver
+            android:name=".platform.widget.SafeToSpendWidget"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_safe_to_spend" />
+        </receiver>
+
+        <!-- Quick Settings tile → Add transaction. -->
+        <service
+            android:name=".platform.widget.AddTransactionTile"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_add"
+            android:label="@string/tile_add_transaction"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Payment inbox. Runs only after the user grants "Notification access"; only the system can bind it. -->
+        <service
+            android:name=".platform.alerts.PaymentNotificationListener"
+            android:exported="false"
+            android:label="@string/payment_listener_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Share-sheet export of backups/CSVs (platform/files/ShareExport); cache/exports only. -->
         <provider
             android:name="androidx.core.content.FileProvider"

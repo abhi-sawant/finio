@@ -38,7 +38,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { computePersonBalance, activeAccounts, type PersonBalance } from '@/utils/calculations';
+import {
+  computePersonBalance,
+  activeAccounts,
+  isPaymentAccount,
+  type PersonBalance,
+} from '@/utils/calculations';
 import type { DebtEntry, Person } from '@/types';
 import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
@@ -86,7 +91,7 @@ export default function Debts() {
   const [settleAccountId, setSettleAccountId] = useState('');
   const [settleNote, setSettleNote] = useState('');
 
-  const openAccounts = useMemo(() => activeAccounts(accounts), [accounts]);
+  const openAccounts = useMemo(() => activeAccounts(accounts).filter(isPaymentAccount), [accounts]);
 
   const balances = useMemo(
     () => people.map((p) => computePersonBalance(p, debtEntries)),

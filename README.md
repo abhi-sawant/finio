@@ -95,19 +95,24 @@ Below that:
 
 ### Accounts
 
-Five account types — Savings, Cash, Credit, Fixed deposit, Recurring deposit — each with its own name,
+Six account types — Savings, Cash, Credit, Fixed deposit, Recurring deposit, Investment — each with its own name,
 icon, and colour.
 
 Credit cards get a full lifecycle: a credit limit with a utilization reading, plus an optional
 statement cycle (close day, days until payment is due, minimum-due percentage). Set it once and
 Finio tracks the due date and warns you before it arrives.
 
+**Investments and property** (mutual funds, stocks, PPF, EPF, NPS, gold, property) hold the money you put in
+and a value you update whenever you like. Finio shows the gain, and net worth uses the value.
+
 Tap an account to see everything that moved it, with the balance after each transaction. The menu
 there edits, archives or deletes it.
 
 Balance drifted from your real bank or card statement? Edit the account and tap **Reconcile
 balance** — enter the statement figure and Finio posts a single adjustment transaction to close
-the gap, with a note you can edit. (There's also a global, non-destructive **Reconcile balances**
+the gap, with a note you can edit. Want to find out *why* it drifted? **Match
+statement** lets you tick transactions off against the bank's statement until the two agree. (There's
+also a global, non-destructive **Reconcile balances**
 in Settings that just recomputes every cached balance from history — see below.)
 
 Closed an account? **Archive** it rather than deleting. Archived accounts keep every transaction
@@ -126,6 +131,11 @@ The full ledger, grouped by date and virtualized so it stays fast with tens of t
   labels come first, and **Save and add another** keeps the account and date.
 - **Split one expense across categories** — a ₹3,000 supermarket run can be ₹2,200 Food and ₹800
   Household, and both budgets see their share.
+- **Import a bank statement** — a CSV or Excel file from your bank, read on your device. Finio works out the
+  columns, leaves out what you already recorded, and shows every row before anything is added.
+- **Remembers categories** — pick a category for a merchant once and it is suggested next time.
+- **Refunds** — link money you got back to the original expense, and it comes off that spending instead of
+  counting as income.
 - **Bulk actions** — select multiple rows to add a label, recategorize, or delete them together.
 - **Templates and duplicates** — save any transaction's shape and re-add it in a tap, or edit and
   delete your templates under **Tools → Templates**.
@@ -217,8 +227,14 @@ or for anyone who'd rather read the figures than the picture.
 ### Year in Review
 
 An annual look back, one financial year at a time: total income and expenses, the categories that
-moved the most versus last year, and the headline numbers you'd want at year-end. Step backwards
+moved the most versus last year, and the headline numbers you'd want at year-end. Switch between
+January–December and the April–March financial year. Step backwards
 through past years or stay on the one in progress, which is labelled and paced accordingly.
+
+### Bill Calendar
+
+A month at a time: card dues, loan EMIs, recurring bills and income, and deposit maturities on the day they
+fall, with what is still to pay and still to come in.
 
 ### Categories and Labels
 
@@ -234,6 +250,15 @@ transactions if you haven't yet. Nothing is on until you turn it on.
 
 On Android these can arrive while the app is closed. On iOS and Firefox they arrive the next time
 you open the app, and the Settings screen says so plainly rather than pretending otherwise.
+
+### On Your Android Phone
+
+- **Home-screen widget** — what is safe to spend today, with a button to add a transaction. Amounts stay
+  hidden when you hide them in the app or use the app lock.
+- **Quick Settings tile** — add a transaction from anywhere.
+- **Payment inbox** — off until you turn it on. Finio picks up payment notifications from your bank, UPI and
+  SMS apps and lists them for you to add or dismiss. They stay on the phone, never enter a backup, and
+  nothing is recorded until you add it. Chats and emails are skipped, and Finio never asks to read your SMS.
 
 ### App Lock
 
@@ -379,7 +404,7 @@ npm run format:check # Check formatting without writing
 
 ### Tests
 
-708 tests across 38 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
+719 tests across 39 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
 logic — balance deltas and reconciliation, the recurring planner, budget status and rollover,
 period math, backup validation, forecasting, net worth,
 insights, loan amortization, merchant grouping, the notification schedule, PIN and backup crypto —

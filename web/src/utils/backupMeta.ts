@@ -5,8 +5,10 @@
  *
  * Bump `BACKUP_SCHEMA_VERSION` when a backup's shape changes in a way an older app would
  * misread; `validateBackup` warns when a file claims a newer version than this build knows.
+ *
+ * 2: investment accounts, which an app that only knows version 1 drops.
  */
-export const BACKUP_SCHEMA_VERSION = 1;
+export const BACKUP_SCHEMA_VERSION = 2;
 
 export interface BackupMeta {
   version: number;

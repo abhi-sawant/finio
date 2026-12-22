@@ -157,6 +157,65 @@
     },
     {
       "fn": "isUpcoming",
+      "name": "bought",
+      "args": [
+        {
+          "id": "bought",
+          "type": "expense",
+          "amount": 800,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund",
+      "args": [
+        {
+          "id": "refund",
+          "type": "income",
+          "amount": 300,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund-later",
+      "args": [
+        {
+          "id": "refund-later",
+          "type": "income",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
       "name": "junk",
       "args": [
         {
@@ -300,6 +359,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -320,7 +414,7 @@
           "type": "savings",
           "color": "#000",
           "icon": "landmark",
-          "balance": -2600.85,
+          "balance": -2700.85,
           "openingBalance": 0,
           "createdAt": "2026-01-01T00:00:00.000Z"
         },
@@ -440,6 +534,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -500,6 +629,17 @@
           "accountId": "bank",
           "categoryId": "cat-1",
           "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "bought",
+          "type": "expense",
+          "amount": 500,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
           "note": "",
           "labels": [],
           "createdAt": "2026-06-01T00:00:00.000Z"
@@ -609,6 +749,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",
@@ -747,6 +922,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",
@@ -948,6 +1158,65 @@
     },
     {
       "fn": "isUpcoming",
+      "name": "bought",
+      "args": [
+        {
+          "id": "bought",
+          "type": "expense",
+          "amount": 800,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund",
+      "args": [
+        {
+          "id": "refund",
+          "type": "income",
+          "amount": 300,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund-later",
+      "args": [
+        {
+          "id": "refund-later",
+          "type": "income",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
       "name": "junk",
       "args": [
         {
@@ -1091,6 +1360,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -1111,7 +1415,7 @@
           "type": "savings",
           "color": "#000",
           "icon": "landmark",
-          "balance": -2900.9,
+          "balance": -3000.9,
           "openingBalance": 0,
           "createdAt": "2026-01-01T00:00:00.000Z"
         },
@@ -1231,6 +1535,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -1302,6 +1641,17 @@
           "accountId": "bank",
           "categoryId": "cat-1",
           "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "bought",
+          "type": "expense",
+          "amount": 500,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
           "note": "",
           "labels": [],
           "createdAt": "2026-06-01T00:00:00.000Z"
@@ -1411,6 +1761,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",
@@ -1549,6 +1934,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",
@@ -1750,6 +2170,65 @@
     },
     {
       "fn": "isUpcoming",
+      "name": "bought",
+      "args": [
+        {
+          "id": "bought",
+          "type": "expense",
+          "amount": 800,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund",
+      "args": [
+        {
+          "id": "refund",
+          "type": "income",
+          "amount": 300,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "refund-later",
+      "args": [
+        {
+          "id": "refund-later",
+          "type": "income",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z",
+          "refundOf": "bought"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
       "name": "junk",
       "args": [
         {
@@ -1893,6 +2372,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -2033,6 +2547,41 @@
             "createdAt": "2026-06-01T00:00:00.000Z"
           },
           {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
             "id": "junk",
             "type": "expense",
             "amount": 1,
@@ -2143,6 +2692,17 @@
           "createdAt": "2026-06-01T00:00:00.000Z"
         },
         {
+          "id": "bought",
+          "type": "expense",
+          "amount": 400,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-05-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
           "id": "junk",
           "type": "expense",
           "amount": 1,
@@ -2247,6 +2807,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",
@@ -2385,6 +2980,41 @@
             "note": "",
             "labels": [],
             "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "bought",
+            "type": "expense",
+            "amount": 800,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-05-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "refund",
+            "type": "income",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
+          },
+          {
+            "id": "refund-later",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z",
+            "refundOf": "bought"
           },
           {
             "id": "junk",

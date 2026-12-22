@@ -121,11 +121,18 @@ fun getTotalExpenses(transactions: List<Transaction>): Double =
 /** Accounts still in use. Archived (closed) accounts keep their history but leave every total. */
 fun activeAccounts(accounts: List<Account>): List<Account> = accounts.filter { it.archivedAt.isNullOrEmpty() }
 
-/** Money that can actually be spent: not a credit line and not a fixed or recurring deposit. */
-fun isLiquidAccount(type: AccountType): Boolean =
-    type != AccountType.Credit && type != AccountType.Fd && type != AccountType.Rd
+/**
+ * Money that can actually be spent: not a credit line, not a fixed or recurring deposit (locked
+ * until maturity) and not an investment (worth something only once sold).
+ */
+fun isLiquidAccount(type: AccountType): Boolean = type == AccountType.Savings || type == AccountType.Cash
 
 fun isLiquidAccount(account: Account): Boolean = isLiquidAccount(account.type)
+
+/** Accounts bills are paid from and income arrives in: everything but deposits and investments. */
+fun isPaymentAccount(type: AccountType): Boolean = isLiquidAccount(type) || type == AccountType.Credit
+
+fun isPaymentAccount(account: Account): Boolean = isPaymentAccount(account.type)
 
 fun getTotalAccountBalance(accounts: List<Account>): Double =
     activeAccounts(accounts).filter(::isLiquidAccount).fold(0.0) { sum, a -> sum + a.balance }
@@ -133,6 +140,12 @@ fun getTotalAccountBalance(accounts: List<Account>): Double =
 /** Today's accrued value across every open deposit — not their book balance. */
 fun getTotalDepositValue(accounts: List<Account>, now: Instant = nowInstant()): Double =
     activeAccounts(accounts).filter(::isDepositAccount).fold(0.0) { sum, a -> sum + depositCurrentValue(a, now) }
+
+/** What every open investment is worth today, from its last valuation. */
+fun getTotalInvestmentValue(accounts: List<Account>, transactions: List<Transaction>, now: Instant = nowInstant()): Double =
+    roundMoney(
+        activeAccounts(accounts).filter(::isInvestmentAccount).fold(0.0) { sum, a -> sum + investmentValueAt(a, transactions, now) },
+    )
 
 /** Includes credit (negative balances reduce net worth). */
 fun getNetWorth(accounts: List<Account>): Double = activeAccounts(accounts).fold(0.0) { sum, a -> sum + a.balance }

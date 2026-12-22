@@ -50,6 +50,7 @@ import {
 } from '@/components/ui/select';
 import {
   activeAccounts,
+  isPaymentAccount,
   findTransferCategory,
   isCategoryValidForType,
   miscLast,
@@ -92,6 +93,10 @@ export default function Recurring() {
   // A closed account cannot take new charges, so it must not back a new rule. Existing rules
   // still resolve their account name from the full list below.
   const accounts = useMemo(() => activeAccounts(allAccounts), [allAccounts]);
+  /** Deposits and investments only move money by transfer. */
+  const accountsFor = (forType: TransactionType) =>
+    forType === 'transfer' ? accounts : accounts.filter(isPaymentAccount);
+  const firstAccountId = accountsFor('expense')[0]?.id ?? '';
   const addRecurring = useFinanceStore((s) => s.addRecurring);
   const updateRecurring = useFinanceStore((s) => s.updateRecurring);
   const setRecurringPaused = useFinanceStore((s) => s.setRecurringPaused);
@@ -103,7 +108,7 @@ export default function Recurring() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [type, setType] = useState<TransactionType>('expense');
   const [amount, setAmount] = useState('');
-  const [accountId, setAccountId] = useState(accounts[0]?.id ?? '');
+  const [accountId, setAccountId] = useState(firstAccountId);
   const [toAccountId, setToAccountId] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [merchant, setMerchant] = useState('');
@@ -142,7 +147,7 @@ export default function Recurring() {
     setEditingId(null);
     setType('expense');
     setAmount('');
-    setAccountId(accounts[0]?.id ?? '');
+    setAccountId(firstAccountId);
     setToAccountId('');
     setCategoryId('');
     setMerchant('');
@@ -409,6 +414,9 @@ export default function Recurring() {
                   onClick={() => {
                     setType(t);
                     setCategoryId('');
+                    if (!accountsFor(t).some((a) => a.id === accountId)) {
+                      setAccountId(firstAccountId);
+                    }
                   }}
                   className={`rounded-full py-2 text-xs font-medium capitalize transition-all ${
                     type === t
@@ -439,7 +447,7 @@ export default function Recurring() {
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {accounts.map((a) => (
+                  {accountsFor(type).map((a) => (
                     <SelectItem key={a.id} value={a.id}>
                       {a.name}
                     </SelectItem>

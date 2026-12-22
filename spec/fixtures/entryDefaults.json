@@ -4771,6 +4771,6396 @@
       ]
     },
     {
+      "fn": "categorySuggester",
+      "name": "swiggy",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "swiggy"
+      ],
+      "out": "food"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "SWIGGY/9921",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "SWIGGY/9921"
+      ],
+      "out": "food"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "UPI-SWIGGY-PAYMENT",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "UPI-SWIGGY-PAYMENT"
+      ],
+      "out": "food"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Order from Swiggy Instamart",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Order from Swiggy Instamart"
+      ],
+      "out": "groceries"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "swiggys",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "swiggys"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "uber",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "uber"
+      ],
+      "out": "travel"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Amazon",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Amazon"
+      ],
+      "out": "shopping"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Myntra",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Myntra"
+      ],
+      "out": "gifts"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "KFC outlet",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "KFC outlet"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "kfc",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "kfc"
+      ],
+      "out": "food"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Rent",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Rent"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Acme",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Acme"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Croma",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Croma"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "DMart",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "DMart"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        ""
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "1234",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "1234"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "unknown",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "expense",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "unknown"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "swiggy",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "swiggy"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "SWIGGY/9921",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "SWIGGY/9921"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "UPI-SWIGGY-PAYMENT",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "UPI-SWIGGY-PAYMENT"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Order from Swiggy Instamart",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Order from Swiggy Instamart"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "swiggys",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "swiggys"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "uber",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "uber"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Amazon",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Amazon"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Myntra",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Myntra"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "KFC outlet",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "KFC outlet"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "kfc",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "kfc"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Rent",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Rent"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Acme",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Acme"
+      ],
+      "out": "salary"
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "Croma",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "Croma"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "DMart",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "DMart"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        ""
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "1234",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "1234"
+      ],
+      "out": null
+    },
+    {
+      "fn": "categorySuggester",
+      "name": "unknown",
+      "args": [
+        [
+          {
+            "id": "t170",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:170.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "t171",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "groceries",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:171.000Z",
+            "merchant": "Swiggy Instamart"
+          },
+          {
+            "id": "t172",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "travel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "Uber 2291",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:172.000Z"
+          },
+          {
+            "id": "t173",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:173.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t174",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:174.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t175",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gone",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:175.000Z",
+            "merchant": "Amazon"
+          },
+          {
+            "id": "t176",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "shopping",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:176.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t177",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "gifts",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:177.000Z",
+            "merchant": "Myntra"
+          },
+          {
+            "id": "t178",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:178.000Z",
+            "merchant": "KFC"
+          },
+          {
+            "id": "t179",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:179.000Z",
+            "merchant": "Rent",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t180",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:180.000Z",
+            "merchant": "Acme"
+          },
+          {
+            "id": "t181",
+            "type": "income",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "misc",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:181.000Z",
+            "merchant": "Croma",
+            "refundOf": "t1"
+          },
+          {
+            "id": "t182",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:182.000Z",
+            "merchant": "DMart",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          }
+        ],
+        "income",
+        [
+          "food",
+          "groceries",
+          "travel",
+          "shopping",
+          "gifts",
+          "rent",
+          "salary",
+          "misc"
+        ],
+        "unknown"
+      ],
+      "out": null
+    },
+    {
       "fn": "duplicateOf",
       "args": [
         {
@@ -4975,6 +11365,72 @@
         "note": "",
         "labels": [
           "c"
+        ]
+      }
+    },
+    {
+      "fn": "duplicateOf",
+      "args": [
+        {
+          "id": "t1",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "fuel",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [
+            "b"
+          ],
+          "createdAt": "2026-06-01T06:00:01.000Z",
+          "refundOf": "x",
+          "clearedFor": [
+            "bank"
+          ]
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "fuel",
+        "note": "",
+        "labels": [
+          "b"
+        ],
+        "date": "2026-06-15T12:00:00.000Z"
+      }
+    },
+    {
+      "fn": "templateFieldsOf",
+      "args": [
+        {
+          "id": "t1",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "fuel",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [
+            "b"
+          ],
+          "createdAt": "2026-06-01T06:00:01.000Z",
+          "refundOf": "x",
+          "clearedFor": [
+            "bank"
+          ]
+        }
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "fuel",
+        "note": "",
+        "labels": [
+          "b"
         ]
       }
     }

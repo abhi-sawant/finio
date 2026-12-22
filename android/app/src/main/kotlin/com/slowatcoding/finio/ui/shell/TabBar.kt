@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.components.chromeGlass
+import com.slowatcoding.finio.ui.components.stopTouches
 import com.slowatcoding.finio.ui.navigation.FinioTab
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
@@ -73,6 +74,7 @@ internal fun MudraBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier:
             .fillMaxWidth()
             // cssShadow before background, or the fill paints over the shadow.
             .cssShadow(RectangleShape, FinioTheme.shadows.tabBar)
+            .stopTouches()
             .background(colors.chromeGlass)
             .drawBehind { drawLine(colors.glassBorder, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
             .windowInsetsPadding(bottomEdge())

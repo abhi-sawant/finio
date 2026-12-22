@@ -21,6 +21,7 @@ import com.slowatcoding.finio.core.calc.getTotalCreditOutstanding
 import com.slowatcoding.finio.core.calc.getTotalDepositValue
 import com.slowatcoding.finio.core.calc.getTotalExpenses
 import com.slowatcoding.finio.core.calc.getTotalIncome
+import com.slowatcoding.finio.core.calc.getTotalInvestmentValue
 import com.slowatcoding.finio.core.calc.sortTransactionsDateDesc
 import com.slowatcoding.finio.core.calc.upcomingExpenseTotal
 import com.slowatcoding.finio.core.deposit.accountDisplayValue
@@ -70,6 +71,7 @@ data class DashboardData(
     val totalBalance: Double,
     val creditOutstanding: Double,
     val depositValue: Double,
+    val investmentValue: Double,
     val afterDues: Double,
     val monthTxnCount: Int,
     val prevMonthTxnCount: Int,
@@ -108,7 +110,8 @@ fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
     val totalBalance = getTotalAccountBalance(accounts)
     val creditOutstanding = getTotalCreditOutstanding(accounts)
     val depositValue = getTotalDepositValue(accounts)
-    val accountValues = openAccounts.associate { it.id to accountDisplayValue(it) }
+    val investmentValue = getTotalInvestmentValue(accounts, ledger.posted, now)
+    val accountValues = openAccounts.associate { it.id to accountDisplayValue(it, ledger.posted, now) }
     val accountsCompact = shouldCompactGroup(openAccounts.map { accountValues.getValue(it.id) })
     val recentTxns = sortTransactionsDateDesc(ledger.posted).take(5)
     val stats = getDashboardStats(monthTxns, prevMonthTxns, s.categories, BudgetPeriodOptions(monthStartDay = monthStartDay))
@@ -197,6 +200,7 @@ fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
         totalBalance = totalBalance,
         creditOutstanding = creditOutstanding,
         depositValue = depositValue,
+        investmentValue = investmentValue,
         afterDues = totalBalance - creditOutstanding,
         monthTxnCount = monthTxns.size,
         prevMonthTxnCount = prevMonthTxns.size,

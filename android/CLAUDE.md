@@ -19,6 +19,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew :core:test :app:testDebugUnitTest # + app-layer JVM tests (platform seams, routes)
 ./gradlew :app:assembleDebug                # debug APK
 ./gradlew :app:installDebug                 # install on the connected device
+./gradlew :app:installFast                  # same app without the debuggable flag: use it to judge speed
 adb shell am start -n com.slowatcoding.finio/.MainActivity
 
 # Deep links (notification clicks / shortcuts use the same scheme)
@@ -29,7 +30,11 @@ adb shell am start -a android.intent.action.VIEW -d "finio://open?path=%2Fbudget
 `Asia/Kolkata`, like vitest. `core` tests read `../spec/fixtures` — regenerate with
 `cd web && npm run gen:fixtures` when the TS logic changes, then make the Kotlin port pass.
 
-Debug builds only: long-press the **Tools** page title to open the Mudra component gallery
+A debuggable app runs about four times slower on a phone (Add transaction: 1.1 s in `debug`, 0.3 s in
+`fast`, 0.25 s in `release`), so never judge speed on `debug`. `fast` has the same app id and key as
+`debug`, so either installs over the other and the data stays. It can't be attached to with a debugger.
+
+Debug and fast builds only: long-press the **Tools** page title to open the Mudra component gallery
 (`Routes.DebugGallery`, `src/debug/.../gallery/GalleryScreen.kt`). `src/release` defines
 `debugGallery = null`, so it never ships.
 
@@ -45,14 +50,16 @@ android/
 │       ├── store/      FinanceStore (all actions, atomic), Persistence (encode/decodePersisted, v1→v19
 │       │               migrations), Balance, Recurring, AppLockState, UnhidePinState, AuthState, BackupCryptoState
 │       ├── calc/       Calculations, Analytics, Forecast, Insights, Merchants, NetWorth,
-│       │               EntryDefaults, TransactionFilters, AccountHistory
+│       │               EntryDefaults, TransactionFilters, AccountHistory, BillCalendar, Investment,
+│       │               Refunds, StatementMatch
 │       ├── period/     Period (financial months, monthStartDay, weekStartsOn), DateExtras
+│       ├── statement/  StatementFile (CSV, .xls, .xlsx reader), StatementImport
 │       ├── loan/ deposit/ rules/ (JsRegex) importing/ (ImportValidation)
 │       ├── notify/     Notifications (selection), NotificationSchedule (pure builder)
 │       ├── backup/     BackupPayload (collectBackupPayload), BackupMeta
 │       ├── crypto/     PinCrypto, BackupCrypto (AES-GCM envelope), JsJson
 │       ├── applock/    AppLock (shouldLockOnResume, penalty ladder, countdown)
-│       ├── share/      ShareTarget (parseSharePayload), WhatwgUrl
+│       ├── share/      ShareTarget (parseSharePayload), BankAlert (payment notifications), WhatwgUrl
 │       ├── format/     Formatters (formatCurrency, formatShortDate…)
 │       ├── data/       DefaultData, ColorPalette, SampleData (deterministic onboarding dataset)
 │       └── js/ money/ id/ util/   JS-faithful dates/numbers, roundMoney, ids, Validation, Errors
@@ -68,6 +75,8 @@ android/
         │   ├── files/     BackupFolder (SAF), Documents, ShareExport, BackupRotation
         │   ├── lock/      BiometricUnlock, AppLifecycleWatcher, PickerPause, BackgroundedAtStore, SecureWindowEffect
         │   ├── notify/    NotificationScheduler/Runner/Store, permission requester
+        │   ├── alerts/    Payment inbox: PaymentNotificationListener, which apps to skip, PaymentAlertStore
+        │   ├── widget/    SafeToSpendWidget (RemoteViews), its content, AddTransactionTile
         │   └── share/     LaunchTarget, DeepLinks, IncomingIntent
         └── ui/
             ├── theme/ mudra/ components/ icons/   The Mudra design system (see below)
@@ -145,6 +154,21 @@ with reminders off) it writes an empty schedule but keeps the fired ledger. It r
 second after any change to the data it reads, on going to the background, and in the worker before
 it shows anything, so a reminder is never about something already done. `AppContainer.disableReminders()` = `teardownNotifications()` (wipes
 schedule + ledger, cancels workers) — for the Settings "off" switch.
+
+### Payment inbox, widget and tile (Android only)
+
+- **`PaymentNotificationListener`** runs only with Android's "Notification access" and does nothing until
+  the inbox's own switch is on. `mayHoldPayment()` skips chats, mail and Finio itself before any text is
+  read; `parsePaymentAlert()` (core) keeps only messages that say money moved, so OTPs, offers, requests
+  and reminders are dropped unread by the rest of the app. Never log a notification's text. An alert
+  becomes a transaction only through Add transaction (`Routes.AddTransaction.from(alert)`), which removes
+  it from the inbox on save. No SMS permission: Google Play would have to approve it.
+  To try it: `adb shell cmd notification allow_listener …`, then `cmd notification post -S bigtext -t …`.
+- **`SafeToSpendWidget`** uses the same `computeDashboardData()` as Home. Its figures are hidden with
+  "hide amounts" and whenever the app lock is on. It redraws half a second after a data, lock or day
+  change, and hourly. It must fit one row (about 80dp), so all three lines stay on one line each.
+- **Floating chrome needs `Modifier.stopTouches()`** (header, tab bar, sticky footers), or a tap on it
+  reaches whatever has scrolled beneath.
 
 ---
 
@@ -335,6 +359,8 @@ ported from `web/src/themes/*.css`
   notes (already the release step). Drafts, prereleases and non-SemVer tags are ignored. The skipped
   version lives in its own SharedPreferences file, never in `FinanceState` (it must not enter a
   backup). Logic: `core/.../update/AppUpdate.kt`. Web has no equivalent — the PWA self-updates.
+- **File-level patterns use `lazyJsRegex`,** never `JsRegex.compile` in a plain top-level `val`: those all
+  compile together, on the main thread, when a screen first touches the file.
 - **`MainActivity` must extend `FragmentActivity`.** androidx `BiometricPrompt` hosts itself in a
   fragment; a plain `ComponentActivity` crashes the biometric unlock.
 - **Hold the `LaunchTarget` until the gates lift.** Never navigate from `MainActivity`, the lock

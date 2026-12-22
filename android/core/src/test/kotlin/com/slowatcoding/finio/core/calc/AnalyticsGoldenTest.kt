@@ -135,6 +135,7 @@ class AnalyticsGoldenTest {
                         now = o["now"]?.instantArg,
                         monthStartDay = o.intOrNull("monthStartDay"),
                         yearOffset = o.intOrNull("yearOffset"),
+                        yearStart = YearStart.entries.find { it.wire == o["yearStart"]?.s } ?: YearStart.January,
                     ),
                 )
                 buildJsonObject {

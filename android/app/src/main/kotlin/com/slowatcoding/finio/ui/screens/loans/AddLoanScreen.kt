@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.frequentCategoryIds
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.calc.miscLast
 import com.slowatcoding.finio.core.data.MISC_CATEGORY_ID
 import com.slowatcoding.finio.core.format.formatShortDate
@@ -145,7 +146,7 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
 
     val categories = state.categories
     val existing = loanId?.let { id -> state.loans.find { it.id == id } }
-    val openAccounts = remember(state.accounts) { activeAccounts(state.accounts) }
+    val openAccounts = remember(state.accounts) { activeAccounts(state.accounts).filter { isPaymentAccount(it) } }
     val expenseCategories = remember(categories) {
         miscLast(categories.filter { isCategoryValidForType(it, TransactionType.Expense) })
     }

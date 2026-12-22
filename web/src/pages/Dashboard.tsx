@@ -24,6 +24,8 @@ import {
   getTotalAccountBalance,
   getTotalCreditOutstanding,
   getTotalDepositValue,
+  getTotalInvestmentValue,
+  isPaymentAccount,
   getCreditCardDueInfo,
   getCurrentMonthTransactions,
   getPreviousMonthTransactions,
@@ -37,6 +39,7 @@ import {
   type CreditCardDueInfo,
 } from '@/utils/calculations';
 import { accountDisplayValue, isDepositAccount } from '@/utils/deposit';
+import { investmentKindLabel, isInvestmentAccount } from '@/utils/investment';
 import { BudgetProgressBar } from '@/components/budgets/BudgetHealthBadge';
 import { NoteCard } from '@/components/ui/note-card';
 import { MonthLine, HeroThemeExtras } from '@/components/ui/theme-extras';
@@ -101,12 +104,16 @@ export default function Dashboard() {
   const totalBalance = useMemo(() => getTotalAccountBalance(accounts), [accounts]);
   const creditOutstanding = useMemo(() => getTotalCreditOutstanding(accounts), [accounts]);
   const depositValue = useMemo(() => getTotalDepositValue(accounts), [accounts]);
+  const investmentValue = useMemo(
+    () => getTotalInvestmentValue(accounts, posted),
+    [accounts, posted],
+  );
   const afterDues = totalBalance - creditOutstanding;
   const monthIncome = useMemo(() => getTotalIncome(monthTxns), [monthTxns]);
   const monthExpenses = useMemo(() => getTotalExpenses(monthTxns), [monthTxns]);
   const accountsCompact = useMemo(
-    () => shouldCompactGroup(openAccounts.map((a) => accountDisplayValue(a))),
-    [openAccounts],
+    () => shouldCompactGroup(openAccounts.map((a) => accountDisplayValue(a, posted))),
+    [openAccounts, posted],
   );
   const recentTxns = useMemo(() => sortTransactionsDateDesc(posted).slice(0, 5), [posted]);
   const stats = useMemo(
@@ -560,6 +567,11 @@ export default function Dashboard() {
                       + {formatCurrency(depositValue, false, hideAmounts)} locked in deposits
                     </p>
                   )}
+                  {investmentValue > 0 && (
+                    <p className="text-muted-foreground text-xs">
+                      + {formatCurrency(investmentValue, false, hideAmounts)} in investments
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -577,7 +589,7 @@ export default function Dashboard() {
             ) : (
               <div className="scrollbar-hide -mx-3 flex snap-x scroll-px-3 gap-3 overflow-x-auto px-3 pt-1 pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-x-visible md:px-0 lg:grid-cols-3">
                 {openAccounts.map((account) => {
-                  const value = accountDisplayValue(account);
+                  const value = accountDisplayValue(account, posted);
                   return (
                     <button
                       key={account.id}
@@ -592,9 +604,11 @@ export default function Dashboard() {
                       <span className="relative truncate text-xs opacity-80">
                         {isDepositAccount(account)
                           ? `${account.type === 'rd' ? 'RD' : 'FD'} · current value`
-                          : ACCOUNT_TYPE_LABEL[account.type]}
+                          : isInvestmentAccount(account)
+                            ? `${investmentKindLabel(account)} · current value`
+                            : ACCOUNT_TYPE_LABEL[account.type]}
                       </span>
-                      {(!trackerMode || isDepositAccount(account)) && (
+                      {(!trackerMode || !isPaymentAccount(account)) && (
                         <span className="font-money relative mt-auto pt-3 text-lg">
                           {formatCurrency(value, true, hideAmounts, {
                             forceCompact: accountsCompact,

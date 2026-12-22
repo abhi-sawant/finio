@@ -264,15 +264,15 @@ class FinanceStoreTest {
                 NewTransaction(I, 5000.0, "a", categoryId = "cat-1", date = "2026-06-02T00:00:00.000Z", note = "Salary"),
             ),
         )
-        assertEquals(2, added)
+        assertEquals(state.transactions.map { it.id }, added)
         assertEquals(2, state.transactions.size)
         assertTrue(state.transactions.all { it.id.isNotEmpty() && it.createdAt.isNotEmpty() })
         assertEquals(5900.0, state.accounts[0].balance, 0.0)
     }
 
-    @Test fun bulkAddOfNothingIsZero() {
+    @Test fun bulkAddOfNothingAddsNothing() {
         seed(listOf(account("a", 100.0)))
-        assertEquals(0, store.bulkAddTransactions(emptyList()))
+        assertEquals(emptyList<String>(), store.bulkAddTransactions(emptyList()))
         assertTrue(state.transactions.isEmpty())
     }
 

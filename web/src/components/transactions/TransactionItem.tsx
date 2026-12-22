@@ -121,7 +121,7 @@ export const TransactionItem = memo(function TransactionItem({
   const secondaryLine =
     isTransfer && toAccount
       ? `${account?.name ?? '?'} → ${toAccount.name}`
-      : `${splitTitle ?? category?.name ?? 'Uncategorized'} · ${account?.name ?? 'Unknown account'}`;
+      : `${transaction.refundOf ? 'Refund' : (splitTitle ?? category?.name ?? 'Uncategorized')} · ${account?.name ?? 'Unknown account'}`;
 
   return (
     <div ref={rowRef} className="flex items-center">

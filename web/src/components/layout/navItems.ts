@@ -14,6 +14,8 @@ import {
   PartyPopper,
   FolderOpen,
   Tag,
+  CalendarDays,
+  FileUp,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -48,6 +50,12 @@ export const moreNavItems = [
     description: 'Bills, subscriptions and income that repeat',
   },
   {
+    path: '/bills',
+    icon: CalendarDays,
+    label: 'Bill calendar',
+    description: 'Card dues, EMIs, rules and maturities by day',
+  },
+  {
     path: '/goals',
     icon: PiggyBank,
     label: 'Goals',
@@ -66,6 +74,12 @@ export const moreNavItems = [
     icon: Store,
     label: 'Merchants',
     description: 'Where your money goes, grouped by name',
+  },
+  {
+    path: '/import-statement',
+    icon: FileUp,
+    label: 'Import statement',
+    description: "Add transactions from your bank's CSV or Excel file",
   },
   {
     path: '/year-in-review',

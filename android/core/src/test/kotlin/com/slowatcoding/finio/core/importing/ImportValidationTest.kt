@@ -1,5 +1,6 @@
 package com.slowatcoding.finio.core.importing
 
+import com.slowatcoding.finio.core.backup.BACKUP_SCHEMA_VERSION
 import com.slowatcoding.finio.core.golden.Golden
 import com.slowatcoding.finio.core.js.parseJsDate
 import com.slowatcoding.finio.core.model.FinioJson
@@ -70,6 +71,6 @@ class ImportValidationTest {
         assertTrue(v.report.warnings.isEmpty())
         assertEquals(72, v.data.transactions!!.size)
         assertTrue(v.data.accountsMissingOpeningBalance.isEmpty())
-        assertEquals(1, v.meta.version)
+        assertEquals(BACKUP_SCHEMA_VERSION, v.meta.version)
     }
 }

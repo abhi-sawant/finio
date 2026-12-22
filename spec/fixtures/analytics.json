@@ -50840,6 +50840,3486 @@
       "fn": "buildYearInReview",
       "args": [
         {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-06-18T10:00:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2026-03-31T18:30:00.000Z",
+          "end": "2027-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2026–27",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2026-03-31T18:30:00.000Z",
+            "end": "2027-03-31T18:29:59.999Z"
+          },
+          "label": "2026",
+          "income": 204824.24,
+          "expenses": 129121.55,
+          "net": 75702.69,
+          "transactionCount": 68,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 88000
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 15650
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 8957.25
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 4614
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 3289
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 3203
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 3000.75
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1157.25
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 800
+            },
+            {
+              "categoryId": "cat-404",
+              "amount": 450
+            },
+            {
+              "categoryId": "cat-24",
+              "amount": 0.3
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 596574.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 88000
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 15650
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 8957.25
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 4614
+          },
+          {
+            "categoryId": "cat-29",
+            "amount": 3289
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 88000,
+            "previous": 110000,
+            "change": -22000,
+            "percentChange": -0.2
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 0,
+            "previous": 18000,
+            "change": -18000,
+            "percentChange": -1
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 8957.25,
+            "previous": 14642.75,
+            "change": -5685.5,
+            "percentChange": -0.38828088986016973
+          },
+          {
+            "categoryId": "cat-29",
+            "current": 3289,
+            "previous": 0,
+            "change": 3289,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 4614,
+            "previous": 7230,
+            "change": -2616,
+            "percentChange": -0.36182572614107883
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2026-04",
+            "label": "Apr",
+            "income": 85412.37,
+            "expenses": 33592.25
+          },
+          {
+            "key": "2026-05",
+            "label": "May",
+            "income": 85000,
+            "expenses": 33815.25
+          },
+          {
+            "key": "2026-06",
+            "label": "Jun",
+            "income": 34411.87,
+            "expenses": 61714.05
+          },
+          {
+            "key": "2026-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-06",
+          "label": "Jun",
+          "income": 34411.87,
+          "expenses": 61714.05
+        },
+        "netWorthStart": 687068.49,
+        "netWorthEnd": 784358.81,
+        "netWorthChange": 97290.32,
+        "biggestExpense": "rent-202604"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-06-18T10:00:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-06-18T10:00:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2026-03-31T18:30:00.000Z",
+          "end": "2027-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2026–27",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2026-03-31T18:30:00.000Z",
+            "end": "2027-03-31T18:29:59.999Z"
+          },
+          "label": "2026",
+          "income": 204824.24,
+          "expenses": 129121.55,
+          "net": 75702.69,
+          "transactionCount": 68,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 88000
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 15650
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 8957.25
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 4614
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 3289
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 3203
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 3000.75
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1157.25
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 800
+            },
+            {
+              "categoryId": "cat-404",
+              "amount": 450
+            },
+            {
+              "categoryId": "cat-24",
+              "amount": 0.3
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 596574.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 88000
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 15650
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 8957.25
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 4614
+          },
+          {
+            "categoryId": "cat-29",
+            "amount": 3289
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 88000,
+            "previous": 110000,
+            "change": -22000,
+            "percentChange": -0.2
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 0,
+            "previous": 18000,
+            "change": -18000,
+            "percentChange": -1
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 8957.25,
+            "previous": 14642.75,
+            "change": -5685.5,
+            "percentChange": -0.38828088986016973
+          },
+          {
+            "categoryId": "cat-29",
+            "current": 3289,
+            "previous": 0,
+            "change": 3289,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 4614,
+            "previous": 7230,
+            "change": -2616,
+            "percentChange": -0.36182572614107883
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2026-04",
+            "label": "Apr",
+            "income": 85412.37,
+            "expenses": 33592.25
+          },
+          {
+            "key": "2026-05",
+            "label": "May",
+            "income": 85000,
+            "expenses": 33815.25
+          },
+          {
+            "key": "2026-06",
+            "label": "Jun",
+            "income": 34411.87,
+            "expenses": 61714.05
+          },
+          {
+            "key": "2026-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-06",
+          "label": "Jun",
+          "income": 34411.87,
+          "expenses": 61714.05
+        },
+        "netWorthStart": 687068.49,
+        "netWorthEnd": 784358.81,
+        "netWorthChange": 97290.32,
+        "biggestExpense": "rent-202604"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-06-18T10:00:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:29:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:29:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2024-03-31T18:30:00.000Z",
+          "end": "2025-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2024–25",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2023-03-31T18:30:00.000Z",
+            "end": "2024-03-31T18:29:59.999Z"
+          },
+          "label": "2023",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [],
+        "movers": [],
+        "monthlyBreakdown": [
+          {
+            "key": "2024-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": null,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
+        "netWorthChange": 0,
+        "biggestExpense": null
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:29:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:29:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2024-03-31T18:30:00.000Z",
+          "end": "2025-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2024–25",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2023-03-31T18:30:00.000Z",
+            "end": "2024-03-31T18:29:59.999Z"
+          },
+          "label": "2023",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [],
+        "movers": [],
+        "monthlyBreakdown": [
+          {
+            "key": "2024-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": null,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
+        "netWorthChange": 0,
+        "biggestExpense": null
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:30:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2026-03-31T18:30:00.000Z",
+          "end": "2027-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2026–27",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2026-03-31T18:30:00.000Z",
+            "end": "2027-03-31T18:29:59.999Z"
+          },
+          "label": "2026",
+          "income": 204824.24,
+          "expenses": 129121.55,
+          "net": 75702.69,
+          "transactionCount": 68,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 88000
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 15650
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 8957.25
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 4614
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 3289
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 3203
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 3000.75
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1157.25
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 800
+            },
+            {
+              "categoryId": "cat-404",
+              "amount": 450
+            },
+            {
+              "categoryId": "cat-24",
+              "amount": 0.3
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 47129365.75
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 88000
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 15650
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 8957.25
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 4614
+          },
+          {
+            "categoryId": "cat-29",
+            "amount": 3289
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 88000,
+            "previous": 110000,
+            "change": -22000,
+            "percentChange": -0.2
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 0,
+            "previous": 18000,
+            "change": -18000,
+            "percentChange": -1
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 8957.25,
+            "previous": 14642.75,
+            "change": -5685.5,
+            "percentChange": -0.38828088986016973
+          },
+          {
+            "categoryId": "cat-29",
+            "current": 3289,
+            "previous": 0,
+            "change": 3289,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 4614,
+            "previous": 7230,
+            "change": -2616,
+            "percentChange": -0.36182572614107883
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2026-04",
+            "label": "Apr",
+            "income": 85412.37,
+            "expenses": 33592.25
+          },
+          {
+            "key": "2026-05",
+            "label": "May",
+            "income": 85000,
+            "expenses": 33815.25
+          },
+          {
+            "key": "2026-06",
+            "label": "Jun",
+            "income": 34411.87,
+            "expenses": 61714.05
+          },
+          {
+            "key": "2026-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-06",
+          "label": "Jun",
+          "income": 34411.87,
+          "expenses": 61714.05
+        },
+        "netWorthStart": 687068.49,
+        "netWorthEnd": 665068.49,
+        "netWorthChange": -22000,
+        "biggestExpense": "rent-202604"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:30:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:30:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2026-03-31T18:30:00.000Z",
+          "end": "2027-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2026–27",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2026-03-31T18:30:00.000Z",
+            "end": "2027-03-31T18:29:59.999Z"
+          },
+          "label": "2026",
+          "income": 204824.24,
+          "expenses": 129121.55,
+          "net": 75702.69,
+          "transactionCount": 68,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 88000
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 15650
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 8957.25
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 4614
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 3289
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 3203
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 3000.75
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1157.25
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 800
+            },
+            {
+              "categoryId": "cat-404",
+              "amount": 450
+            },
+            {
+              "categoryId": "cat-24",
+              "amount": 0.3
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 47129365.75
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 88000
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 15650
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 8957.25
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 4614
+          },
+          {
+            "categoryId": "cat-29",
+            "amount": 3289
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 88000,
+            "previous": 110000,
+            "change": -22000,
+            "percentChange": -0.2
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 0,
+            "previous": 18000,
+            "change": -18000,
+            "percentChange": -1
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 8957.25,
+            "previous": 14642.75,
+            "change": -5685.5,
+            "percentChange": -0.38828088986016973
+          },
+          {
+            "categoryId": "cat-29",
+            "current": 3289,
+            "previous": 0,
+            "change": 3289,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 4614,
+            "previous": 7230,
+            "change": -2616,
+            "percentChange": -0.36182572614107883
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2026-04",
+            "label": "Apr",
+            "income": 85412.37,
+            "expenses": 33592.25
+          },
+          {
+            "key": "2026-05",
+            "label": "May",
+            "income": 85000,
+            "expenses": 33815.25
+          },
+          {
+            "key": "2026-06",
+            "label": "Jun",
+            "income": 34411.87,
+            "expenses": 61714.05
+          },
+          {
+            "key": "2026-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2026-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2027-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-06",
+          "label": "Jun",
+          "income": 34411.87,
+          "expenses": 61714.05
+        },
+        "netWorthStart": 687068.49,
+        "netWorthEnd": 665068.49,
+        "netWorthChange": -22000,
+        "biggestExpense": "rent-202604"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-03-31T18:30:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 176356.25
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 687068.49,
+        "netWorthChange": 333168.49,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-01-02T18:30:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 231546.88
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": 172088.87,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-01-02T18:30:00.000Z",
+          "monthStartDay": 1,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2024-03-31T18:30:00.000Z",
+          "end": "2025-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2024–25",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2023-03-31T18:30:00.000Z",
+            "end": "2024-03-31T18:29:59.999Z"
+          },
+          "label": "2023",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [],
+        "movers": [],
+        "monthlyBreakdown": [
+          {
+            "key": "2024-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": null,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
+        "netWorthChange": 0,
+        "biggestExpense": null
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-01-02T18:30:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": 0,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2025-03-31T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2025–26",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2025-03-31T18:30:00.000Z",
+            "end": "2026-03-31T18:29:59.999Z"
+          },
+          "label": "2025",
+          "income": 513324.74,
+          "expenses": 176356.25,
+          "net": 336968.49,
+          "transactionCount": 81,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-28",
+              "amount": 110000
+            },
+            {
+              "categoryId": "cat-15",
+              "amount": 18000
+            },
+            {
+              "categoryId": "cat-25",
+              "amount": 14642.75
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 13243.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 7230
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 5335
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 5001.25
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 1703.75
+            },
+            {
+              "categoryId": "cat-3",
+              "amount": 1200
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 231546.88
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [
+          {
+            "categoryId": "cat-28",
+            "amount": 110000
+          },
+          {
+            "categoryId": "cat-15",
+            "amount": 18000
+          },
+          {
+            "categoryId": "cat-25",
+            "amount": 14642.75
+          },
+          {
+            "categoryId": "cat-1",
+            "amount": 13243.5
+          },
+          {
+            "categoryId": "cat-5",
+            "amount": 7230
+          }
+        ],
+        "movers": [
+          {
+            "categoryId": "cat-28",
+            "current": 110000,
+            "previous": 0,
+            "change": 110000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-15",
+            "current": 18000,
+            "previous": 0,
+            "change": 18000,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-25",
+            "current": 14642.75,
+            "previous": 0,
+            "change": 14642.75,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-1",
+            "current": 13243.5,
+            "previous": 0,
+            "change": 13243.5,
+            "percentChange": null
+          },
+          {
+            "categoryId": "cat-5",
+            "current": 7230,
+            "previous": 0,
+            "change": 7230,
+            "percentChange": null
+          }
+        ],
+        "monthlyBreakdown": [
+          {
+            "key": "2025-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-10",
+            "label": "Oct",
+            "income": 85000,
+            "expenses": 0
+          },
+          {
+            "key": "2025-11",
+            "label": "Nov",
+            "income": 85000,
+            "expenses": 30789.25
+          },
+          {
+            "key": "2025-12",
+            "label": "Dec",
+            "income": 87912.37,
+            "expenses": 32310.25
+          },
+          {
+            "key": "2026-01",
+            "label": "Jan",
+            "income": 85000,
+            "expenses": 31431.25
+          },
+          {
+            "key": "2026-02",
+            "label": "Feb",
+            "income": 85412.37,
+            "expenses": 31752.25
+          },
+          {
+            "key": "2026-03",
+            "label": "Mar",
+            "income": 85000,
+            "expenses": 50073.25
+          }
+        ],
+        "busiestMonth": {
+          "key": "2026-03",
+          "label": "Mar",
+          "income": 85000,
+          "expenses": 50073.25
+        },
+        "netWorthStart": 353900,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": 172088.87,
+        "biggestExpense": "rent-202511"
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
+          "transactions": "@ledger.transactions",
+          "accounts": "@ledger.accounts",
+          "now": "2026-01-02T18:30:00.000Z",
+          "monthStartDay": 25,
+          "yearOffset": -1,
+          "yearStart": "april"
+        }
+      ],
+      "out": {
+        "range": {
+          "type": "yearly",
+          "start": "2024-03-31T18:30:00.000Z",
+          "end": "2025-03-31T18:29:59.999Z"
+        },
+        "label": "FY 2024–25",
+        "current": {
+          "range": {
+            "type": "yearly",
+            "start": "2024-03-31T18:30:00.000Z",
+            "end": "2025-03-31T18:29:59.999Z"
+          },
+          "label": "2024",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "previous": {
+          "range": {
+            "type": "yearly",
+            "start": "2023-03-31T18:30:00.000Z",
+            "end": "2024-03-31T18:29:59.999Z"
+          },
+          "label": "2023",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        },
+        "topCategories": [],
+        "movers": [],
+        "monthlyBreakdown": [
+          {
+            "key": "2024-04",
+            "label": "Apr",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-05",
+            "label": "May",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-06",
+            "label": "Jun",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-07",
+            "label": "Jul",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-08",
+            "label": "Aug",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-09",
+            "label": "Sep",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-10",
+            "label": "Oct",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-11",
+            "label": "Nov",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2024-12",
+            "label": "Dec",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-01",
+            "label": "Jan",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-02",
+            "label": "Feb",
+            "income": 0,
+            "expenses": 0
+          },
+          {
+            "key": "2025-03",
+            "label": "Mar",
+            "income": 0,
+            "expenses": 0
+          }
+        ],
+        "busiestMonth": null,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
+        "netWorthChange": 0,
+        "biggestExpense": null
+      }
+    },
+    {
+      "fn": "buildYearInReview",
+      "args": [
+        {
           "transactions": [
             {
               "id": "income-10000-2026-01-10T00:00:00.000Z",

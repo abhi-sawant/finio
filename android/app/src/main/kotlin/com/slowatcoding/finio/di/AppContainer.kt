@@ -35,6 +35,8 @@ import com.slowatcoding.finio.core.store.decodePersisted
 import com.slowatcoding.finio.core.update.ReleaseInfo
 import com.slowatcoding.finio.core.update.shouldPromptUpdate
 import com.slowatcoding.finio.core.store.encodePersisted
+import com.slowatcoding.finio.platform.alerts.PaymentAlertStore
+import com.slowatcoding.finio.platform.alerts.PersistedPaymentAlerts
 import com.slowatcoding.finio.platform.api.FinioApi
 import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.util.getErrorMessage
@@ -61,6 +63,9 @@ import com.slowatcoding.finio.platform.storage.JsonFileStore
 import com.slowatcoding.finio.platform.storage.PlatformJson
 import com.slowatcoding.finio.platform.storage.StoreFiles
 import com.slowatcoding.finio.BuildConfig
+import com.slowatcoding.finio.platform.widget.SafeToSpendWidget
+import com.slowatcoding.finio.platform.widget.WidgetContent
+import com.slowatcoding.finio.platform.widget.widgetContent
 import com.slowatcoding.finio.ui.components.ToastAction
 import com.slowatcoding.finio.ui.components.toast
 import kotlinx.coroutines.CoroutineScope
@@ -70,6 +75,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
@@ -91,6 +97,8 @@ import android.content.BroadcastReceiver
 
 /** How long edits must pause before the reminders are rebuilt. */
 private const val REMINDER_SYNC_DELAY_MS = 1_000L
+
+private const val WIDGET_SYNC_DELAY_MS = 500L
 
 /**
  * Manual DI: the one object that owns every store and platform service for the process. Built
@@ -136,12 +144,15 @@ class AppContainer(private val app: Application) {
     private val authFile = JsonFileStore(dir, StoreFiles.AUTH)
     private val backupCryptoFile = JsonFileStore(dir, StoreFiles.BACKUP_CRYPTO)
 
+    private val paymentAlertsFile = JsonFileStore(dir, StoreFiles.PAYMENT_ALERTS)
+
     private val financeWriter = DebouncedJsonWriter(financeFile, scope)
     private val lockWriter = DebouncedJsonWriter(lockFile, scope, delayMs = 0)
     private val unhideWriter = DebouncedJsonWriter(unhideFile, scope, delayMs = 0)
     private val authWriter = DebouncedJsonWriter(authFile, scope, delayMs = 0)
     private val backupCryptoWriter = DebouncedJsonWriter(backupCryptoFile, scope, delayMs = 0)
-    private val writers = listOf(financeWriter, lockWriter, unhideWriter, authWriter, backupCryptoWriter)
+    private val paymentAlertsWriter = DebouncedJsonWriter(paymentAlertsFile, scope, delayMs = 0)
+    private val writers = listOf(financeWriter, lockWriter, unhideWriter, authWriter, backupCryptoWriter, paymentAlertsWriter)
 
     /** `finio-lock-bg` — when the app was last backgrounded (see [onBackground]). */
     val backgroundedAt = BackgroundedAtStore(dir)
@@ -205,6 +216,11 @@ class AppContainer(private val app: Application) {
         persist = { p -> backupCryptoWriter.schedule { PlatformJson.encodeToString(PersistedBackupCrypto.serializer(), p) } },
     )
 
+    /** The payment inbox (Android only) — never part of a backup. */
+    val paymentAlerts = PaymentAlertStore(
+        persist = { p -> paymentAlertsWriter.schedule { PlatformJson.encodeToString(PersistedPaymentAlerts.serializer(), p) } },
+    )
+
     /** The optional PHP backend. */
     val api = FinioApi()
 
@@ -238,6 +254,7 @@ class AppContainer(private val app: Application) {
         auth.hydrate(authFile.read(PersistedAuth.serializer()))
         backupCrypto.hydrate(backupCryptoFile.read(PersistedBackupCrypto.serializer()))
         unhidePin.hydrate(unhideFile.read(PersistedUnhidePin.serializer()))
+        paymentAlerts.hydrate(paymentAlertsFile.read(PersistedPaymentAlerts.serializer()))
         financeStore.keepAmountsHidden = ::isUnhideProtected
         appLock.hydrate(
             persisted = lockFile.read(PersistedAppLock.serializer()),
@@ -262,6 +279,7 @@ class AppContainer(private val app: Application) {
         // Only broadcast while the process runs, which is all this needs.
         ContextCompat.registerReceiver(app, screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         watchForReminderChanges()
+        watchForWidgetChanges()
         AppLifecycleWatcher(onBackground = ::onBackground, onForeground = ::onForeground).install()
         watchGatesForForegroundPass()
     }
@@ -650,6 +668,29 @@ class AppContainer(private val app: Application) {
                     delay(REMINDER_SYNC_DELAY_MS)
                     refreshReminders()
                 }
+        }
+    }
+
+    // ---- Home-screen widget -----------------------------------------------------------------
+
+    /** Redraws the widgets once edits settle, and when the lock or the day changes. */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    private fun watchForWidgetChanges() {
+        scope.launch {
+            awaitHydrated()
+            combine(financeStore.state, appLock.state.map { it.config?.enabled }.distinctUntilChanged(), today) { _, _, _ -> }
+                .debounce(WIDGET_SYNC_DELAY_MS)
+                .collect { SafeToSpendWidget.refreshAll(app) }
+        }
+    }
+
+    /** What the widget shows. Waits for hydration, since a widget can start the process. */
+    suspend fun widgetContent(): WidgetContent {
+        awaitHydrated()
+        val state = financeStore.current
+        return withContext(Dispatchers.Default) {
+            // Anyone holding the phone can see a home screen, so the app lock covers this too.
+            widgetContent(state, hidden = state.settings.hideAmounts || appLock.current.config?.enabled == true)
         }
     }
 

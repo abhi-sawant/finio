@@ -46,7 +46,9 @@ import {
   maxPrepayment,
   syncLoanRules,
 } from '@/utils/loan';
+import { withValuation } from '@/utils/investment';
 import { planNetWorthSnapshots } from '@/utils/netWorth';
+import { withCleared } from '@/utils/statementMatch';
 import { normalizeMonthStartDay } from '@/utils/period';
 import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText } from '@/utils/validation';
 import type {
@@ -333,6 +335,20 @@ function applyBalanceDelta(
   return isExpenseTracker() ? accounts : applyBalanceDeltaToAccounts(accounts, tx, direction);
 }
 
+/** An edit that changes what happened takes the links with it that were only true of the old row. */
+function withoutStaleLinks(original: Transaction, updated: Transaction): Transaction {
+  const next = { ...updated };
+  const moved =
+    next.amount !== original.amount ||
+    next.type !== original.type ||
+    next.accountId !== original.accountId ||
+    next.toAccountId !== original.toAccountId;
+  // It no longer says what the bank's line said, so it has to be checked again.
+  if (moved) delete next.clearedFor;
+  if (next.type !== 'income' || next.refundOf === undefined) delete next.refundOf;
+  return next;
+}
+
 /**
  * Swap one transaction for an edited copy, reversing the original's balance delta and applying
  * the edit's. The single balance-safe edit path — shared by `updateTransaction` and the settled
@@ -344,9 +360,10 @@ function replaceTransaction(
   updated: Transaction,
 ): { transactions: Transaction[]; accounts: Account[] } {
   const afterReverse = applyBalanceDelta(state.accounts, original, -1);
+  const next = withoutStaleLinks(original, updated);
   return {
-    transactions: state.transactions.map((t) => (t.id === original.id ? updated : t)),
-    accounts: applyBalanceDelta(afterReverse, updated, 1),
+    transactions: state.transactions.map((t) => (t.id === original.id ? next : t)),
+    accounts: applyBalanceDelta(afterReverse, next, 1),
   };
 }
 
@@ -901,7 +918,7 @@ export const useFinanceStore = create<FinanceStore>()(
       },
 
       bulkAddTransactions: (rows) => {
-        if (rows.length === 0) return 0;
+        if (rows.length === 0) return [];
         const createdAt = new Date().toISOString();
         const newTxns: Transaction[] = rows.map((row) => ({
           ...row,
@@ -916,7 +933,50 @@ export const useFinanceStore = create<FinanceStore>()(
             accounts,
           };
         });
-        return newTxns.length;
+        return newTxns.map((t) => t.id);
+      },
+
+      setCleared: (ids, accountId, cleared) => {
+        const idSet = new Set(ids);
+        set((state) => ({
+          transactions: state.transactions.map((t) =>
+            idSet.has(t.id) && (t.accountId === accountId || t.toAccountId === accountId)
+              ? withCleared(t, accountId, cleared)
+              : t,
+          ),
+        }));
+      },
+
+      addValuation: (accountId, valuation) => {
+        set((state) => ({
+          accounts: state.accounts.map((a) =>
+            a.id === accountId && a.type === 'investment'
+              ? {
+                  ...a,
+                  investment: {
+                    kind: a.investment?.kind ?? 'other',
+                    valuations: withValuation(a.investment?.valuations ?? [], valuation),
+                  },
+                }
+              : a,
+          ),
+        }));
+      },
+
+      deleteValuation: (accountId, date) => {
+        set((state) => ({
+          accounts: state.accounts.map((a) =>
+            a.id === accountId && a.investment
+              ? {
+                  ...a,
+                  investment: {
+                    ...a.investment,
+                    valuations: a.investment.valuations.filter((v) => v.date !== date),
+                  },
+                }
+              : a,
+          ),
+        }));
       },
 
       addCategory: (categoryData) => {

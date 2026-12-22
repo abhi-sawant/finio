@@ -362,7 +362,8 @@ export function buildInsights(input: InsightInput, options: InsightOptions): Ins
   // there's no legitimate way to owe money on one. Sorted worst-first, most urgent kept first
   // among `warn` insights below (the overall sort is stable).
   const negativeAccounts = activeAccounts(input.accounts ?? [])
-    .filter((a) => a.type !== 'credit' && a.balance < 0)
+    // An investment's book balance goes below zero once more was taken out than put in.
+    .filter((a) => a.type !== 'credit' && a.type !== 'investment' && a.balance < 0)
     .sort((a, b) => a.balance - b.balance);
 
   for (const account of negativeAccounts.slice(0, 2)) {

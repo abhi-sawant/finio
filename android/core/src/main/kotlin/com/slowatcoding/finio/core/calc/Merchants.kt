@@ -33,9 +33,9 @@ data class MerchantSummary(
 private fun merchantName(t: Transaction): String = jsTrim(t.merchant ?: "").ifEmpty { jsTrim(t.note) }
 
 /** "" means the row names nobody. A typed merchant always counts, even "7-11" or "चाय वाला". */
-private fun merchantKey(t: Transaction): String {
-    val merchant = jsTrim(t.merchant ?: "")
-    return if (merchant.isNotEmpty()) normalizeNote(merchant).ifEmpty { merchant.lowercase() } else normalizeNote(t.note)
+fun merchantKey(merchant: String?, note: String): String {
+    val name = jsTrim(merchant ?: "")
+    return if (name.isNotEmpty()) normalizeNote(name).ifEmpty { name.lowercase() } else normalizeNote(note)
 }
 
 private class NoteCount(var count: Int, var lastDate: String)
@@ -75,7 +75,7 @@ fun summarizeMerchants(transactions: List<Transaction>, type: TransactionType = 
     val groups = LinkedHashMap<String, MutableList<Transaction>>()
     for (t in transactions) {
         if (t.type != type) continue
-        val key = merchantKey(t)
+        val key = merchantKey(t.merchant, t.note)
         if (key.isEmpty()) continue
         groups.getOrPut(key) { mutableListOf() }.add(t)
     }

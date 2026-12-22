@@ -35,9 +35,10 @@ import {
   depositTermsFromForm,
   type DepositFormValues,
 } from '@/components/accounts/depositForm';
-import { activeAccounts, isLiquidAccount } from '@/utils/calculations';
+import { activeAccounts, isLiquidAccount, isPaymentAccount } from '@/utils/calculations';
 import { isDepositAccount } from '@/utils/deposit';
-import type { AccountType } from '@/types';
+import type { AccountType, InvestmentKind } from '@/types';
+import { InvestmentFields } from '@/components/accounts/InvestmentFields';
 import Header from '@/components/ui/header';
 import { HeaderIconButton, HeaderIconSpacer } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -60,6 +61,7 @@ const accountTypes: { value: AccountType; label: string; icon: string }[] = [
   { value: 'credit', label: 'Credit card', icon: 'credit-card' },
   { value: 'fd', label: 'Fixed deposit', icon: 'vault' },
   { value: 'rd', label: 'Recurring deposit', icon: 'calendar-clock' },
+  { value: 'investment', label: 'Investment', icon: 'trending-up' },
 ];
 
 const accountColors = COLOR_PALETTE;
@@ -110,6 +112,9 @@ export default function AddAccount() {
   const [minimumDuePercent, setMinimumDuePercent] = useState(
     existing?.minimumDuePercent?.toString() ?? '',
   );
+  const [kind, setKind] = useState<InvestmentKind>(existing?.investment?.kind ?? 'mutual-fund');
+  const [currentValue, setCurrentValue] = useState('0');
+  const [investmentField, setInvestmentField] = useState<'invested' | 'value'>('invested');
   const [showReconcile, setShowReconcile] = useState(false);
   const [nameError, setNameError] = useState<string | null>(null);
   // Name problems are shown on the field itself (and focus moves there), not only in a toast.
@@ -139,6 +144,9 @@ export default function AddAccount() {
     [name, creditLimit, statementCloseDay, paymentDueDays, minimumDuePercent],
     balanceDirty && [balance, due],
     depositForm,
+    currentValue,
+    // Only a saved one's: on a new account the kind is as easy to pick again as the type.
+    existing ? kind : null,
   ]);
   const [untouched] = useState(entered);
   const allowLeaving = useUnsavedGuard(entered !== untouched);
@@ -225,6 +233,8 @@ export default function AddAccount() {
     submitting.current = true;
 
     const isCredit = type === 'credit';
+    const isInvestment = type === 'investment';
+    const worth = parseFloat(currentValue) || 0;
     const data = {
       name: cleanText(name, MAX_NAME_LENGTH),
       type,
@@ -249,6 +259,14 @@ export default function AddAccount() {
         isCredit && minimumDuePercent.trim()
           ? Math.max(0, parseFloat(minimumDuePercent))
           : undefined,
+      investment: isInvestment
+        ? {
+            kind,
+            valuations:
+              existing?.investment?.valuations ??
+              (worth > 0 ? [{ date: new Date().toISOString(), value: worth }] : []),
+          }
+        : undefined,
     };
 
     if (existing) {
@@ -356,6 +374,21 @@ export default function AddAccount() {
             linkableAccounts={linkableAccounts}
             locked={Boolean(existing)}
             hideAmounts={hideAmounts}
+          />
+        ) : type === 'investment' ? (
+          <InvestmentFields
+            kind={kind}
+            onKindChange={setKind}
+            field={investmentField}
+            onFieldChange={setInvestmentField}
+            invested={shownBalance}
+            onInvestedChange={(v) => {
+              setBalanceDirty(true);
+              setBalance(v);
+            }}
+            // Once it exists, its value is updated on its own page, with a date.
+            value={existing?.type === 'investment' ? null : currentValue}
+            onValueChange={setCurrentValue}
           />
         ) : trackerMode ? null : type === 'credit' ? (
           <div className="space-y-2">
@@ -483,7 +516,7 @@ export default function AddAccount() {
           {existing ? 'Update account' : 'Add account'}
         </Button>
 
-        {existing && !isDepositAccount(existing) && !trackerMode && (
+        {existing && isPaymentAccount(existing) && !trackerMode && (
           <Button
             variant="outline"
             size="lg"

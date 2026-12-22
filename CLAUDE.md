@@ -46,7 +46,7 @@ npm run dev | build | preview | test | lint | format
 npm run gen:fixtures     # regenerate spec/fixtures from the TS logic
 
 # Android (from android/; JDK = Android Studio's JBR)
-./gradlew :core:test           # pure domain logic + golden fixtures (27 modules, ~7.8k cases)
+./gradlew :core:test           # pure domain logic + golden fixtures (35 modules)
 ./gradlew :app:assembleDebug   # debug APK
 ```
 
@@ -152,8 +152,8 @@ Defined in [src/types/index.ts](web/src/types/index.ts):
 
 | Type                    | Key fields                                                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Account`               | id, name, type, color, icon, balance, openingBalance, creditLimit?, statementCloseDay?, paymentDueDays?, minimumDuePercent?, archivedAt?, deposit? (FD/RD terms)              |
-| `Transaction`           | id, type, amount, accountId, toAccountId?, categoryId, date, note, labels[], createdAt, recurringId?, splits?                                                                 |
+| `Account`               | id, name, type, color, icon, balance, openingBalance, creditLimit?, statementCloseDay?, paymentDueDays?, minimumDuePercent?, archivedAt?, deposit? (FD/RD terms), investment? ({kind, valuations}) |
+| `Transaction`           | id, type, amount, accountId, toAccountId?, categoryId, date, note, labels[], createdAt, recurringId?, splits?, refundOf?, clearedFor?                                                            |
 | `TransactionSplit`      | categoryId, amount — ≥2 entries summing exactly to `Transaction.amount`; `categoryId` on the parent is `''`                                                                   |
 | `Category`              | id, name, icon, color, type                                                                                                                                                   |
 | `Label`                 | id, name, color                                                                                                                                                               |
@@ -200,6 +200,27 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   Pass it along with `monthStartDay`; never let a date library or a picker use its own default.
 - **One name per thing, in sentence case.** Total balance, Add transaction, Reconcile balance; the web
   and Android strings match.
+- **Investments and property are accounts (`type: 'investment'`) with two figures.** `balance` is the money
+  put in, moved by ordinary transfers. What it is worth is the last hand-entered valuation plus whatever
+  moved after it (`investmentValueAt`, [`investment.ts`](web/src/utils/investment.ts)). Net worth uses the
+  value, with the valuations as they were at each past month. It is not liquid: it stays out of Total
+  balance and the forecast, and `isPaymentAccount()` keeps it out of expense, bill and debt pickers.
+- **A refund is an income row with `refundOf`.** `applyRefunds()` ([`refunds.ts`](web/src/utils/refunds.ts))
+  takes it off the original expense, in the month and categories of that expense, inside
+  `reportableTransactions()`. So a row from the ledger can carry a smaller amount than the recorded one:
+  never edit from it, and never add `refundOf` handling anywhere else. Balances use the rows as recorded.
+- **`clearedFor` belongs to what the bank said.** Changing a row's amount, type or accounts clears its
+  statement ticks (`withoutStaleLinks` in the store). Duplicates, templates and rules never copy
+  `refundOf` or `clearedFor`.
+- **Statement files are read on the device by our own reader** ([`statementFile.ts`](web/src/utils/statementFile.ts),
+  Android `core/.../statement/StatementFile.kt`): CSV, HTML or text saved as `.xls`, real `.xls` and `.xlsx`.
+  No library, no formulas run. Columns are guessed (`detectColumns`) and the user can correct them; lines
+  already recorded are left out (`matchExisting`), and imported or matched lines are ticked off at once.
+- **The bill calendar stores nothing.** `buildBillCalendar()` works out each month from rules, loans, card
+  statements and deposits. A new kind of dated obligation must be added there.
+- **The payment inbox (Android only) is not part of the product's data.** It lives in
+  `finio-payment-alerts.json`, never in `Settings`, the finance store or a backup, and nothing in it is a
+  transaction until the user saves it.
 - **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
 - **What counts today:** `Account.balance` includes every recorded transaction, whatever its date.
   Screens show less than that, through [`ledger.ts`](web/src/utils/ledger.ts) (`useLedger` on web,

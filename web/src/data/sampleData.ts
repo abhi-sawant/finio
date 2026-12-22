@@ -571,7 +571,7 @@ export interface SampleDataActions {
   ) => string;
   addContribution: (contribution: Omit<GoalContribution, 'id' | 'createdAt'>) => string;
   addDebtEntry: (entry: Omit<DebtEntry, 'id' | 'createdAt'>) => string;
-  bulkAddTransactions: (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => number;
+  bulkAddTransactions: (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => unknown;
   addDeposit: (input: NewDeposit) => string;
   addLoan: (
     loan: Omit<Loan, 'id' | 'createdAt' | 'recurringId'>,

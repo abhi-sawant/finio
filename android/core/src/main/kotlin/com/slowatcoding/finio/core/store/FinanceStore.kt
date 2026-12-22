@@ -7,6 +7,8 @@ import com.slowatcoding.finio.core.calc.budgetScopeKey
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
 import com.slowatcoding.finio.core.calc.isUpcoming
 import com.slowatcoding.finio.core.calc.planNetWorthSnapshots
+import com.slowatcoding.finio.core.calc.withCleared
+import com.slowatcoding.finio.core.calc.withValuation
 import com.slowatcoding.finio.core.data.MISC_CATEGORY_ID
 import com.slowatcoding.finio.core.data.NewSampleAccount
 import com.slowatcoding.finio.core.data.NewSampleBudget
@@ -55,6 +57,8 @@ import com.slowatcoding.finio.core.model.Goal
 import com.slowatcoding.finio.core.model.GoalContribution
 import com.slowatcoding.finio.core.model.ImportMode
 import com.slowatcoding.finio.core.model.ImportPayload
+import com.slowatcoding.finio.core.model.InvestmentTerms
+import com.slowatcoding.finio.core.model.InvestmentValuation
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
@@ -193,6 +197,7 @@ data class NewAccount(
     val minimumDuePercent: Double? = null,
     val archivedAt: String? = null,
     val deposit: DepositTerms? = null,
+    val investment: InvestmentTerms? = null,
 )
 
 /** `Omit<Transaction, 'id' | 'createdAt'>`. */
@@ -209,11 +214,14 @@ data class NewTransaction(
     val labels: List<String> = emptyList(),
     val recurringId: String? = null,
     val splits: List<TransactionSplit>? = null,
+    val refundOf: String? = null,
+    val clearedFor: List<String>? = null,
 ) {
     fun toTransaction(id: String, createdAt: String, note: String = this.note) = Transaction(
         id = id, type = type, amount = amount, accountId = accountId, toAccountId = toAccountId,
         categoryId = categoryId, date = date, note = note, merchant = merchant,
         labels = labels, createdAt = createdAt, recurringId = recurringId, splits = splits,
+        refundOf = refundOf, clearedFor = clearedFor,
     )
 }
 
@@ -543,6 +551,7 @@ class FinanceStore(
             minimumDuePercent = account.minimumDuePercent,
             archivedAt = account.archivedAt,
             deposit = account.deposit,
+            investment = account.investment,
         )
         publish(s.copy(accounts = s.accounts + created))
         created.id
@@ -800,9 +809,21 @@ class FinanceStore(
     /** Swap one transaction for an edited copy, reversing the original's delta and applying the edit's. */
     private fun replaceTransaction(s: FinanceState, original: Transaction, updated: Transaction): FinanceState {
         val afterReverse = applyBalanceDelta(s.accounts, original, -1)
+        val next = withoutStaleLinks(original, updated)
         return s.copy(
-            transactions = s.transactions.map { if (it.id == original.id) updated else it },
-            accounts = applyBalanceDelta(afterReverse, updated, 1),
+            transactions = s.transactions.map { if (it.id == original.id) next else it },
+            accounts = applyBalanceDelta(afterReverse, next, 1),
+        )
+    }
+
+    /** An edit that changes what happened takes the links with it that were only true of the old row. */
+    private fun withoutStaleLinks(original: Transaction, updated: Transaction): Transaction {
+        val moved = updated.amount != original.amount || updated.type != original.type ||
+            updated.accountId != original.accountId || updated.toAccountId != original.toAccountId
+        return updated.copy(
+            // It no longer says what the bank's line said, so it has to be checked again.
+            clearedFor = if (moved) null else updated.clearedFor,
+            refundOf = updated.refundOf.takeIf { updated.type == TransactionType.Income },
         )
     }
 
@@ -910,14 +931,46 @@ class FinanceStore(
     }
 
     /** Insert many transactions at once (CSV import, sample data). Notes are taken as-is. */
-    fun bulkAddTransactions(rows: List<NewTransaction>): Int = atomically { s ->
-        if (rows.isEmpty()) return@atomically 0
+    /** Inserts many transactions at once (e.g. from a bank statement). Returns the new ids. */
+    fun bulkAddTransactions(rows: List<NewTransaction>): List<String> = atomically { s ->
+        if (rows.isEmpty()) return@atomically emptyList()
         val createdAt = clock().toIso()
         val newTxns = rows.map { it.toTransaction(idGen(), createdAt) }
         var accounts = s.accounts
         for (tx in newTxns) accounts = applyBalanceDelta(accounts, tx, 1)
         publish(s.copy(transactions = newTxns + s.transactions, accounts = accounts))
-        newTxns.size
+        newTxns.map { it.id }
+    }
+
+    /** Ticks rows off against [accountId]'s statement, or unticks them. */
+    fun setCleared(ids: List<String>, accountId: String, cleared: Boolean) = atomically { s ->
+        val idSet = ids.toHashSet()
+        publish(
+            s.copy(
+                transactions = s.transactions.map { t ->
+                    if (t.id in idSet && (t.accountId == accountId || t.toAccountId == accountId)) withCleared(t, accountId, cleared) else t
+                },
+            ),
+        )
+    }
+
+    /** Records what an investment is worth. A valuation at the same moment is replaced. */
+    fun addValuation(accountId: String, valuation: InvestmentValuation) = updateInvestment(accountId) {
+        it.copy(valuations = withValuation(it.valuations, valuation))
+    }
+
+    fun deleteValuation(accountId: String, date: String) = updateInvestment(accountId) { terms ->
+        terms.copy(valuations = terms.valuations.filter { it.date != date })
+    }
+
+    private fun updateInvestment(accountId: String, change: (InvestmentTerms) -> InvestmentTerms) = atomically { s ->
+        publish(
+            s.copy(
+                accounts = s.accounts.map {
+                    if (it.id == accountId && it.type == AccountType.Investment) it.copy(investment = change(it.investment ?: InvestmentTerms())) else it
+                },
+            ),
+        )
     }
 
     // ---- Categories & labels ----------------------------------------------------------------
@@ -1636,7 +1689,7 @@ class FinanceStore(
                         labels = it.labels, splits = it.splits,
                     )
                 },
-            )
+            ).size
 
         override fun addDeposit(input: NewDeposit): String = this@FinanceStore.addDeposit(input)
 

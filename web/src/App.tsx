@@ -56,6 +56,9 @@ const AddLoan = lazy(() => import('@/pages/AddLoan'));
 const LoanSchedule = lazy(() => import('@/pages/LoanSchedule'));
 const Templates = lazy(() => import('@/pages/Templates'));
 const Merchants = lazy(() => import('@/pages/Merchants'));
+const BillCalendar = lazy(() => import('@/pages/BillCalendar'));
+const ImportStatement = lazy(() => import('@/pages/ImportStatement'));
+const MatchStatement = lazy(() => import('@/pages/MatchStatement'));
 const YearInReview = lazy(() => import('@/pages/YearInReview'));
 const Login = lazy(() => import('@/pages/auth/Login'));
 const Register = lazy(() => import('@/pages/auth/Register'));
@@ -166,6 +169,16 @@ function AppRoutes() {
             </EditGuard>
           }
         />
+        <Route
+          path="account/:id/statement"
+          element={
+            <EditGuard exists={hasAccount} fallback="/accounts">
+              <MatchStatement />
+            </EditGuard>
+          }
+        />
+        <Route path="import-statement" element={<ImportStatement />} />
+        <Route path="bills" element={<BillCalendar />} />
         <Route
           path="edit-account/:id"
           element={

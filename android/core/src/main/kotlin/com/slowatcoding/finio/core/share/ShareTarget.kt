@@ -9,6 +9,7 @@ import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.rules.JsRegex
+import com.slowatcoding.finio.core.rules.lazyJsRegex
 import com.slowatcoding.finio.core.rules.jsTrim
 import java.time.Instant
 import java.time.LocalDate
@@ -25,46 +26,48 @@ const val NOTE_MAX_LENGTH = 140
 private const val MAX_SHARED_AMOUNT = 1e9
 
 /** A number is only an amount if it is next to a currency marker (beats card masks, OTPs, dates). */
-private val CURRENCY_AMOUNT = JsRegex.compile(
+private val CURRENCY_AMOUNT by lazyJsRegex(
     "(?:₹|\\bRs\\.?|\\bINR\\b)\\s*([\\d,]+(?:\\.\\d{1,2})?)|\\b([\\d,]+(?:\\.\\d{1,2})?)\\s*(?:₹|\\bINR\\b)",
     "i",
 )
 
 /** Indian bank SMS say credited/received for inflow and debited/spent/paid for outflow. */
-private val INCOME_WORDS = JsRegex.compile("\\b(credited|received|deposited|refund(?:ed)?|salary|cashback)\\b", "i")
+private val INCOME_WORDS by lazyJsRegex("\\b(credited|received|deposited|refund(?:ed)?|salary|cashback)\\b", "i")
 
 /**
  * Checked before the income words: a UPI debit usually ends "…and credited to SWIGGY", which
  * describes the shop's account, not yours. "Paid by" is the one use of "paid" that means inflow.
  */
-private val EXPENSE_WORDS = JsRegex.compile("""\b(debited|spent|withdrawn|sent|paid(?!\s+by\b))\b""", "i")
+private val EXPENSE_WORDS by lazyJsRegex("""\b(debited|spent|withdrawn|sent|paid(?!\s+by\b))\b""", "i")
 
 /** Money coming back, unless the message also says it was debited or spent. */
-private val REFUND_WORDS = JsRegex.compile("""\b(refund(?:ed)?|cashback)\b""", "i")
-private val MONEY_OUT_WORDS = JsRegex.compile("""\b(debited|spent)\b""", "i")
-private val BANK_WORDS = JsRegex.compile("""\b(debited|credited|spent|withdrawn)\b""", "i")
+private val REFUND_WORDS by lazyJsRegex("""\b(refund(?:ed)?|cashback)\b""", "i")
+private val MONEY_OUT_WORDS by lazyJsRegex("""\b(debited|spent)\b""", "i")
+private val BANK_WORDS by lazyJsRegex("""\b(debited|credited|spent|withdrawn)\b""", "i")
 
 /** The masked end of an account or card number: "A/c XX1234", "card ending 1234", "a/c *1234". */
-private val ACCOUNT_ENDING = JsRegex.compile("""\b(?:a\/?c|acct|account|card)\b(?:\s*(?:no\.?|number|ending(?:\s+(?:in|with))?))?[\s.:-]*[x*]*(\d{3,6})\b""", "i")
+private val ACCOUNT_ENDING by lazyJsRegex("""\b(?:a\/?c|acct|account|card)\b(?:\s*(?:no\.?|number|ending(?:\s+(?:in|with))?))?[\s.:-]*[x*]*(\d{3,6})\b""", "i")
 
 private val MONTHS = listOf("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-private val NUMERIC_DATE = JsRegex.compile("""\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})\b""", "")
-private val NAMED_DATE = JsRegex.compile("""\b(\d{1,2})[-/ ]?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-/ ,]*(\d{4}|\d{2})\b""", "i")
-private val ISO_DATE = JsRegex.compile("""\b(\d{4})-(\d{2})-(\d{2})\b""", "")
+private val NUMERIC_DATE by lazyJsRegex("""\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})\b""", "")
+private val NAMED_DATE by lazyJsRegex("""\b(\d{1,2})[-/ ]?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-/ ,]*(\d{4}|\d{2})\b""", "i")
+private val ISO_DATE by lazyJsRegex("""\b(\d{4})-(\d{2})-(\d{2})\b""", "")
 
 /** Something that reads as a shop or person, up to the word or punctuation that ends it. */
 private const val PARTY =
     """(?!(?:your|a\/?c|acct|account|card|upi|vpa|the|bank|rs|inr)\b|x+\d)([a-z](?:[a-z0-9&'*_ -]|\.(?=[a-z])){1,39}?)(?=\s+(?:on|via|ref|refno|upi|using|from|avl|avbl|bal|balance|dated|for|with|is|was|has|by|to|and|credited|debited|received|thru|through|info)\b|\s*[.,;:()\/]|\s+\d|\s*$)"""
-private val VPA = JsRegex.compile("""\bvpa\s+([a-z0-9._-]+)@""", "i")
-private val EXPENSE_PARTIES = listOf(
-    JsRegex.compile("\\bcredited to\\s+$PARTY", "i"),
-    JsRegex.compile("""[;,]\s*([a-z][a-z0-9&'*_ -]{1,39}?)\s+credited\b""", "i"),
-    VPA,
-    JsRegex.compile("\\b(?:to|at|towards)\\s+$PARTY", "i"),
-)
-private val INCOME_PARTIES = listOf(VPA, JsRegex.compile("\\b(?:from|by)\\s+$PARTY", "i"))
+private val VPA by lazyJsRegex("""\bvpa\s+([a-z0-9._-]+)@""", "i")
+private val EXPENSE_PARTIES by lazy {
+    listOf(
+        JsRegex.compile("\\bcredited to\\s+$PARTY", "i"),
+        JsRegex.compile("""[;,]\s*([a-z][a-z0-9&'*_ -]{1,39}?)\s+credited\b""", "i"),
+        VPA,
+        JsRegex.compile("\\b(?:to|at|towards)\\s+$PARTY", "i"),
+    )
+}
+private val INCOME_PARTIES by lazy { listOf(VPA, JsRegex.compile("\\b(?:from|by)\\s+$PARTY", "i")) }
 
-private val LOOKS_LIKE_URL = JsRegex.compile("^https?:\\/\\/\\S+$", "i")
+private val LOOKS_LIKE_URL by lazyJsRegex("^https?:\\/\\/\\S+$", "i")
 
 /** A transaction seeded from shared text. `amount` is a string because the number pad is. */
 data class SharedTransactionDraft(

@@ -12,8 +12,12 @@ import kotlin.math.floor
 // Port of web/src/utils/backupMeta.ts — provenance stamped onto local backup files (manual
 // export and the auto-backup folder). Cloud uploads are left alone.
 
-/** Bump when a backup's shape changes in a way an older app would misread. */
-const val BACKUP_SCHEMA_VERSION = 1
+/**
+ * Bump when a backup's shape changes in a way an older app would misread.
+ *
+ * 2: investment accounts, which an app that only knows version 1 drops.
+ */
+const val BACKUP_SCHEMA_VERSION = 2
 
 data class BackupMeta(
     val version: Int? = null,

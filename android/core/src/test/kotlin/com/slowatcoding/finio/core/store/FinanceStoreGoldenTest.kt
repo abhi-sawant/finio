@@ -121,7 +121,10 @@ class FinanceStoreGoldenTest {
             "restoreTransactions" -> JsonNull.also { store.restoreTransactions(dec(a[0])) }
             "bulkRecategorize" -> JsonPrimitive(store.bulkRecategorize(strings(a[0]), a[1].s))
             "bulkAddLabel" -> JsonNull.also { store.bulkAddLabel(strings(a[0]), a[1].s) }
-            "bulkAddTransactions" -> JsonPrimitive(store.bulkAddTransactions(dec(a[0])))
+            "bulkAddTransactions" -> JsonArray(store.bulkAddTransactions(dec(a[0])).map(::JsonPrimitive))
+            "setCleared" -> JsonNull.also { store.setCleared(strings(a[0]), a[1].s, a[2].b) }
+            "addValuation" -> JsonNull.also { store.addValuation(a[0].s, dec(a[1])) }
+            "deleteValuation" -> JsonNull.also { store.deleteValuation(a[0].s, a[1].s) }
             "addCategory" -> JsonNull.also { store.addCategory(dec(a[0])) }
             "updateCategory" -> JsonNull.also { store.updateCategory(a[0].s) { patch(it, serializer(), a[1]) } }
             "deleteCategory" -> JsonNull.also { store.deleteCategory(a[0].s) }

@@ -30,6 +30,11 @@ object FinioMime {
 
     /** Import pickers accept these for CSV — providers label .csv files inconsistently. */
     val CSV_IMPORT = arrayOf("text/csv", "text/comma-separated-values", "application/csv", "text/plain", "application/vnd.ms-excel")
+    /** Bank statements: CSV and both Excel formats, which some providers only call a binary file. */
+    val STATEMENT_IMPORT = arrayOf(
+        "text/csv", "text/comma-separated-values", "text/tab-separated-values", "application/csv", "text/plain", "text/html",
+        "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/octet-stream",
+    )
     val JSON_IMPORT = arrayOf("application/json", "application/octet-stream", "text/plain")
 }
 
@@ -111,6 +116,22 @@ fun rememberDocumentImporter(
         }
     }
     return { launcher.launchPicker(mimeTypes) }
+}
+
+/** Compose: `ACTION_OPEN_DOCUMENT` → the picked document, for a caller that reads it itself ([readBytes]). */
+@Composable
+fun rememberDocumentPicker(mimeTypes: Array<String>, onPicked: (Uri) -> Unit): () -> Unit {
+    val callback = rememberUpdatedState(onPicked)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        PickerPause.shared.end()
+        if (uri != null) callback.value(uri)
+    }
+    return { launcher.launchPicker(mimeTypes) }
+}
+
+/** The document's bytes. One byte past [limit] is read, so the caller can tell a file that is too large. */
+suspend fun readBytes(context: Context, uri: Uri, limit: Long): ByteArray = withContext(Dispatchers.IO) {
+    context.contentResolver.openInputStream(uri)?.use { it.readNBytesCompat(limit + 1) } ?: throw IOException("Could not open the file")
 }
 
 /** Upper bound on an imported file — a backup is a few MB; anything bigger is a mistake. */

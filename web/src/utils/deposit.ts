@@ -7,7 +7,8 @@ import {
 } from 'date-fns';
 import { roundMoney } from '@/store/balance';
 import { formatShortDate } from '@/utils/formatters';
-import type { Account, DepositCompounding, DepositTerms } from '@/types';
+import type { Account, DepositCompounding, DepositTerms, Transaction } from '@/types';
+import { investmentValueAt, isInvestmentAccount } from './investment';
 
 /**
  * Fixed and recurring deposit math — pure, so it is testable without a store or a browser.
@@ -138,10 +139,16 @@ export function depositCurrentValue(
 }
 
 /**
- * The figure to show for an account: an open deposit's value today, otherwise the book balance.
+ * The figure to show for an account: an open deposit's or an investment's value today, otherwise the
+ * book balance. `transactions` are the ones the balance counts.
  * Once a deposit has paid out its (zero) balance is the truth.
  */
-export function accountDisplayValue(account: Account, now: Date = new Date()): number {
+export function accountDisplayValue(
+  account: Account,
+  transactions: Transaction[],
+  now: Date = new Date(),
+): number {
+  if (isInvestmentAccount(account)) return investmentValueAt(account, transactions, now);
   return isDepositAccount(account) && account.deposit && !account.deposit.maturedAt
     ? depositCurrentValue(account, now)
     : account.balance;

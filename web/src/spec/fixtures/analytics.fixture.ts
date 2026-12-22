@@ -286,6 +286,21 @@ export default function cases(): GoldenCase[] {
       }
     }
   }
+  // ── April to March, whatever day the financial month starts on ──
+  for (const now of [NOW, at(2026, 3, 31, 23, 59), at(2026, 4, 1, 0, 0), at(2026, 1, 3)]) {
+    for (const monthStartDay of [1, 25]) {
+      for (const yearOffset of [0, -1]) {
+        const options = { now, monthStartDay, yearOffset, yearStart: 'april' as const };
+        out.push(
+          gc(
+            'buildYearInReview',
+            [{ transactions: L('transactions'), accounts: L('accounts'), ...options }],
+            yir(buildYearInReview({ transactions: txns, accounts, ...options })),
+          ),
+        );
+      }
+    }
+  }
   const yirRows = [
     tx({ type: 'income', amount: 10000, date: '2026-01-10T00:00:00.000Z' }),
     tx({ type: 'expense', amount: 3000, date: '2026-01-10T00:00:00.000Z', categoryId: 'food' }),

@@ -51,6 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.slowatcoding.finio.core.backup.hasBackupData
+import com.slowatcoding.finio.core.calc.investmentKindLabel
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatDate
 import com.slowatcoding.finio.core.format.formatPercentChange
@@ -190,6 +193,22 @@ fun DashboardScreen(nav: FinioNavigator) {
         backupWarning?.let { BackupWarningBand(it, lastBackup, nav) }
 
         Hero(data, money, hasAccounts, nav, onHow = { howOpen = true })
+
+        val waiting = appContainer().paymentAlerts.state.collectAsStateWithLifecycle().value.alerts.size
+        if (waiting > 0) {
+            FinioCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(12.dp), onClick = { nav.navigate(Routes.PaymentInbox) }) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(LucideIcons.BellRing, null, Modifier.size(18.dp), tint = colors.primary)
+                    Text(
+                        "$waiting payment${if (waiting == 1) "" else "s"} to check and add",
+                        Modifier.weight(1f),
+                        style = FinioType.bodyMedium,
+                        color = colors.foreground,
+                    )
+                    Icon(LucideIcons.ChevronRight, null, Modifier.size(16.dp), tint = colors.mutedForeground)
+                }
+            }
+        }
 
         // One alert surfaced, the rest collapsed behind a review sheet.
         data.attentionItems.firstOrNull()?.let { top ->
@@ -481,6 +500,9 @@ private fun Hero(data: DashboardData, money: MoneyFormatter, hasAccounts: Boolea
             if (!data.trackerMode && data.depositValue > 0) {
                 Text("+ ${money(data.depositValue)} locked in deposits", Modifier.padding(top = 4.dp), style = FinioType.caption, color = colors.mutedForeground)
             }
+            if (!data.trackerMode && data.investmentValue > 0) {
+                Text("+ ${money(data.investmentValue)} in investments", Modifier.padding(top = 4.dp), style = FinioType.caption, color = colors.mutedForeground)
+            }
             FinioButton(
                 onClick = { nav.navigate(if (hasAccounts) Routes.Budgets else Routes.AddAccount) },
                 modifier = Modifier.padding(top = 16.dp),
@@ -519,6 +541,9 @@ private fun WhereItSits(data: DashboardData, money: MoneyFormatter, hasAccounts:
                     if (data.depositValue > 0) {
                         Text("+ ${money(data.depositValue)} locked in deposits", style = FinioType.caption, color = colors.mutedForeground)
                     }
+                    if (data.investmentValue > 0) {
+                        Text("+ ${money(data.investmentValue)} in investments", style = FinioType.caption, color = colors.mutedForeground)
+                    }
                 }
             }
         }
@@ -546,12 +571,12 @@ private fun WhereItSits(data: DashboardData, money: MoneyFormatter, hasAccounts:
                     NoteTile(
                         type = account.type,
                         name = account.name,
-                        caption = if (isDepositAccount(account)) {
-                            "${if (account.type == AccountType.Rd) "RD" else "FD"} · current value"
-                        } else {
-                            account.type.label
+                        caption = when {
+                            isDepositAccount(account) -> "${if (account.type == AccountType.Rd) "RD" else "FD"} · current value"
+                            isInvestmentAccount(account) -> "${investmentKindLabel(account)} · current value"
+                            else -> account.type.label
                         },
-                        amount = if (!data.trackerMode || isDepositAccount(account)) money(value, compact = true, forceCompact = data.accountsCompact) else "",
+                        amount = if (!data.trackerMode || !isPaymentAccount(account)) money(value, compact = true, forceCompact = data.accountsCompact) else "",
                         onClick = { nav.navigate(Routes.Account(account.id)) },
                         modifier = Modifier.width(160.dp),
                     )
@@ -663,7 +688,7 @@ private fun DashboardTransactionRow(
     val secondary = if (tx.type == TransactionType.Transfer && toAccount != null) {
         "${account?.name ?: "?"} → ${toAccount.name}"
     } else {
-        "${splitTitle ?: category?.name ?: "Uncategorized"} · ${account?.name ?: "Unknown account"}"
+        "${if (!tx.refundOf.isNullOrEmpty()) "Refund" else splitTitle ?: category?.name ?: "Uncategorized"} · ${account?.name ?: "Unknown account"}"
     }
     val rowLabels = tx.labels.mapNotNull { id -> labels.find { it.id == id } }.map { RowLabel(it.name, parseHexColor(it.color)) }
     TransactionRow(

@@ -10,8 +10,11 @@ import {
   getTotalAccountBalance,
   getTotalCreditOutstanding,
   getTotalDepositValue,
+  getTotalInvestmentValue,
+  isLiquidAccount,
 } from '@/utils/calculations';
-import { isDepositAccount } from '@/utils/deposit';
+import { accountDisplayValue, isDepositAccount } from '@/utils/deposit';
+import { isInvestmentAccount } from '@/utils/investment';
 import { AccountCard } from '@/components/accounts/AccountCard';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
 import Header from '@/components/ui/header';
@@ -34,16 +37,21 @@ export default function Accounts() {
   const depositValue = useMemo(() => getTotalDepositValue(accounts), [accounts]);
 
   const open = useMemo(() => activeAccounts(accounts), [accounts]);
-  const regularAccounts = useMemo(
-    () => open.filter((a) => a.type !== 'credit' && !isDepositAccount(a)),
-    [open],
-  );
+  const regularAccounts = useMemo(() => open.filter(isLiquidAccount), [open]);
   const depositAccounts = useMemo(() => open.filter(isDepositAccount), [open]);
+  const investments = useMemo(() => open.filter(isInvestmentAccount), [open]);
+  const investmentValue = useMemo(
+    () => getTotalInvestmentValue(accounts, posted),
+    [accounts, posted],
+  );
   const creditAccounts = useMemo(() => open.filter((a) => a.type === 'credit'), [open]);
   const archivedAccounts = useMemo(() => accounts.filter((a) => a.archivedAt), [accounts]);
   // Open accounts are all visible on this page together, so their balances compact as one
   // group; archived accounts are a separate, collapsed context.
-  const openCompact = useMemo(() => shouldCompactGroup(open.map((a) => a.balance)), [open]);
+  const openCompact = useMemo(
+    () => shouldCompactGroup(open.map((a) => accountDisplayValue(a, posted))),
+    [open, posted],
+  );
   const archivedCompact = useMemo(
     () => shouldCompactGroup(archivedAccounts.map((a) => a.balance)),
     [archivedAccounts],
@@ -101,6 +109,12 @@ export default function Accounts() {
                 {depositAccounts.length} deposit{depositAccounts.length === 1 ? '' : 's'}
               </p>
             )}
+            {investments.length > 0 && (
+              <p className="text-muted-foreground mt-1 text-xs">
+                + {formatCurrency(investmentValue, false, hideAmounts)} in {investments.length}{' '}
+                investment{investments.length === 1 ? '' : 's'}
+              </p>
+            )}
           </NoteCard>
         )}
 
@@ -128,6 +142,24 @@ export default function Accounts() {
             <h2 className="mb-3 text-base font-semibold">Deposits</h2>
             <div className="card-elevated divide-border divide-y rounded-md px-4">
               {depositAccounts.map((account) => (
+                <AccountCard
+                  key={account.id}
+                  account={account}
+                  transactions={posted}
+                  forceCompact={openCompact}
+                  onClick={() => navigate(`/account/${account.id}`)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Investments and property — at the value last entered */}
+        {investments.length > 0 && (
+          <div>
+            <h2 className="mb-3 text-base font-semibold">Investments</h2>
+            <div className="card-elevated divide-border divide-y rounded-md px-4">
+              {investments.map((account) => (
                 <AccountCard
                   key={account.id}
                   account={account}

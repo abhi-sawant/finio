@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -241,6 +242,12 @@ fun LabelChip(name: String, color: Color, modifier: Modifier = Modifier) {
 fun FieldLabel(text: String, modifier: Modifier = Modifier, bottomGap: Dp = 6.dp) {
     Text(text, modifier.padding(bottom = bottomGap), style = FinioType.label, color = FinioTheme.colors.mutedForeground)
 }
+
+/**
+ * For chrome that floats over scrolling content (header, sticky footer, tab bar): touches stop here.
+ * Without it a tap on the bar itself lands on whatever has scrolled beneath it.
+ */
+fun Modifier.stopTouches(): Modifier = pointerInput(Unit) {}
 
 /**
  * The fill for floating chrome (scrolled header, tab bar): `--glass-strong` made more opaque.

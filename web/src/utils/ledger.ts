@@ -1,5 +1,6 @@
 import { endOfDay, parseISO } from 'date-fns';
 import { roundMoney, sumTransactionDeltas } from '@/store/balance';
+import { applyRefunds } from './refunds';
 import type { Account, DebtEntry, Transaction } from '@/types';
 
 /**
@@ -33,7 +34,9 @@ export function currentAccounts(
 
 /**
  * The transactions that count as income or spending: dated today or earlier, and not the money side
- * of a settled personal debt. Balances must still be worked out from the full list.
+ * of a settled personal debt. A refund comes off the expense it belongs to (see `refunds.ts`), so a
+ * row here can carry a smaller amount than the recorded one. Balances must still be worked out from
+ * the full list.
  */
 export function reportableTransactions(
   transactions: Transaction[],
@@ -43,7 +46,7 @@ export function reportableTransactions(
   const settlements = new Set(
     debtEntries.flatMap((e) => (e.settledTransactionId ? [e.settledTransactionId] : [])),
   );
-  return transactions.filter((t) => !settlements.has(t.id) && !isUpcoming(t, now));
+  return applyRefunds(transactions.filter((t) => !settlements.has(t.id) && !isUpcoming(t, now)));
 }
 
 /**

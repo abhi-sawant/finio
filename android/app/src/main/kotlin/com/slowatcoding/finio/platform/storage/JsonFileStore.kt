@@ -48,6 +48,8 @@ object StoreFiles {
     const val SAFETY_COPY = "finio-before-import.json"
     const val LOCK_BACKGROUNDED_AT = "finio-lock-bg.json"
     const val NOTIFY_SCHEDULE = "finio-notify-schedule.json"
+    /** Payments spotted in notifications, waiting to be added. Never part of a backup. */
+    const val PAYMENT_ALERTS = "finio-payment-alerts.json"
     const val NOTIFY_FIRED = "finio-notify-fired.json"
 }
 

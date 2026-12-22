@@ -342,6 +342,46 @@ export interface YearInReviewInput {
   monthStartDay?: number;
   /** 0 = the financial year in progress, negative = that many years back. */
   yearOffset?: number;
+  /** Which twelve months make a year. Default `'january'`. */
+  yearStart?: YearStart;
+}
+
+/**
+ * `january` follows the user's own financial months. `april` is the tax year, 1 April to 31 March,
+ * whatever day their month starts on.
+ */
+export type YearStart = 'january' | 'april';
+
+/** The year `yearOffset` years away from the one holding `now`. */
+export function reviewYearRange(
+  now: Date,
+  monthStartDay: number,
+  yearOffset: number,
+  yearStart: YearStart,
+): PeriodRange {
+  const thisYear =
+    yearStart === 'april'
+      ? shiftPeriod(
+          {
+            type: 'yearly',
+            start: new Date(now.getFullYear() - (now.getMonth() < 3 ? 1 : 0), 3, 1),
+            end: now,
+          },
+          0,
+        )
+      : periodRange('yearly', now, monthStartDay);
+  return yearOffset === 0 ? thisYear : shiftPeriod(thisYear, yearOffset);
+}
+
+/** "2026", "FY 2026–27", or the exact dates when months start mid-month. */
+export function reviewYearLabel(
+  range: PeriodRange,
+  monthStartDay: number,
+  yearStart: YearStart,
+): string {
+  return yearStart === 'april'
+    ? `FY ${format(range.start, 'yyyy')}–${format(range.end, 'yy')}`
+    : periodLabel(range, monthStartDay);
 }
 
 /**
@@ -350,11 +390,13 @@ export interface YearInReviewInput {
  */
 export function buildYearInReview(input: YearInReviewInput): YearInReview {
   const now = input.now ?? new Date();
-  const monthStartDay = input.monthStartDay ?? DEFAULT_MONTH_START_DAY;
-  const yearOffset = input.yearOffset ?? 0;
+  const yearStart = input.yearStart ?? 'january';
+  const monthStartDay =
+    yearStart === 'april'
+      ? DEFAULT_MONTH_START_DAY
+      : (input.monthStartDay ?? DEFAULT_MONTH_START_DAY);
 
-  const thisYear = periodRange('yearly', now, monthStartDay);
-  const range = yearOffset === 0 ? thisYear : shiftPeriod(thisYear, yearOffset);
+  const range = reviewYearRange(now, monthStartDay, input.yearOffset ?? 0, yearStart);
   const previousRange = shiftPeriod(range, -1);
 
   // Every date is read once and its row dropped into the windows it belongs to; asking each of the
@@ -423,7 +465,7 @@ export function buildYearInReview(input: YearInReviewInput): YearInReview {
 
   return {
     range,
-    label: periodLabel(range, monthStartDay),
+    label: reviewYearLabel(range, monthStartDay, yearStart),
     current,
     previous,
     topCategories: current.categoryTotals.slice(0, 5),

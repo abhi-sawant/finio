@@ -15,7 +15,8 @@ enum class AccountType {
     @SerialName("cash") Cash,
     @SerialName("credit") Credit,
     @SerialName("fd") Fd,
-    @SerialName("rd") Rd;
+    @SerialName("rd") Rd,
+    @SerialName("investment") Investment;
 
     val wire: String get() = wireName(this)
 }
@@ -129,6 +130,40 @@ data class Account(
     val archivedAt: String? = null,
     /** Present exactly when `type` is fd or rd. */
     val deposit: DepositTerms? = null,
+    /** Present exactly when `type` is investment. */
+    val investment: InvestmentTerms? = null,
+)
+
+@Serializable
+enum class InvestmentKind {
+    @SerialName("mutual-fund") MutualFund,
+    @SerialName("stocks") Stocks,
+    @SerialName("ppf") Ppf,
+    @SerialName("epf") Epf,
+    @SerialName("nps") Nps,
+    @SerialName("gold") Gold,
+    @SerialName("property") Property,
+    @SerialName("other") Other;
+
+    val wire: String get() = wireName(this)
+}
+
+/**
+ * Something whose worth is updated by hand. [Account.balance] is the money put in (transfers in and
+ * out move it); what it is worth comes from the last valuation, see calc/Investment.kt.
+ */
+@Serializable
+data class InvestmentTerms(
+    val kind: InvestmentKind = InvestmentKind.Other,
+    /** Oldest first, one per moment. Empty until the first one is entered. */
+    val valuations: List<InvestmentValuation> = emptyList(),
+)
+
+@Serializable
+data class InvestmentValuation(
+    /** ISO timestamp the value is as of. Money moved after it counts on top. */
+    val date: String,
+    val value: Double,
 )
 
 @Serializable
@@ -152,6 +187,16 @@ data class Transaction(
     val createdAt: String,
     val recurringId: String? = null,
     val splits: List<TransactionSplit>? = null,
+    /**
+     * On an income row: the expense this money refunds. It then takes that much off the expense
+     * instead of counting as income. An id that no longer exists just means ordinary income.
+     */
+    val refundOf: String? = null,
+    /**
+     * Accounts whose bank statement this row has been ticked off against. Per account because a
+     * transfer is on two statements. Null when there are none.
+     */
+    val clearedFor: List<String>? = null,
 )
 
 @Serializable

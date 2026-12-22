@@ -5,7 +5,7 @@
     {
       "fn": "BACKUP_SCHEMA_VERSION",
       "args": [],
-      "out": 1
+      "out": 2
     },
     {
       "fn": "withBackupMeta",
@@ -16,7 +16,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -33,7 +33,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -52,7 +52,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -75,7 +75,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -105,7 +105,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -145,7 +145,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -228,7 +228,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -257,7 +257,7 @@
       "out": [
         [
           "version",
-          1
+          2
         ],
         [
           "exportedAt",
@@ -338,12 +338,12 @@
       "fn": "readBackupMeta",
       "args": [
         {
-          "version": 1,
+          "version": 2,
           "exportedAt": "2026-10-01T10:00:00.000Z"
         }
       ],
       "out": {
-        "version": 1,
+        "version": 2,
         "exportedAt": "2026-10-01T10:00:00.000Z"
       }
     },

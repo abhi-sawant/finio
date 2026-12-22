@@ -59,7 +59,17 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        // For trying the app on a phone. Android runs a debuggable app several times slower, so `debug`
+        // says nothing about real speed. Same id and key as `debug`: it installs over it, data kept.
+        create("fast") {
+            initWith(getByName("debug"))
+            matchingFallbacks += "debug"
+            isDebuggable = false
+        }
     }
+
+    // `fast` is `debug` without the flag, component gallery included.
+    sourceSets.getByName("fast").kotlin.directories.add("src/debug/kotlin")
 
     buildFeatures {
         compose = true

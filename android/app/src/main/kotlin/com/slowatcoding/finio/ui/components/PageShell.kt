@@ -113,6 +113,7 @@ fun FinioHeader(
     Box(
         modifier
             .fillMaxWidth()
+            .stopTouches()
             .background(fill)
             .drawBehind {
                 val y = size.height - 0.5.dp.toPx()

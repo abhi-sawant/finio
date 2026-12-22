@@ -42,7 +42,7 @@ class DepositGoldenTest {
             "depositCaption" -> JsonPrimitive(depositCaption(account(c.arg(0))))
             "depositValueAt[]" -> account(c.arg(0)).let { a -> each(c.arg(1)) { depositValueAt(a, it) } }
             "depositCurrentValue[]" -> account(c.arg(0)).let { a -> each(c.arg(1)) { depositCurrentValue(a, it) } }
-            "accountDisplayValue[]" -> account(c.arg(0)).let { a -> each(c.arg(1)) { accountDisplayValue(a, it) } }
+            "accountDisplayValue[]" -> account(c.arg(0)).let { a -> each(c.arg(1)) { accountDisplayValue(a, emptyList(), it) } }
             "rdInstallmentsOnOrBefore[]" -> Golden.decode<DepositTerms>(c.arg(0)).let { t -> each(c.arg(1)) { rdInstallmentsOnOrBefore(t, it) } }
             "rdInstallmentDate" -> rdInstallmentDate(Golden.decode(c.arg(0)), c.arg(1).i).json()
             "planMaturities" -> JsonArray(planMaturities(accounts(c.arg(0)), c.arg(1).instant).map { JsonPrimitive(it.id) })

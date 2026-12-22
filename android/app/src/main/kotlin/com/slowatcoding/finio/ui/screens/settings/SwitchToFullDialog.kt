@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.activeAccounts
-import com.slowatcoding.finio.core.deposit.isDepositAccount
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.store.balanceTx
 import com.slowatcoding.finio.core.store.sumTransactionDeltas
@@ -51,7 +51,7 @@ fun SwitchToFullDialog(onDismissRequest: () -> Unit) {
     val rows = remember(ledger) {
         val deltas = sumTransactionDeltas(ledger.posted.map { it.balanceTx() })
         activeAccounts(ledger.accounts)
-            .filter { !isDepositAccount(it) }
+            .filter { isPaymentAccount(it) }
             .map { it to (deltas[it.id] ?: 0.0) }
     }
     var values by remember { mutableStateOf(emptyMap<String, String>()) }

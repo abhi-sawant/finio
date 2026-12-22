@@ -29,6 +29,6 @@ class DepositTest {
 
     @Test fun maturedDepositShowsBookBalance() {
         val matured = rd.copy(balance = 0.0, deposit = terms.copy(maturedAt = day(2029, 7, 1)))
-        assertEquals(0.0, accountDisplayValue(matured, localDate(2027, 0, 1)), 0.0)
+        assertEquals(0.0, accountDisplayValue(matured, emptyList(), localDate(2027, 0, 1)), 0.0)
     }
 }

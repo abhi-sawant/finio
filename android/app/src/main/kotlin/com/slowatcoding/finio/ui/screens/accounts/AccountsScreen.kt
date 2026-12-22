@@ -26,8 +26,13 @@ import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.getTotalAccountBalance
 import com.slowatcoding.finio.core.calc.getTotalCreditOutstanding
 import com.slowatcoding.finio.core.calc.getTotalDepositValue
+import com.slowatcoding.finio.core.calc.getTotalInvestmentValue
+import com.slowatcoding.finio.core.calc.isInvestmentAccount
+import com.slowatcoding.finio.core.calc.isLiquidAccount
+import com.slowatcoding.finio.core.deposit.accountDisplayValue
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.shouldCompactGroup
+import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
@@ -74,13 +79,17 @@ fun AccountsScreen(nav: FinioNavigator) {
     val totalBalance = remember(accounts) { getTotalAccountBalance(accounts) }
     val creditDue = remember(accounts) { getTotalCreditOutstanding(accounts) }
     val depositValue = remember(accounts, today) { getTotalDepositValue(accounts) }
+    val investmentValue = remember(accounts, ledger.posted, today) { getTotalInvestmentValue(accounts, ledger.posted, nowInstant()) }
     val open = remember(accounts) { activeAccounts(accounts) }
-    val regularAccounts = remember(open) { open.filter { it.type != AccountType.Credit && !isDepositAccount(it) } }
+    val regularAccounts = remember(open) { open.filter(::isLiquidAccount) }
     val depositAccounts = remember(open) { open.filter { isDepositAccount(it) } }
+    val investmentAccounts = remember(open) { open.filter { isInvestmentAccount(it) } }
     val creditAccounts = remember(open) { open.filter { it.type == AccountType.Credit } }
     val archivedAccounts = remember(accounts) { accounts.filter { !it.archivedAt.isNullOrEmpty() } }
     // Open accounts are all visible together, so their balances compact as one group.
-    val openCompact = remember(open) { shouldCompactGroup(open.map { it.balance }) }
+    val openCompact = remember(open, ledger.posted, today) {
+        shouldCompactGroup(open.map { accountDisplayValue(it, ledger.posted, nowInstant()) })
+    }
     val archivedCompact = remember(archivedAccounts) { shouldCompactGroup(archivedAccounts.map { it.balance }) }
     val txCountByAccount = remember(transactions) {
         val counts = HashMap<String, Int>()
@@ -128,6 +137,14 @@ fun AccountsScreen(nav: FinioNavigator) {
                     color = colors.mutedForeground,
                 )
             }
+            if (investmentAccounts.isNotEmpty()) {
+                Text(
+                    "+ ${money(investmentValue)} in ${investmentAccounts.size} investment${if (investmentAccounts.size == 1) "" else "s"}",
+                    Modifier.padding(top = 4.dp),
+                    style = FinioType.caption,
+                    color = colors.mutedForeground,
+                )
+            }
         }
 
         val rowsFor: @Composable (List<Account>, Boolean, Boolean) -> Unit = { list, compact, withCount ->
@@ -152,6 +169,12 @@ fun AccountsScreen(nav: FinioNavigator) {
             Column {
                 SectionTitle("Deposits")
                 rowsFor(depositAccounts, openCompact, false)
+            }
+        }
+        if (investmentAccounts.isNotEmpty()) {
+            Column {
+                SectionTitle("Investments")
+                rowsFor(investmentAccounts, openCompact, false)
             }
         }
         if (creditAccounts.isNotEmpty()) {

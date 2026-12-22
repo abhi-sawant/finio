@@ -70,6 +70,7 @@ val AccountType.denomination: Denomination
         AccountType.Credit -> Denomination.Rs2000
         AccountType.Fd, AccountType.Rd -> Denomination.Rs200
         AccountType.Cash -> Denomination.Rs10
+        AccountType.Investment -> Denomination.Rs50
     }
 
 /** `noteStyle(type)` — the account type's note tint in the current mode. */
@@ -86,4 +87,5 @@ val AccountType.label: String
         AccountType.Credit -> "Credit card"
         AccountType.Fd -> "Fixed deposit"
         AccountType.Rd -> "Recurring deposit"
+        AccountType.Investment -> "Investment"
     }

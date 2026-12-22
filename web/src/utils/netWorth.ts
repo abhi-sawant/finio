@@ -1,6 +1,7 @@
 import { endOfDay, format, parseISO } from 'date-fns';
 import { sumTransactionDeltas, roundMoney } from '@/store/balance';
 import { activeAccounts } from './calculations';
+import { investmentValueAt, isInvestmentAccount } from './investment';
 import { loansOutstandingAt } from './loan';
 import {
   DEFAULT_MONTH_START_DAY,
@@ -71,7 +72,8 @@ export function snapshotPeriodKey(date: Date, monthStartDay = DEFAULT_MONTH_STAR
  * get snapshotted rather than recomputed forever.
  *
  * An account closed *after* `asOf` was still open then, so it counts: a deposit that matured on the
- * 1st must be in the previous month's figure, or its money is missing from both sides.
+ * 1st must be in the previous month's figure, or its money is missing from both sides. An investment
+ * counts at what it was worth then, not at the money put in.
  */
 export function accountBalancesAt(
   accounts: Account[],
@@ -88,7 +90,12 @@ export function accountBalancesAt(
   return new Map(
     accounts
       .filter((a) => !a.archivedAt || parseISO(a.archivedAt).getTime() > cutoff)
-      .map((a) => [a.id, roundMoney(a.balance - (deltas.get(a.id) ?? 0))]),
+      .map((a) => [
+        a.id,
+        isInvestmentAccount(a)
+          ? investmentValueAt(a, transactions, asOf)
+          : roundMoney(a.balance - (deltas.get(a.id) ?? 0)),
+      ]),
   );
 }
 

@@ -48,12 +48,14 @@ fun currentAccounts(accounts: List<Account>, transactions: List<Transaction>, no
 
 /**
  * The transactions that count as income or spending: dated today or earlier, and not the money side
- * of a settled personal debt. Balances must still be worked out from the full list.
+ * of a settled personal debt. A refund comes off the expense it belongs to (see Refunds.kt), so a
+ * row here can carry a smaller amount than the recorded one. Balances must still be worked out from
+ * the full list.
  */
 fun reportableTransactions(transactions: List<Transaction>, debtEntries: List<DebtEntry>, now: Instant): List<Transaction> {
     val settlements = settledTransactionIds(debtEntries)
     val upcoming = upcomingTest(now)
-    return transactions.filter { it.id !in settlements && !upcoming(it) }
+    return applyRefunds(transactions.filter { it.id !in settlements && !upcoming(it) })
 }
 
 /**
@@ -81,7 +83,7 @@ data class LedgerView(
     val accounts: List<Account>,
     /** Everything dated today or earlier — what the balances are made of. */
     val posted: List<Transaction>,
-    /** [posted] without the money side of settled debts — what counts as income and spending. */
+    /** [posted] without the money side of settled debts, refunds taken off their expense — what counts as income and spending. */
     val reportable: List<Transaction>,
     /** Dated after today. */
     val upcoming: List<Transaction>,
@@ -95,7 +97,7 @@ fun ledgerView(accounts: List<Account>, transactions: List<Transaction>, debtEnt
     return LedgerView(
         accounts = currentAccounts(accounts, upcoming, now),
         posted = postedRows,
-        reportable = if (settlements.isEmpty()) postedRows else postedRows.filter { it.id !in settlements },
+        reportable = applyRefunds(if (settlements.isEmpty()) postedRows else postedRows.filter { it.id !in settlements }),
         upcoming = upcoming,
     )
 }

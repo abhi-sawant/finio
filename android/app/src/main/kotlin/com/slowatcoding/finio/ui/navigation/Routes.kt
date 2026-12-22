@@ -1,9 +1,11 @@
 package com.slowatcoding.finio.ui.navigation
 
 import com.slowatcoding.finio.core.model.TransactionType
+import com.slowatcoding.finio.core.share.PaymentAlert
 import com.slowatcoding.finio.core.share.SharedTransactionDraft
 import com.slowatcoding.finio.core.share.parseSharePayload
 import com.slowatcoding.finio.platform.share.DeepLinks
+import com.slowatcoding.finio.core.js.jsNumberToString
 import kotlinx.serialization.Serializable
 
 /**
@@ -57,6 +59,12 @@ object Routes {
         val accountEnding: String? = null,
         /** `?template=`: fill the form in from this saved template. */
         val template: String? = null,
+        /** `?refundOf=`: money back for this expense. */
+        val refundOf: String? = null,
+        /** Who a payment alert says it was with. */
+        val merchant: String? = null,
+        /** The payment alert this records. */
+        val alert: String? = null,
     ) : FinioRoute {
         /** The OS-provided draft, or null for a plain add. */
         fun draft(): SharedTransactionDraft? {
@@ -66,6 +74,17 @@ object Routes {
         }
 
         companion object {
+            /** From the payment inbox: everything the notification said, ready to check. */
+            fun from(alert: PaymentAlert) = AddTransaction(
+                type = alert.type.wire,
+                amount = jsNumberToString(alert.amount),
+                note = "",
+                date = alert.day,
+                accountEnding = alert.accountEnding,
+                merchant = alert.party,
+                alert = alert.id,
+            )
+
             fun from(draft: SharedTransactionDraft) = AddTransaction(draft.type.wire, draft.amount, draft.note, draft.date, draft.accountEnding)
         }
     }
@@ -90,6 +109,18 @@ object Routes {
 
     /** `/edit-account/:id` — guarded: a stale id goes back to Accounts. */
     @Serializable data class EditAccount(val id: String) : FinioRoute
+
+    /** `/account/:id/statement` — tick transactions off against the bank's statement. Guarded like [Account]. */
+    @Serializable data class MatchStatement(val id: String) : FinioRoute
+
+    /** `/import-statement`, with the account (`?account=`) already chosen or not. */
+    @Serializable data class ImportStatement(val account: String? = null) : FinioRoute
+
+    /** `/bills` — what is due on which day of a month. */
+    @Serializable data object BillCalendar : FinioRoute
+
+    /** `/payment-inbox` — payment notifications waiting to be added (Android only). */
+    @Serializable data object PaymentInbox : FinioRoute
 
     @Serializable data object ManageCategories : FinioRoute
     @Serializable data object ManageLabels : FinioRoute
@@ -157,6 +188,7 @@ fun routeForPath(path: String): FinioRoute {
             "settings" -> Routes.Settings
             "add-transaction", "share-target" ->
                 if (params.isEmpty()) Routes.AddTransaction()
+                else if (params["refundOf"] != null) Routes.AddTransaction(refundOf = params["refundOf"])
                 else if (params["template"] != null) Routes.AddTransaction(template = params["template"])
                 else Routes.AddTransaction.from(parseSharePayload(params["title"], params["text"], params["url"], params["type"]))
             "templates" -> Routes.Templates
@@ -170,6 +202,9 @@ fun routeForPath(path: String): FinioRoute {
             "debts" -> Routes.Debts
             "loans" -> Routes.Loans
             "add-loan" -> Routes.AddLoan
+            "bills" -> Routes.BillCalendar
+            "import-statement" -> Routes.ImportStatement(params["account"])
+            "payment-inbox" -> Routes.PaymentInbox
             "merchants" -> Routes.Merchants
             "year-in-review" -> Routes.YearInReview
             "login" -> Routes.Login
@@ -191,6 +226,7 @@ fun routeForPath(path: String): FinioRoute {
             "loan-schedule" -> Routes.LoanSchedule(arg)
             else -> Routes.Dashboard
         }
+        parts.size == 3 && arg != null && head == "account" && parts[2] == "statement" -> Routes.MatchStatement(arg)
         else -> Routes.Dashboard
     }
 }

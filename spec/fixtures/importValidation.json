@@ -11268,6 +11268,1202 @@
     },
     {
       "fn": "validateBackup",
+      "name": "accounts #49",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "openingBalance": 1000,
+              "createdAt": "2026-01-01T00:00:00.000Z"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "openingBalance": 1000,
+              "investment": {
+                "kind": "other",
+                "valuations": []
+              }
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "accounts #49",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "accounts #50",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "openingBalance": 1000,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "investment": "x"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "openingBalance": 1000,
+              "investment": {
+                "kind": "other",
+                "valuations": []
+              }
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "accounts #50",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "accounts #51",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "openingBalance": 1000,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "investment": {
+                "kind": "gold",
+                "valuations": [
+                  {
+                    "date": "2026-06-10T08:30:00.000Z",
+                    "value": 1300
+                  },
+                  {
+                    "date": "2026-01-01T00:00:00.000Z",
+                    "value": 0,
+                    "note": "x"
+                  },
+                  {
+                    "date": "bad",
+                    "value": 1
+                  },
+                  {
+                    "date": "2026-06-10T08:30:00.000Z",
+                    "value": -1
+                  },
+                  {
+                    "date": "2026-06-10T08:30:00.000Z",
+                    "value": "5"
+                  },
+                  "x"
+                ]
+              }
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "openingBalance": 1000,
+              "investment": {
+                "kind": "gold",
+                "valuations": [
+                  {
+                    "date": "2026-01-01T00:00:00.000Z",
+                    "value": 0
+                  },
+                  {
+                    "date": "2026-06-10T08:30:00.000Z",
+                    "value": 1300
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "accounts #51",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "accounts #52",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "openingBalance": 1000,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "investment": {
+                "kind": "crypto",
+                "valuations": {}
+              }
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "investment",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "openingBalance": 1000,
+              "investment": {
+                "kind": "other",
+                "valuations": []
+              }
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "accounts #52",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "accounts #53",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "savings",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "openingBalance": 1000,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "investment": {
+                "kind": "gold",
+                "valuations": []
+              }
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "accounts": [
+            {
+              "id": "a1",
+              "name": "Bank",
+              "type": "savings",
+              "color": "#111111",
+              "icon": "landmark",
+              "balance": 1200.5,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "openingBalance": 1000
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "accounts #53",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
       "name": "transactions #0",
       "args": [
         {
@@ -11507,7 +12703,7 @@
           "transactions": [
             {
               "id": "t1",
-              "type": "expense",
+              "type": "income",
               "amount": 250.75,
               "accountId": "a1",
               "categoryId": "cat-1",
@@ -11517,8 +12713,7 @@
                 "lbl-1"
               ],
               "createdAt": "2026-06-10T08:30:00.000Z",
-              "toAccountId": "a2",
-              "recurringId": "r1"
+              "refundOf": "t0"
             }
           ]
         },
@@ -11530,7 +12725,7 @@
           "transactions": [
             {
               "id": "t1",
-              "type": "expense",
+              "type": "income",
               "amount": 250.75,
               "accountId": "a1",
               "categoryId": "cat-1",
@@ -11540,8 +12735,7 @@
                 "lbl-1"
               ],
               "createdAt": "2026-06-10T08:30:00.000Z",
-              "toAccountId": "a2",
-              "recurringId": "r1"
+              "refundOf": "t0"
             }
           ]
         },
@@ -11634,7 +12828,9 @@
           },
           "hasSettings": false,
           "issues": [],
-          "warnings": []
+          "warnings": [
+            "1 refund reference an expense that is not in this file — they will count as income"
+          ]
         }
       }
     },
@@ -11731,7 +12927,9 @@
           },
           "hasSettings": false,
           "issues": [],
-          "warnings": []
+          "warnings": [
+            "1 refund reference an expense that is not in this file — they will count as income"
+          ]
         }
       ],
       "out": true
@@ -11739,6 +12937,1901 @@
     {
       "fn": "validateBackup",
       "name": "transactions #2",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "t1"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #2",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #3",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": 7
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #3",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #4",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "t0"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #4",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #5",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "clearedFor": [
+                "a1",
+                "a1",
+                "a2",
+                5
+              ]
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "clearedFor": [
+                "a1"
+              ]
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #5",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #6",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "clearedFor": "a1"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #6",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #7",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "clearedFor": [
+                "a2"
+              ]
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #7",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #8",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "transfer",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "toAccountId": "a2",
+              "clearedFor": [
+                "a2",
+                "a1",
+                "a3"
+              ]
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "transfer",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "toAccountId": "a2",
+              "clearedFor": [
+                "a2",
+                "a1"
+              ]
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #8",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #9",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "toAccountId": "a2",
+              "recurringId": "r1"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "toAccountId": "a2",
+              "recurringId": "r1"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "transactions #9",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 1,
+              "accepted": 1,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "transactions #10",
       "args": [
         {
           "transactions": [
@@ -11860,7 +14953,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #2",
+      "name": "transactions #10",
       "args": [
         {
           "counts": {
@@ -11960,7 +15053,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #3",
+      "name": "transactions #11",
       "args": [
         {
           "transactions": [
@@ -12083,7 +15176,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #3",
+      "name": "transactions #11",
       "args": [
         {
           "counts": {
@@ -12183,7 +15276,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #4",
+      "name": "transactions #12",
       "args": [
         {
           "transactions": [
@@ -12305,7 +15398,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #4",
+      "name": "transactions #12",
       "args": [
         {
           "counts": {
@@ -12405,7 +15498,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #5",
+      "name": "transactions #13",
       "args": [
         {
           "transactions": [
@@ -12528,7 +15621,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #5",
+      "name": "transactions #13",
       "args": [
         {
           "counts": {
@@ -12628,7 +15721,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #6",
+      "name": "transactions #14",
       "args": [
         {
           "transactions": [
@@ -12750,7 +15843,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #6",
+      "name": "transactions #14",
       "args": [
         {
           "counts": {
@@ -12850,7 +15943,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #7",
+      "name": "transactions #15",
       "args": [
         {
           "transactions": [
@@ -12973,7 +16066,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #7",
+      "name": "transactions #15",
       "args": [
         {
           "counts": {
@@ -13073,7 +16166,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #8",
+      "name": "transactions #16",
       "args": [
         {
           "transactions": [
@@ -13208,7 +16301,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #8",
+      "name": "transactions #16",
       "args": [
         {
           "counts": {
@@ -13306,7 +16399,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #9",
+      "name": "transactions #17",
       "args": [
         {
           "transactions": [
@@ -13428,7 +16521,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #9",
+      "name": "transactions #17",
       "args": [
         {
           "counts": {
@@ -13528,7 +16621,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #10",
+      "name": "transactions #18",
       "args": [
         {
           "transactions": [
@@ -13651,7 +16744,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #10",
+      "name": "transactions #18",
       "args": [
         {
           "counts": {
@@ -13751,7 +16844,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #11",
+      "name": "transactions #19",
       "args": [
         {
           "transactions": [
@@ -13874,7 +16967,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #11",
+      "name": "transactions #19",
       "args": [
         {
           "counts": {
@@ -13974,7 +17067,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #12",
+      "name": "transactions #20",
       "args": [
         {
           "transactions": [
@@ -14096,7 +17189,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #12",
+      "name": "transactions #20",
       "args": [
         {
           "counts": {
@@ -14196,7 +17289,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #13",
+      "name": "transactions #21",
       "args": [
         {
           "transactions": [
@@ -14319,7 +17412,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #13",
+      "name": "transactions #21",
       "args": [
         {
           "counts": {
@@ -14419,7 +17512,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #14",
+      "name": "transactions #22",
       "args": [
         {
           "transactions": [
@@ -14542,7 +17635,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #14",
+      "name": "transactions #22",
       "args": [
         {
           "counts": {
@@ -14642,7 +17735,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #15",
+      "name": "transactions #23",
       "args": [
         {
           "transactions": [
@@ -14777,7 +17870,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #15",
+      "name": "transactions #23",
       "args": [
         {
           "counts": {
@@ -14875,7 +17968,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #16",
+      "name": "transactions #24",
       "args": [
         {
           "transactions": [
@@ -14998,7 +18091,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #16",
+      "name": "transactions #24",
       "args": [
         {
           "counts": {
@@ -15098,7 +18191,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #17",
+      "name": "transactions #25",
       "args": [
         {
           "transactions": [
@@ -15235,7 +18328,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #17",
+      "name": "transactions #25",
       "args": [
         {
           "counts": {
@@ -15333,7 +18426,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #18",
+      "name": "transactions #26",
       "args": [
         {
           "transactions": [
@@ -15457,7 +18550,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #18",
+      "name": "transactions #26",
       "args": [
         {
           "counts": {
@@ -15557,7 +18650,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #19",
+      "name": "transactions #27",
       "args": [
         {
           "transactions": [
@@ -15684,7 +18777,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #19",
+      "name": "transactions #27",
       "args": [
         {
           "counts": {
@@ -15782,7 +18875,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #20",
+      "name": "transactions #28",
       "args": [
         {
           "transactions": [
@@ -15922,7 +19015,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #20",
+      "name": "transactions #28",
       "args": [
         {
           "counts": {
@@ -16020,7 +19113,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #21",
+      "name": "transactions #29",
       "args": [
         {
           "transactions": [
@@ -16151,7 +19244,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #21",
+      "name": "transactions #29",
       "args": [
         {
           "counts": {
@@ -16249,7 +19342,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #22",
+      "name": "transactions #30",
       "args": [
         {
           "transactions": [
@@ -16404,7 +19497,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #22",
+      "name": "transactions #30",
       "args": [
         {
           "counts": {
@@ -16502,7 +19595,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #23",
+      "name": "transactions #31",
       "args": [
         {
           "transactions": [
@@ -16658,7 +19751,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #23",
+      "name": "transactions #31",
       "args": [
         {
           "counts": {
@@ -16756,7 +19849,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #24",
+      "name": "transactions #32",
       "args": [
         {
           "transactions": [
@@ -16901,7 +19994,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #24",
+      "name": "transactions #32",
       "args": [
         {
           "counts": {
@@ -16999,7 +20092,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #25",
+      "name": "transactions #33",
       "args": [
         {
           "transactions": [
@@ -17140,7 +20233,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #25",
+      "name": "transactions #33",
       "args": [
         {
           "counts": {
@@ -17238,7 +20331,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #26",
+      "name": "transactions #34",
       "args": [
         {
           "transactions": [
@@ -17380,7 +20473,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #26",
+      "name": "transactions #34",
       "args": [
         {
           "counts": {
@@ -17478,7 +20571,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #27",
+      "name": "transactions #35",
       "args": [
         {
           "transactions": [
@@ -17623,7 +20716,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #27",
+      "name": "transactions #35",
       "args": [
         {
           "counts": {
@@ -17721,7 +20814,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #28",
+      "name": "transactions #36",
       "args": [
         {
           "transactions": [
@@ -17866,7 +20959,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #28",
+      "name": "transactions #36",
       "args": [
         {
           "counts": {
@@ -17964,7 +21057,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #29",
+      "name": "transactions #37",
       "args": [
         {
           "transactions": [
@@ -18109,7 +21202,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #29",
+      "name": "transactions #37",
       "args": [
         {
           "counts": {
@@ -18207,7 +21300,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #30",
+      "name": "transactions #38",
       "args": [
         {
           "transactions": [
@@ -18346,7 +21439,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #30",
+      "name": "transactions #38",
       "args": [
         {
           "counts": {
@@ -18444,7 +21537,7 @@
     },
     {
       "fn": "validateBackup",
-      "name": "transactions #31",
+      "name": "transactions #39",
       "args": [
         {
           "transactions": [
@@ -18589,7 +21682,7 @@
     },
     {
       "fn": "hasImportableData",
-      "name": "transactions #31",
+      "name": "transactions #39",
       "args": [
         {
           "counts": {
@@ -51908,9 +55001,7 @@
           },
           "hasSettings": false,
           "issues": [],
-          "warnings": [
-            "This backup was made by a newer version of Finio (format v2; this app understands v1). It will import, but some data may be missed"
-          ]
+          "warnings": []
         }
       }
     },
@@ -52007,9 +55098,7 @@
           },
           "hasSettings": false,
           "issues": [],
-          "warnings": [
-            "This backup was made by a newer version of Finio (format v2; this app understands v1). It will import, but some data may be missed"
-          ]
+          "warnings": []
         }
       ],
       "out": true
@@ -57854,6 +60943,327 @@
     },
     {
       "fn": "validateBackup",
+      "name": "refunds with and without their expense",
+      "args": [
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            },
+            {
+              "id": "t2",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "t1"
+            },
+            {
+              "id": "t3",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "gone"
+            },
+            {
+              "id": "t4",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "gone"
+            }
+          ]
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z"
+            },
+            {
+              "id": "t2",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "t1"
+            },
+            {
+              "id": "t3",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "gone"
+            },
+            {
+              "id": "t4",
+              "type": "income",
+              "amount": 250.75,
+              "accountId": "a1",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T08:30:00.000Z",
+              "note": "Lunch",
+              "labels": [
+                "lbl-1"
+              ],
+              "createdAt": "2026-06-10T08:30:00.000Z",
+              "refundOf": "gone"
+            }
+          ]
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 4,
+              "accepted": 4,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": [
+            "2 refunds reference an expense that is not in this file — they will count as income"
+          ]
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "refunds with and without their expense",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": true,
+              "total": 4,
+              "accepted": 4,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": false,
+          "issues": [],
+          "warnings": [
+            "2 refunds reference an expense that is not in this file — they will count as income"
+          ]
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
       "name": "issues exactly 8",
       "args": [
         {
@@ -59112,7 +62522,7 @@
       "name": "sample backup round-trip",
       "args": [
         {
-          "version": 1,
+          "version": 2,
           "exportedAt": "2026-06-15T12:00:00.000Z",
           "accounts": [
             {
@@ -60670,7 +64080,7 @@
       ],
       "out": {
         "meta": {
-          "version": 1,
+          "version": 2,
           "exportedAt": "2026-06-15T12:00:00.000Z"
         },
         "data": {

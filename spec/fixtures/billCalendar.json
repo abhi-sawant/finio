@@ -1,0 +1,5808 @@
+{
+  "module": "billCalendar",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "buildBillCalendar",
+      "name": "this month",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z"
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-01",
+              true,
+              false,
+              [
+                "transaction:posted"
+              ]
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              [
+                "maturity:Matured"
+              ]
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-15",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              [
+                "rule:sip:2026-06-16"
+              ]
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              [
+                "maturity:FD"
+              ]
+            ],
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-22",
+              true,
+              false,
+              [
+                "transaction:ahead"
+              ]
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-28",
+              true,
+              false,
+              [
+                "card:Card:2026-06-28",
+                "rule:salary:2026-06-28"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-06-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-06-30",
+                "rule:sip:2026-06-30"
+              ]
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:posted",
+            "kind": "bill",
+            "day": "2026-06-01",
+            "title": "Gym",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/posted"
+          },
+          {
+            "id": "maturity:Matured",
+            "kind": "maturity",
+            "day": "2026-06-05",
+            "title": "Matured",
+            "amount": 21376.13,
+            "state": "done",
+            "url": "/account/Matured"
+          },
+          {
+            "id": "rule:sip:2026-06-16",
+            "kind": "transfer",
+            "day": "2026-06-16",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "maturity:FD",
+            "kind": "maturity",
+            "day": "2026-06-20",
+            "title": "FD",
+            "amount": 21437.18,
+            "state": "due",
+            "url": "/account/FD"
+          },
+          {
+            "id": "transaction:ahead",
+            "kind": "bill",
+            "day": "2026-06-22",
+            "title": "Dentist",
+            "amount": 1500,
+            "state": "due",
+            "url": "/edit-transaction/ahead"
+          },
+          {
+            "id": "card:Card:2026-06-28",
+            "kind": "card",
+            "day": "2026-06-28",
+            "title": "Card",
+            "amount": 6000,
+            "state": "due",
+            "url": "/account/Card"
+          },
+          {
+            "id": "rule:salary:2026-06-28",
+            "kind": "income",
+            "day": "2026-06-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-06-30",
+            "kind": "bill",
+            "day": "2026-06-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:sip:2026-06-30",
+            "kind": "transfer",
+            "day": "2026-06-30",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 7999,
+        "toReceive": 106437.18
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "next month",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z",
+          "monthOffset": 1
+        }
+      ],
+      "out": {
+        "label": "July 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-29",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-01",
+              true,
+              false,
+              [
+                "rule:gym:2026-07-01",
+                "transaction:ahead-in"
+              ]
+            ],
+            [
+              "2026-07-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-07-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-07",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-12",
+              true,
+              false,
+              [
+                "rule:emi-rule:2026-07-12"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-07-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-14",
+              true,
+              false,
+              [
+                "rule:sip:2026-07-14"
+              ]
+            ],
+            [
+              "2026-07-15",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-19",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-07-20",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-21",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-22",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-26",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-07-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-28",
+              true,
+              false,
+              [
+                "card:Card:2026-07-28",
+                "rule:salary:2026-07-28"
+              ]
+            ],
+            [
+              "2026-07-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-30",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-31",
+              true,
+              false,
+              [
+                "rule:streaming:2026-07-31"
+              ]
+            ],
+            [
+              "2026-08-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-08-02",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "rule:gym:2026-07-01",
+            "kind": "bill",
+            "day": "2026-07-01",
+            "title": "Gym",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "transaction:ahead-in",
+            "kind": "income",
+            "day": "2026-07-01",
+            "title": "Entertainment",
+            "amount": 90000,
+            "state": "due",
+            "url": "/edit-transaction/ahead-in"
+          },
+          {
+            "id": "rule:emi-rule:2026-07-12",
+            "kind": "emi",
+            "day": "2026-07-12",
+            "title": "Bike loan",
+            "amount": 7770,
+            "state": "due",
+            "url": "/loan-schedule/loan"
+          },
+          {
+            "id": "rule:sip:2026-07-14",
+            "kind": "transfer",
+            "day": "2026-07-14",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "card:Card:2026-07-28",
+            "kind": "card",
+            "day": "2026-07-28",
+            "title": "Card",
+            "amount": 3000,
+            "state": "due",
+            "estimate": true,
+            "url": "/account/Card"
+          },
+          {
+            "id": "rule:salary:2026-07-28",
+            "kind": "income",
+            "day": "2026-07-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-07-31",
+            "kind": "bill",
+            "day": "2026-07-31",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 11768,
+        "toReceive": 175000
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "last month",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z",
+          "monthOffset": -1
+        }
+      ],
+      "out": {
+        "label": "May 2026",
+        "weeks": [
+          [
+            [
+              "2026-04-27",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-04-28",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-04-29",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-04-30",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-05-01",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-03",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-05-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-05",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-07",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-10",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-05-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-12",
+              true,
+              false,
+              [
+                "transaction:old emi"
+              ]
+            ],
+            [
+              "2026-05-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-14",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-15",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-17",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-05-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-20",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-21",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-22",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-24",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-05-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-28",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-30",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-05-31",
+              true,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:old emi",
+            "kind": "emi",
+            "day": "2026-05-12",
+            "title": "Bike loan",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/old emi"
+          }
+        ],
+        "toPay": 0,
+        "toReceive": 0
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "the EMIs end",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z",
+          "monthOffset": 3
+        }
+      ],
+      "out": {
+        "label": "September 2026",
+        "weeks": [
+          [
+            [
+              "2026-08-31",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-09-01",
+              true,
+              false,
+              [
+                "rule:gym:2026-09-01"
+              ]
+            ],
+            [
+              "2026-09-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-05",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-06",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-09-07",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-12",
+              true,
+              false,
+              [
+                "rule:emi-rule:2026-09-12"
+              ]
+            ],
+            [
+              "2026-09-13",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-09-14",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-15",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-20",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-09-21",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-22",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-27",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-09-28",
+              true,
+              false,
+              [
+                "rule:salary:2026-09-28"
+              ]
+            ],
+            [
+              "2026-09-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-09-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-09-30"
+              ]
+            ],
+            [
+              "2026-10-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-10-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-10-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-10-04",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "rule:gym:2026-09-01",
+            "kind": "bill",
+            "day": "2026-09-01",
+            "title": "Gym",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:emi-rule:2026-09-12",
+            "kind": "emi",
+            "day": "2026-09-12",
+            "title": "Bike loan",
+            "amount": 7770,
+            "state": "due",
+            "url": "/loan-schedule/loan"
+          },
+          {
+            "id": "rule:salary:2026-09-28",
+            "kind": "income",
+            "day": "2026-09-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-09-30",
+            "kind": "bill",
+            "day": "2026-09-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 8768,
+        "toReceive": 85000
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "week starts on Sunday",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-05-31",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-06-01",
+              true,
+              false,
+              [
+                "transaction:posted"
+              ]
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              [
+                "maturity:Matured"
+              ]
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-15",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              [
+                "rule:sip:2026-06-16"
+              ]
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              [
+                "maturity:FD"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-22",
+              true,
+              false,
+              [
+                "transaction:ahead"
+              ]
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-28",
+              true,
+              false,
+              [
+                "card:Card:2026-06-28",
+                "rule:salary:2026-06-28"
+              ]
+            ],
+            [
+              "2026-06-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-06-30",
+                "rule:sip:2026-06-30"
+              ]
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:posted",
+            "kind": "bill",
+            "day": "2026-06-01",
+            "title": "Gym",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/posted"
+          },
+          {
+            "id": "maturity:Matured",
+            "kind": "maturity",
+            "day": "2026-06-05",
+            "title": "Matured",
+            "amount": 21376.13,
+            "state": "done",
+            "url": "/account/Matured"
+          },
+          {
+            "id": "rule:sip:2026-06-16",
+            "kind": "transfer",
+            "day": "2026-06-16",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "maturity:FD",
+            "kind": "maturity",
+            "day": "2026-06-20",
+            "title": "FD",
+            "amount": 21437.18,
+            "state": "due",
+            "url": "/account/FD"
+          },
+          {
+            "id": "transaction:ahead",
+            "kind": "bill",
+            "day": "2026-06-22",
+            "title": "Dentist",
+            "amount": 1500,
+            "state": "due",
+            "url": "/edit-transaction/ahead"
+          },
+          {
+            "id": "card:Card:2026-06-28",
+            "kind": "card",
+            "day": "2026-06-28",
+            "title": "Card",
+            "amount": 6000,
+            "state": "due",
+            "url": "/account/Card"
+          },
+          {
+            "id": "rule:salary:2026-06-28",
+            "kind": "income",
+            "day": "2026-06-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-06-30",
+            "kind": "bill",
+            "day": "2026-06-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:sip:2026-06-30",
+            "kind": "transfer",
+            "day": "2026-06-30",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 7999,
+        "toReceive": 106437.18
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "without cards",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z",
+          "includeCards": false
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-01",
+              true,
+              false,
+              [
+                "transaction:posted"
+              ]
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              [
+                "maturity:Matured"
+              ]
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-15",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              [
+                "rule:sip:2026-06-16"
+              ]
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              [
+                "maturity:FD"
+              ]
+            ],
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-22",
+              true,
+              false,
+              [
+                "transaction:ahead"
+              ]
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-28",
+              true,
+              false,
+              [
+                "rule:salary:2026-06-28"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-06-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-06-30",
+                "rule:sip:2026-06-30"
+              ]
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:posted",
+            "kind": "bill",
+            "day": "2026-06-01",
+            "title": "Gym",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/posted"
+          },
+          {
+            "id": "maturity:Matured",
+            "kind": "maturity",
+            "day": "2026-06-05",
+            "title": "Matured",
+            "amount": 21376.13,
+            "state": "done",
+            "url": "/account/Matured"
+          },
+          {
+            "id": "rule:sip:2026-06-16",
+            "kind": "transfer",
+            "day": "2026-06-16",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "maturity:FD",
+            "kind": "maturity",
+            "day": "2026-06-20",
+            "title": "FD",
+            "amount": 21437.18,
+            "state": "due",
+            "url": "/account/FD"
+          },
+          {
+            "id": "transaction:ahead",
+            "kind": "bill",
+            "day": "2026-06-22",
+            "title": "Dentist",
+            "amount": 1500,
+            "state": "due",
+            "url": "/edit-transaction/ahead"
+          },
+          {
+            "id": "rule:salary:2026-06-28",
+            "kind": "income",
+            "day": "2026-06-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-06-30",
+            "kind": "bill",
+            "day": "2026-06-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:sip:2026-06-30",
+            "kind": "transfer",
+            "day": "2026-06-30",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 1999,
+        "toReceive": 106437.18
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "the bill is late",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-29T06:30:00.000Z"
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-01",
+              true,
+              false,
+              [
+                "transaction:posted"
+              ]
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              [
+                "maturity:Matured"
+              ]
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-15",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              [
+                "maturity:FD"
+              ]
+            ],
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-22",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-28",
+              true,
+              false,
+              [
+                "card:Card:2026-06-28"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-06-29",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-06-30",
+                "rule:sip:2026-06-30"
+              ]
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:posted",
+            "kind": "bill",
+            "day": "2026-06-01",
+            "title": "Gym",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/posted"
+          },
+          {
+            "id": "maturity:Matured",
+            "kind": "maturity",
+            "day": "2026-06-05",
+            "title": "Matured",
+            "amount": 21376.13,
+            "state": "done",
+            "url": "/account/Matured"
+          },
+          {
+            "id": "maturity:FD",
+            "kind": "maturity",
+            "day": "2026-06-20",
+            "title": "FD",
+            "amount": 21437.18,
+            "state": "due",
+            "url": "/account/FD"
+          },
+          {
+            "id": "card:Card:2026-06-28",
+            "kind": "card",
+            "day": "2026-06-28",
+            "title": "Card",
+            "amount": 6000,
+            "state": "overdue",
+            "url": "/account/Card"
+          },
+          {
+            "id": "rule:streaming:2026-06-30",
+            "kind": "bill",
+            "day": "2026-06-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:sip:2026-06-30",
+            "kind": "transfer",
+            "day": "2026-06-30",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 6499,
+        "toReceive": 21437.18
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "the day it closes",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-09T18:30:00.000Z"
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-01",
+              true,
+              false,
+              [
+                "transaction:posted"
+              ]
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              [
+                "maturity:Matured"
+              ]
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              [
+                "rule:emi-rule:2026-06-12"
+              ]
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              [
+                "transaction:on card later"
+              ]
+            ],
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-15",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              [
+                "rule:sip:2026-06-16"
+              ]
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              [
+                "maturity:FD"
+              ]
+            ],
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-22",
+              true,
+              false,
+              [
+                "transaction:ahead"
+              ]
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-28",
+              true,
+              false,
+              [
+                "card:Card:2026-06-28",
+                "rule:salary:2026-06-28"
+              ]
+            ]
+          ],
+          [
+            [
+              "2026-06-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              [
+                "rule:streaming:2026-06-30",
+                "rule:sip:2026-06-30"
+              ]
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [
+          {
+            "id": "transaction:posted",
+            "kind": "bill",
+            "day": "2026-06-01",
+            "title": "Gym",
+            "amount": 800,
+            "state": "done",
+            "url": "/edit-transaction/posted"
+          },
+          {
+            "id": "maturity:Matured",
+            "kind": "maturity",
+            "day": "2026-06-05",
+            "title": "Matured",
+            "amount": 21376.13,
+            "state": "done",
+            "url": "/account/Matured"
+          },
+          {
+            "id": "rule:emi-rule:2026-06-12",
+            "kind": "emi",
+            "day": "2026-06-12",
+            "title": "Bike loan",
+            "amount": 7770,
+            "state": "due",
+            "url": "/loan-schedule/loan"
+          },
+          {
+            "id": "transaction:on card later",
+            "kind": "bill",
+            "day": "2026-06-13",
+            "title": "Entertainment",
+            "amount": 3000,
+            "state": "due",
+            "url": "/edit-transaction/on card later"
+          },
+          {
+            "id": "rule:sip:2026-06-16",
+            "kind": "transfer",
+            "day": "2026-06-16",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "maturity:FD",
+            "kind": "maturity",
+            "day": "2026-06-20",
+            "title": "FD",
+            "amount": 21437.18,
+            "state": "due",
+            "url": "/account/FD"
+          },
+          {
+            "id": "transaction:ahead",
+            "kind": "bill",
+            "day": "2026-06-22",
+            "title": "Dentist",
+            "amount": 1500,
+            "state": "due",
+            "url": "/edit-transaction/ahead"
+          },
+          {
+            "id": "card:Card:2026-06-28",
+            "kind": "card",
+            "day": "2026-06-28",
+            "title": "Card",
+            "amount": 6000,
+            "state": "due",
+            "url": "/account/Card"
+          },
+          {
+            "id": "rule:salary:2026-06-28",
+            "kind": "income",
+            "day": "2026-06-28",
+            "title": "Salary",
+            "amount": 85000,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:streaming:2026-06-30",
+            "kind": "bill",
+            "day": "2026-06-30",
+            "title": "Entertainment",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          },
+          {
+            "id": "rule:sip:2026-06-30",
+            "kind": "transfer",
+            "day": "2026-06-30",
+            "title": "SIP",
+            "amount": 499,
+            "state": "due",
+            "url": "/recurring"
+          }
+        ],
+        "toPay": 18769,
+        "toReceive": 106437.18
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "month end",
+      "args": [
+        {
+          "accounts": [
+            {
+              "id": "bank",
+              "name": "bank",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "Card",
+              "name": "Card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "No cycle",
+              "name": "No cycle",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "paymentDueDays": 18
+            },
+            {
+              "id": "Closed card",
+              "name": "Closed card",
+              "type": "credit",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": -9000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "creditLimit": 100000,
+              "statementCloseDay": 10,
+              "paymentDueDays": 18,
+              "archivedAt": "2026-05-01T03:30:00.000Z"
+            },
+            {
+              "id": "FD",
+              "name": "FD",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-19T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            },
+            {
+              "id": "Matured",
+              "name": "Matured",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-06-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-04T18:30:00.000Z",
+                "linkedAccountId": "bank",
+                "maturedAt": "2026-06-05T03:30:00.000Z"
+              }
+            },
+            {
+              "id": "Broken early",
+              "name": "Broken early",
+              "type": "fd",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 50000,
+              "openingBalance": 50000,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "archivedAt": "2026-04-05T03:30:00.000Z",
+              "deposit": {
+                "amount": 20000,
+                "interestRate": 7,
+                "startDate": "2025-06-19T18:30:00.000Z",
+                "maturityDate": "2026-06-24T18:30:00.000Z",
+                "linkedAccountId": "bank"
+              }
+            }
+          ],
+          "transactions": [
+            {
+              "id": "posted",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "Gym",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "gym"
+            },
+            {
+              "id": "by hand",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-03T03:30:00.000Z",
+              "note": "Lunch",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "ahead",
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-06-22T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "merchant": "Dentist"
+            },
+            {
+              "id": "ahead-in",
+              "type": "income",
+              "amount": 90000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-07-01T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card",
+              "type": "expense",
+              "amount": 6000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-04T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "on card later",
+              "type": "expense",
+              "amount": 3000,
+              "accountId": "Card",
+              "categoryId": "fun",
+              "date": "2026-06-13T03:30:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z"
+            },
+            {
+              "id": "old emi",
+              "type": "expense",
+              "amount": 800,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "date": "2026-05-12T03:30:00.000Z",
+              "note": "EMI",
+              "labels": [],
+              "createdAt": "2026-06-03T03:30:00.000Z",
+              "recurringId": "emi-rule"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "streaming",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "gym",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Gym",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-01T03:30:00.000Z",
+              "lastRunDate": "2026-06-01T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "paused",
+              "type": "expense",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-31T03:30:00.000Z",
+              "lastRunDate": "2026-05-31T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "pausedAt": "2026-06-01T03:30:00.000Z"
+            },
+            {
+              "id": "salary",
+              "type": "income",
+              "amount": 85000,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "Salary",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-01-28T03:30:00.000Z",
+              "lastRunDate": "2026-05-28T03:30:00.000Z",
+              "occurrenceCount": 5,
+              "createdAt": "2026-01-01T03:30:00.000Z"
+            },
+            {
+              "id": "sip",
+              "type": "transfer",
+              "amount": 499,
+              "accountId": "bank",
+              "categoryId": "fun",
+              "note": "SIP",
+              "labels": [],
+              "frequency": "weekly",
+              "startDate": "2026-06-02T03:30:00.000Z",
+              "lastRunDate": "2026-06-02T03:30:00.000Z",
+              "occurrenceCount": 1,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "toAccountId": "fund",
+              "interval": 2,
+              "maxOccurrences": 4
+            },
+            {
+              "id": "emi-rule",
+              "type": "expense",
+              "amount": 7770,
+              "accountId": "bank",
+              "categoryId": "emi",
+              "note": "",
+              "labels": [],
+              "frequency": "monthly",
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "lastRunDate": "2026-05-12T03:30:00.000Z",
+              "occurrenceCount": 4,
+              "createdAt": "2026-01-01T03:30:00.000Z",
+              "maxOccurrences": 8
+            }
+          ],
+          "loans": [
+            {
+              "id": "loan",
+              "name": "Bike loan",
+              "principal": 60000,
+              "interestRate": 9.5,
+              "tenureMonths": 8,
+              "startDate": "2026-02-12T03:30:00.000Z",
+              "accountId": "bank",
+              "categoryId": "emi",
+              "recurringId": "emi-rule",
+              "createdAt": "2026-01-12T03:30:00.000Z"
+            }
+          ],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-01-31T06:30:00.000Z",
+          "monthOffset": 1
+        }
+      ],
+      "out": {
+        "label": "February 2026",
+        "weeks": [
+          [
+            [
+              "2026-01-26",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-01-27",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-01-28",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-01-29",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-01-30",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-01-31",
+              false,
+              true,
+              []
+            ],
+            [
+              "2026-02-01",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-02-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-05",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-07",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-08",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-02-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-14",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-15",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-02-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-20",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-21",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-22",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-02-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-02-28",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-03-01",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [],
+        "toPay": 0,
+        "toReceive": 0
+      }
+    },
+    {
+      "fn": "buildBillCalendar",
+      "name": "empty",
+      "args": [
+        {
+          "accounts": [],
+          "transactions": [],
+          "recurring": [],
+          "loans": [],
+          "loanPrepayments": [
+            {
+              "id": "p",
+              "loanId": "loan",
+              "amount": 10000,
+              "date": "2026-06-01T03:30:00.000Z",
+              "note": "",
+              "createdAt": "2026-06-01T03:30:00.000Z"
+            }
+          ],
+          "categories": [
+            {
+              "id": "fun",
+              "name": "Entertainment",
+              "icon": "tv",
+              "color": "#000",
+              "type": "expense"
+            }
+          ],
+          "now": "2026-06-15T06:30:00.000Z"
+        }
+      ],
+      "out": {
+        "label": "June 2026",
+        "weeks": [
+          [
+            [
+              "2026-06-01",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-02",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-03",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-04",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-05",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-06",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-07",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-08",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-09",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-10",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-11",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-12",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-13",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-14",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-15",
+              true,
+              true,
+              []
+            ],
+            [
+              "2026-06-16",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-17",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-18",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-19",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-20",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-21",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-22",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-23",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-24",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-25",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-26",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-27",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-28",
+              true,
+              false,
+              []
+            ]
+          ],
+          [
+            [
+              "2026-06-29",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-06-30",
+              true,
+              false,
+              []
+            ],
+            [
+              "2026-07-01",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-02",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-03",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-04",
+              false,
+              false,
+              []
+            ],
+            [
+              "2026-07-05",
+              false,
+              false,
+              []
+            ]
+          ]
+        ],
+        "events": [],
+        "toPay": 0,
+        "toReceive": 0
+      }
+    }
+  ]
+}

@@ -11,12 +11,14 @@ import com.slowatcoding.finio.ui.common.EditGuard
 import com.slowatcoding.finio.ui.screens.accounts.AccountDetailScreen
 import com.slowatcoding.finio.ui.screens.accounts.AccountsScreen
 import com.slowatcoding.finio.ui.screens.accounts.AddAccountScreen
+import com.slowatcoding.finio.ui.screens.alerts.PaymentInboxScreen
 import com.slowatcoding.finio.ui.screens.analytics.AnalyticsScreen
 import com.slowatcoding.finio.ui.screens.auth.ForgotPasswordScreen
 import com.slowatcoding.finio.ui.screens.auth.LoginScreen
 import com.slowatcoding.finio.ui.screens.auth.RegisterScreen
 import com.slowatcoding.finio.ui.screens.auth.ResetPasswordScreen
 import com.slowatcoding.finio.ui.screens.auth.VerifyOtpScreen
+import com.slowatcoding.finio.ui.screens.bills.BillCalendarScreen
 import com.slowatcoding.finio.ui.screens.budgets.BudgetsScreen
 import com.slowatcoding.finio.ui.screens.categories.ManageCategoriesScreen
 import com.slowatcoding.finio.ui.screens.dashboard.DashboardScreen
@@ -32,6 +34,8 @@ import com.slowatcoding.finio.ui.screens.merchants.MerchantsScreen
 import com.slowatcoding.finio.ui.screens.recurring.RecurringScreen
 import com.slowatcoding.finio.ui.screens.settings.SettingsCategoryScreen
 import com.slowatcoding.finio.ui.screens.settings.SettingsScreen
+import com.slowatcoding.finio.ui.screens.statements.ImportStatementScreen
+import com.slowatcoding.finio.ui.screens.statements.MatchStatementScreen
 import com.slowatcoding.finio.ui.screens.templates.TemplatesScreen
 import com.slowatcoding.finio.ui.screens.tools.ToolsScreen
 import com.slowatcoding.finio.ui.screens.transactions.AddTransactionScreen
@@ -62,7 +66,8 @@ fun buildFinioNavGraph(
     // Full-screen routes.
     composable<Routes.AddTransaction> {
         val route = it.toRoute<Routes.AddTransaction>()
-        AddTransactionScreen(nav, transactionId = null, draft = route.draft(), usedTemplateId = route.template)
+        AddTransactionScreen(nav, transactionId = null, draft = route.draft(), usedTemplateId = route.template,
+            draftMerchant = route.merchant, alertId = route.alert, refundOfId = route.refundOf)
     }
     composable<Routes.EditTransaction> { entry ->
         val id = entry.toRoute<Routes.EditTransaction>().id
@@ -93,6 +98,15 @@ fun buildFinioNavGraph(
             AddAccountScreen(nav, accountId = id)
         }
     }
+    composable<Routes.MatchStatement> { entry ->
+        val id = entry.toRoute<Routes.MatchStatement>().id
+        EditGuard(exists = { current().accounts.any { it.id == id } }, fallback = Routes.Accounts, nav = nav) {
+            MatchStatementScreen(nav, accountId = id)
+        }
+    }
+    composable<Routes.ImportStatement> { ImportStatementScreen(nav, wantedAccountId = it.toRoute<Routes.ImportStatement>().account) }
+    composable<Routes.BillCalendar> { BillCalendarScreen(nav) }
+    composable<Routes.PaymentInbox> { PaymentInboxScreen(nav) }
     composable<Routes.ManageCategories> { ManageCategoriesScreen(nav) }
     composable<Routes.ManageLabels> { ManageLabelsScreen(nav) }
     composable<Routes.Budgets> { BudgetsScreen(nav) }

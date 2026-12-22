@@ -33,6 +33,7 @@ import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.findTransferCategory
 import com.slowatcoding.finio.core.calc.frequentLabelIds
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.isPaymentAccount
 import com.slowatcoding.finio.core.calc.miscLast
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.toLocalDateTimeInputValue
@@ -147,11 +148,15 @@ fun RecurringScreen(nav: FinioNavigator) {
     // still resolve their account name from the full list below.
     val accounts = remember(allAccounts) { activeAccounts(allAccounts) }
 
+    // Money moves in and out of a deposit or an investment by transfer only.
+    fun accountsFor(ruleType: TransactionType) =
+        if (ruleType == TransactionType.Transfer) accounts else accounts.filter { isPaymentAccount(it) }
+
     var showForm by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     var type by rememberSaveable { mutableStateOf(TransactionType.Expense) }
     var amount by rememberSaveable { mutableStateOf("") }
-    var accountId by rememberSaveable { mutableStateOf(accounts.firstOrNull()?.id ?: "") }
+    var accountId by rememberSaveable { mutableStateOf(accountsFor(TransactionType.Expense).firstOrNull()?.id ?: "") }
     var toAccountId by rememberSaveable { mutableStateOf("") }
     var categoryId by rememberSaveable { mutableStateOf("") }
     var note by rememberSaveable { mutableStateOf("") }
@@ -182,7 +187,7 @@ fun RecurringScreen(nav: FinioNavigator) {
         editingId = null
         type = TransactionType.Expense
         amount = ""
-        accountId = accounts.firstOrNull()?.id ?: ""
+        accountId = accountsFor(TransactionType.Expense).firstOrNull()?.id ?: ""
         toAccountId = ""
         categoryId = ""
         note = ""
@@ -394,13 +399,14 @@ fun RecurringScreen(nav: FinioNavigator) {
                         onSelect = {
                             type = it
                             categoryId = ""
+                            if (accountsFor(it).none { a -> a.id == accountId }) accountId = accountsFor(it).firstOrNull()?.id ?: ""
                         },
                     )
                     FormField("Amount") { NumberPad(amount, { amount = it }) }
                     FormField(if (type == TransactionType.Transfer) "From account" else "Account") {
                         FinioSelect(
                             accountId.ifEmpty { null },
-                            accounts.map { SelectOption(it.id, it.name) },
+                            accountsFor(type).map { SelectOption(it.id, it.name) },
                             { accountId = it },
                             Modifier.fillMaxWidth(),
                             placeholder = "Account",

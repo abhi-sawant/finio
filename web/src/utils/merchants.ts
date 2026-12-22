@@ -37,7 +37,7 @@ function merchantName(t: Transaction): string {
 }
 
 /** `''` means the row names nobody. A typed merchant always counts, even "7-11" or "चाय वाला". */
-function merchantKey(t: Transaction): string {
+export function merchantKey(t: Pick<Transaction, 'merchant' | 'note'>): string {
   const merchant = t.merchant?.trim();
   if (merchant) return normalizeNote(merchant) || merchant.toLowerCase();
   return normalizeNote(t.note);

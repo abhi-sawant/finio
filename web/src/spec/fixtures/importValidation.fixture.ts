@@ -248,9 +248,37 @@ const variants: Record<string, Row[]> = {
     { ...rd, deposit: without(rdDeposit, 'tenureMonths') },
     { ...rd, deposit: { ...rdDeposit, tenureMonths: '12' } },
     { ...rd, deposit: null },
+    { ...account, type: 'investment' },
+    { ...account, type: 'investment', investment: 'x' },
+    {
+      ...account,
+      type: 'investment',
+      investment: {
+        kind: 'gold',
+        valuations: [
+          { date: T1, value: 1300 },
+          { date: T0, value: 0, note: 'x' },
+          { date: 'bad', value: 1 },
+          { date: T1, value: -1 },
+          { date: T1, value: '5' },
+          'x',
+        ],
+      },
+    },
+    { ...account, type: 'investment', investment: { kind: 'crypto', valuations: {} } },
+    // Terms on any other type are dropped.
+    { ...account, investment: { kind: 'gold', valuations: [] } },
   ],
   transactions: [
     tx,
+    { ...tx, type: 'income', refundOf: 't0' },
+    { ...tx, type: 'income', refundOf: 't1' },
+    { ...tx, type: 'income', refundOf: 7 },
+    { ...tx, refundOf: 't0' },
+    { ...tx, clearedFor: ['a1', 'a1', 'a2', 5] },
+    { ...tx, clearedFor: 'a1' },
+    { ...tx, clearedFor: ['a2'] },
+    { ...tx, type: 'transfer', toAccountId: 'a2', clearedFor: ['a2', 'a1', 'a3'] },
     { ...tx, toAccountId: 'a2', recurringId: 'r1' },
     without(tx, 'id'),
     { ...tx, type: 'refund' },
@@ -750,6 +778,17 @@ const files: Array<[string, unknown]> = [
       loanPrepayments: [
         { ...prepayment, loanId: 'zz' },
         { ...prepayment, id: 'pp2', loanId: 'zz' },
+      ],
+    },
+  ],
+  [
+    'refunds with and without their expense',
+    {
+      transactions: [
+        tx,
+        { ...tx, id: 't2', type: 'income', refundOf: 't1' },
+        { ...tx, id: 't3', type: 'income', refundOf: 'gone' },
+        { ...tx, id: 't4', type: 'income', refundOf: 'gone' },
       ],
     },
   ],

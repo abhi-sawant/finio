@@ -1,4 +1,5 @@
 import {
+  categorySuggester,
   duplicateOf,
   frequentCategoryIds,
   frequentLabelIds,
@@ -104,8 +105,73 @@ export default function cases(): GoldenCase[] {
     );
   }
 
+  // ── categorySuggester ─────────────────────────────────────────────────────
+  const shops = [
+    row({ merchant: 'Swiggy', categoryId: 'food' }),
+    row({ merchant: 'Swiggy Instamart', categoryId: 'groceries' }),
+    row({ note: 'Uber 2291', categoryId: 'travel' }),
+    row({ merchant: 'Amazon', categoryId: 'gone' }),
+    row({ merchant: 'Amazon', categoryId: 'shopping' }),
+    row({ merchant: 'Amazon', categoryId: 'gone' }),
+    row({ merchant: 'Myntra', categoryId: 'shopping' }),
+    row({ merchant: 'Myntra', categoryId: 'gifts' }),
+    row({ merchant: 'KFC', categoryId: 'food' }),
+    row({ merchant: 'Rent', categoryId: 'rent', recurringId: 'r1' }),
+    row({ merchant: 'Acme', type: 'income', categoryId: 'salary' }),
+    row({ merchant: 'Croma', type: 'income', categoryId: 'misc', refundOf: 't1' }),
+    row({
+      merchant: 'DMart',
+      categoryId: '',
+      splits: [
+        { categoryId: 'food', amount: 60 },
+        { categoryId: 'gifts', amount: 40 },
+      ],
+    }),
+  ];
+  const usableCategories = [
+    'food',
+    'groceries',
+    'travel',
+    'shopping',
+    'gifts',
+    'rent',
+    'salary',
+    'misc',
+  ];
+  for (const type of ['expense', 'income'] as const) {
+    const suggest = categorySuggester(shops, type, new Set(usableCategories));
+    for (const name of [
+      'swiggy',
+      'SWIGGY/9921',
+      'UPI-SWIGGY-PAYMENT',
+      'Order from Swiggy Instamart',
+      'swiggys',
+      'uber',
+      'Amazon',
+      'Myntra',
+      'KFC outlet',
+      'kfc',
+      'Rent',
+      'Acme',
+      'Croma',
+      'DMart',
+      '',
+      '1234',
+      'unknown',
+    ]) {
+      out.push(
+        gc('categorySuggester', [shops, type, usableCategories, name], suggest(name) ?? null, name),
+      );
+    }
+  }
+
   const now = new Date('2026-06-15T12:00:00.000Z');
-  for (const t of [rows[4], rows[6], rows[8]]) {
+  for (const t of [
+    rows[4],
+    rows[6],
+    rows[8],
+    { ...rows[0], refundOf: 'x', clearedFor: ['bank'] },
+  ]) {
     out.push(gc('duplicateOf', [t, now], duplicateOf(t, now)));
     out.push(gc('templateFieldsOf', [t], templateFieldsOf(t)));
   }

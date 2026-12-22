@@ -393,17 +393,17 @@ describe('bulkAddTransactions', () => {
       },
     ]);
 
-    expect(added).toBe(2);
     const state = useFinanceStore.getState();
+    expect(added).toEqual(state.transactions.map((t) => t.id));
     expect(state.transactions).toHaveLength(2);
     expect(state.transactions.every((t) => t.id && t.createdAt)).toBe(true);
     // 1000 - 100 (expense) + 5000 (income) = 5900.
     expect(state.accounts[0].balance).toBe(5900);
   });
 
-  it('returns 0 and changes nothing for an empty list', () => {
+  it('returns no ids and changes nothing for an empty list', () => {
     seed([account('a', 100)]);
-    expect(useFinanceStore.getState().bulkAddTransactions([])).toBe(0);
+    expect(useFinanceStore.getState().bulkAddTransactions([])).toEqual([]);
     expect(useFinanceStore.getState().transactions).toHaveLength(0);
   });
 });

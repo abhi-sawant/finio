@@ -24,7 +24,7 @@ npm test             # Vitest (unit suite, run once)
 npm run test:watch   # Vitest watch mode
 ```
 
-Tests live next to their subject as `*.test.ts` — 708 of them across 38 files — and cover the
+Tests live next to their subject as `*.test.ts` — 719 of them across 39 files — and cover the
 pure money logic (`src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
 `src/utils/period.ts`, `src/utils/importValidation.ts`,
 `src/utils/analytics.ts`, `src/utils/forecast.ts`,
@@ -129,6 +129,12 @@ src/
 │   ├── insights.ts           # Insights feed + subscription detection + normalizeNote() (shared with merchants.ts)
 │   ├── loan.ts                # Pure EMI amortization schedule + prepayment "what if" calculator
 │   ├── deposit.ts             # Pure FD/RD valuation, maturity planner, delete-blocker check
+│   ├── billCalendar.ts       # One month of dated bills, EMIs, card dues and maturities
+│   ├── investment.ts         # Value and gain of investment accounts, from their valuations
+│   ├── refunds.ts            # applyRefunds (used by ledger.ts), what is left to refund, candidates
+│   ├── statementFile.ts      # CSV / .xls / .xlsx bytes → rows of text cells (no library)
+│   ├── statementImport.ts    # Rows → columns → transactions, duplicates, party name
+│   ├── statementMatch.ts     # Ticked rows against the bank's closing balance
 │   ├── merchants.ts           # Groups transactions by merchant, else note, into summaries (heuristic, not an entity)
 │   ├── notifications.ts      # Reminder types + due-selection (leaf — imported by the SW)
 │   ├── notificationSchedule.ts # Pure builder: bills, budget breaches, card dues, daily-log nudge → schedule
@@ -185,7 +191,10 @@ before onboarding, because "I have a backup" may need a sign-in first.
 - `/templates`, `/add-template`, `/edit-template/:id` — saved templates; the forms are `AddTransaction` with `asTemplate`. `/add-transaction?template=<id>` starts a transaction from one, `/add-template?from=<transaction id>` a template from a transaction
 - `/transactions` keeps its search and filters in the address (`q`, `type`, `account`, `category`, `label`, `from`, `to`, `min`, `max`, `sort`), always written with `replace`, so Back from a transaction finds them again
 - `/merchants` — grouped view of who transactions went to/came from
-- `/year-in-review` — annual look-back, year-offset navigable
+- `/year-in-review` — annual look-back, year-offset navigable, January–December or April–March (`YearStart`)
+- `/bills` — bill calendar
+- `/import-statement` (`?account=`) — bank statement import; `/account/:id/statement` — tick rows off against a statement
+- `/add-transaction?refundOf=<id>` starts a refund of that expense
 - `/share-target` — Web Share Target; renders `AddTransaction`. **Must stay an explicit route**, or the `*` catch-all would redirect to `/` and drop the shared payload's query params.
 - `/login`, `/register`, `/verify-otp`, `/forgot-password`, `/reset-password` — cloud-account routes
 - `/privacy`, `/terms` — static legal pages, linked from Settings' footer
@@ -218,7 +227,7 @@ page.
     spend", Accounts "total balance"): guilloche, pointer-driven thread hue shift, microprint privacy
     band, UV fibres in dark. Don't nest cards inside it.
   - An account's tint is its **type's** rupee denomination ([`note.ts`](src/components/accounts/note.ts):
-    bank ₹100 lavender, savings ₹500 stone, card ₹2000 magenta, FD/RD ₹200 yellow…), never its
+    bank ₹100 lavender, savings ₹500 stone, card ₹2000 magenta, FD/RD ₹200 yellow, investment ₹50 blue…), never its
     user colour — `noteStyle(type)` for tiles, `.note-chip` for list rows.
   - No uppercase tracked micro-labels or eyebrows above headings; labels are sentence-case
     `text-xs font-medium` muted.
