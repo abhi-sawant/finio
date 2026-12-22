@@ -476,13 +476,22 @@ limiting, and JSON backup storage. No prior PHP or server experience is required
 
 ### Step 2 — Import the schema
 
+> **Upgrading a server from 3.5.0 or earlier?** Skip the import. Run this in phpMyAdmin's **SQL** tab
+> _before_ uploading the new PHP files, or sign-up and password reset will fail:
+>
+> ```sql
+> ALTER TABLE users
+>   ADD COLUMN otp_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER otp_expires,
+>   ADD COLUMN reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER reset_token_expires;
+> ```
+
 1. **Databases → phpMyAdmin**, click your database in the sidebar.
 2. **Import** tab → **Choose File** → select `backend/schema.sql` → **Go**.
 3. You should now have two tables:
 
 ```sql
-users   — id, name, email, password_hash, is_verified, otp_hash, otp_expires,
-          reset_token_hash, reset_token_expires, token_version, created_at
+users   — id, name, email, password_hash, is_verified, otp_hash, otp_expires, otp_attempts,
+          reset_token_hash, reset_token_expires, reset_attempts, token_version, created_at
 backups — id, user_id, backup_date, file_size, created_at
           (unique constraint: one backup per user per day)
 ```
@@ -558,6 +567,7 @@ Two more knobs worth knowing about, both with sane defaults:
 
 ```php
 'backup_retention_days' => 30,   // daily backups older than this are purged automatically
+'backup_min_keep' => 10,         // ...except this many of the newest, which are always kept
 'backup_max_size_mb'    => 10,   // uploads larger than this are rejected with 413
 ```
 

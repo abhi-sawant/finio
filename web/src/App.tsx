@@ -11,6 +11,9 @@ import { useAutoLock } from '@/hooks/useAutoLock';
 import { useAutoHide } from '@/hooks/useAutoHide';
 import { UnhidePinDialogs } from '@/components/UnhidePinDialogs';
 import { BackupUnlockPrompt } from '@/components/BackupUnlockPrompt';
+import { CloudConflictDialog } from '@/components/CloudConflictDialog';
+import { StorageFullDialog } from '@/components/StorageFullDialog';
+import { useStoreSync } from '@/hooks/useStoreSync';
 
 const Onboarding = lazy(() =>
   import('@/components/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
@@ -186,6 +189,7 @@ export default function App() {
   // would tear down the visibility listener while its chunk loads. App never suspends.
   useAutoLock();
   useAutoHide();
+  useStoreSync();
 
   return (
     <ErrorBoundary>
@@ -196,6 +200,8 @@ export default function App() {
           </Suspense>
           <UnhidePinDialogs />
           <BackupUnlockPrompt />
+          <CloudConflictDialog />
+          <StorageFullDialog />
           <Toaster
             position="top-center"
             theme={theme}

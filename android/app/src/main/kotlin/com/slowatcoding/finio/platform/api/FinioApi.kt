@@ -63,7 +63,7 @@ data class UpdateProfileRequest(
 private data class RegisterBody(val name: String, val email: String, val password: String)
 
 @Serializable
-private data class EmailOtpBody(val email: String, val otp: String)
+private data class VerifyOtpBody(val email: String, val otp: String, val password: String)
 
 @Serializable
 private data class EmailBody(val email: String)
@@ -88,8 +88,12 @@ class FinioApi(
     suspend fun register(name: String, email: String, password: String): JsonObject =
         post("/auth/register", encode(RegisterBody.serializer(), RegisterBody(name, email, password)))
 
-    suspend fun verifyOtp(email: String, otp: String): LoginResult =
-        decode(LoginResult.serializer(), post("/auth/verify-otp", encode(EmailOtpBody.serializer(), EmailOtpBody(email, otp))))
+    /** The server checks the password too — see `PendingSignup`. */
+    suspend fun verifyOtp(email: String, otp: String, password: String): LoginResult =
+        decode(
+            LoginResult.serializer(),
+            post("/auth/verify-otp", encode(VerifyOtpBody.serializer(), VerifyOtpBody(email, otp, password))),
+        )
 
     suspend fun resendOtp(email: String): JsonObject =
         post("/auth/resend-otp", encode(EmailBody.serializer(), EmailBody(email)))

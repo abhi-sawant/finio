@@ -133,13 +133,22 @@ private fun reassignTransactionCategory(t: Transaction, deletedId: String, fallb
     return if (t.categoryId == deletedId) t.copy(categoryId = fallbackId) else t
 }
 
-/** Union two collections by id, with [incoming] winning on conflicts (JS Map insertion order). */
+/**
+ * Adds the incoming rows this device does not have (JS Map insertion order). On a shared id the row
+ * here stays: rows carry no edit time, and a backup is by nature the older copy.
+ */
 private fun <T> mergeById(existing: List<T>, incoming: List<T>?, id: (T) -> String): List<T> {
     if (incoming == null) return existing
     val byId = LinkedHashMap<String, T>()
     for (row in existing) byId[id(row)] = row
-    for (row in incoming) byId[id(row)] = row
+    for (row in incoming) byId.putIfAbsent(id(row), row)
     return byId.values.toList()
+}
+
+/** `addBudget` allows one budget per scope, so a merge must not bring in a second one. */
+private fun mergeBudgets(existing: List<Budget>, incoming: List<Budget>?): List<Budget> {
+    val scopes = existing.mapTo(HashSet()) { budgetScopeKey(it) }
+    return mergeById(existing, incoming?.filter { budgetScopeKey(it) !in scopes }) { it.id }
 }
 
 /** One snapshot per financial month; the later capture wins. Sorted by period key. */
@@ -1361,7 +1370,7 @@ class FinanceStore(
                 transactions = mergeById(s.transactions, data.transactions) { it.id },
                 categories = mergeById(s.categories, data.categories) { it.id },
                 labels = mergeById(s.labels, data.labels) { it.id },
-                budgets = mergeById(s.budgets, data.budgets) { it.id },
+                budgets = mergeBudgets(s.budgets, data.budgets),
                 recurring = mergeById(s.recurring, data.recurring) { it.id },
                 templates = mergeById(s.templates, data.templates) { it.id },
                 goals = mergeById(s.goals, data.goals) { it.id },
@@ -1391,9 +1400,10 @@ class FinanceStore(
             )
         }
         val txs = next.transactions.balanceTxs()
+        // A merge only adds what is missing, so this device's settings stay.
         // `{...state.settings, ...data.settings}`: a validated backup never carries
         // `onboardedAt`, so this device's own value survives.
-        var settings = data.settings?.let { it.copy(onboardedAt = it.onboardedAt ?: s.settings.onboardedAt) } ?: s.settings
+        var settings = data.settings?.takeIf { mode == ImportMode.Replace }?.let { it.copy(onboardedAt = it.onboardedAt ?: s.settings.onboardedAt) } ?: s.settings
         // A backup must not be a way round the unhide PIN: while one protects this device,
         // restoring can hide amounts but never reveal them.
         if (keepAmountsHidden()) settings = settings.copy(hideAmounts = s.settings.hideAmounts || settings.hideAmounts)

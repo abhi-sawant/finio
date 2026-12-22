@@ -86,6 +86,7 @@ fun RegisterScreen(nav: FinioNavigator) {
             try {
                 val trimmedEmail = jsTrim(email)
                 container.api.register(cleanText(name, MAX_NAME_LENGTH), trimmedEmail, password)
+                PendingSignup.set(trimmedEmail, password)
                 toast.success("Account created! Check your email for the OTP.")
                 nav.navigate(Routes.VerifyOtp(trimmedEmail))
             } catch (e: Exception) {

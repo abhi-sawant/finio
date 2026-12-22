@@ -44,3 +44,8 @@ fun collectBackupPayload(state: FinanceState): JsonObject {
     out["settings"] = FinioJson.encodeToJsonElement(state.settings)
     return JsonObject(out)
 }
+
+/** False for a brand-new, empty app — there is nothing worth uploading yet (web `hasBackupData`). */
+fun FinanceState.hasBackupData(): Boolean =
+    accounts.isNotEmpty() || transactions.isNotEmpty() || budgets.isNotEmpty() ||
+        recurring.isNotEmpty() || goals.isNotEmpty() || people.isNotEmpty()

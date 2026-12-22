@@ -17,6 +17,12 @@ interface BackupCryptoStore {
   /** `yyyy-MM-dd` of the last day the daily "unlock cloud backup" prompt was shown, so it greets
    *  the user once per day rather than on every reload. Not secret, and never in `Settings`. */
   lastUnlockPromptDate: string | null;
+  /**
+   * The user chose readable uploads although the account holds a backup encrypted with this salt:
+   * they turned encryption off here, or declined it when asked. Any other salt asks again, since
+   * it means another device has set encryption up since.
+   */
+  plaintextOverSalt: string | null;
   /** Transient — whether the daily unlock prompt is on screen. Excluded by `partialize`. */
   unlockPromptOpen: boolean;
 
@@ -25,6 +31,7 @@ interface BackupCryptoStore {
   clearConfig: () => void;
   setSessionKey: (key: CryptoKey | null, salt: string | null) => void;
   setLastUnlockPromptDate: (date: string) => void;
+  allowPlaintextOver: (salt: string) => void;
 }
 
 /**
@@ -42,17 +49,26 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       sessionKey: null,
       sessionKeySalt: null,
       lastUnlockPromptDate: null,
+      plaintextOverSalt: null,
       unlockPromptOpen: false,
 
       setUnlockPromptOpen: (open) => set({ unlockPromptOpen: open }),
 
-      setConfig: (config) => set({ config }),
+      setConfig: (config) => set({ config, plaintextOverSalt: null }),
 
-      clearConfig: () => set({ config: null, sessionKey: null, sessionKeySalt: null }),
+      clearConfig: () =>
+        set((state) => ({
+          config: null,
+          sessionKey: null,
+          sessionKeySalt: null,
+          plaintextOverSalt: state.config?.salt ?? state.plaintextOverSalt,
+        })),
 
       setSessionKey: (key, salt) => set({ sessionKey: key, sessionKeySalt: salt }),
 
       setLastUnlockPromptDate: (date) => set({ lastUnlockPromptDate: date }),
+
+      allowPlaintextOver: (salt) => set({ plaintextOverSalt: salt }),
     }),
     {
       name: 'finio-backup-crypto',
@@ -65,6 +81,7 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       partialize: (state) => ({
         config: state.config,
         lastUnlockPromptDate: state.lastUnlockPromptDate,
+        plaintextOverSalt: state.plaintextOverSalt,
       }),
     },
   ),

@@ -1088,20 +1088,44 @@ describe('importData', () => {
     expect(state.transactions.map((t) => t.id)).toEqual(['it1']);
   });
 
-  it('merges by id, with incoming rows winning and local rows kept', () => {
+  it('merges by id, adding missing rows and keeping the rows already here', () => {
     seed(
-      [account('local', 4000, 4000), account('imported', 0, 0)],
-      [tx({ id: 'lt1', type: 'income', amount: 0, accountId: 'local' })],
+      [account('local', 4000, 4000), account('imported', 100, 100)],
+      [tx({ id: 'it1', type: 'expense', amount: 60, accountId: 'imported', note: 'edited here' })],
     );
 
-    useFinanceStore.getState().importData(payload, { mode: 'merge' });
+    useFinanceStore
+      .getState()
+      .importData(
+        { ...payload, settings: { ...defaultSettings, userName: 'From backup' } },
+        { mode: 'merge' },
+      );
     const state = useFinanceStore.getState();
 
     expect(state.accounts.map((a) => a.id).sort()).toEqual(['imported', 'local']);
-    expect(state.transactions.map((t) => t.id).sort()).toEqual(['it1', 'lt1']);
-    // Incoming account replaced the local stub of the same id, then got recomputed.
-    expect(state.accounts.find((a) => a.id === 'imported')?.balance).toBe(750);
+    expect(state.transactions.map((t) => t.note)).toEqual(['edited here']);
+    expect(state.accounts.find((a) => a.id === 'imported')?.balance).toBe(40);
     expect(state.accounts.find((a) => a.id === 'local')?.balance).toBe(4000);
+    expect(state.settings.userName).not.toBe('From backup');
+  });
+
+  it('merges budgets by what they cover, so one category never gets two', () => {
+    const budget = (id: string, categoryId: string, amount: number) => ({
+      id,
+      categoryId,
+      amount,
+      period: 'monthly' as const,
+      rollover: false,
+      createdAt: '2026-01-01T00:00:00.000Z',
+    });
+    useFinanceStore.setState({ budgets: [budget('here', 'cat-1', 500)] });
+    useFinanceStore
+      .getState()
+      .importData(
+        { budgets: [budget('there', 'cat-1', 900), budget('new', 'cat-2', 300)] },
+        { mode: 'merge' },
+      );
+    expect(useFinanceStore.getState().budgets.map((b) => b.id)).toEqual(['here', 'new']);
   });
 
   it('derives an opening balance for accounts imported without one', () => {

@@ -44,6 +44,8 @@ object StoreFiles {
     const val UNHIDE_PIN = "finio-unhide-pin.json"
     const val BACKUP_CRYPTO = "finio-backup-crypto.json"
     const val AUTH = "finio-auth.json"
+    /** The data as it was before the last import or restore (web `safetyCopy.ts`). */
+    const val SAFETY_COPY = "finio-before-import.json"
     const val LOCK_BACKGROUNDED_AT = "finio-lock-bg.json"
     const val NOTIFY_SCHEDULE = "finio-notify-schedule.json"
     const val NOTIFY_FIRED = "finio-notify-fired.json"

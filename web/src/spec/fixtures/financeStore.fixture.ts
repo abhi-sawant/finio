@@ -606,6 +606,7 @@ export default async function cases(): Promise<GoldenCase[]> {
 
     // ---- Import --------------------------------------------------------------------------------
     const T6 = iso(2026, 9, 3, 10);
+    run('addBudget', T6, { categoryId: 'cat-3', amount: 900, period: 'monthly', rollover: false });
     const existingSnapshot = get().netWorthSnapshots[0];
     const mergePayload: ImportPayload = {
       accounts: [
@@ -647,6 +648,11 @@ export default async function cases(): Promise<GoldenCase[]> {
       people: [
         { id: 'imp-person', name: 'Imported person', icon: 'user', color: '#000', createdAt: T6 },
       ],
+      // The first covers the same category as the budget above, so a merge must skip it.
+      budgets: get().budgets.flatMap((b) => [
+        { ...b, id: 'imp-budget', amount: 1 },
+        { ...b, id: 'imp-budget-new', categoryId: 'cat-4', amount: 2 },
+      ]),
       settings: { ...defaultSettings, theme: 'dark', userName: 'From backup', monthStartDay: 5 },
     };
     run('importData', T6, mergePayload, { mode: 'merge' });

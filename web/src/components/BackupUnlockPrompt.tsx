@@ -8,7 +8,7 @@ import { useBackupCryptoStore } from '@/store/useBackupCryptoStore';
 import { SecretDialogShell, SecretDialogError } from '@/components/settings/SecretDialogShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { backupAfterUnlock, hasBackupData } from '@/services/backup';
+import { backupAfterUnlock, CloudConflictError, hasBackupData } from '@/services/backup';
 import { isSessionExpiredError } from '@/services/api';
 import { deriveEncryptionKey, verifyPassphraseAgainstConfig } from '@/utils/backupCrypto';
 import { shouldPromptForBackupUnlock } from '@/utils/backupPrompt';
@@ -111,7 +111,10 @@ export function BackupUnlockPrompt() {
     backupAfterUnlock()
       .then(() => toast.success('Cloud backup complete', { id: toastId }))
       .catch((err) => {
-        if (isSessionExpiredError(err)) {
+        if (err instanceof CloudConflictError) {
+          // `CloudConflictDialog` has taken over.
+          toast.dismiss(toastId);
+        } else if (isSessionExpiredError(err)) {
           // Same toast Layout shows, replacing the loading one.
           toast.error('Cloud backup stopped — your session expired', {
             id: toastId,

@@ -6,6 +6,11 @@ interface AuthStore {
   token: string | null;
   user: AuthUser | null;
   lastBackupAt: string | null;
+  /**
+   * This device has uploaded to, restored from or merged with the account's cloud backup. Until
+   * then an upload could replace a backup the user has not seen, so it asks first.
+   */
+  cloudLinked: boolean;
   /** The server rejected our token (401) — cloud backups can't run until the user signs in again. */
   sessionExpired: boolean;
   isLoaded: boolean;
@@ -15,6 +20,7 @@ interface AuthStore {
   clearAuth: () => void;
   markSessionExpired: () => void;
   setLastBackupAt: (date: string) => void;
+  markCloudLinked: () => void;
 }
 
 export const useAuthStore = create<AuthStore>()(
@@ -23,6 +29,7 @@ export const useAuthStore = create<AuthStore>()(
       token: null,
       user: null,
       lastBackupAt: null,
+      cloudLinked: false,
       sessionExpired: false,
       isLoaded: false,
 
@@ -31,11 +38,25 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       setAuth: (token, user) => {
-        set({ token, user, sessionExpired: false });
+        set((state) => ({
+          token,
+          user,
+          sessionExpired: false,
+          // An expired session can be followed by signing in as someone else.
+          ...(state.user && state.user.id !== user.id
+            ? { lastBackupAt: null, cloudLinked: false }
+            : {}),
+        }));
       },
 
       clearAuth: () => {
-        set({ token: null, user: null, lastBackupAt: null, sessionExpired: false });
+        set({
+          token: null,
+          user: null,
+          lastBackupAt: null,
+          cloudLinked: false,
+          sessionExpired: false,
+        });
       },
 
       markSessionExpired: () => {
@@ -43,7 +64,11 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       setLastBackupAt: (date) => {
-        set({ lastBackupAt: date });
+        set({ lastBackupAt: date, cloudLinked: true });
+      },
+
+      markCloudLinked: () => {
+        set({ cloudLinked: true });
       },
     }),
     {

@@ -5,6 +5,7 @@ namespace Finio\Controllers;
 
 use Finio\Config;
 use Finio\Database;
+use Finio\RateLimiter;
 use function Finio\json_ok;
 use function Finio\json_error;
 use function Finio\request_body;
@@ -14,6 +15,15 @@ use function Finio\send_mail;
 
 class AuthController
 {
+    /**
+     * Wrong guesses allowed per emailed code. The per-IP limits in index.php do not stop someone
+     * guessing from many addresses; this counts against the account itself.
+     */
+    private const MAX_OTP_ATTEMPTS = 5;
+
+    /** Codes that can be emailed to one address per hour — each new code resets the guesses. */
+    private const MAX_CODES_PER_HOUR = 5;
+
     // ── POST /auth/register ───────────────────────────────────────────────────
     public function register(array $params): void
     {
@@ -50,7 +60,7 @@ class AuthController
             // Re-register: update OTP for existing unverified account
             $hash = password_hash($pass, PASSWORD_BCRYPT, ['cost' => 12]);
             $pdo->prepare(
-                'UPDATE users SET name = ?, password_hash = ?, otp_hash = ?, otp_expires = ? WHERE id = ?'
+                'UPDATE users SET name = ?, password_hash = ?, otp_hash = ?, otp_expires = ?, otp_attempts = 0 WHERE id = ?'
             )->execute([$name, $hash, $otpHash, $expires, $existing['id']]);
         } else {
             $hash = password_hash($pass, PASSWORD_BCRYPT, ['cost' => 12]);
@@ -74,6 +84,8 @@ class AuthController
         $body  = request_body();
         $email = strtolower(trim($body['email'] ?? ''));
         $otp   = trim($body['otp'] ?? '');
+        // The password this person signed up with. Older clients do not send it.
+        $pass  = $body['password'] ?? null;
 
         if (empty($email) || empty($otp)) {
             json_error('Email and OTP are required.');
@@ -81,7 +93,8 @@ class AuthController
 
         $pdo  = Database::connect();
         $stmt = $pdo->prepare(
-            'SELECT id, name, email, otp_hash, otp_expires, is_verified, token_version FROM users WHERE email = ?'
+            'SELECT id, name, email, password_hash, otp_hash, otp_expires, is_verified, token_version
+             FROM users WHERE email = ?'
         );
         $stmt->execute([$email]);
         $user = $stmt->fetch();
@@ -98,14 +111,29 @@ class AuthController
         if (
             empty($otpHash)
             || strtotime($otpExpires) < time()
+            || !$this->claimAttempt($pdo, (int)$user['id'], 'otp_attempts')
             || !hash_equals($otpHash, hash('sha256', $otp))
         ) {
             json_error('Invalid or expired OTP.', 401);
         }
 
-        $pdo->prepare(
-            'UPDATE users SET is_verified = 1, otp_hash = NULL, otp_expires = NULL WHERE id = ?'
-        )->execute([$user['id']]);
+        // Anyone can sign up again with an unverified email, which replaces its password and
+        // sends the owner a fresh code. Entering that code must not activate a password the
+        // owner never chose, so the code only counts together with the password behind it.
+        if ($pass !== null && (!is_string($pass) || !password_verify($pass, $user['password_hash']))) {
+            json_error('Someone signed up again with this email. Please sign up again to get a new code.', 409);
+        }
+
+        // Conditional on the hash that was just checked: a re-registration landing in between
+        // must not have its password activated by this code.
+        $verified = $pdo->prepare(
+            'UPDATE users SET is_verified = 1, otp_hash = NULL, otp_expires = NULL, otp_attempts = 0
+             WHERE id = ? AND otp_hash = ?'
+        );
+        $verified->execute([$user['id'], $otpHash]);
+        if ($verified->rowCount() !== 1) {
+            json_error('Invalid or expired OTP.', 401);
+        }
 
         $token = jwt_create((int)$user['id'], $user['email'], $user['name'], (int)$user['token_version']);
 
@@ -129,6 +157,7 @@ class AuthController
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             json_error('A valid email address is required.');
         }
+        $this->limitCodes($email);
 
         $pdo  = Database::connect();
         $stmt = $pdo->prepare('SELECT id, name, is_verified FROM users WHERE email = ?');
@@ -147,7 +176,7 @@ class AuthController
             $expires = date('Y-m-d H:i:s', time() + 900);
 
             $pdo->prepare(
-                'UPDATE users SET otp_hash = ?, otp_expires = ? WHERE id = ?'
+                'UPDATE users SET otp_hash = ?, otp_expires = ?, otp_attempts = 0 WHERE id = ?'
             )->execute([$otpHash, $expires, $user['id']]);
 
             $this->sendOtpEmail($email, $user['name'], $otp, 'verify');
@@ -203,6 +232,7 @@ class AuthController
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             json_error('A valid email address is required.');
         }
+        $this->limitCodes($email);
 
         $pdo  = Database::connect();
         $stmt = $pdo->prepare('SELECT id, name FROM users WHERE email = ? AND is_verified = 1');
@@ -215,7 +245,7 @@ class AuthController
             $expires = date('Y-m-d H:i:s', time() + 900); // 15 minutes
 
             $pdo->prepare(
-                'UPDATE users SET reset_token_hash = ?, reset_token_expires = ? WHERE id = ?'
+                'UPDATE users SET reset_token_hash = ?, reset_token_expires = ?, reset_attempts = 0 WHERE id = ?'
             )->execute([$otpHash, $expires, $user['id']]);
 
             $this->sendOtpEmail($email, $user['name'], $otp, 'reset');
@@ -256,6 +286,9 @@ class AuthController
         if (strtotime($user['reset_token_expires']) < time()) {
             json_error('OTP has expired. Please request a new one.', 410);
         }
+        if (!$this->claimAttempt($pdo, (int)$user['id'], 'reset_attempts')) {
+            json_error('Too many wrong attempts. Please request a new OTP.', 410);
+        }
         if (!hash_equals($user['reset_token_hash'], $otpHash)) {
             json_error('Invalid OTP.', 401);
         }
@@ -267,7 +300,7 @@ class AuthController
         $pdo->prepare(
             'UPDATE users
              SET password_hash = ?, reset_token_hash = NULL, reset_token_expires = NULL,
-                 token_version = token_version + 1
+                 reset_attempts = 0, token_version = token_version + 1
              WHERE id = ?'
         )->execute([$newHash, $user['id']]);
 
@@ -275,6 +308,26 @@ class AuthController
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
+
+    /**
+     * Uses up one guess before the code is compared, and returns false once none are left. The
+     * check and the increment are one statement, so parallel requests cannot share a guess.
+     * $column is always one of this class's own literals, never request input.
+     */
+    private function claimAttempt(\PDO $pdo, int $userId, string $column): bool
+    {
+        $stmt = $pdo->prepare(
+            "UPDATE users SET {$column} = {$column} + 1 WHERE id = ? AND {$column} < " . self::MAX_OTP_ATTEMPTS
+        );
+        $stmt->execute([$userId]);
+        return $stmt->rowCount() === 1;
+    }
+
+    /** Runs before the account lookup, so a 429 says nothing about whether the account exists. */
+    private function limitCodes(string $email): void
+    {
+        RateLimiter::enforce('auth_codes_per_email', 'email:' . $email, self::MAX_CODES_PER_HOUR, 3600);
+    }
 
     private function generateOtp(): string
     {

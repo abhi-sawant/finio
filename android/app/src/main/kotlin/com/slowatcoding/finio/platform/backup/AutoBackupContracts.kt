@@ -41,6 +41,15 @@ interface CloudBackupSession {
 
     suspend fun setLastBackupAt(iso: String)
 
+    /** `useAuthStore.cloudLinked`: this device has already synced with the account's backup. */
+    suspend fun isCloudLinked(): Boolean
+
+    /** `useBackupCryptoStore.plaintextOverSalt`. */
+    suspend fun plaintextOverSalt(): String?
+
+    /** Ask the user what to do; the dialog shows as soon as the app is open and unlocked. */
+    suspend fun onCloudConflict(conflict: CloudConflict)
+
     /** True once the server has rejected the stored token (401) and the user hasn't signed in again. */
     suspend fun isSessionExpired(): Boolean
 
@@ -53,6 +62,25 @@ interface CloudBackupSession {
      */
     suspend fun encryption(): CloudEncryption
 }
+
+/**
+ * Why a cloud upload is waiting for the user (web `CloudConflictKind`): this device has never synced
+ * with the account, which already holds a backup; or the account's backups are encrypted but this
+ * device would upload readable data.
+ */
+enum class CloudConflictKind { Exists, Encrypted }
+
+/** [replaceCloud]: the user already chose to back this device up over the existing backup. */
+data class CloudConflict(val kind: CloudConflictKind, val replaceCloud: Boolean)
+
+/** An upload stopped before sending anything because the user has to decide first. The dialog has
+ *  already been requested by the time this is thrown, so callers have nothing to report. */
+class CloudConflictError(kind: CloudConflictKind) : Exception(
+    when (kind) {
+        CloudConflictKind.Exists -> "This account already has a backup. Choose what to keep first."
+        CloudConflictKind.Encrypted -> "This account's backups are encrypted. Enter the passphrase first."
+    },
+)
 
 sealed interface CloudEncryption {
     /** Encryption off — upload the plaintext payload. */

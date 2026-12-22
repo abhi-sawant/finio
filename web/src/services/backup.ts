@@ -9,7 +9,7 @@ import {
   writeBackupAndRotate,
 } from './backupFolder';
 import { todayKey } from '@/utils/formatters';
-import { validateBackup } from '@/utils/importValidation';
+import { validateBackup, type ValidatedBackup } from '@/utils/importValidation';
 import { downloadBlob } from './download';
 import {
   createVerifier,
@@ -19,7 +19,10 @@ import {
   isEncryptedEnvelope,
   packEnvelope,
 } from '@/utils/backupCrypto';
-import type { FinanceStore } from '@/types';
+import type { FinanceStore, ImportMode, ImportPayload } from '@/types';
+import { useCloudConflictStore, type CloudConflictKind } from '@/store/useCloudConflictStore';
+import { refreshNotificationSchedule } from './notifications';
+import { readSafetyCopy, writeSafetyCopy } from './safetyCopy';
 import { withBackupMeta } from '@/utils/backupMeta';
 
 /** Thrown when a cloud restore hits an encrypted backup and no usable key is cached — the
@@ -29,6 +32,21 @@ export class PassphraseRequiredError extends Error {
   constructor() {
     super('This backup is encrypted. Enter your passphrase to restore it.');
     this.name = 'PassphraseRequiredError';
+  }
+}
+
+/** An upload stopped before sending anything because the user has to decide first. The dialog is
+ *  already open by the time this is thrown, so callers have nothing to report. */
+export class CloudConflictError extends Error {
+  kind: CloudConflictKind;
+  constructor(kind: CloudConflictKind) {
+    super(
+      kind === 'exists'
+        ? 'This account already has a backup. Choose what to keep first.'
+        : "This account's backups are encrypted. Enter the passphrase first.",
+    );
+    this.name = 'CloudConflictError';
+    this.kind = kind;
   }
 }
 
@@ -133,9 +151,48 @@ function hasUsableSessionKey(salt: string): CryptoKey | null {
   return sessionKey && sessionKeySalt === salt ? sessionKey : null;
 }
 
-export async function uploadBackup(): Promise<string> {
+/** The account's newest backup as stored, or null when it has none. */
+async function fetchLatestRaw(token: string): Promise<unknown> {
+  try {
+    return await api.getLatestBackup(token);
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
+  }
+}
+
+/**
+ * Two uploads must never happen silently: a device's first one over a backup it has never seen
+ * (a new phone would replace the real data with an almost empty app), and a readable one to an
+ * account whose backups another device encrypts. Any failure to check also stops the upload.
+ */
+async function assertUploadIsSafe(token: string, replaceCloud: boolean): Promise<void> {
+  const { cloudLinked, lastBackupAt } = useAuthStore.getState();
+  const { config, plaintextOverSalt } = useBackupCryptoStore.getState();
+  // `lastBackupAt` alone means a device that was backing up before `cloudLinked` existed.
+  const firstUpload = !replaceCloud && !cloudLinked && !lastBackupAt;
+  const plaintext = !config?.enabled;
+  if (!firstUpload && !plaintext) return;
+
+  const latest = await fetchLatestRaw(token);
+  if (latest === null) return;
+
+  let kind: CloudConflictKind | null = null;
+  if (firstUpload) kind = 'exists';
+  else if (plaintext && isEncryptedEnvelope(latest) && latest.salt !== plaintextOverSalt) {
+    kind = 'encrypted';
+  }
+  if (!kind) return;
+  useCloudConflictStore.setState({ kind, replaceCloud });
+  throw new CloudConflictError(kind);
+}
+
+/** `replaceCloud`: the user has seen that the account holds a backup and chose this device's data. */
+export async function uploadBackup({ replaceCloud = false } = {}): Promise<string> {
   const { token } = useAuthStore.getState();
   if (!token) throw new Error('Not signed in');
+
+  await assertUploadIsSafe(token, replaceCloud);
 
   const payload = collectBackupPayload();
 
@@ -209,15 +266,69 @@ async function decodeBackupResponse(raw: unknown, passphrase?: string): Promise<
   return plaintext;
 }
 
-export async function restoreLatestBackup(passphrase?: string): Promise<void> {
+/**
+ * Downloads, decrypts and validates a cloud backup without applying it: the caller shows the
+ * same preview as for a file, then calls `applyImport`. `date` null means the latest.
+ */
+export async function fetchCloudBackup(
+  date: string | null,
+  passphrase?: string,
+): Promise<ValidatedBackup> {
   const { token } = useAuthStore.getState();
   if (!token) throw new Error('Not signed in');
-  const res = await api.getLatestBackup(token);
-  const decoded = await decodeBackupResponse(res, passphrase);
-  // Cloud payloads get the same validation as a hand-picked file — a malformed backup
-  // must not be able to corrupt local state.
-  const { data } = validateBackup(decoded);
-  useFinanceStore.getState().importData(data, { mode: 'replace' });
+  const res = await (date === null ? api.getLatestBackup(token) : api.getBackup(token, date));
+  return validateBackup(await decodeBackupResponse(res, passphrase));
+}
+
+/** Takes on the account's encryption (passphrase, salt, key) without touching local data. */
+export async function adoptCloudEncryption(passphrase: string): Promise<void> {
+  const { token } = useAuthStore.getState();
+  if (!token) throw new Error('Not signed in');
+  await decodeBackupResponse(await fetchLatestRaw(token), passphrase);
+}
+
+/** Records that readable uploads are fine although the account's latest backup is encrypted. */
+export async function declineCloudEncryption(): Promise<void> {
+  const { token } = useAuthStore.getState();
+  if (!token) throw new Error('Not signed in');
+  const latest = await fetchLatestRaw(token);
+  if (isEncryptedEnvelope(latest)) {
+    useBackupCryptoStore.getState().allowPlaintextOver(latest.salt);
+  }
+}
+
+/**
+ * Applies a previewed backup, keeping a copy of the current data first so it can be undone. If
+ * that copy cannot be stored, the data is downloaded as a normal backup file instead.
+ */
+export async function applyImport(
+  data: ImportPayload,
+  mode: ImportMode,
+  { fromCloud = false } = {},
+): Promise<void> {
+  if (hasBackupData()) {
+    const payload = collectBackupPayload();
+    try {
+      await writeSafetyCopy({ savedAt: new Date().toISOString(), payload });
+    } catch {
+      downloadBlob(
+        `finio-before-import-${todayKey()}.json`,
+        JSON.stringify(withBackupMeta(payload), null, 2),
+        'application/json',
+      );
+    }
+  }
+  useFinanceStore.getState().importData(data, { mode });
+  if (fromCloud) useAuthStore.getState().markCloudLinked();
+  // The pending schedule points at the budgets and rules that were just replaced.
+  void refreshNotificationSchedule();
+}
+
+/** Puts back the data from before the last import. Itself undoable: the two copies swap. */
+export async function undoLastImport(): Promise<void> {
+  const copy = await readSafetyCopy();
+  if (!copy) throw new Error('There is nothing to undo');
+  await applyImport(copy.payload, 'replace');
 }
 
 export async function listCloudBackups() {
@@ -225,15 +336,6 @@ export async function listCloudBackups() {
   if (!token) throw new Error('Not signed in');
   const { backups } = await api.listBackups(token);
   return backups;
-}
-
-export async function restoreBackupByDate(date: string, passphrase?: string): Promise<void> {
-  const { token } = useAuthStore.getState();
-  if (!token) throw new Error('Not signed in');
-  const res = await api.getBackup(token, date);
-  const decoded = await decodeBackupResponse(res, passphrase);
-  const { data } = validateBackup(decoded);
-  useFinanceStore.getState().importData(data, { mode: 'replace' });
 }
 
 export async function deleteCloudBackup(date: string): Promise<void> {
@@ -313,7 +415,7 @@ export async function backupAfterUnlock(): Promise<void> {
 export async function autoBackupIfNeeded(): Promise<void> {
   if (backupInProgress) return;
 
-  const { token, lastBackupAt, sessionExpired } = useAuthStore.getState();
+  const { token, lastBackupAt, cloudLinked, sessionExpired } = useAuthStore.getState();
   if (!token) return;
   // The server already rejected this login — don't keep hitting it, but do let the caller
   // surface it: a backup that quietly never runs is the worst failure mode.
@@ -325,7 +427,11 @@ export async function autoBackupIfNeeded(): Promise<void> {
   const { config: cryptoConfig } = useBackupCryptoStore.getState();
   if (cryptoConfig?.enabled && !hasUsableSessionKey(cryptoConfig.salt)) return;
 
-  if (!hasBackupData()) return;
+  if (!hasBackupData()) {
+    // Nothing to upload, but a new device that just signed in should be offered its backup.
+    if (!lastBackupAt && !cloudLinked) await assertUploadIsSafe(token, false);
+    return;
+  }
 
   if (!lastBackupAt) {
     backupInProgress = true;

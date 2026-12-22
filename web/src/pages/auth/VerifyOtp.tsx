@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AuthShell } from './AuthShell';
+import { clearPendingSignup, pendingSignupPassword } from './pendingSignup';
 
 export default function VerifyOtp() {
   const navigate = useNavigate();
@@ -15,6 +16,9 @@ export default function VerifyOtp() {
 
   const email = (location.state as { email?: string })?.email || '';
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  // Only a reload loses it, and only then is the user asked to type it again.
+  const [needsPassword] = useState(() => !pendingSignupPassword(email));
+  const [password, setPassword] = useState(() => pendingSignupPassword(email));
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -55,10 +59,15 @@ export default function VerifyOtp() {
       toast.error('Please enter the full 6-digit OTP');
       return;
     }
+    if (!password) {
+      toast.error('Enter the password you signed up with');
+      return;
+    }
 
     setLoading(true);
     try {
-      const result = await api.verifyOtp(email, code);
+      const result = await api.verifyOtp(email, code, password);
+      clearPendingSignup();
       setAuth(result.token, result.user);
       toast.success('Email verified successfully!');
       navigate('/', { replace: true });
@@ -122,6 +131,17 @@ export default function VerifyOtp() {
             />
           ))}
         </div>
+
+        {needsPassword && (
+          <Input
+            type="password"
+            aria-label="Password you signed up with"
+            placeholder="Password you signed up with"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        )}
 
         <Button type="submit" disabled={loading} size="lg" className="w-full">
           {loading ? 'Verifying…' : 'Verify'}

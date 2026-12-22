@@ -233,7 +233,12 @@ class SideStoresTest {
         auth.setAuth("jwt", AuthUser(1, "Asha", "asha@example.com"))
         auth.setLastBackupAt("2026-06-15T12:00:00.000Z")
         assertTrue(auth.current.isSignedIn)
-        assertEquals(PersistedAuth("jwt", AuthUser(1, "Asha", "asha@example.com"), "2026-06-15T12:00:00.000Z"), writes.last())
+        assertEquals(PersistedAuth("jwt", AuthUser(1, "Asha", "asha@example.com"), "2026-06-15T12:00:00.000Z", cloudLinked = true), writes.last())
+        // Signing in again as the same person keeps the link; as someone else drops it.
+        auth.setAuth("jwt2", AuthUser(1, "Asha", "asha@example.com"))
+        assertTrue(auth.current.cloudLinked)
+        auth.setAuth("jwt3", AuthUser(2, "Ravi", "ravi@example.com"))
+        assertEquals(PersistedAuth("jwt3", AuthUser(2, "Ravi", "ravi@example.com")), writes.last())
         auth.clearAuth()
         assertEquals(PersistedAuth(), writes.last())
         val reloaded = AuthState().apply { hydrate(PersistedAuth("t", null, "x")) }

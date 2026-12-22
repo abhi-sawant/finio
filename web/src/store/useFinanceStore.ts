@@ -20,6 +20,7 @@ import {
   sumTransactionDeltas,
 } from './balance';
 import { lastOccurrenceOnOrBefore, planRecurring, previewBackfill } from './recurring';
+import { FINANCE_STORAGE_KEY, financeStorage, setFinanceRehydrator } from './financeStorage';
 import { TRANSFER_CATEGORY_ID, budgetScopeKey, isCategoryValidForType } from '@/utils/calculations';
 import {
   accountDeleteBlockers,
@@ -190,12 +191,24 @@ function generateUUID(): string {
   });
 }
 
-/** Union two collections by id, with `incoming` winning on conflicts. */
+/**
+ * Adds the incoming rows this device does not have. On a shared id the row here stays: rows carry no
+ * edit time, and a backup is by nature the older copy.
+ */
 function mergeById<T extends { id: string }>(existing: T[], incoming: T[] | undefined): T[] {
   if (!incoming) return existing;
   const byId = new Map(existing.map((row) => [row.id, row]));
-  for (const row of incoming) byId.set(row.id, row);
+  for (const row of incoming) if (!byId.has(row.id)) byId.set(row.id, row);
   return Array.from(byId.values());
+}
+
+/** `addBudget` allows one budget per scope, so a merge must not bring in a second one. */
+function mergeBudgets(existing: Budget[], incoming: Budget[] | undefined): Budget[] {
+  const scopes = new Set(existing.map(budgetScopeKey));
+  return mergeById(
+    existing,
+    incoming?.filter((b) => !scopes.has(budgetScopeKey(b))),
+  );
 }
 
 /**
@@ -1401,7 +1414,7 @@ export const useFinanceStore = create<FinanceStore>()(
                   transactions: mergeById(state.transactions, data.transactions),
                   categories: mergeById(state.categories, data.categories),
                   labels: mergeById(state.labels, data.labels),
-                  budgets: mergeById(state.budgets, data.budgets),
+                  budgets: mergeBudgets(state.budgets, data.budgets),
                   recurring: mergeById(state.recurring, data.recurring),
                   templates: mergeById(state.templates, data.templates),
                   goals: mergeById(state.goals, data.goals),
@@ -1448,27 +1461,29 @@ export const useFinanceStore = create<FinanceStore>()(
               backfillOpeningBalances(next.accounts, next.transactions),
               next.transactions,
             ),
-            settings: data.settings
-              ? {
-                  ...dropLegacyCurrency({ ...state.settings, ...data.settings }),
-                  // A backup must not be a way round the unhide PIN: while one protects this
-                  // device, restoring cannot flip amounts back to visible.
-                  ...(isUnhideProtected(
-                    useUnhidePinStore.getState().config,
-                    useAppLockStore.getState().config,
-                  )
-                    ? { hideAmounts: state.settings.hideAmounts || data.settings.hideAmounts }
-                    : {}),
-                }
-              : state.settings,
+            // A merge only adds what is missing, so this device's settings stay.
+            settings:
+              data.settings && mode === 'replace'
+                ? {
+                    ...dropLegacyCurrency({ ...state.settings, ...data.settings }),
+                    // A backup must not be a way round the unhide PIN: while one protects this
+                    // device, restoring cannot flip amounts back to visible.
+                    ...(isUnhideProtected(
+                      useUnhidePinStore.getState().config,
+                      useAppLockStore.getState().config,
+                    )
+                      ? { hideAmounts: state.settings.hideAmounts || data.settings.hideAmounts }
+                      : {}),
+                  }
+                : state.settings,
           };
         });
       },
     }),
     {
-      name: 'finio-storage',
+      name: FINANCE_STORAGE_KEY,
       version: 19,
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => financeStorage),
       // Steps are cumulative: a v1 state falls through every branch in order.
       migrate: (persistedState, version) => {
         let s = (persistedState ?? {}) as Partial<FinanceStore>;
@@ -1695,6 +1710,8 @@ export const useFinanceStore = create<FinanceStore>()(
     },
   ),
 );
+
+setFinanceRehydrator(() => void useFinanceStore.persist.rehydrate());
 
 // ─── Granular selectors (prevent unnecessary re-renders) ─────────────
 export const useAccounts = () => useFinanceStore((s) => s.accounts);

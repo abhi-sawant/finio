@@ -56,6 +56,7 @@ fun LoginScreen(nav: FinioNavigator) {
             try {
                 val result = container.api.login(jsTrim(email), password)
                 container.auth.setAuth(result.token, result.user.toStoreUser())
+                container.autoCloudBackup()
                 toast.success("Logged in successfully")
                 nav.openTab(FinioTab.Home)
             } catch (e: Exception) {

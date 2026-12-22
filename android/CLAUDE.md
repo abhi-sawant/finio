@@ -203,6 +203,8 @@ entry) — a screen that deletes its own entity just calls `nav.back()`.
 | Periodic Background Sync                         | `NotificationWorker` periodic                                                                |
 | Notification click → `client.navigate(url)`      | `finio://open?path=<url>` PendingIntent → `onNewIntent` → LaunchTarget                       |
 | `autoBackupIfNeeded` / local download backups     | `AutoBackup` + `CloudAutoBackupWorker` / `LocalAutoBackupWorker` into a SAF folder            |
+| `CloudConflictDialog`, `safetyCopy.ts`, `applyImport` | `AppContainer.cloudConflict` + `CloudConflictDialog`; `applyImport`/`undoLastImport` on `AppContainer`, copy in `finio-before-import.json` |
+| `financeStorage.ts` (two windows, full storage)  | Not needed: one process, one file                                                            |
 | File System Access API folder                    | Storage Access Framework tree URI (`BackupFolder`)                                           |
 | `<input type=file>` / downloads                  | `Documents` (SAF open/create) / `ShareExport` (FileProvider share sheet)                     |
 | Sonner `<Toaster>`                               | `toast` + `FinioToastHost` (root of FinioRoot)                                               |

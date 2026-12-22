@@ -169,8 +169,10 @@ These rules apply to every import, whether it comes from a file or the cloud.
 
 ## 5. Import modes (`importData`)
 
-- **merge:** each collection becomes the union of existing and incoming rows by id, and the
-  incoming row wins.
+- **merge:** adds only what this device lacks. Each collection becomes the union of existing and
+  incoming rows by id, and on a shared id the **existing** row stays (rows carry no edit time, and a
+  backup is the older copy). An incoming budget is skipped when an existing one has the same
+  `budgetScopeKey`. Settings are left alone.
 - **replace:** every collection the file provides is swapped in. Collections the file omits
   become empty, **except** `categories` and `labels`, which keep the current set.
 
@@ -178,7 +180,11 @@ Steps that run after both modes:
 1. Dedupe snapshots by `periodKey`; the later `createdAt` wins.
 2. Backfill missing opening balances.
 3. Recompute every balance.
-4. Merge settings, dropping the legacy `currency` key.
+4. In replace mode, merge the file's settings over the current ones, dropping the legacy
+   `currency` key.
+
+Both clients preview a backup (file or cloud) before importing it, and first keep one device-local
+copy of the current data for "Undo last import".
 
 ## 6. Ids that must be byte-identical across clients
 

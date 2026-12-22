@@ -77,10 +77,11 @@ export const api = {
   register: (name: string, email: string, password: string) =>
     apiFetch('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) }),
 
-  verifyOtp: (email: string, otp: string) =>
+  /** The server checks the password too — see `pendingSignup`. */
+  verifyOtp: (email: string, otp: string, password: string) =>
     apiFetch<LoginResult>('/auth/verify-otp', {
       method: 'POST',
-      body: JSON.stringify({ email, otp }),
+      body: JSON.stringify({ email, otp, password }),
     }),
 
   resendOtp: (email: string) =>

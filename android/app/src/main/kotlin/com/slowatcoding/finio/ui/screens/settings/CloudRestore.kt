@@ -4,21 +4,22 @@ import com.slowatcoding.finio.core.crypto.createVerifier
 import com.slowatcoding.finio.core.crypto.decodeEnvelope
 import com.slowatcoding.finio.core.crypto.decryptJson
 import com.slowatcoding.finio.core.crypto.deriveEncryptionKey
+import com.slowatcoding.finio.core.importing.ValidatedBackup
 import com.slowatcoding.finio.core.importing.validateBackup
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.BackupCryptoConfig
-import com.slowatcoding.finio.core.model.ImportMode
 import com.slowatcoding.finio.di.AppContainer
 import com.slowatcoding.finio.platform.api.BackupListEntry
+import com.slowatcoding.finio.platform.backup.AutoBackup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
 import javax.crypto.SecretKey
 
 /*
- * The restore half of web/src/services/backup.ts (`decodeBackupResponse`, `restoreLatestBackup`,
- * `restoreBackupByDate`, `listCloudBackups`, `deleteCloudBackup`, `PassphraseRequiredError`) —
+ * The restore half of web/src/services/backup.ts (`decodeBackupResponse`, `fetchCloudBackup`,
+ * `adoptCloudEncryption`, `declineCloudEncryption`, `listCloudBackups`, `deleteCloudBackup`, `PassphraseRequiredError`) —
  * the Settings-only flows the platform layer leaves to the app. Upload lives in
  * platform `AutoBackup.uploadBackup`.
  */
@@ -76,24 +77,27 @@ object CloudRestore {
         return plaintext
     }
 
-    /** Validates (cloud payloads get the same checks as a picked file) and replaces local data. */
-    private suspend fun importDecoded(container: AppContainer, decoded: JsonElement) {
-        val validated = withContext(Dispatchers.Default) { validateBackup(decoded) }
-        container.financeStore.importData(validated.data, ImportMode.Replace)
-        // The pending reminder schedule points at the budgets and rules that were just replaced.
-        container.refreshReminders()
+    /**
+     * Downloads, decrypts and validates a cloud backup without applying it: the caller shows the
+     * same preview as for a file, then calls `AppContainer.applyImport`. [date] null = the latest.
+     */
+    suspend fun fetchCloudBackup(container: AppContainer, date: String?, passphrase: String? = null): ValidatedBackup {
+        val token = container.requireToken()
+        val res = if (date == null) container.api.getLatestBackup(token) else container.api.getBackup(token, date)
+        val decoded = decodeBackupResponse(container, res, passphrase)
+        return withContext(Dispatchers.Default) { validateBackup(decoded) }
     }
 
-    suspend fun restoreLatestBackup(container: AppContainer, passphrase: String? = null) {
-        val token = container.requireToken()
-        val res = container.api.getLatestBackup(token)
-        importDecoded(container, decodeBackupResponse(container, res, passphrase))
+    /** Takes on the account's encryption (passphrase, salt, key) without touching local data. */
+    suspend fun adoptCloudEncryption(container: AppContainer, passphrase: String) {
+        val latest = AutoBackup.fetchLatestRaw(container.api, container.requireToken()) ?: return
+        decodeBackupResponse(container, latest, passphrase)
     }
 
-    suspend fun restoreBackupByDate(container: AppContainer, date: String, passphrase: String? = null) {
-        val token = container.requireToken()
-        val res = container.api.getBackup(token, date)
-        importDecoded(container, decodeBackupResponse(container, res, passphrase))
+    /** Records that readable uploads are fine although the account's latest backup is encrypted. */
+    suspend fun declineCloudEncryption(container: AppContainer) {
+        val latest = AutoBackup.fetchLatestRaw(container.api, container.requireToken())
+        decodeEnvelope(latest)?.let { container.backupCrypto.allowPlaintextOver(it.salt) }
     }
 
     suspend fun listCloudBackups(container: AppContainer): List<BackupListEntry> =

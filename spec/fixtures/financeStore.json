@@ -19102,8 +19102,36 @@
       }
     },
     {
-      "fn": "importData",
+      "fn": "addBudget",
       "name": "131",
+      "args": [
+        "2026-09-03T04:30:00.000Z",
+        {
+          "categoryId": "cat-3",
+          "amount": 900,
+          "period": "monthly",
+          "rollover": false
+        }
+      ],
+      "out": {
+        "ret": null,
+        "changed": {
+          "budgets": [
+            {
+              "categoryId": "cat-3",
+              "amount": 900,
+              "period": "monthly",
+              "rollover": false,
+              "id": "f5000000-0000-4000-8000-000000000098",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fn": "importData",
+      "name": "132",
       "args": [
         "2026-09-03T04:30:00.000Z",
         {
@@ -19168,6 +19196,24 @@
               "createdAt": "2026-09-03T04:30:00.000Z"
             }
           ],
+          "budgets": [
+            {
+              "categoryId": "cat-3",
+              "amount": 1,
+              "period": "monthly",
+              "rollover": false,
+              "id": "imp-budget",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "categoryId": "cat-4",
+              "amount": 2,
+              "period": "monthly",
+              "rollover": false,
+              "id": "imp-budget-new",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
           "settings": {
             "theme": "dark",
             "trackingMode": "full",
@@ -19193,7 +19239,7 @@
         "changed": {
           "accounts": [
             {
-              "name": "Bank (backup)",
+              "name": "HDFC Savings",
               "type": "savings",
               "color": "#4b36c7",
               "icon": "landmark",
@@ -19775,6 +19821,24 @@
               "createdAt": "2026-07-31T18:30:00.000Z"
             }
           ],
+          "budgets": [
+            {
+              "categoryId": "cat-3",
+              "amount": 900,
+              "period": "monthly",
+              "rollover": false,
+              "id": "f5000000-0000-4000-8000-000000000098",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            },
+            {
+              "categoryId": "cat-4",
+              "amount": 2,
+              "period": "monthly",
+              "rollover": false,
+              "id": "imp-budget-new",
+              "createdAt": "2026-09-03T04:30:00.000Z"
+            }
+          ],
           "people": [
             {
               "name": "Rahul S",
@@ -19880,28 +19944,13 @@
               "id": "f5000000-0000-4000-8000-000000000096",
               "createdAt": "2026-09-02T04:30:00.000Z"
             }
-          ],
-          "settings": {
-            "theme": "dark",
-            "trackingMode": "full",
-            "amoledDark": false,
-            "userName": "From backup",
-            "autoLocalBackup": false,
-            "monthStartDay": 5,
-            "hideAmounts": false,
-            "notificationsEnabled": false,
-            "notifyBills": true,
-            "notifyBudgets": true,
-            "notifyCreditDue": true,
-            "notifyLeadDays": 2,
-            "notifyDailyLog": true
-          }
+          ]
         }
       }
     },
     {
       "fn": "importData",
-      "name": "132",
+      "name": "133",
       "args": [
         "2026-09-03T04:30:00.000Z",
         {
@@ -19973,6 +20022,7 @@
               "createdAt": "2026-08-01T18:30:00.000Z"
             }
           ],
+          "budgets": [],
           "recurring": [],
           "templates": [],
           "goals": [
@@ -19995,7 +20045,7 @@
     },
     {
       "fn": "resetToDefaults",
-      "name": "133",
+      "name": "134",
       "args": [
         "2026-09-03T04:30:00.000Z"
       ],

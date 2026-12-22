@@ -48,7 +48,11 @@ class BackupController
         $dir = $this->ensureUserDir($userId);
         $file = $dir . '/' . $today . '.json';
 
-        if (file_put_contents($file, $raw) === false) {
+        // Write beside the target and swap it in, so a crash or a full disk part-way through can
+        // never leave a truncated file where today's good backup was.
+        $temp = $file . '.' . bin2hex(random_bytes(6)) . '.tmp';
+        if (file_put_contents($temp, $raw) !== strlen($raw) || !rename($temp, $file)) {
+            @unlink($temp);
             json_error('Failed to write backup file. Check server permissions.', 500);
         }
 
@@ -186,16 +190,16 @@ class BackupController
     private function purgeOldBackups(int $userId, string $dir, \PDO $pdo): void
     {
         $retentionDays = (int)Config::get('backup_retention_days', 30);
+        // Always kept, however old: age alone would delete a returning user's entire history on
+        // their first upload after a long gap.
+        $minKeep = max(1, (int)Config::get('backup_min_keep', 10));
 
-        // Find backups older than the retention window
         $stmt = $pdo->prepare(
-            'SELECT backup_date FROM backups
-             WHERE user_id = ?
-               AND backup_date < DATE_SUB(CURDATE(), INTERVAL ? DAY)
-             ORDER BY backup_date ASC'
+            'SELECT backup_date, backup_date < DATE_SUB(CURDATE(), INTERVAL ? DAY) AS expired
+             FROM backups WHERE user_id = ? ORDER BY backup_date DESC'
         );
-        $stmt->execute([$userId, $retentionDays]);
-        $old = $stmt->fetchAll();
+        $stmt->execute([$retentionDays, $userId]);
+        $old = array_filter(array_slice($stmt->fetchAll(), $minKeep), static fn(array $row): bool => (bool)$row['expired']);
 
         foreach ($old as $row) {
             $file = $dir . '/' . $row['backup_date'] . '.json';

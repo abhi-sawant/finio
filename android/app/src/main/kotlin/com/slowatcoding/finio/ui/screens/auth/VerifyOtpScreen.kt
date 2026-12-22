@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.util.getErrorMessage
@@ -43,6 +44,10 @@ fun VerifyOtpScreen(nav: FinioNavigator, email: String) {
     val colors = FinioTheme.colors
 
     var otp by rememberSaveable { mutableStateOf("") }
+    // Only a killed process loses it, and only then is the user asked to type it again.
+    val needsPassword = remember { PendingSignup.password(email).isEmpty() }
+    var password by remember { mutableStateOf(PendingSignup.password(email)) }
+    var showPassword by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(false) }
     var resending by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
@@ -54,11 +59,17 @@ fun VerifyOtpScreen(nav: FinioNavigator, email: String) {
             toast.error("Please enter the full 6-digit OTP")
             return
         }
+        if (password.isEmpty()) {
+            toast.error("Enter the password you signed up with")
+            return
+        }
         loading = true
         scope.launch {
             try {
-                val result = container.api.verifyOtp(email, otp)
+                val result = container.api.verifyOtp(email, otp, password)
+                PendingSignup.clear()
                 container.auth.setAuth(result.token, result.user.toStoreUser())
+                container.autoCloudBackup()
                 toast.success("Email verified successfully!")
                 nav.openTab(FinioTab.Home)
             } catch (e: Exception) {
@@ -104,6 +115,16 @@ fun VerifyOtpScreen(nav: FinioNavigator, email: String) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
             OtpInput(otp, { otp = it }, Modifier.focusRequester(focus), onDone = ::handleSubmit)
+            if (needsPassword) {
+                PasswordAuthField(
+                    password,
+                    { password = it },
+                    "Password you signed up with",
+                    show = showPassword,
+                    onToggleShow = { showPassword = !showPassword },
+                    imeAction = ImeAction.Done,
+                )
+            }
             FinioButton(
                 if (loading) "Verifying…" else "Verify",
                 onClick = ::handleSubmit,

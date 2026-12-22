@@ -9,8 +9,10 @@ CREATE TABLE IF NOT EXISTS `users` (
     `is_verified`         TINYINT(1)   NOT NULL DEFAULT 0,
     `otp_hash`            VARCHAR(64)  NULL DEFAULT NULL,
     `otp_expires`         DATETIME     NULL DEFAULT NULL,
+    `otp_attempts`        TINYINT UNSIGNED NOT NULL DEFAULT 0,
     `reset_token_hash`    VARCHAR(255) NULL DEFAULT NULL,
     `reset_token_expires` DATETIME     NULL DEFAULT NULL,
+    `reset_attempts`      TINYINT UNSIGNED NOT NULL DEFAULT 0,
     `token_version`       INT          NOT NULL DEFAULT 0,
     `created_at`          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
@@ -19,6 +21,11 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 -- Migrating an existing install? Run this once:
 --   ALTER TABLE users ADD COLUMN token_version INT NOT NULL DEFAULT 0 AFTER reset_token_expires;
+-- Upgrading from 3.5.0 or earlier? Run this BEFORE uploading the new PHP files, or sign-up and
+-- password reset will fail:
+--   ALTER TABLE users
+--     ADD COLUMN otp_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER otp_expires,
+--     ADD COLUMN reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER reset_token_expires;
 
 CREATE TABLE IF NOT EXISTS `backups` (
     `id`          INT  NOT NULL AUTO_INCREMENT,

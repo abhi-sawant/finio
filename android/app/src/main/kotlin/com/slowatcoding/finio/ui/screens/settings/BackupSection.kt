@@ -62,6 +62,7 @@ import com.slowatcoding.finio.core.util.getErrorMessage
 import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.platform.api.BackupListEntry
 import com.slowatcoding.finio.platform.backup.AutoBackup
+import com.slowatcoding.finio.platform.backup.CloudConflictError
 import com.slowatcoding.finio.platform.files.BackupFolder
 import com.slowatcoding.finio.platform.files.FinioMime
 import com.slowatcoding.finio.platform.files.ImportResult
@@ -95,8 +96,8 @@ import kotlin.math.abs
 private enum class CryptoDialogKind { Set, Change, Disable, Unlock, Restore }
 private enum class CryptoPhase { Current, Enter, Confirm }
 
-/** The import dry-run being reviewed: the validated backup plus the picked file's name. */
-private class ImportPreview(val validated: ValidatedBackup, val fileName: String?)
+/** A backup being reviewed. [source] is shown under the title: a file name, or which cloud backup. */
+internal class ImportPreview(val validated: ValidatedBackup, val source: String?, val fromCloud: Boolean)
 
 /**
  * Port of web/src/components/settings/BackupSection.tsx — cloud backup (back up, restore latest,
@@ -147,6 +148,10 @@ fun BackupSection(nav: FinioNavigator) {
     // null means "restore latest" — a date restores that dated backup instead.
     var pendingRestoreDate by remember { mutableStateOf<String?>(null) }
 
+    // When the copy behind "Undo last import" was made; re-read whenever the review dialog closes.
+    var undoFrom by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(preview == null) { undoFrom = container.safetyCopySavedAt() }
+
     LaunchedEffect(folder) {
         backupFolderName = withContext(Dispatchers.IO) { if (folder.isGranted()) folder.displayName() ?: "" else null }
     }
@@ -176,7 +181,7 @@ fun BackupSection(nav: FinioNavigator) {
                 try {
                     // Validate and preview first — an import rewrites every row in the app.
                     val validated = withContext(Dispatchers.Default) { validateBackup(parsed) }
-                    preview = ImportPreview(validated, result.displayName)
+                    preview = ImportPreview(validated, result.displayName, fromCloud = false)
                 } catch (e: Exception) {
                     toast.error(getErrorMessage(e, "Invalid backup file"))
                 }
@@ -190,13 +195,23 @@ fun BackupSection(nav: FinioNavigator) {
         toast.success("Backup folder disconnected")
     }
 
-    fun runImport(mode: ImportMode) {
-        val p = preview ?: return
-        store.importData(p.validated.data, mode)
-        preview = null
-        // The pending schedule points at the budgets and rules that were just replaced.
-        scope.launch { container.refreshReminders() }
-        toast.success(if (mode == ImportMode.Merge) "Backup merged" else "Data replaced from backup")
+    fun handleUndoImport(savedAt: String) {
+        scope.launch {
+            val confirmed = confirm.confirm(
+                title = "Undo last import?",
+                description = "Your data goes back to how it was before the import on ${formatShortDate(savedAt)}, " +
+                    "${formatTime(savedAt)}. Anything you added since then is removed. You can undo this too.",
+                confirmLabel = "Undo import",
+            )
+            if (!confirmed) return@launch
+            try {
+                container.undoLastImport()
+                toast.success("Import undone")
+            } catch (e: Exception) {
+                toast.error(getErrorMessage(e, "Couldn't undo the import"))
+            }
+            undoFrom = container.safetyCopySavedAt()
+        }
     }
 
     fun handleReconcile() {
@@ -222,6 +237,9 @@ fun BackupSection(nav: FinioNavigator) {
             )
             if (confirmed) {
                 store.resetToDefaults()
+                // "Erased" has to include the copy kept for undoing an import.
+                container.clearSafetyCopy()
+                undoFrom = null
                 // The reminder schedule and fired ledger live outside the store — without this a
                 // reminder would fire for a budget that no longer exists.
                 container.disableReminders()
@@ -266,6 +284,8 @@ fun BackupSection(nav: FinioNavigator) {
             try {
                 AutoBackup.uploadBackup(container.backupDataSource, container.cloudBackupSession, container.api)
                 toast.success("Backup uploaded successfully")
+            } catch (_: CloudConflictError) {
+                // `CloudConflictDialog` is already asking what to do.
             } catch (e: Exception) {
                 toast.error(getErrorMessage(e, "Backup failed"))
             } finally {
@@ -274,18 +294,22 @@ fun BackupSection(nav: FinioNavigator) {
         }
     }
 
+    /** Downloads a cloud backup (null = the latest) and shows it for review. Nothing changes yet. */
+    suspend fun previewCloudBackup(date: String?, passphrase: String? = null) {
+        val backup = CloudRestore.fetchCloudBackup(container, date, passphrase)
+        showBackupHistory = false
+        preview = ImportPreview(
+            backup,
+            source = if (date == null) "Latest cloud backup" else "Cloud backup from ${formatFullDate(date)}",
+            fromCloud = true,
+        )
+    }
+
     fun handleCloudRestore() {
+        restoring = true
         scope.launch {
-            val confirmed = confirm.confirm(
-                title = "Restore from cloud backup?",
-                description = "Your current data will be replaced by the most recent backup on the server.",
-                confirmLabel = "Restore",
-            )
-            if (!confirmed) return@launch
-            restoring = true
             try {
-                CloudRestore.restoreLatestBackup(container)
-                toast.success("Data restored from cloud backup")
+                previewCloudBackup(null)
             } catch (e: PassphraseRequiredError) {
                 openRestorePassphrasePrompt(null)
             } catch (e: Exception) {
@@ -317,18 +341,10 @@ fun BackupSection(nav: FinioNavigator) {
     }
 
     fun handleRestoreBackupDate(date: String) {
+        busyBackupDate = date
         scope.launch {
-            val confirmed = confirm.confirm(
-                title = "Restore backup from ${formatFullDate(date)}?",
-                description = "Your current data will be replaced by this backup.",
-                confirmLabel = "Restore",
-            )
-            if (!confirmed) return@launch
-            busyBackupDate = date
             try {
-                CloudRestore.restoreBackupByDate(container, date)
-                toast.success("Data restored from backup")
-                showBackupHistory = false
+                previewCloudBackup(date)
             } catch (e: PassphraseRequiredError) {
                 openRestorePassphrasePrompt(date)
             } catch (e: Exception) {
@@ -461,11 +477,8 @@ fun BackupSection(nav: FinioNavigator) {
         val date = pendingRestoreDate
         scope.launch {
             try {
-                if (date == null) CloudRestore.restoreLatestBackup(container, entry)
-                else CloudRestore.restoreBackupByDate(container, date, entry)
+                previewCloudBackup(date, entry)
                 closeCryptoDialog()
-                showBackupHistory = false
-                toast.success("Data restored from cloud backup")
             } catch (e: Exception) {
                 passphraseError = getErrorMessage(e, "Restore failed")
             } finally {
@@ -563,7 +576,15 @@ fun BackupSection(nav: FinioNavigator) {
         SettingsRow(LucideIcons.Download, "Export data (JSON)", onClick = handleExport)
         FinioDivider()
         SettingsRow(LucideIcons.Upload, "Import data", onClick = pickImport)
-        FinioDivider()
+        undoFrom?.let { savedAt ->
+            FinioDivider()
+            SettingsRow(
+                LucideIcons.History,
+                "Undo last import",
+                subtitle = "Go back to your data from ${formatShortDate(savedAt)}, ${formatTime(savedAt)}",
+                onClick = { handleUndoImport(savedAt) },
+            )
+        }
         if (settings.trackingMode != TrackingMode.Transactions) {
             FinioDivider()
             SettingsRow(
@@ -666,14 +687,14 @@ fun BackupSection(nav: FinioNavigator) {
                 placeholder = "Passphrase",
                 error = passphraseError,
                 busy = passphraseBusy,
-                buttonLabel = "Restore",
+                buttonLabel = "Continue",
                 focusKey = Unit,
                 onSubmit = ::handleRestorePassphraseSubmit,
             )
         }
     }
 
-    preview?.let { p -> ImportPreviewDialog(p, onDismiss = { preview = null }, onImport = ::runImport) }
+    preview?.let { p -> ImportPreviewDialog(p, onDismiss = { preview = null }) }
 
     if (showBackupHistory) {
         FinioDialog(
@@ -788,18 +809,46 @@ internal fun PassphraseForm(
     }
 }
 
+/**
+ * The one way a backup gets into the app, whether it came from a file or the cloud: shows what will
+ * be imported and what will be skipped, then merges or replaces.
+ */
 @Composable
-private fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit, onImport: (ImportMode) -> Unit) {
+internal fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit) {
+    val container = appContainer()
+    var busy by remember { mutableStateOf(false) }
+    fun runImport(mode: ImportMode) {
+        if (busy) return
+        busy = true
+        // The container's scope: leaving the screen must not stop an import half-way.
+        container.scope.launch {
+            try {
+                container.applyImport(p.validated.data, mode, p.fromCloud)
+                toast.success(if (mode == ImportMode.Merge) "Backup merged" else "Data replaced from backup")
+                onDismiss()
+            } catch (e: Exception) {
+                toast.error(getErrorMessage(e, "Import failed"))
+            } finally {
+                busy = false
+            }
+        }
+    }
+
     val colors = FinioTheme.colors
     val report = p.validated.report
     val importable = hasImportableData(report)
+    val canImport = importable && !busy
     val exportedAt = p.validated.meta.exportedAt
     val description = buildString {
-        append(p.fileName ?: "")
+        append(p.source ?: "")
         if (exportedAt != null) append(" · Exported on ${formatShortDate(exportedAt)}")
     }.ifEmpty { null }
 
-    FinioDialog(onDismissRequest = onDismiss, title = "Review import", description = description) {
+    FinioDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = if (p.fromCloud) "Review backup" else "Review import",
+        description = description,
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
                 var first = true
@@ -842,26 +891,31 @@ private fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit, onImpor
 
             if (!importable) Text("Nothing valid to import", style = FinioType.label, color = colors.destructive)
 
-            Text("Balances are recalculated from transactions after either option.", style = FinioType.caption, color = colors.mutedForeground)
+            Text(
+                "Merge keeps everything on this device, including settings, and adds only what is missing. " +
+                    "Replace swaps your data for this backup. You can undo either one from Backup settings.",
+                style = FinioType.caption,
+                color = colors.mutedForeground,
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 FinioButton(
                     "Merge with existing data",
-                    onClick = { onImport(ImportMode.Merge) },
-                    enabled = importable,
+                    onClick = { runImport(ImportMode.Merge) },
+                    enabled = canImport,
                     size = ButtonSize.Lg,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FinioButton(
                         "Replace everything",
-                        onClick = { onImport(ImportMode.Replace) },
-                        enabled = importable,
+                        onClick = { runImport(ImportMode.Replace) },
+                        enabled = canImport,
                         variant = ButtonVariant.Destructive,
                         size = ButtonSize.Lg,
                         modifier = Modifier.weight(1f),
                     )
-                    FinioButton("Cancel", onClick = onDismiss, variant = ButtonVariant.Secondary, size = ButtonSize.Lg)
+                    FinioButton("Cancel", onClick = onDismiss, enabled = !busy, variant = ButtonVariant.Secondary, size = ButtonSize.Lg)
                 }
             }
         }

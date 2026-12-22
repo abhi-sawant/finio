@@ -13,6 +13,7 @@ import {
   Upload,
   Scale,
   RotateCcw,
+  Undo2,
   Trash2,
   AlertTriangle,
 } from 'lucide-react';
@@ -23,13 +24,15 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useBackupCryptoStore } from '@/store/useBackupCryptoStore';
 import {
   uploadBackup,
-  restoreLatestBackup,
+  CloudConflictError,
+  fetchCloudBackup,
   listCloudBackups,
-  restoreBackupByDate,
+  undoLastImport,
   deleteCloudBackup,
   exportLocalBackup,
   PassphraseRequiredError,
 } from '@/services/backup';
+import { clearSafetyCopy, readSafetyCopy } from '@/services/safetyCopy';
 import {
   isBackupCryptoSupported,
   generateBackupSalt,
@@ -44,7 +47,7 @@ import {
   getSavedDirectoryHandle,
   isFolderPickerSupported,
 } from '@/services/backupFolder';
-import { refreshNotificationSchedule, resetNotificationData } from '@/services/notifications';
+import { resetNotificationData } from '@/services/notifications';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -57,13 +60,8 @@ import {
 import { SwitchField } from '@/components/ui/switch';
 import { useConfirm } from '@/components/ui/use-confirm';
 import { SecretDialogShell, SecretDialogError } from './SecretDialogShell';
-import {
-  ENTITY_LABELS,
-  IMPORT_ENTITIES,
-  validateBackup,
-  hasImportableData,
-  type ValidatedBackup,
-} from '@/utils/importValidation';
+import { ImportPreviewDialog, type ImportPreview } from './ImportPreviewDialog';
+import { validateBackup } from '@/utils/importValidation';
 import {
   formatCurrency,
   formatFileSize,
@@ -71,7 +69,6 @@ import {
   formatShortDate,
   formatTime,
 } from '@/utils/formatters';
-import type { ImportMode } from '@/types';
 
 type CryptoDialogKind = 'set' | 'change' | 'disable' | 'unlock' | 'restore';
 type CryptoPhase = 'current' | 'enter' | 'confirm';
@@ -82,7 +79,6 @@ export function BackupSection() {
   const confirm = useConfirm();
   const settings = useFinanceStore((s) => s.settings);
   const updateSettings = useFinanceStore((s) => s.updateSettings);
-  const importData = useFinanceStore((s) => s.importData);
   const recomputeBalances = useFinanceStore((s) => s.recomputeBalances);
   const resetToDefaults = useFinanceStore((s) => s.resetToDefaults);
 
@@ -93,8 +89,9 @@ export function BackupSection() {
   const [restoring, setRestoring] = useState(false);
   const [backupFolderName, setBackupFolderName] = useState<string | null>(null);
   const [showFolderSetupInfo, setShowFolderSetupInfo] = useState(false);
-  const [preview, setPreview] = useState<(ValidatedBackup & { file: File }) | null>(null);
-  const importable = preview ? hasImportableData(preview.report) : false;
+  const [preview, setPreview] = useState<ImportPreview | null>(null);
+  // When the copy behind "Undo last import" was made, or null when there is nothing to undo.
+  const [undoFrom, setUndoFrom] = useState<string | null>(null);
 
   const [showBackupHistory, setShowBackupHistory] = useState(false);
   const [backupList, setBackupList] = useState<BackupListEntry[] | null>(null);
@@ -126,6 +123,32 @@ export function BackupSection() {
     if (!isFolderPickerSupported()) return;
     getSavedDirectoryHandle().then((handle) => setBackupFolderName(handle?.name ?? null));
   }, []);
+
+  const refreshUndo = () =>
+    readSafetyCopy()
+      .then((copy) => setUndoFrom(copy?.savedAt ?? null))
+      .catch(() => {});
+
+  useEffect(() => {
+    void refreshUndo();
+  }, []);
+
+  const handleUndoImport = async () => {
+    if (!undoFrom) return;
+    const confirmed = await confirm({
+      title: 'Undo last import?',
+      description: `Your data goes back to how it was before the import on ${formatShortDate(undoFrom)}, ${formatTime(undoFrom)}. Anything you added since then is removed. You can undo this too.`,
+      confirmLabel: 'Undo import',
+    });
+    if (!confirmed) return;
+    try {
+      await undoLastImport();
+      toast.success('Import undone');
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Couldn't undo the import"));
+    }
+    void refreshUndo();
+  };
 
   const handleExport = async () => {
     try {
@@ -171,7 +194,7 @@ export function BackupSection() {
         }
         try {
           // Validate and preview first — an import rewrites every row in the app.
-          setPreview({ ...validateBackup(parsed), file });
+          setPreview({ backup: validateBackup(parsed), source: file.name, fromCloud: false });
         } catch (err) {
           toast.error(getErrorMessage(err, 'Invalid backup file'));
         }
@@ -180,15 +203,6 @@ export function BackupSection() {
       reader.readAsText(file);
     };
     input.click();
-  };
-
-  const runImport = (mode: ImportMode) => {
-    if (!preview) return;
-    importData(preview.data, { mode });
-    setPreview(null);
-    // The pending schedule points at the budgets and rules that were just replaced.
-    refreshNotificationSchedule();
-    toast.success(mode === 'merge' ? 'Backup merged' : 'Data replaced from backup');
   };
 
   const handleReconcile = () => {
@@ -216,6 +230,9 @@ export function BackupSection() {
       // Schedule and fired-ledger live in IndexedDB, which a store reset does not touch —
       // without this, a reminder would fire for a budget that no longer exists.
       resetNotificationData();
+      // "Erased" has to include the copy kept for undoing an import.
+      void clearSafetyCopy().catch(() => {});
+      setUndoFrom(null);
       toast.success('Reset complete');
     }
   };
@@ -230,23 +247,30 @@ export function BackupSection() {
       await uploadBackup();
       toast.success('Backup uploaded successfully');
     } catch (err) {
-      toast.error(getErrorMessage(err, 'Backup failed'));
+      // On a conflict `CloudConflictDialog` is already asking what to do.
+      if (!(err instanceof CloudConflictError)) {
+        toast.error(getErrorMessage(err, 'Backup failed'));
+      }
     } finally {
       setBackingUp(false);
     }
   };
 
-  const handleCloudRestore = async () => {
-    const confirmed = await confirm({
-      title: 'Restore from cloud backup?',
-      description: 'Your current data will be replaced by the most recent backup on the server.',
-      confirmLabel: 'Restore',
+  /** Downloads a cloud backup (`null` = the latest) and shows it for review. Nothing changes yet. */
+  const previewCloudBackup = async (date: string | null, passphrase?: string) => {
+    const backup = await fetchCloudBackup(date, passphrase);
+    setShowBackupHistory(false);
+    setPreview({
+      backup,
+      source: date === null ? 'Latest cloud backup' : `Cloud backup from ${formatFullDate(date)}`,
+      fromCloud: true,
     });
-    if (!confirmed) return;
+  };
+
+  const handleCloudRestore = async () => {
     setRestoring(true);
     try {
-      await restoreLatestBackup();
-      toast.success('Data restored from cloud backup');
+      await previewCloudBackup(null);
     } catch (err) {
       if (err instanceof PassphraseRequiredError) {
         openRestorePassphrasePrompt(null);
@@ -278,17 +302,9 @@ export function BackupSection() {
   };
 
   const handleRestoreBackupDate = async (date: string) => {
-    const confirmed = await confirm({
-      title: `Restore backup from ${formatFullDate(date)}?`,
-      description: 'Your current data will be replaced by this backup.',
-      confirmLabel: 'Restore',
-    });
-    if (!confirmed) return;
     setBusyBackupDate(date);
     try {
-      await restoreBackupByDate(date);
-      toast.success('Data restored from backup');
-      setShowBackupHistory(false);
+      await previewCloudBackup(date);
     } catch (err) {
       if (err instanceof PassphraseRequiredError) {
         openRestorePassphrasePrompt(date);
@@ -421,14 +437,8 @@ export function BackupSection() {
     setPassphraseError(null);
     setPassphraseBusy(true);
     try {
-      if (pendingRestoreDate === null) {
-        await restoreLatestBackup(passphraseEntry);
-      } else {
-        await restoreBackupByDate(pendingRestoreDate, passphraseEntry);
-      }
+      await previewCloudBackup(pendingRestoreDate, passphraseEntry);
       closeCryptoDialog();
-      setShowBackupHistory(false);
-      toast.success('Data restored from cloud backup');
     } catch (err) {
       setPassphraseError(getErrorMessage(err, 'Restore failed'));
     } finally {
@@ -624,7 +634,7 @@ export function BackupSection() {
             disabled={passphraseBusy || passphraseEntry.length === 0}
             onClick={handleRestorePassphraseSubmit}
           >
-            Restore
+            Continue
           </Button>
         </div>
       </SecretDialogShell>
@@ -697,6 +707,20 @@ export function BackupSection() {
           <Upload size={18} className="text-muted-foreground" />
           <span className="text-sm font-medium">Import data</span>
         </button>
+        {undoFrom && (
+          <button
+            onClick={handleUndoImport}
+            className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+          >
+            <Undo2 size={18} className="text-muted-foreground shrink-0" />
+            <div className="flex-1 text-left">
+              <p className="text-sm font-medium">Undo last import</p>
+              <p className="text-muted-foreground text-xs">
+                Go back to your data from {formatShortDate(undoFrom)}, {formatTime(undoFrom)}
+              </p>
+            </div>
+          </button>
+        )}
         {settings.trackingMode !== 'transactions' && (
           <button
             onClick={handleReconcile}
@@ -720,99 +744,11 @@ export function BackupSection() {
         </button>
       </div>
 
-      {/* Import dry-run preview */}
-      <Dialog open={preview !== null} onOpenChange={(open) => !open && setPreview(null)}>
-        <DialogContent className="bg-card mx-auto w-11/12 sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Review import</DialogTitle>
-            <DialogDescription className="truncate">
-              {preview?.file.name}
-              {preview?.meta.exportedAt &&
-                ` · Exported on ${formatShortDate(preview.meta.exportedAt)}`}
-            </DialogDescription>
-          </DialogHeader>
-
-          {preview && (
-            <div className="space-y-3">
-              <ul className="divide-border divide-y text-sm">
-                {IMPORT_ENTITIES.filter((entity) => preview.report.counts[entity].present).map(
-                  (entity) => {
-                    const count = preview.report.counts[entity];
-                    return (
-                      <li key={entity} className="flex items-center justify-between py-2">
-                        <span className="text-muted-foreground">{ENTITY_LABELS[entity]}</span>
-                        <span className="font-medium">
-                          {count.accepted}
-                          {count.rejected > 0 && (
-                            <span className="text-destructive ml-2 text-xs font-normal">
-                              {count.rejected} skipped
-                            </span>
-                          )}
-                        </span>
-                      </li>
-                    );
-                  },
-                )}
-                {preview.report.hasSettings && (
-                  <li className="flex items-center justify-between py-2">
-                    <span className="text-muted-foreground">Settings</span>
-                    <span className="font-medium">included</span>
-                  </li>
-                )}
-              </ul>
-
-              {(preview.report.warnings.length > 0 || preview.report.issues.length > 0) && (
-                <div className="bg-muted/50 space-y-1.5 rounded-sm p-3">
-                  {preview.report.warnings.map((warning) => (
-                    <p key={warning} className="flex gap-2 text-xs">
-                      <AlertTriangle size={14} className="text-warning mt-px shrink-0" />
-                      <span>{warning}</span>
-                    </p>
-                  ))}
-                  {preview.report.issues.map((issue) => (
-                    <p key={issue} className="text-muted-foreground text-xs">
-                      {issue}
-                    </p>
-                  ))}
-                </div>
-              )}
-
-              {!importable && (
-                <p className="text-destructive text-xs font-medium">Nothing valid to import</p>
-              )}
-
-              <p className="text-muted-foreground text-xs">
-                Balances are recalculated from transactions after either option.
-              </p>
-
-              <div className="flex flex-col gap-2">
-                <Button
-                  onClick={() => runImport('merge')}
-                  disabled={!importable}
-                  size="lg"
-                  className="w-full"
-                >
-                  Merge with existing data
-                </Button>
-                <div className="flex gap-2">
-                  <Button
-                    variant="destructive"
-                    onClick={() => runImport('replace')}
-                    disabled={!importable}
-                    size="lg"
-                    className="flex-1"
-                  >
-                    Replace everything
-                  </Button>
-                  <Button variant="secondary" onClick={() => setPreview(null)} size="lg">
-                    Cancel
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      <ImportPreviewDialog
+        preview={preview}
+        onClose={() => setPreview(null)}
+        onImported={refreshUndo}
+      />
 
       {/* Backup history */}
       <Dialog open={showBackupHistory} onOpenChange={setShowBackupHistory}>

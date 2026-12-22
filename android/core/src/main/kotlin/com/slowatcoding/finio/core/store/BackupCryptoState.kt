@@ -18,6 +18,12 @@ data class PersistedBackupCrypto(
     /** `yyyy-MM-dd` of the last day the daily "unlock cloud backup" prompt was shown, so it greets
      *  the user once per day rather than on every launch. Not secret, and never in `Settings`. */
     val lastUnlockPromptDate: String? = null,
+    /**
+     * The user chose readable uploads although the account holds a backup encrypted with this salt:
+     * they turned encryption off here, or declined it when asked. Any other salt asks again, since
+     * it means another device has set encryption up since.
+     */
+    val plaintextOverSalt: String? = null,
 )
 
 data class BackupCryptoUiState(
@@ -29,7 +35,11 @@ data class BackupCryptoUiState(
     val sessionKeySalt: String? = null,
     /** See [PersistedBackupCrypto.lastUnlockPromptDate]. */
     val lastUnlockPromptDate: String? = null,
-)
+    /** See [PersistedBackupCrypto.plaintextOverSalt]. */
+    val plaintextOverSalt: String? = null,
+) {
+    fun persisted() = PersistedBackupCrypto(config, lastUnlockPromptDate, plaintextOverSalt)
+}
 
 class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {}) {
     private val lock = Any()
@@ -41,9 +51,7 @@ class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {
         val before = _state.value
         val after = f(before)
         _state.value = after
-        if (after.config != before.config || after.lastUnlockPromptDate != before.lastUnlockPromptDate) {
-            persist(PersistedBackupCrypto(after.config, after.lastUnlockPromptDate))
-        }
+        if (after.persisted() != before.persisted()) persist(after.persisted())
     }
 
     /** Load the persisted config. Every session starts with no cached key. */
@@ -51,14 +59,22 @@ class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {
         _state.value = BackupCryptoUiState(
             config = persisted?.config,
             lastUnlockPromptDate = persisted?.lastUnlockPromptDate,
+            plaintextOverSalt = persisted?.plaintextOverSalt,
         )
     }
 
-    fun setConfig(config: BackupCryptoConfig) = update { it.copy(config = config) }
+    fun setConfig(config: BackupCryptoConfig) = update { it.copy(config = config, plaintextOverSalt = null) }
 
     /** Turning encryption off drops the config and key but keeps the prompt date — it is a
      *  once-a-day throttle, not part of the encryption setup. */
-    fun clearConfig() = update { BackupCryptoUiState(lastUnlockPromptDate = it.lastUnlockPromptDate) }
+    fun clearConfig() = update {
+        BackupCryptoUiState(
+            lastUnlockPromptDate = it.lastUnlockPromptDate,
+            plaintextOverSalt = it.config?.salt ?: it.plaintextOverSalt,
+        )
+    }
+
+    fun allowPlaintextOver(salt: String) = update { it.copy(plaintextOverSalt = salt) }
 
     fun setLastUnlockPromptDate(date: String) = update { it.copy(lastUnlockPromptDate = date) }
 

@@ -118,7 +118,7 @@ Endpoints (`backend/public/index.php` is the full list; every route is rate-limi
 | Method + path                                              | Auth | Purpose                                                                                                |
 | ---------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------ |
 | `POST /auth/register`                                      | —    | Creates the account, emails an OTP                                                                     |
-| `POST /auth/verify-otp`                                    | —    | → `{ token, user }`                                                                                    |
+| `POST /auth/verify-otp`                                    | —    | `{ email, otp, password }` → `{ token, user }`; 409 if the password isn't the one last signed up with  |
 | `POST /auth/resend-otp`                                    | —    | Re-sends the verification OTP                                                                          |
 | `POST /auth/login`                                         | —    | → `{ token, user }`                                                                                    |
 | `POST /auth/forgot-password` / `POST /auth/reset-password` | —    | OTP-based reset; a successful reset bumps `token_version`, invalidating every session issued before it |
@@ -341,6 +341,28 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   separate dynamic chunk, so landing visitors never download them. The screenshots in `web/public/landing/`
   are real captures of the app on its sample data; retake them when the UI changes noticeably. `/privacy`
   and `/terms` are readable before onboarding (the landing footer links to them).
+- **Every backup is previewed and undoable.** File import, cloud restore and history restore all go
+  through `ImportPreviewDialog` and then `applyImport()`, never `importData()` directly: it first keeps
+  one copy of the current data on the device ([`safetyCopy.ts`](web/src/services/safetyCopy.ts), its own
+  IndexedDB database; `finio-before-import.json` on Android) for **Undo last import**. "Reset to
+  defaults" deletes that copy. Merge adds missing rows only — the row already here wins, budgets are
+  matched by scope, settings are untouched.
+- **`uploadBackup()` may refuse and ask.** It throws `CloudConflictError`, after opening
+  `CloudConflictDialog`, in two cases: this device has never synced with the account
+  (`useAuthStore.cloudLinked`) and a backup already exists there; or encryption is off here while the
+  latest cloud backup is encrypted with a salt the user hasn't accepted (`plaintextOverSalt` in the
+  crypto store). Callers catch it and show nothing. The guard sits inside `uploadBackup` so no caller
+  can skip it.
+- **The finance store never writes to `localStorage` directly (web).**
+  [`financeStorage.ts`](web/src/store/financeStorage.ts) three-way merges by id when another window has
+  saved since this one last read, and reports a full disk through `useStorageStatus` (→
+  `StorageFullDialog`) instead of throwing out of `set()`. `useStoreSync` reloads on another window's
+  save. Android has one process and one file, so it has no counterpart.
+- **Emailed codes are guess-limited per account.** `users.otp_attempts` / `reset_attempts` are claimed
+  with a conditional `UPDATE` *before* the code is compared; five wrong tries kill the code, and
+  `limitCodes()` caps new codes per address. A sign-up code only counts with the password it was
+  requested with; `verify-otp` still accepts a missing `password` for clients up to 3.5.0 — make it
+  required once those are gone.
 - **Auth state:** Always call `useAuthStore.getState().loadAuth()` (or rely on Zustand hydration) before making authenticated API calls.
 - **JWT sessions are invalidated by a version counter, not just by expiry.** A stateless JWT can't
   be revoked on its own, so every token carries a `tv` claim, and `AuthMiddleware::handle()` checks
@@ -353,6 +375,8 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   helper. Forgetting it on a new route (especially an unauthenticated one) is a silent miss, not an
   error. `RateLimiter::enforce()` fails open on storage errors, so a full disk degrades to
   "unlimited," not "down."
+- **Retention never empties an account.** `purgeOldBackups()` deletes backups past
+  `backup_retention_days` but always keeps the newest `backup_min_keep` (10).
 - **Backup uploads are size-capped twice, deliberately.** `BackupController::upload()` rejects
   above `backup_max_size_mb` (default 10) both from the `Content-Length` header, before reading the
   body, _and_ again from the actual bytes read — the second check exists because a client can omit

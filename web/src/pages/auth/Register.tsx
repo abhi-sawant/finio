@@ -10,6 +10,7 @@ import { MAX_NAME_LENGTH, cleanText, isValidEmail, stripLeading } from '@/utils/
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { AuthShell } from './AuthShell';
+import { setPendingSignup } from './pendingSignup';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -48,6 +49,7 @@ export default function Register() {
     setLoading(true);
     try {
       await api.register(cleanText(name, MAX_NAME_LENGTH), email.trim(), password);
+      setPendingSignup(email.trim(), password);
       toast.success('Account created! Check your email for the OTP.');
       navigate('/verify-otp', { state: { email: email.trim() } });
     } catch (err) {

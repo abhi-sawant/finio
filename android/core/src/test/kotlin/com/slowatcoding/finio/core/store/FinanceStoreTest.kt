@@ -709,13 +709,27 @@ class FinanceStoreTest {
         assertEquals(listOf("it1"), state.transactions.map { it.id })
     }
 
-    @Test fun mergeIsByIdWithIncomingWinning() {
-        seed(listOf(account("local", 4000.0, 4000.0), account("imported", 0.0, 0.0)), listOf(tx("lt1", I, 0.0, "local")))
-        store.importData(payload, ImportMode.Merge)
+    @Test fun mergeAddsMissingRowsAndKeepsTheRowsAlreadyHere() {
+        seed(
+            listOf(account("local", 4000.0, 4000.0), account("imported", 100.0, 100.0)),
+            listOf(tx("it1", E, 60.0, "imported")),
+        )
+        store.importData(payload.copy(settings = defaultSettings.copy(userName = "From backup")), ImportMode.Merge)
         assertEquals(listOf("imported", "local"), state.accounts.map { it.id }.sorted())
-        assertEquals(listOf("it1", "lt1"), state.transactions.map { it.id }.sorted())
-        assertEquals(750.0, state.accounts.first { it.id == "imported" }.balance, 0.0)
+        assertEquals(listOf(60.0), state.transactions.map { it.amount })
+        assertEquals(40.0, state.accounts.first { it.id == "imported" }.balance, 0.0)
         assertEquals(4000.0, state.accounts.first { it.id == "local" }.balance, 0.0)
+        assertTrue(state.settings.userName != "From backup")
+    }
+
+    @Test fun mergeNeverGivesOneCategoryTwoBudgets() {
+        store.addBudget(NewBudget("cat-1", null, 500.0, BudgetPeriod.Monthly, false))
+        val here = state.budgets.single()
+        store.importData(
+            ImportPayload(budgets = listOf(here.copy(id = "there", amount = 900.0), here.copy(id = "new", categoryId = "cat-2"))),
+            ImportMode.Merge,
+        )
+        assertEquals(listOf(here.id, "new"), state.budgets.map { it.id })
     }
 
     @Test fun derivesAnOpeningBalanceForAccountsImportedWithoutOne() {
@@ -781,7 +795,7 @@ class FinanceStoreTest {
 
     @Test fun importKeepsThisDevicesOnboardedAt() {
         store.updateSettings { it.copy(onboardedAt = "2026-01-01T00:00:00.000Z", userName = "Me") }
-        store.importData(ImportPayload(settings = defaultSettings.copy(userName = "Backup", theme = Theme.Dark)), ImportMode.Merge)
+        store.importData(ImportPayload(settings = defaultSettings.copy(userName = "Backup", theme = Theme.Dark)), ImportMode.Replace)
         assertEquals("2026-01-01T00:00:00.000Z", state.settings.onboardedAt)
         assertEquals("Backup", state.settings.userName)
         assertEquals(Theme.Dark, state.settings.theme)

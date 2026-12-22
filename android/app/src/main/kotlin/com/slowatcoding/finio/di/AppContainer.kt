@@ -1,5 +1,9 @@
 package com.slowatcoding.finio.di
 
+import com.slowatcoding.finio.core.js.toIso
+import com.slowatcoding.finio.core.model.ImportPayload
+import com.slowatcoding.finio.core.model.ImportMode
+import com.slowatcoding.finio.core.backup.hasBackupData
 import android.app.Application
 import android.os.Handler
 import android.os.Looper
@@ -39,6 +43,8 @@ import com.slowatcoding.finio.platform.backup.shouldPromptForBackupUnlock
 import com.slowatcoding.finio.platform.backup.AutoBackupScheduler
 import com.slowatcoding.finio.platform.backup.BackupDataSource
 import com.slowatcoding.finio.platform.backup.CloudBackupSession
+import com.slowatcoding.finio.platform.backup.CloudConflict
+import com.slowatcoding.finio.platform.backup.CloudConflictError
 import com.slowatcoding.finio.platform.backup.CloudEncryption
 import com.slowatcoding.finio.platform.lock.AppLifecycleWatcher
 import com.slowatcoding.finio.platform.lock.BackgroundedAtStore
@@ -335,12 +341,88 @@ class AppContainer(private val app: Application) {
         checkForUpdate()
 
         AutoBackupScheduler.ensureScheduled(app)
+        autoCloudBackup()
         scope.launch(Dispatchers.IO) {
-            runCatching { AutoBackup.autoBackupIfNeeded(backupDataSource, cloudBackupSession, api) }
             runCatching { AutoBackup.autoLocalBackupIfNeeded(app, backupDataSource) }
         }
         maybePromptBackupUnlock()
     }
+
+    /** The silent cloud upload, best effort. Also run right after signing in, so a new device is
+     *  offered the account's existing backup at once. */
+    fun autoCloudBackup() {
+        scope.launch(Dispatchers.IO) {
+            runCatching { AutoBackup.autoBackupIfNeeded(backupDataSource, cloudBackupSession, api) }
+        }
+    }
+
+    private val _cloudConflict = MutableStateFlow<CloudConflict?>(null)
+
+    /** The question a stopped upload is waiting on, if any (web `useCloudConflictStore`). */
+    val cloudConflict: StateFlow<CloudConflict?> = _cloudConflict.asStateFlow()
+
+    fun dismissCloudConflict() {
+        _cloudConflict.value = null
+    }
+
+    // ---- Import, with a way back (web `applyImport` / `undoLastImport`) -----------------------
+
+    private val safetyCopyFile = JsonFileStore(dir, StoreFiles.SAFETY_COPY)
+
+    /** When the copy behind "Undo last import" was made, or null when there is nothing to undo. */
+    suspend fun safetyCopySavedAt(): String? = withContext(Dispatchers.IO) {
+        safetyCopyFile.file.takeIf { it.isFile }?.let { java.time.Instant.ofEpochMilli(it.lastModified()).toIso() }
+    }
+
+    /**
+     * Applies a previewed backup, keeping a copy of the current data first so it can be undone. If
+     * that copy cannot be saved, nothing is imported.
+     */
+    suspend fun applyImport(data: ImportPayload, mode: ImportMode, fromCloud: Boolean = false) {
+        val before = financeStore.current
+        if (before.hasBackupData()) {
+            withContext(Dispatchers.IO) {
+                try {
+                    safetyCopyFile.writeText(encodePersisted(before))
+                } catch (_: java.io.IOException) {
+                    throw IllegalStateException("Couldn't save a copy of your current data, so nothing was changed")
+                }
+            }
+        }
+        financeStore.importData(data, mode)
+        if (fromCloud) auth.markCloudLinked()
+        // The pending reminder schedule points at the budgets and rules that were just replaced.
+        refreshReminders()
+    }
+
+    /** Puts back the data from before the last import. Itself undoable: the two copies swap. */
+    suspend fun undoLastImport() {
+        val text = withContext(Dispatchers.IO) { safetyCopyFile.readText() }
+            ?: throw IllegalStateException("There is nothing to undo")
+        val s = withContext(Dispatchers.Default) { decodePersisted(text) }
+        applyImport(
+            ImportPayload(
+                accounts = s.accounts,
+                transactions = s.transactions,
+                categories = s.categories,
+                labels = s.labels,
+                budgets = s.budgets,
+                recurring = s.recurring,
+                templates = s.templates,
+                goals = s.goals,
+                goalContributions = s.goalContributions,
+                people = s.people,
+                debtEntries = s.debtEntries,
+                netWorthSnapshots = s.netWorthSnapshots,
+                loans = s.loans,
+                loanPrepayments = s.loanPrepayments,
+                settings = s.settings,
+            ),
+            ImportMode.Replace,
+        )
+    }
+
+    suspend fun clearSafetyCopy() = withContext(Dispatchers.IO) { safetyCopyFile.delete() }
 
     // ---- Daily "unlock cloud backup" prompt (web BackupUnlockPrompt) ------------------------
 
@@ -393,6 +475,8 @@ class AppContainer(private val app: Application) {
                     AutoBackup.backupAfterUnlock(backupDataSource, cloudBackupSession, api)
                 }
                 if (ran) toast.success("Cloud backup complete")
+            } catch (_: CloudConflictError) {
+                // `CloudConflictDialog` has taken over.
             } catch (e: Exception) {
                 if ((e as? ApiException)?.status == 401) {
                     toast.error(
@@ -499,9 +583,7 @@ class AppContainer(private val app: Application) {
     val backupDataSource: BackupDataSource = object : BackupDataSource {
         override suspend fun hasBackupWorthyData(): Boolean {
             awaitHydrated()
-            val s = financeStore.current
-            return s.accounts.isNotEmpty() || s.transactions.isNotEmpty() || s.budgets.isNotEmpty() ||
-                s.recurring.isNotEmpty() || s.goals.isNotEmpty() || s.people.isNotEmpty()
+            return financeStore.current.hasBackupData()
         }
 
         override suspend fun payload() = awaitHydrated().let { collectBackupPayload(financeStore.current) }
@@ -529,6 +611,14 @@ class AppContainer(private val app: Application) {
         override suspend fun lastBackupAt(): String? = auth.current.lastBackupAt
 
         override suspend fun setLastBackupAt(iso: String) = auth.setLastBackupAt(iso)
+
+        override suspend fun isCloudLinked(): Boolean = auth.current.cloudLinked
+
+        override suspend fun plaintextOverSalt(): String? = backupCrypto.current.plaintextOverSalt
+
+        override suspend fun onCloudConflict(conflict: CloudConflict) {
+            _cloudConflict.value = conflict
+        }
 
         override suspend fun isSessionExpired(): Boolean = auth.current.sessionExpired
 

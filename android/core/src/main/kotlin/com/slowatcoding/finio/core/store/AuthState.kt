@@ -17,6 +17,11 @@ data class PersistedAuth(
     val token: String? = null,
     val user: AuthUser? = null,
     val lastBackupAt: String? = null,
+    /**
+     * This device has uploaded to, restored from or merged with the account's cloud backup. Until
+     * then an upload could replace a backup the user has not seen, so it asks first.
+     */
+    val cloudLinked: Boolean = false,
     /** The server rejected the token (401): cloud backups can't run until the user signs in again. */
     val sessionExpired: Boolean = false,
 )
@@ -25,12 +30,13 @@ data class AuthUiState(
     val token: String? = null,
     val user: AuthUser? = null,
     val lastBackupAt: String? = null,
+    val cloudLinked: Boolean = false,
     val sessionExpired: Boolean = false,
     /** True once storage has been read (the web's `loadAuth` on rehydrate). */
     val isLoaded: Boolean = false,
 ) {
     val isSignedIn: Boolean get() = !token.isNullOrEmpty()
-    fun persisted() = PersistedAuth(token, user, lastBackupAt, sessionExpired)
+    fun persisted() = PersistedAuth(token, user, lastBackupAt, cloudLinked, sessionExpired)
 }
 
 class AuthState(private val persist: (PersistedAuth) -> Unit = {}) {
@@ -50,18 +56,30 @@ class AuthState(private val persist: (PersistedAuth) -> Unit = {}) {
     fun hydrate(persisted: PersistedAuth?) {
         synchronized(lock) {
             val p = persisted ?: PersistedAuth()
-            _state.value = AuthUiState(p.token, p.user, p.lastBackupAt, p.sessionExpired)
+            _state.value = AuthUiState(p.token, p.user, p.lastBackupAt, p.cloudLinked, p.sessionExpired)
         }
         loadAuth()
     }
 
     fun loadAuth() = update { it.copy(isLoaded = true) }
 
-    fun setAuth(token: String, user: AuthUser) = update { it.copy(token = token, user = user, sessionExpired = false) }
+    fun setAuth(token: String, user: AuthUser) = update {
+        // An expired session can be followed by signing in as someone else.
+        val switched = it.user != null && it.user.id != user.id
+        it.copy(
+            token = token,
+            user = user,
+            sessionExpired = false,
+            lastBackupAt = if (switched) null else it.lastBackupAt,
+            cloudLinked = !switched && it.cloudLinked,
+        )
+    }
 
-    fun clearAuth() = update { it.copy(token = null, user = null, lastBackupAt = null, sessionExpired = false) }
+    fun clearAuth() = update { it.copy(token = null, user = null, lastBackupAt = null, cloudLinked = false, sessionExpired = false) }
 
     fun markSessionExpired() = update { it.copy(sessionExpired = true) }
 
-    fun setLastBackupAt(date: String) = update { it.copy(lastBackupAt = date) }
+    fun setLastBackupAt(date: String) = update { it.copy(lastBackupAt = date, cloudLinked = true) }
+
+    fun markCloudLinked() = update { it.copy(cloudLinked = true) }
 }

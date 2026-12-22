@@ -62,8 +62,11 @@ return [
         'http://localhost:4173',           // Vite preview
     ],
 
-    // How many daily backup files to keep per user before deleting oldest.
+    // Daily backups older than this many days are deleted...
     'backup_retention_days' => 30,
+
+    // ...except the newest few, which are always kept however old they are.
+    'backup_min_keep' => 10,
 
     // Maximum size (in MB) of a single backup upload. Requests over this are rejected with 413.
     'backup_max_size_mb' => 10,
