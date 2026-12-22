@@ -29,6 +29,7 @@ val MoreNavItems: List<MoreNavItem> = listOf(
     MoreNavItem(Routes.Budgets, LucideIcons.Target, "Budgets", "Spending limits by category or label"),
     MoreNavItem(Routes.Recurring, LucideIcons.Repeat, "Recurring", "Bills, subscriptions and income that repeat"),
     MoreNavItem(Routes.Goals, LucideIcons.PiggyBank, "Goals", "Savings targets and contributions"),
+    MoreNavItem(Routes.Templates, LucideIcons.LayoutTemplate, "Templates", "Saved transactions, ready to reuse"),
     MoreNavItem(Routes.Debts, LucideIcons.HandCoins, "Debts", "Money you've lent or owe"),
     MoreNavItem(Routes.Loans, LucideIcons.Landmark, "Loans", "EMIs, schedule and prepayments"),
     MoreNavItem(Routes.Merchants, LucideIcons.Store, "Merchants", "Where your money goes, grouped by name"),

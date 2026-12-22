@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.slowatcoding.finio.di.appContainer
+import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.navigation.activeTab
@@ -75,9 +75,10 @@ fun AppShell(navController: NavHostController, graph: NavGraph, navigator: Finio
             if (!destination.hidesFab() && !shell.isFabSuppressed) {
                 TemplatesFab(
                     onAdd = { navigator.navigate(Routes.AddTransaction()) },
+                    onManage = { navigator.navigate(Routes.Templates) },
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .windowInsetsPadding(WindowInsets.navigationBars)
+                        .windowInsetsPadding(bottomEdge())
                         .padding(
                             end = 16.dp,
                             bottom = com.slowatcoding.finio.ui.theme.kits.kitFor(com.slowatcoding.finio.ui.theme.FinioTheme.visual)?.fabBottom ?: 88.dp,

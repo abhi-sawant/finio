@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +34,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.components.chromeGlass
 import com.slowatcoding.finio.ui.navigation.FinioTab
 import com.slowatcoding.finio.ui.theme.FinioShapes
@@ -76,7 +75,7 @@ internal fun MudraBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier:
             .cssShadow(RectangleShape, FinioTheme.shadows.tabBar)
             .background(colors.chromeGlass)
             .drawBehind { drawLine(colors.glassBorder, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .windowInsetsPadding(bottomEdge())
             .padding(start = 8.dp, end = 8.dp, top = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -161,7 +160,7 @@ private fun ShunyaBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier:
             .fillMaxWidth()
             .background(colors.background)
             .drawBehind { drawLine(colors.border, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .windowInsetsPadding(bottomEdge())
             .padding(start = 4.dp, end = 4.dp, top = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

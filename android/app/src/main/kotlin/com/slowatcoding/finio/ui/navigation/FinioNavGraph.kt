@@ -31,6 +31,7 @@ import com.slowatcoding.finio.ui.screens.merchants.MerchantsScreen
 import com.slowatcoding.finio.ui.screens.recurring.RecurringScreen
 import com.slowatcoding.finio.ui.screens.settings.SettingsCategoryScreen
 import com.slowatcoding.finio.ui.screens.settings.SettingsScreen
+import com.slowatcoding.finio.ui.screens.templates.TemplatesScreen
 import com.slowatcoding.finio.ui.screens.tools.ToolsScreen
 import com.slowatcoding.finio.ui.screens.transactions.AddTransactionScreen
 import com.slowatcoding.finio.ui.screens.transactions.TransactionsScreen
@@ -59,12 +60,21 @@ fun buildFinioNavGraph(
 
     // Full-screen routes.
     composable<Routes.AddTransaction> {
-        AddTransactionScreen(nav, transactionId = null, draft = it.toRoute<Routes.AddTransaction>().draft())
+        val route = it.toRoute<Routes.AddTransaction>()
+        AddTransactionScreen(nav, transactionId = null, draft = route.draft(), usedTemplateId = route.template)
     }
     composable<Routes.EditTransaction> { entry ->
         val id = entry.toRoute<Routes.EditTransaction>().id
         EditGuard(exists = { current().transactions.any { it.id == id } }, fallback = Routes.Transactions, nav = nav) {
             AddTransactionScreen(nav, transactionId = id, draft = null)
+        }
+    }
+    composable<Routes.Templates> { TemplatesScreen(nav) }
+    composable<Routes.AddTemplate> { AddTransactionScreen(nav, transactionId = null, draft = null, asTemplate = true) }
+    composable<Routes.EditTemplate> { entry ->
+        val id = entry.toRoute<Routes.EditTemplate>().id
+        EditGuard(exists = { current().templates.any { it.id == id } }, fallback = Routes.Templates, nav = nav) {
+            AddTransactionScreen(nav, transactionId = null, draft = null, asTemplate = true, templateId = id)
         }
     }
     composable<Routes.AddAccount> { AddAccountScreen(nav, accountId = null) }

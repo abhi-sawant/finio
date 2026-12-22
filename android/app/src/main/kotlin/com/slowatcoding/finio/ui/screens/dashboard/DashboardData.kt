@@ -183,7 +183,7 @@ fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
         creditDues.forEach { (account, info) -> add(AlertItem.Credit(account, info)) }
         upcomingRecurring.forEach { (rule, _, d) ->
             val cat = s.categories.find { it.id == rule.categoryId }
-            add(AlertItem.Recurring(rule, rule.note.ifEmpty { cat?.name ?: "Recurring" }, d))
+            add(AlertItem.Recurring(rule, rule.note.ifEmpty { rule.merchant ?: cat?.name ?: "Recurring" }, d))
         }
     }
 

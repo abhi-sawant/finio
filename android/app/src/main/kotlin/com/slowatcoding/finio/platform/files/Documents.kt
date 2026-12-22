@@ -10,6 +10,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import com.slowatcoding.finio.platform.lock.PickerPause
+import com.slowatcoding.finio.platform.lock.launchPicker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,10 +63,16 @@ fun rememberDocumentExporter(mimeType: String, onResult: (ExportResult) -> Unit)
     val callback = rememberUpdatedState(onResult)
     val pending = remember { arrayOfNulls<() -> String>(1) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mimeType)) { uri ->
+        PickerPause.shared.end()
         val producer = pending[0]
         pending[0] = null
-        if (uri == null || producer == null) {
+        if (uri == null) {
             callback.value(ExportResult.Cancelled)
+            return@rememberLauncherForActivityResult
+        }
+        if (producer == null) {
+            // The app locked or was closed while the picker was up: the file exists but is empty.
+            callback.value(ExportResult.Failed(IOException("The export was interrupted, so the file is empty. Try again.")))
             return@rememberLauncherForActivityResult
         }
         scope.launch {
@@ -75,7 +83,7 @@ fun rememberDocumentExporter(mimeType: String, onResult: (ExportResult) -> Unit)
     return remember(launcher) {
         DocumentExporter { name, content ->
             pending[0] = content
-            launcher.launch(name)
+            launcher.launchPicker(name)
         }
     }
 }
@@ -90,6 +98,7 @@ fun rememberDocumentImporter(
     val scope = rememberCoroutineScope()
     val callback = rememberUpdatedState(onResult)
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        PickerPause.shared.end()
         if (uri == null) {
             callback.value(ImportResult.Cancelled)
             return@rememberLauncherForActivityResult
@@ -101,7 +110,7 @@ fun rememberDocumentImporter(
             )
         }
     }
-    return { launcher.launch(mimeTypes) }
+    return { launcher.launchPicker(mimeTypes) }
 }
 
 /** Upper bound on an imported file — a backup is a few MB; anything bigger is a mistake. */

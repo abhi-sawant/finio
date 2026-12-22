@@ -254,11 +254,21 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   real money leaving an account, so it creates a genuine `Transaction` too (`transactionId`), the
   same convention as a settled `DebtEntry`.
 - **Merchants are a view, not an entity.** [`web/src/utils/merchants.ts`](web/src/utils/merchants.ts) groups
-  transactions by `normalizeNote()` (the same key `insights.ts` uses for subscription detection),
-  which only strips digits and punctuation — "Swiggy/9921" and "Swiggy 449" collapse together,
-  but "UPI/Swiggy/9921" and a hand-typed "Swiggy" land in separate buckets. There is no `Merchant`
-  id anywhere in the schema, and no merchant field on `Transaction` either — an optional
-  `Transaction.merchant` existed briefly and was removed in `d4045d4`; the note is the only input.
+  transactions by their optional free-text `merchant`, or by their note when there is none. Both go
+  through `normalizeNote()`, which only strips digits and punctuation — "Swiggy/9921" and "Swiggy
+  449" collapse together, but "UPI/Swiggy/9921" and a hand-typed "Swiggy" land in separate buckets.
+  There is no `Merchant` id anywhere in the schema. `merchant` also sits on recurring rules (copied
+  to what they post) and templates, and is the last column of the CSV export. Subscription detection
+  and the forecast's regular-income detection still group by note alone (`insights.ts`).
+- **Undo covers whole actions.** `withUndo(() => action())` ([`withUndo.ts`](web/src/store/withUndo.ts),
+  Android `store.withUndo { … }`) returns the function that puts back what the action removed or
+  changed, or `null` if it did nothing. It restores rows, not the whole ledger, so anything recorded
+  before Undo is tapped stays. Used for account, budget, rule and template deletion and for bulk
+  recategorize / add label. A new list that an action can remove rows from must be added to
+  `UNDO_KEYS` (Android: `UndoPlan`).
+- **Deleting an account** takes its transactions, recurring rules, loans and templates. The confirm
+  text comes from `describeAccountDeletion()` ([`accountDeletion.ts`](web/src/utils/accountDeletion.ts)),
+  so a change to what `deleteAccount` removes must change that too.
 - **Net worth history is snapshotted, not recomputed:** balances are derived, so every past
   net-worth value is only as stable as the transaction list behind it — deleting an old row rewrites
   the whole reconstructed trend. `captureNetWorthSnapshots()` (called from `Layout` on hydration,

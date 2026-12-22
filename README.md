@@ -120,7 +120,8 @@ The full ledger, grouped by date and virtualized so it stays fast with tens of t
 - **Split one expense across categories** — a ₹3,000 supermarket run can be ₹2,200 Food and ₹800
   Household, and both budgets see their share.
 - **Bulk actions** — select multiple rows to add a label, recategorize, or delete them together.
-- **Templates and duplicates** — save any transaction's shape and re-add it in a tap.
+- **Templates and duplicates** — save any transaction's shape and re-add it in a tap, or edit and
+  delete your templates under **Tools → Templates**.
 - **CSV export** of whatever the current filter shows.
 - Deleting a transaction doesn't nag you with a dialog; it shows an **Undo** toast instead.
 
@@ -166,8 +167,8 @@ any time; closing pauses its EMI rule without touching what it already posted.
 
 ### Merchants
 
-A grouped view of where your money actually goes — and comes from — built entirely from your
-existing notes, no setup required. Finio recognizes that "Swiggy 449" and "Swiggy/9921" are the
+A grouped view of where your money actually goes — and comes from — built from the merchant on each
+transaction, or its note when you left the merchant blank. Finio recognizes that "Swiggy 449" and "Swiggy/9921" are the
 same merchant and rolls them into one card with a running total, transaction count, and every
 transaction underneath. A **Top Merchants** card on the Analytics page surfaces the five biggest
 at a glance.
@@ -389,7 +390,7 @@ Read [CLAUDE.md](CLAUDE.md) for the full set. The short version:
 - **A loan's EMI is derived, never stored** — `web/src/utils/loan.ts` recomputes it from
   principal/rate/tenure every time, the same way an account's balance is a cache, not a source.
 - **Merchants are a computed view, not a schema entity.** `web/src/utils/merchants.ts` groups
-  transactions by a normalized note; there's no `Merchant` id anywhere.
+  transactions by merchant, or by note when there is none; there's no `Merchant` id anywhere.
 - **"This month" is a financial month.** Never call `startOfMonth`/`endOfMonth` in feature code —
   go through `web/src/utils/period.ts`, which honours `Settings.monthStartDay`.
 - **The PWA doesn't run under `vite dev`.** Use `npm run build && npm run preview`.

@@ -163,7 +163,13 @@ fun BackupSection(nav: FinioNavigator) {
         scope.launch {
             val name = withContext(Dispatchers.IO) { folder.displayName() } ?: ""
             backupFolderName = name
-            toast.success("Backups will be saved to \"$name\"")
+            // Save today's now: picking a folder that then fails should show here, not days later.
+            when (container.autoLocalBackup()) {
+                AutoBackup.LocalOutcome.Written -> toast.success("Today's backup is saved to \"$name\"")
+                AutoBackup.LocalOutcome.Failed, AutoBackup.LocalOutcome.NoFolder ->
+                    toast.error("Couldn't save to \"$name\"", "Choose a different folder.")
+                AutoBackup.LocalOutcome.Skipped -> toast.success("Backups will be saved to \"$name\"")
+            }
         }
     }
 
@@ -562,7 +568,10 @@ fun BackupSection(nav: FinioNavigator) {
         SettingsValueRow(
             LucideIcons.Folder,
             "Backup folder",
-            subtitle = backupFolderName?.let { "Saving to \"$it\" · keeps latest 10" }
+            subtitle = backupFolderName?.let { name ->
+                val last = state.lastLocalBackupAt?.let { " · last ${formatShortDate(it)}" } ?: ""
+                "Saving to \"$name\" · keeps latest 10$last"
+            }
                 ?: "Not connected — choose a folder for daily backups",
             wrapSubtitle = true,
         ) {

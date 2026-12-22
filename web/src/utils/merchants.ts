@@ -3,10 +3,11 @@ import { normalizeNote } from './insights';
 import type { Transaction, TransactionType } from '@/types';
 
 /**
- * "Spending by merchant" without a schema change. `normalizeNote` (insights.ts — the same key
- * subscription detection groups on) strips digits and punctuation, so "Swiggy/9921" and
- * "Swiggy 449" land in the same bucket; the display name is the group's most common raw note,
- * ties broken by recency, so the label still reads like something the user actually typed.
+ * "Spending by merchant". A row's name is its `merchant` when it has one, otherwise its note.
+ * `normalizeNote` (insights.ts — the same key subscription detection groups on) strips digits and
+ * punctuation, so "Swiggy/9921" and "Swiggy 449" land in the same bucket; the display name is the
+ * group's most common raw name, ties broken by recency, so the label still reads like something
+ * the user actually typed.
  *
  * This only collapses notes that differ by digits/punctuation, not ones with different
  * surrounding words — a bank-statement "UPI/Swiggy/9921" and a hand-typed "Swiggy" land in
@@ -17,9 +18,9 @@ import type { Transaction, TransactionType } from '@/types';
 export type MerchantTransactionType = Exclude<TransactionType, 'transfer'>;
 
 export interface MerchantSummary {
-  /** The normalizeNote() grouping key — stable across a transaction's raw note variations. */
+  /** The `merchantKey()` grouping key — stable across a name's raw variations. */
   key: string;
-  /** The group's most common raw note — falls back to a note if there's only one. */
+  /** The group's most common raw name — falls back to a name if there's only one. */
   displayName: string;
   type: MerchantTransactionType;
   totalAmount: number;
@@ -30,10 +31,22 @@ export interface MerchantSummary {
   transactions: Transaction[];
 }
 
+/** The merchant if there is one, else the note — as typed, trimmed. */
+function merchantName(t: Transaction): string {
+  return t.merchant?.trim() || t.note.trim();
+}
+
+/** `''` means the row names nobody. A typed merchant always counts, even "7-11" or "चाय वाला". */
+function merchantKey(t: Transaction): string {
+  const merchant = t.merchant?.trim();
+  if (merchant) return normalizeNote(merchant) || merchant.toLowerCase();
+  return normalizeNote(t.note);
+}
+
 function pickDisplayName(transactions: Transaction[]): string {
   const counts = new Map<string, { count: number; lastDate: string }>();
   for (const t of transactions) {
-    const raw = t.note.trim();
+    const raw = merchantName(t);
     const entry = counts.get(raw);
     if (entry) {
       entry.count += 1;
@@ -57,10 +70,9 @@ function pickDisplayName(transactions: Transaction[]): string {
 }
 
 /**
- * Group expense or income transactions into merchants. Transfers and blank notes are excluded —
- * a transfer has no merchant, and a blank note can't be grouped into anything meaningful. Splits
- * are included and summed by their total `amount`, since a merchant relates to the note, not the
- * per-category allocation.
+ * Group expense or income transactions into merchants. Transfers and rows with neither a merchant
+ * nor a note are excluded. Splits are included and summed by their total `amount`, since a merchant
+ * relates to the whole payment, not the per-category allocation.
  */
 export function summarizeMerchants(
   transactions: Transaction[],
@@ -69,7 +81,7 @@ export function summarizeMerchants(
   const groups = new Map<string, Transaction[]>();
   for (const t of transactions) {
     if (t.type !== type) continue;
-    const key = normalizeNote(t.note);
+    const key = merchantKey(t);
     if (!key) continue;
     const bucket = groups.get(key);
     if (bucket) bucket.push(t);

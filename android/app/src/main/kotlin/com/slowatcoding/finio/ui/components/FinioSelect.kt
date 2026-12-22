@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -147,7 +145,7 @@ private fun <T> SelectSheet(
             )
         },
     ) {
-        Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
+        Column(Modifier.windowInsetsPadding(bottomEdge())) {
             if (title != null) {
                 // SelectLabel: `text-muted-foreground px-1.5 py-1 text-xs`.
                 Text(

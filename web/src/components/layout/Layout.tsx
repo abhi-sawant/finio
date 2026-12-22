@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Plus, Repeat, Wrench } from 'lucide-react';
+import { Plus, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useFinanceStore } from '@/store/useFinanceStore';
@@ -13,6 +13,8 @@ import { isSessionExpiredError } from '@/services/api';
 import { autoBackupIfNeeded, autoLocalBackupIfNeeded } from '@/services/backup';
 import { refreshNotificationSchedule, runDueNotifications } from '@/services/notifications';
 import { Popover, PopoverContent } from '@/components/ui/popover';
+import { TemplateList } from '@/components/transactions/TemplateList';
+import type { TransactionTemplate } from '@/types';
 import { Sidebar } from './Sidebar';
 import { navTabs, moreNavItems, isTabActive } from './navItems';
 
@@ -24,8 +26,6 @@ export function Layout() {
   const processMaturities = useFinanceStore((s) => s.processMaturities);
   const captureNetWorthSnapshots = useFinanceStore((s) => s.captureNetWorthSnapshots);
   const isAuthLoaded = useAuthStore((s) => s.isLoaded);
-  const templates = useFinanceStore((s) => s.templates);
-  const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const addTransaction = useFinanceStore((s) => s.addTransaction);
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
   const bulkDeleteTransactions = useFinanceStore((s) => s.bulkDeleteTransactions);
@@ -52,9 +52,7 @@ export function Layout() {
     navigate('/add-transaction');
   };
 
-  const handleUseTemplate = (templateId: string) => {
-    const template = templates.find((t) => t.id === templateId);
-    if (!template) return;
+  const handleUseTemplate = (template: TransactionTemplate) => {
     const newId = addTransaction({
       type: template.type,
       amount: template.amount,
@@ -63,6 +61,7 @@ export function Layout() {
       categoryId: template.categoryId,
       date: new Date().toISOString(),
       note: template.note,
+      ...(template.merchant ? { merchant: template.merchant } : {}),
       labels: template.labels,
       ...(template.splits ? { splits: template.splits } : {}),
     });
@@ -206,28 +205,7 @@ export function Layout() {
           <Plus size={26} strokeWidth={2.4} />
         </button>
         <PopoverContent anchor={fabRef} side="top" align="end" className="w-64">
-          <p className="text-muted-foreground px-1 pb-1 text-xs font-medium">Templates</p>
-          {templates.length === 0 ? (
-            <p className="text-muted-foreground px-1 py-2 text-xs">
-              No saved templates yet. Long-press a transaction and choose "Save as template".
-            </p>
-          ) : (
-            <div className="flex max-h-72 flex-col gap-0.5 overflow-y-auto">
-              {templates.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => handleUseTemplate(t.id)}
-                  className="hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm"
-                >
-                  <Repeat size={13} className="text-muted-foreground shrink-0" />
-                  <span className="min-w-0 flex-1 truncate">{t.name}</span>
-                  <span className="text-muted-foreground shrink-0 text-xs">
-                    {formatCurrency(t.amount, true, hideAmounts)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
+          <TemplateList onPick={handleUseTemplate} />
         </PopoverContent>
       </Popover>
 

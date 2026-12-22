@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { roundMoney } from '@/store/balance';
@@ -26,7 +27,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { MAX_NAME_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 import { NumberPad } from '@/components/ui/number-pad';
-import { useConfirm } from '@/components/ui/use-confirm';
 import { ReconcileAccountDialog } from '@/components/accounts/ReconcileAccountDialog';
 import { DepositFields } from '@/components/accounts/DepositFields';
 import {
@@ -35,7 +35,7 @@ import {
   type DepositFormValues,
 } from '@/components/accounts/depositForm';
 import { activeAccounts, isLiquidAccount } from '@/utils/calculations';
-import { accountDeleteBlockers, isDepositAccount } from '@/utils/deposit';
+import { isDepositAccount } from '@/utils/deposit';
 import type { AccountType } from '@/types';
 import Header from '@/components/ui/header';
 import { HeaderIconButton, HeaderIconSpacer } from '@/components/ui/header-icon-button';
@@ -65,13 +65,12 @@ const accountColors = COLOR_PALETTE;
 
 export default function AddAccount() {
   const navigate = useNavigate();
-  const confirm = useConfirm();
   const { id } = useParams();
   // Balances here are as of today; the stored ones also include transactions dated ahead.
   const { accounts } = useLedger();
   const addAccount = useFinanceStore((s) => s.addAccount);
   const updateAccount = useFinanceStore((s) => s.updateAccount);
-  const deleteAccount = useFinanceStore((s) => s.deleteAccount);
+  const deleteAccount = useDeleteAccount();
   const addDeposit = useFinanceStore((s) => s.addDeposit);
   const updateDeposit = useFinanceStore((s) => s.updateDeposit);
   const processRecurring = useFinanceStore((s) => s.processRecurring);
@@ -252,25 +251,7 @@ export default function AddAccount() {
   };
 
   const handleDelete = async () => {
-    if (!existing) return;
-    const blockers = accountDeleteBlockers(accounts, existing.id);
-    if (blockers.length > 0) {
-      toast.error(`Can't delete "${existing.name}"`, {
-        description: `${blockers.map((b) => `"${b}"`).join(', ')} pay${blockers.length === 1 ? 's' : ''} out to this account. Delete ${blockers.length === 1 ? 'that deposit' : 'those deposits'} first.`,
-      });
-      return;
-    }
-    const confirmed = await confirm({
-      title: `Delete "${existing.name}"?`,
-      description: isDepositAccount(existing)
-        ? 'Every transaction on this deposit will be deleted, including the money moved into it — that money returns to the linked account. This cannot be undone.'
-        : 'Every transaction on this account will be deleted as well. This cannot be undone.',
-      confirmLabel: 'Delete',
-    });
-    if (confirmed) {
-      deleteAccount(existing.id);
-      navigate(-1);
-    }
+    if (existing && (await deleteAccount(existing))) navigate(-1);
   };
 
   return (

@@ -48,6 +48,7 @@ import com.slowatcoding.finio.platform.backup.CloudConflictError
 import com.slowatcoding.finio.platform.backup.CloudEncryption
 import com.slowatcoding.finio.platform.lock.AppLifecycleWatcher
 import com.slowatcoding.finio.platform.lock.BackgroundedAtStore
+import com.slowatcoding.finio.platform.lock.PickerPause
 import com.slowatcoding.finio.platform.notify.NotificationPermission
 import com.slowatcoding.finio.platform.notify.NotificationScheduler
 import com.slowatcoding.finio.platform.notify.NotificationStore
@@ -257,6 +258,8 @@ class AppContainer(private val app: Application) {
             }
         }
 
+        // Only broadcast while the process runs, which is all this needs.
+        ContextCompat.registerReceiver(app, screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         watchForReminderChanges()
         AppLifecycleWatcher(onBackground = ::onBackground, onForeground = ::onForeground).install()
         watchGatesForForegroundPass()
@@ -313,7 +316,8 @@ class AppContainer(private val app: Application) {
             backgroundedAt.clear()
         } else {
             backgroundedAt.write(System.currentTimeMillis())
-            if (config.autoLockMinutes <= 0) appLock.lock()
+            // Our own file picker is in front: locking now would throw the import or export away.
+            if (config.autoLockMinutes <= 0 && !PickerPause.shared.isActive) appLock.lock()
         }
         writers.forEach { it.flushBlocking() }
         watchClock(false)
@@ -321,12 +325,25 @@ class AppContainer(private val app: Application) {
         if (financeStore.isHydrated.value) scope.launch { refreshReminders() }
     }
 
+    /** The phone was put away with a file picker still open: do the locking that was held back. */
+    private val screenOffReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (!PickerPause.shared.isActive) return
+            PickerPause.shared.end()
+            val lockState = appLock.current
+            if (lockState.config?.enabled == true && lockState.config?.autoLockMinutes == 0 && !lockState.isLocked) {
+                appLock.lock()
+                lockWriter.flushBlocking()
+            }
+        }
+    }
+
     private fun onForeground() {
         updateToday()
         watchClock(true)
         val lockState = appLock.current
         val config = lockState.config
-        if (config?.enabled == true && !lockState.isLocked &&
+        if (config?.enabled == true && !lockState.isLocked && !PickerPause.shared.isActive &&
             com.slowatcoding.finio.core.applock.shouldLockOnResume(
                 backgroundedAt.read(),
                 config.autoLockMinutes,
@@ -398,11 +415,13 @@ class AppContainer(private val app: Application) {
 
         AutoBackupScheduler.ensureScheduled(app)
         autoCloudBackup()
-        scope.launch(Dispatchers.IO) {
-            runCatching { AutoBackup.autoLocalBackupIfNeeded(app, backupDataSource) }
-        }
+        scope.launch { runCatching { autoLocalBackup() } }
         maybePromptBackupUnlock()
     }
+
+    /** The daily file backup, if it is due. Also run as soon as a folder is chosen. */
+    suspend fun autoLocalBackup(): AutoBackup.LocalOutcome =
+        withContext(Dispatchers.IO) { AutoBackup.autoLocalBackupIfNeeded(app, backupDataSource) }
 
     /** The silent cloud upload, best effort. Also run right after signing in, so a new device is
      *  offered the account's existing backup at once. */

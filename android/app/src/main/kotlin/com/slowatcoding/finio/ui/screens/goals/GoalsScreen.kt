@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -125,12 +126,18 @@ fun GoalsScreen(nav: FinioNavigator) {
     var icon by rememberSaveable { mutableStateOf(GoalIconNames.first()) }
     var color by rememberSaveable { mutableStateOf(COLOR_PALETTE.first()) }
     var targetAmount by rememberSaveable { mutableStateOf("") }
-    var targetDate by remember { mutableStateOf<LocalDate?>(null) }
+    var targetDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var linkedAccountId by rememberSaveable { mutableStateOf(NO_ACCOUNT) }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
-    var contributionGoal by remember { mutableStateOf<ContributionTarget?>(null) }
-    var contributionAmount by remember { mutableStateOf("") }
-    var contributionNote by remember { mutableStateOf("") }
+    // Rebuilt from ids after a rotation, so it always shows the goal as it is now.
+    var contributionGoal by rememberSaveable(
+        stateSaver = Saver<ContributionTarget?, ArrayList<String>>(
+            save = { t -> t?.let { arrayListOf(it.goal.id, it.mode.name) } },
+            restore = { (id, mode) -> goals.find { it.id == id }?.let { ContributionTarget(it, ContributionMode.valueOf(mode)) } },
+        ),
+    ) { mutableStateOf(null) }
+    var contributionAmount by rememberSaveable { mutableStateOf("") }
+    var contributionNote by rememberSaveable { mutableStateOf("") }
 
     val openAccounts = remember(accounts) { activeAccounts(accounts) }
     val statuses = remember(goals, contributions) { goals.map { computeGoalStatus(it, contributions) } }

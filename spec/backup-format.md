@@ -140,7 +140,8 @@ These rules apply to every import, whether it comes from a file or the cloud.
   - `amount` must be ≥ 0.
   - A transfer needs `toAccountId`.
   - `merchant` is optional free text, trimmed; it is omitted from the row (never written as `""`)
-    when blank, and files without it import unchanged. A legacy `forWhom` key is ignored.
+    when blank, and files without it import unchanged. Recurring rules and templates carry the same
+    optional field. A legacy `forWhom` key is ignored.
   - `splits` are kept only on expenses that pass the split rule in §1.
 - **Budget:** `amount` > 0. `rollover` is true only when the file says exactly `true`.
 - **Recurring:**

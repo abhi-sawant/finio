@@ -12,6 +12,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
 import androidx.documentfile.provider.DocumentFile
+import com.slowatcoding.finio.platform.lock.PickerPause
+import com.slowatcoding.finio.platform.lock.launchPicker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -107,6 +109,7 @@ fun rememberBackupFolderPicker(onResult: (Uri?) -> Unit): () -> Unit {
     val context = LocalContext.current
     val callback = rememberUpdatedState(onResult)
     val launcher = rememberLauncherForActivityResult(PersistableOpenDocumentTree()) { uri ->
+        PickerPause.shared.end()
         if (uri != null) {
             val saved = runCatching { BackupFolder(context).save(uri) }.isSuccess
             callback.value(if (saved) uri else null)
@@ -115,7 +118,7 @@ fun rememberBackupFolderPicker(onResult: (Uri?) -> Unit): () -> Unit {
         }
     }
     val folder = remember(context) { BackupFolder(context) }
-    return { launcher.launch(folder.savedUri) }
+    return { launcher.launchPicker(folder.savedUri) }
 }
 
 /** OpenDocumentTree that asks for a persistable read+write grant. */

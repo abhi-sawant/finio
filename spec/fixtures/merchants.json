@@ -3686,6 +3686,90 @@
             "note": "Tie-A",
             "labels": [],
             "createdAt": "2026-06-01T10:00:00.000Z"
+          },
+          {
+            "id": "n",
+            "type": "expense",
+            "amount": 180,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-07T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T10:00:00.000Z",
+            "merchant": "Blue Tokai"
+          },
+          {
+            "id": "o",
+            "type": "expense",
+            "amount": 220,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Coffee with Asha",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": " Blue Tokai "
+          },
+          {
+            "id": "p",
+            "type": "expense",
+            "amount": 90,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-06T10:00:00.000Z",
+            "note": "blue tokai",
+            "labels": [],
+            "createdAt": "2026-06-06T10:00:00.000Z",
+            "merchant": ""
+          },
+          {
+            "id": "q",
+            "type": "expense",
+            "amount": 640,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Dinner",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "r",
+            "type": "expense",
+            "amount": 35,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "7-11"
+          },
+          {
+            "id": "s",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "चाय वाला"
+          },
+          {
+            "id": "t",
+            "type": "income",
+            "amount": 15,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T10:00:00.000Z",
+            "note": "refund",
+            "labels": [],
+            "createdAt": "2026-06-09T10:00:00.000Z",
+            "merchant": "   "
           }
         ],
         "expense"
@@ -3695,14 +3779,28 @@
           "key": "swiggy",
           "displayName": "Swiggy 449",
           "type": "expense",
-          "totalAmount": 869.3,
-          "transactionCount": 4,
-          "lastDate": "2026-06-03T10:00:00.000Z",
+          "totalAmount": 1509.3,
+          "transactionCount": 5,
+          "lastDate": "2026-06-08T10:00:00.000Z",
           "transactions": [
+            "q",
             "b",
             "c",
             "d",
             "a"
+          ]
+        },
+        {
+          "key": "blue tokai",
+          "displayName": "Blue Tokai",
+          "type": "expense",
+          "totalAmount": 490,
+          "transactionCount": 3,
+          "lastDate": "2026-06-08T10:00:00.000Z",
+          "transactions": [
+            "o",
+            "n",
+            "p"
           ]
         },
         {
@@ -3748,6 +3846,28 @@
           "lastDate": "2026-06-04T10:00:00.000Z",
           "transactions": [
             "e"
+          ]
+        },
+        {
+          "key": "7-11",
+          "displayName": "7-11",
+          "type": "expense",
+          "totalAmount": 35,
+          "transactionCount": 1,
+          "lastDate": "2026-06-08T10:00:00.000Z",
+          "transactions": [
+            "r"
+          ]
+        },
+        {
+          "key": "चाय वाला",
+          "displayName": "चाय वाला",
+          "type": "expense",
+          "totalAmount": 20,
+          "transactionCount": 1,
+          "lastDate": "2026-06-08T10:00:00.000Z",
+          "transactions": [
+            "s"
           ]
         }
       ]
@@ -3898,11 +4018,106 @@
             "note": "Tie-A",
             "labels": [],
             "createdAt": "2026-06-01T10:00:00.000Z"
+          },
+          {
+            "id": "n",
+            "type": "expense",
+            "amount": 180,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-07T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T10:00:00.000Z",
+            "merchant": "Blue Tokai"
+          },
+          {
+            "id": "o",
+            "type": "expense",
+            "amount": 220,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Coffee with Asha",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": " Blue Tokai "
+          },
+          {
+            "id": "p",
+            "type": "expense",
+            "amount": 90,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-06T10:00:00.000Z",
+            "note": "blue tokai",
+            "labels": [],
+            "createdAt": "2026-06-06T10:00:00.000Z",
+            "merchant": ""
+          },
+          {
+            "id": "q",
+            "type": "expense",
+            "amount": 640,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Dinner",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "r",
+            "type": "expense",
+            "amount": 35,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "7-11"
+          },
+          {
+            "id": "s",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "चाय वाला"
+          },
+          {
+            "id": "t",
+            "type": "income",
+            "amount": 15,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T10:00:00.000Z",
+            "note": "refund",
+            "labels": [],
+            "createdAt": "2026-06-09T10:00:00.000Z",
+            "merchant": "   "
           }
         ],
         "income"
       ],
       "out": [
+        {
+          "key": "refund",
+          "displayName": "refund",
+          "type": "income",
+          "totalAmount": 15,
+          "transactionCount": 1,
+          "lastDate": "2026-06-09T10:00:00.000Z",
+          "transactions": [
+            "t"
+          ]
+        },
         {
           "key": "swiggy",
           "displayName": "Swiggy 449",
@@ -4070,6 +4285,90 @@
             "note": "Tie-A",
             "labels": [],
             "createdAt": "2026-06-01T10:00:00.000Z"
+          },
+          {
+            "id": "n",
+            "type": "expense",
+            "amount": 180,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-07T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-07T10:00:00.000Z",
+            "merchant": "Blue Tokai"
+          },
+          {
+            "id": "o",
+            "type": "expense",
+            "amount": 220,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Coffee with Asha",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": " Blue Tokai "
+          },
+          {
+            "id": "p",
+            "type": "expense",
+            "amount": 90,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-06T10:00:00.000Z",
+            "note": "blue tokai",
+            "labels": [],
+            "createdAt": "2026-06-06T10:00:00.000Z",
+            "merchant": ""
+          },
+          {
+            "id": "q",
+            "type": "expense",
+            "amount": 640,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "Dinner",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "Swiggy"
+          },
+          {
+            "id": "r",
+            "type": "expense",
+            "amount": 35,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "7-11"
+          },
+          {
+            "id": "s",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-08T10:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-08T10:00:00.000Z",
+            "merchant": "चाय वाला"
+          },
+          {
+            "id": "t",
+            "type": "income",
+            "amount": 15,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T10:00:00.000Z",
+            "note": "refund",
+            "labels": [],
+            "createdAt": "2026-06-09T10:00:00.000Z",
+            "merchant": "   "
           }
         ],
         2,
@@ -4080,10 +4379,11 @@
           "key": "swiggy",
           "displayName": "Swiggy 449",
           "type": "expense",
-          "totalAmount": 869.3,
-          "transactionCount": 4,
-          "lastDate": "2026-06-03T10:00:00.000Z",
+          "totalAmount": 1509.3,
+          "transactionCount": 5,
+          "lastDate": "2026-06-08T10:00:00.000Z",
           "transactions": [
+            "q",
             "b",
             "c",
             "d",
@@ -4091,14 +4391,16 @@
           ]
         },
         {
-          "key": "caf coffee day",
-          "displayName": "Café Coffee Day",
+          "key": "blue tokai",
+          "displayName": "Blue Tokai",
           "type": "expense",
-          "totalAmount": 250.25,
-          "transactionCount": 1,
-          "lastDate": "2026-06-06T10:00:00.000Z",
+          "totalAmount": 490,
+          "transactionCount": 3,
+          "lastDate": "2026-06-08T10:00:00.000Z",
           "transactions": [
-            "j"
+            "o",
+            "n",
+            "p"
           ]
         }
       ]

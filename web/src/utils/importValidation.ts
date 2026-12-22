@@ -359,6 +359,7 @@ const parseRecurring: RowParser<RecurringTransaction> = (row) => {
   const occurrenceRaw = asFiniteNumber(row.occurrenceCount);
   const pausedAt = asIsoDate(row.pausedAt);
   const goalId = asId(row.goalId);
+  const merchant = asString(row.merchant, '').trim();
 
   return {
     id,
@@ -380,6 +381,7 @@ const parseRecurring: RowParser<RecurringTransaction> = (row) => {
     ...(maxOccurrences !== undefined ? { maxOccurrences } : {}),
     ...(pausedAt ? { pausedAt } : {}),
     ...(goalId ? { goalId } : {}),
+    ...(merchant ? { merchant } : {}),
   };
 };
 
@@ -401,6 +403,7 @@ const parseTemplate: RowParser<TransactionTemplate> = (row) => {
   if (type === 'transfer' && !toAccountId) return 'transfer template has no destination account';
 
   const splits = type === 'expense' ? asSplits(row.splits, amount) : undefined;
+  const merchant = asString(row.merchant, '').trim();
 
   return {
     id,
@@ -414,6 +417,7 @@ const parseTemplate: RowParser<TransactionTemplate> = (row) => {
     createdAt: asIsoDate(row.createdAt) ?? new Date().toISOString(),
     ...(toAccountId && type === 'transfer' ? { toAccountId } : {}),
     ...(splits ? { splits } : {}),
+    ...(merchant ? { merchant } : {}),
   };
 };
 

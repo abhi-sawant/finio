@@ -117,9 +117,9 @@ fun LoansScreen(nav: FinioNavigator) {
 
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
     var prepayLoanId by rememberSaveable { mutableStateOf<String?>(null) }
-    var prepayAmount by remember { mutableStateOf("0") }
-    var prepayDate by remember { mutableStateOf<LocalDate?>(LocalDate.parse(todayKey())) }
-    var prepayNote by remember { mutableStateOf("") }
+    var prepayAmount by rememberSaveable { mutableStateOf("0") }
+    var prepayDate by rememberSaveable { mutableStateOf<LocalDate?>(LocalDate.parse(todayKey())) }
+    var prepayNote by rememberSaveable { mutableStateOf("") }
     var showClosed by rememberSaveable { mutableStateOf(false) }
 
     val activeLoans = remember(loans) { loans.filter { it.closedAt.isNullOrEmpty() } }

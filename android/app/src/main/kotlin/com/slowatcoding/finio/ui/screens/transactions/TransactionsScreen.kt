@@ -12,11 +12,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -67,6 +65,7 @@ import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.store.NewTemplate
 import com.slowatcoding.finio.core.store.NewTransaction
+import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.getErrorMessage
@@ -101,8 +100,11 @@ import com.slowatcoding.finio.ui.components.FinioTextField
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.PageTitle
 import com.slowatcoding.finio.ui.components.SelectOption
+import com.slowatcoding.finio.ui.components.ToastAction
+import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.components.headerScrolled
 import com.slowatcoding.finio.ui.components.isWideLayout
+import com.slowatcoding.finio.ui.components.sideEdges
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
@@ -166,15 +168,15 @@ fun TransactionsScreen(nav: FinioNavigator) {
 
     // Bulk selection mode, entered via a row's long-press menu.
     var selectionMode by rememberSaveable { mutableStateOf(false) }
-    var selectedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var selectedIds by rememberSaveable { mutableStateOf<Set<String>>(emptySet()) }
     SuppressFab(active = selectionMode)
 
-    var templateTx by remember { mutableStateOf<Transaction?>(null) }
-    var templateName by remember { mutableStateOf("") }
-    var recategorizeOpen by remember { mutableStateOf(false) }
-    var recategorizeCategoryId by remember { mutableStateOf("") }
-    var addLabelOpen by remember { mutableStateOf(false) }
-    var addLabelId by remember { mutableStateOf("") }
+    var templateTxId by rememberSaveable { mutableStateOf<String?>(null) }
+    var templateName by rememberSaveable { mutableStateOf("") }
+    var recategorizeOpen by rememberSaveable { mutableStateOf(false) }
+    var recategorizeCategoryId by rememberSaveable { mutableStateOf("") }
+    var addLabelOpen by rememberSaveable { mutableStateOf(false) }
+    var addLabelId by rememberSaveable { mutableStateOf("") }
 
     // Upcoming rows and settled debts are listed, but are not income or spending.
     val reportable = rememberLedger().reportable
@@ -309,8 +311,8 @@ fun TransactionsScreen(nav: FinioNavigator) {
                 undoToast("Transaction duplicated") { store.deleteTransaction(newId) }
             }
             TransactionRowAction.Template -> {
-                templateName = tx.note
-                templateTx = tx
+                templateName = tx.note.ifEmpty { tx.merchant ?: "" }.take(MAX_NAME_LENGTH)
+                templateTxId = tx.id
             }
             TransactionRowAction.Delete -> {
                 val removed = store.deleteTransaction(tx.id)
@@ -338,7 +340,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().windowInsetsPadding(sideEdges()),
             contentPadding = PaddingValues(
                 start = side,
                 end = side,
@@ -561,29 +563,31 @@ fun TransactionsScreen(nav: FinioNavigator) {
     }
 
     // Save as template
-    templateTx?.let { tx ->
+    templateTxId?.let { id -> transactions.find { it.id == id } }?.let { tx ->
         val close = {
-            templateTx = null
+            templateTxId = null
             templateName = ""
         }
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
         FinioDialog(
-            onDismissRequest = { templateTx = null },
+            onDismissRequest = close,
             title = "Save as template",
             description = "Reuse this transaction's account, category, amount and labels from the FAB later.",
             footer = {
-                FinioButton("Cancel", onClick = { templateTx = null }, variant = ButtonVariant.Outline)
+                FinioButton("Cancel", onClick = close, variant = ButtonVariant.Outline)
                 FinioButton("Save", onClick = {
                     store.addTemplate(
                         NewTemplate(
-                            name = cleanText(templateName, MAX_NAME_LENGTH).ifEmpty { cleanText(tx.note, MAX_NAME_LENGTH) }.ifEmpty { "Template" },
+                            name = cleanText(templateName, MAX_NAME_LENGTH).ifEmpty { cleanText(tx.note, MAX_NAME_LENGTH) }
+                                .ifEmpty { cleanText(tx.merchant ?: "", MAX_NAME_LENGTH) }.ifEmpty { "Template" },
                             type = tx.type,
                             amount = tx.amount,
                             accountId = tx.accountId,
                             toAccountId = tx.toAccountId?.takeIf { it.isNotEmpty() },
                             categoryId = tx.categoryId,
                             note = tx.note,
+                            merchant = tx.merchant,
                             labels = tx.labels,
                             splits = tx.splits,
                         ),
@@ -620,11 +624,12 @@ fun TransactionsScreen(nav: FinioNavigator) {
                     "Apply",
                     onClick = {
                         if (recategorizeCategoryId.isNotEmpty() && ids.isNotEmpty()) {
-                            store.bulkRecategorize(ids, recategorizeCategoryId)
+                            val undo = store.withUndo { bulkRecategorize(ids, recategorizeCategoryId) }
                             val count = ids.size
                             toast.success(
                                 "Recategorized $count transaction${if (count == 1) "" else "s"}" +
                                     if (skipped > 0) " · $skipped transfer${if (skipped == 1) "" else "s"} skipped" else "",
+                                action = undo?.let { ToastAction("Undo", it) },
                             )
                             recategorizeOpen = false
                             recategorizeCategoryId = ""
@@ -667,8 +672,11 @@ fun TransactionsScreen(nav: FinioNavigator) {
                     "Apply",
                     onClick = {
                         if (addLabelId.isNotEmpty()) {
-                            store.bulkAddLabel(selectedIds.toList(), addLabelId)
-                            toast.success("Label added to $count transaction${if (count == 1) "" else "s"}")
+                            val undo = store.withUndo { bulkAddLabel(selectedIds, addLabelId) }
+                            toast.success(
+                                "Label added to $count transaction${if (count == 1) "" else "s"}",
+                                action = undo?.let { ToastAction("Undo", it) },
+                            )
                             addLabelOpen = false
                             addLabelId = ""
                             exitSelectionMode()
@@ -705,7 +713,7 @@ private fun SelectionToolbar(
     val shape = FinioShapes.full
     Row(
         modifier
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .windowInsetsPadding(bottomEdge())
             .padding(start = 12.dp, end = 84.dp, bottom = 88.dp)
             .fillMaxWidth()
             .height(56.dp)

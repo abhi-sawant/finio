@@ -1,9 +1,10 @@
 import { useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useNavigationType, useSearchParams, useLocation } from 'react-router';
 import { Search, Filter, X, Download, Tag, Tags, Trash2, Plus } from 'lucide-react';
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { withUndo } from '@/store/withUndo';
 import { useLedger } from '@/hooks/useLedger';
 import { useToday } from '@/hooks/useToday';
 import { isUpcoming } from '@/utils/ledger';
@@ -44,13 +45,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { Transaction, TransactionType } from '@/types';
+import type { Transaction } from '@/types';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
 
 /** One virtualized item = one day: its date heading plus that day's rows in a single card. */
 type DateGroup = { date: string; transactions: Transaction[] };
+
+const TYPE_FILTERS = ['all', 'expense', 'income', 'transfer'] as const;
 
 export default function Transactions() {
   const navigate = useNavigate();
@@ -70,14 +73,46 @@ export default function Transactions() {
   const bulkAddLabel = useFinanceStore((s) => s.bulkAddLabel);
   const addTemplate = useFinanceStore((s) => s.addTemplate);
 
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState<TransactionType | 'all'>('all');
-  const [accountFilter, setAccountFilter] = useState<string>('all');
-  const [categoryFilter, setCategoryFilter] = useState<string>('all');
-  const [labelFilter, setLabelFilter] = useState<string>('all');
-  const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
+  // Search and filters live in the address, so opening a transaction and coming back finds the
+  // list as it was, while the Transactions tab starts fresh. A value the ledger no longer knows
+  // (a deleted account, a hand-edited link) reads as "all".
+  const [params, setParams] = useSearchParams();
+  const { key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
+  const known = (name: string, rows: { id: string }[]) => {
+    const value = params.get(name);
+    return value && rows.some((row) => row.id === value) ? value : 'all';
+  };
+  const dayParam = (name: string) => {
+    const value = params.get(name) ?? '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  };
+  const debouncedSearch = params.get('q') ?? '';
+  const typeFilter = TYPE_FILTERS.find((t) => t === params.get('type')) ?? 'all';
+  const accountFilter = known('account', accounts);
+  const categoryFilter = known('category', categories);
+  const labelFilter = known('label', labels);
+  const fromDate = dayParam('from');
+  const toDate = dayParam('to');
+
+  /** Change some of the address's values; `''` and `'all'` remove one. */
+  const patchParams = useCallback(
+    (patch: Record<string, string | null | undefined>) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          for (const [name, value] of Object.entries(patch)) {
+            if (value && value !== 'all') next.set(name, value);
+            else next.delete(name);
+          }
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParams],
+  );
+
+  const [search, setSearch] = useState(debouncedSearch);
   const [showFilters, setShowFilters] = useState(false);
 
   const filterableAccounts = useMemo(() => activeAccounts(accounts), [accounts]);
@@ -85,9 +120,17 @@ export default function Transactions() {
   // Debounce the search query — filtering, sorting and grouping the full list on every
   // keystroke is fine at hundreds of rows but not at thousands.
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(search), 200);
+    if (search === debouncedSearch) return;
+    const timer = setTimeout(() => patchParams({ q: search }), 200);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, debouncedSearch, patchParams]);
+
+  // Our own writes replace the entry; anything else (the tab, Back) brings its own search text.
+  const [seenKey, setSeenKey] = useState(locationKey);
+  if (locationKey !== seenKey) {
+    setSeenKey(locationKey);
+    if (navigationType !== 'REPLACE') setSearch(debouncedSearch);
+  }
 
   const searchIndex = useMemo(
     () => buildSearchIndex(categories, accounts, labels),
@@ -302,7 +345,7 @@ export default function Transactions() {
       return;
     }
     if (action === 'template') {
-      setTemplateName(tx.note || '');
+      setTemplateName(tx.note || tx.merchant || '');
       setTemplateTx(tx);
       return;
     }
@@ -320,6 +363,7 @@ export default function Transactions() {
       name:
         cleanText(templateName, MAX_NAME_LENGTH) ||
         cleanText(templateTx.note, MAX_NAME_LENGTH) ||
+        cleanText(templateTx.merchant ?? '', MAX_NAME_LENGTH) ||
         'Template',
       type: templateTx.type,
       amount: templateTx.amount,
@@ -327,6 +371,7 @@ export default function Transactions() {
       ...(templateTx.toAccountId ? { toAccountId: templateTx.toAccountId } : {}),
       categoryId: templateTx.categoryId,
       note: templateTx.note,
+      ...(templateTx.merchant ? { merchant: templateTx.merchant } : {}),
       labels: templateTx.labels,
       ...(templateTx.splits ? { splits: templateTx.splits } : {}),
     });
@@ -349,11 +394,12 @@ export default function Transactions() {
     if (!recategorizeCategoryId) return;
     const { ids, skipped } = selectionCategorizable;
     if (ids.length === 0) return;
-    bulkRecategorize(ids, recategorizeCategoryId);
+    const undo = withUndo(() => bulkRecategorize(ids, recategorizeCategoryId));
     const count = ids.length;
     toast.success(
       `Recategorized ${count} transaction${count === 1 ? '' : 's'}` +
         (skipped > 0 ? ` · ${skipped} transfer${skipped === 1 ? '' : 's'} skipped` : ''),
+      undo ? { action: { label: 'Undo', onClick: undo } } : undefined,
     );
     setRecategorizeOpen(false);
     setRecategorizeCategoryId('');
@@ -363,8 +409,11 @@ export default function Transactions() {
   const handleBulkAddLabel = () => {
     if (!addLabelId) return;
     const count = selectedIds.size;
-    bulkAddLabel(Array.from(selectedIds), addLabelId);
-    toast.success(`Label added to ${count} transaction${count === 1 ? '' : 's'}`);
+    const undo = withUndo(() => bulkAddLabel(Array.from(selectedIds), addLabelId));
+    toast.success(
+      `Label added to ${count} transaction${count === 1 ? '' : 's'}`,
+      undo ? { action: { label: 'Undo', onClick: undo } } : undefined,
+    );
     setAddLabelOpen(false);
     setAddLabelId('');
     exitSelectionMode();
@@ -373,18 +422,12 @@ export default function Transactions() {
   const items = virtualizer.getVirtualItems();
 
   const clearFilters = () => {
-    setTypeFilter('all');
-    setAccountFilter('all');
-    setCategoryFilter('all');
-    setLabelFilter('all');
-    setFromDate('');
-    setToDate('');
+    patchParams({ type: '', account: '', category: '', label: '', from: '', to: '' });
   };
 
   const clearSearchAndFilters = () => {
-    clearFilters();
     setSearch('');
-    setDebouncedSearch('');
+    patchParams({ q: '', type: '', account: '', category: '', label: '', from: '', to: '' });
   };
 
   return (
@@ -445,10 +488,10 @@ export default function Transactions() {
             <div>
               <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">Type</Label>
               <div className="flex flex-wrap gap-2">
-                {(['all', 'expense', 'income', 'transfer'] as const).map((type) => (
+                {TYPE_FILTERS.map((type) => (
                   <button
                     key={type}
-                    onClick={() => setTypeFilter(type)}
+                    onClick={() => patchParams({ type })}
                     aria-pressed={typeFilter === type}
                     className={cn(
                       'rounded-full px-3 py-1.5 text-xs font-medium capitalize transition-colors',
@@ -466,7 +509,7 @@ export default function Transactions() {
               <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
                 Account
               </Label>
-              <Select value={accountFilter} onValueChange={(v) => setAccountFilter(v ?? 'all')}>
+              <Select value={accountFilter} onValueChange={(v) => patchParams({ account: v })}>
                 <SelectTrigger className="w-full">
                   <SelectValue>
                     {accounts.find((a) => a.id === accountFilter)?.name || 'All accounts'}
@@ -487,7 +530,7 @@ export default function Transactions() {
                 <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
                   Category
                 </Label>
-                <Select value={categoryFilter} onValueChange={(v) => setCategoryFilter(v ?? 'all')}>
+                <Select value={categoryFilter} onValueChange={(v) => patchParams({ category: v })}>
                   <SelectTrigger className="w-full">
                     <SelectValue>
                       {categories.find((c) => c.id === categoryFilter)?.name || 'All categories'}
@@ -507,7 +550,7 @@ export default function Transactions() {
                 <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
                   Label
                 </Label>
-                <Select value={labelFilter} onValueChange={(v) => setLabelFilter(v ?? 'all')}>
+                <Select value={labelFilter} onValueChange={(v) => patchParams({ label: v })}>
                   <SelectTrigger className="w-full">
                     <SelectValue>
                       {labels.find((l) => l.id === labelFilter)?.name || 'All labels'}
@@ -531,7 +574,7 @@ export default function Transactions() {
                 </Label>
                 <DatePicker
                   value={fromDate}
-                  onChange={setFromDate}
+                  onChange={(v) => patchParams({ from: v })}
                   placeholder="Start date"
                   maxDate={toDate || undefined}
                 />
@@ -540,7 +583,7 @@ export default function Transactions() {
                 <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">To</Label>
                 <DatePicker
                   value={toDate}
-                  onChange={setToDate}
+                  onChange={(v) => patchParams({ to: v })}
                   placeholder="End date"
                   minDate={fromDate || undefined}
                 />

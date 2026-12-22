@@ -318,6 +318,7 @@ export default function YearInReview() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">
                       {review.biggestExpense.note ||
+                        review.biggestExpense.merchant ||
                         categoryFor(review.biggestExpense.categoryId)?.name ||
                         'Expense'}
                     </p>

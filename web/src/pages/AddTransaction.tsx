@@ -1,10 +1,11 @@
 import { useState, useMemo, useRef, useCallback, useId } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, Trash2, Split, Plus, X } from 'lucide-react';
+import { ArrowLeft, LayoutTemplate, Trash2, Split, Plus, X } from 'lucide-react';
 import { CategoryIcon } from '@/components/categories/CategoryIcon';
 import { CategoryGrid } from '@/components/categories/CategoryGrid';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { withUndo } from '@/store/withUndo';
 import { roundMoney } from '@/store/balance';
 import {
   activeAccounts,
@@ -12,7 +13,7 @@ import {
   isCategoryValidForType,
   miscLast,
 } from '@/utils/calculations';
-import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText } from '@/utils/validation';
+import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 import { matchAccountEnding, parseSharePayload } from '@/utils/shareTarget';
 import { formatCurrency, toLocalDateTimeInputValue, todayKey } from '@/utils/formatters';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,7 @@ import { DateTimePicker } from '@/components/ui/date-time-picker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NumberPad } from '@/components/ui/number-pad';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
@@ -27,7 +29,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { Account, Transaction, TransactionType } from '@/types';
+import { TemplateList } from '@/components/transactions/TemplateList';
+import type { Account, Transaction, TransactionTemplate, TransactionType } from '@/types';
 import { ACCOUNT_TYPE_LABEL } from '@/components/accounts/note';
 import Main from '@/components/ui/main';
 import Header from '@/components/ui/header';
@@ -44,7 +47,24 @@ function distinctValues(
     .filter((n): n is string => !!n && !seen.has(n) && seen.add(n) !== undefined);
 }
 
-export default function AddTransaction() {
+const BLANK_SPLITS = [
+  { categoryId: '', amount: '' },
+  { categoryId: '', amount: '' },
+];
+
+const splitRowsOf = (source: Pick<Transaction, 'splits'> | null | undefined) =>
+  source?.splits?.length
+    ? source.splits.map((s) => ({ categoryId: s.categoryId, amount: s.amount.toString() }))
+    : BLANK_SPLITS;
+
+/** Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. */
+const takesNewMoney = (a: Account) => !a.archivedAt && a.type !== 'fd' && a.type !== 'rd';
+
+/**
+ * The transaction form. With `asTemplate` it edits a saved template instead (`/add-template`,
+ * `/edit-template/:id`): the same fields plus a name, and no date.
+ */
+export default function AddTransaction({ asTemplate = false }: { asTemplate?: boolean }) {
   const navigate = useNavigate();
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -58,7 +78,28 @@ export default function AddTransaction() {
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
   const restoreTransaction = useFinanceStore((s) => s.restoreTransaction);
 
-  const existing = id ? transactions.find((t) => t.id === id) : null;
+  const templates = useFinanceStore((s) => s.templates);
+  const addTemplate = useFinanceStore((s) => s.addTemplate);
+  const updateTemplate = useFinanceStore((s) => s.updateTemplate);
+  const deleteTemplate = useFinanceStore((s) => s.deleteTemplate);
+
+  const existing = id && !asTemplate ? transactions.find((t) => t.id === id) : null;
+  const editingTemplate = id && asTemplate ? templates.find((t) => t.id === id) : null;
+  // `?template=` fills in a new transaction from a template ("Use" on the Templates page).
+  const usedTemplateId = id || asTemplate ? null : searchParams.get('template');
+  /** A template can outlive the account it was saved on: leave a closed one for the user to pick. */
+  const openAccountsOnly = (template: TransactionTemplate) => {
+    const open = (accountId: string | undefined) =>
+      accounts.some((a) => a.id === accountId && takesNewMoney(a)) ? accountId : undefined;
+    return {
+      ...template,
+      accountId: open(template.accountId),
+      toAccountId: open(template.toAccountId),
+    };
+  };
+  const usedTemplate = templates.find((t) => t.id === usedTemplateId);
+  const seed =
+    existing ?? editingTemplate ?? (usedTemplate ? openAccountsOnly(usedTemplate) : null);
 
   /**
    * A draft handed to us by the OS: the Web Share Target (`/share-target?title=&text=&url=`) or
@@ -79,16 +120,17 @@ export default function AddTransaction() {
     [existing, searchParams],
   );
 
-  const [type, setType] = useState<TransactionType>(existing?.type ?? shared?.type ?? 'expense');
-  const [amount, setAmount] = useState(existing?.amount?.toString() ?? shared?.amount ?? '');
+  const [name, setName] = useState(editingTemplate?.name ?? '');
+  const [type, setType] = useState<TransactionType>(seed?.type ?? shared?.type ?? 'expense');
+  const [amount, setAmount] = useState(seed?.amount?.toString() ?? shared?.amount ?? '');
   const [accountId, setAccountId] = useState(
-    existing?.accountId ??
+    seed?.accountId ??
       matchAccountEnding(shared?.accountEnding, activeAccounts(accounts))?.id ??
-      accounts.find((a) => !a.archivedAt && a.type !== 'fd' && a.type !== 'rd')?.id ??
+      accounts.find(takesNewMoney)?.id ??
       '',
   );
-  const [toAccountId, setToAccountId] = useState(existing?.toAccountId ?? '');
-  const [categoryId, setCategoryId] = useState(existing?.categoryId ?? '');
+  const [toAccountId, setToAccountId] = useState(seed?.toAccountId ?? '');
+  const [categoryId, setCategoryId] = useState(seed?.categoryId ?? '');
   const [date, setDate] = useState(
     existing?.date
       ? toLocalDateTimeInputValue(existing.date)
@@ -96,19 +138,31 @@ export default function AddTransaction() {
         ? `${shared.date}T12:00`
         : toLocalDateTimeInputValue(new Date()),
   );
-  const [note, setNote] = useState(existing?.note ?? shared?.note ?? '');
-  const [merchant, setMerchant] = useState(existing?.merchant ?? '');
-  const [selectedLabels, setSelectedLabels] = useState<string[]>(existing?.labels ?? []);
+  const [note, setNote] = useState(seed?.note ?? shared?.note ?? '');
+  const [merchant, setMerchant] = useState(seed?.merchant ?? '');
+  const [selectedLabels, setSelectedLabels] = useState<string[]>(seed?.labels ?? []);
 
-  const [splitMode, setSplitMode] = useState(!!existing?.splits?.length);
+  const [splitMode, setSplitMode] = useState(!!seed?.splits?.length);
   const [splitRows, setSplitRows] = useState<{ categoryId: string; amount: string }[]>(
-    existing?.splits?.length
-      ? existing.splits.map((s) => ({ categoryId: s.categoryId, amount: s.amount.toString() }))
-      : [
-          { categoryId: '', amount: '' },
-          { categoryId: '', amount: '' },
-        ],
+    splitRowsOf(seed),
   );
+  const [templatesOpen, setTemplatesOpen] = useState(false);
+
+  /** Fill the form in from a template. The date stays as it is. */
+  const applyTemplate = (saved: TransactionTemplate) => {
+    const template = openAccountsOnly(saved);
+    setType(template.type);
+    setAmount(template.amount.toString());
+    if (template.accountId) setAccountId(template.accountId);
+    setToAccountId(template.toAccountId ?? '');
+    setCategoryId(template.categoryId);
+    setMerchant(template.merchant ?? '');
+    setNote(template.note);
+    setSelectedLabels(template.labels);
+    setSplitMode(!!template.splits?.length);
+    setSplitRows(splitRowsOf(template));
+    setTemplatesOpen(false);
+  };
 
   /**
    * A cold start from a manifest shortcut, a share or a notification has nothing behind it in
@@ -151,13 +205,10 @@ export default function AddTransaction() {
 
   // Archived accounts and FD/RD deposits are hidden from the picker, but an existing transaction may already sit
   // on one — keep that account selectable so editing the row cannot silently reassign it.
-  const selectableAccounts = useMemo(() => {
-    const inUse = new Set([existing?.accountId, existing?.toAccountId].filter(Boolean));
-    // Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand.
-    return accounts.filter(
-      (a) => inUse.has(a.id) || (!a.archivedAt && a.type !== 'fd' && a.type !== 'rd'),
-    );
-  }, [accounts, existing?.accountId, existing?.toAccountId]);
+  const edited = existing ?? editingTemplate;
+  const selectableAccounts = accounts.filter(
+    (a) => a.id === edited?.accountId || a.id === edited?.toAccountId || takesNewMoney(a),
+  );
 
   const filteredCategories = useMemo(
     () => miscLast(categories.filter((c) => isCategoryValidForType(c, type))),
@@ -193,10 +244,7 @@ export default function AddTransaction() {
       // Down to one row is just an unsplit category — fold back to the plain picker.
       const keep = splitRows[idx === 0 ? 1 : 0];
       setCategoryId(keep?.categoryId ?? '');
-      setSplitRows([
-        { categoryId: '', amount: '' },
-        { categoryId: '', amount: '' },
-      ]);
+      setSplitRows(BLANK_SPLITS);
       setSplitMode(false);
       return;
     }
@@ -262,6 +310,15 @@ export default function AddTransaction() {
       return;
     }
 
+    const templateName =
+      cleanText(name, MAX_NAME_LENGTH) ||
+      cleanText(merchant, MAX_NAME_LENGTH) ||
+      cleanText(note, MAX_NAME_LENGTH);
+    if (asTemplate && !templateName) {
+      toast.error('Name the template');
+      return;
+    }
+
     submitting.current = true;
     const transferCategory = findTransferCategory(categories);
     const txData = {
@@ -275,7 +332,6 @@ export default function AddTransaction() {
           : useSplits
             ? ''
             : categoryId,
-      date: new Date(date).toISOString(),
       note: cleanText(note, MAX_NOTE_LENGTH),
       // `undefined` (not '') when blank, so an edit clears the field and old rows stay unchanged.
       merchant: cleanText(merchant, MAX_NAME_LENGTH) || undefined,
@@ -288,17 +344,27 @@ export default function AddTransaction() {
         : undefined,
     };
 
-    if (existing) {
-      updateTransaction(existing.id, txData);
+    if (asTemplate) {
+      if (editingTemplate) updateTemplate(editingTemplate.id, { ...txData, name: templateName });
+      else addTemplate({ ...txData, name: templateName });
+      toast.success(editingTemplate ? 'Template updated' : 'Template saved');
+    } else if (existing) {
+      updateTransaction(existing.id, { ...txData, date: new Date(date).toISOString() });
       toast.success('Transaction updated');
     } else {
-      addTransaction(txData);
+      addTransaction({ ...txData, date: new Date(date).toISOString() });
       toast.success('Transaction added');
     }
     goBack();
   };
 
   const handleDelete = () => {
+    if (editingTemplate) {
+      const undo = withUndo(() => deleteTemplate(editingTemplate.id));
+      goBack();
+      if (undo) toast.success('Template deleted', { action: { label: 'Undo', onClick: undo } });
+      return;
+    }
     if (!existing) return;
     // Cheap and fully reversible, so undo beats a confirm prompt here.
     const removed = deleteTransaction(existing.id);
@@ -323,9 +389,15 @@ export default function AddTransaction() {
           <ArrowLeft />
         </HeaderIconButton>
         <h1 className="text-base font-semibold">
-          {existing ? 'Edit transaction' : 'Add transaction'}
+          {asTemplate
+            ? editingTemplate
+              ? 'Edit template'
+              : 'Add template'
+            : existing
+              ? 'Edit transaction'
+              : 'Add transaction'}
         </h1>
-        {existing ? (
+        {existing || editingTemplate ? (
           <HeaderIconButton onClick={handleDelete} aria-label="Delete" tone="destructive">
             <Trash2 />
           </HeaderIconButton>
@@ -335,6 +407,25 @@ export default function AddTransaction() {
       </Header>
 
       <Main className="lg:max-w-xl lg:pb-28">
+        {asTemplate && (
+          <div>
+            <Label
+              htmlFor="template-name"
+              className="text-muted-foreground mb-1.5 block text-xs font-medium"
+            >
+              Template name
+            </Label>
+            <Input
+              id="template-name"
+              type="text"
+              placeholder="e.g. Morning coffee"
+              value={name}
+              maxLength={MAX_NAME_LENGTH}
+              onChange={(e) => setName(stripLeading(e.target.value))}
+            />
+          </div>
+        )}
+
         {/* Type selector — one lavender selected state for every type. */}
         <div
           className="bg-muted grid grid-cols-3 gap-1 rounded-full p-1"
@@ -363,7 +454,19 @@ export default function AddTransaction() {
 
         {/* Amount */}
         <div>
-          <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">Amount</Label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <Label className="text-muted-foreground block text-xs font-medium">Amount</Label>
+            {!asTemplate && !existing && templates.length > 0 && (
+              <Popover open={templatesOpen} onOpenChange={setTemplatesOpen}>
+                <PopoverTrigger className="bg-muted text-muted-foreground flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium">
+                  <LayoutTemplate size={12} /> Use template
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-64">
+                  <TemplateList onPick={applyTemplate} />
+                </PopoverContent>
+              </Popover>
+            )}
+          </div>
           <NumberPad value={amount} onChange={setAmount} />
         </div>
 
@@ -543,12 +646,14 @@ export default function AddTransaction() {
         )}
 
         {/* Date */}
-        <div>
-          <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
-            Date & time
-          </Label>
-          <DateTimePicker value={date} onChange={setDate} />
-        </div>
+        {!asTemplate && (
+          <div>
+            <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
+              Date & time
+            </Label>
+            <DateTimePicker value={date} onChange={setDate} />
+          </div>
+        )}
 
         {/* Merchant */}
         <div>
@@ -621,7 +726,13 @@ export default function AddTransaction() {
             to the form's own width. */}
         <div className="glass-chrome fixed right-0 bottom-0 left-0 z-50 border-t border-[var(--glass-border)] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] lg:left-60">
           <Button onClick={handleSubmit} className="mx-auto flex w-full max-w-lg" size="lg">
-            {existing ? 'Update transaction' : 'Add transaction'}
+            {asTemplate
+              ? editingTemplate
+                ? 'Update template'
+                : 'Save template'
+              : existing
+                ? 'Update transaction'
+                : 'Add transaction'}
           </Button>
         </div>
       </Main>

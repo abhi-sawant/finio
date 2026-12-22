@@ -269,23 +269,9 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
         nav.back()
     }
 
-    val handleDelete: () -> Unit = delete@{
-        val target = existing ?: return@delete
-        if (showDeleteBlockedToast(store.current.accounts, target)) return@delete
-        scope.launch {
-            val confirmed = confirm.confirm(
-                title = "Delete \"${target.name}\"?",
-                description = if (isDepositAccount(target)) {
-                    "Every transaction on this deposit will be deleted, including the money moved into it — that money returns to the linked account. This cannot be undone."
-                } else {
-                    "Every transaction on this account will be deleted as well. This cannot be undone."
-                },
-                confirmLabel = "Delete",
-            )
-            if (confirmed) {
-                store.deleteAccount(target.id)
-                nav.back()
-            }
+    val handleDelete: () -> Unit = {
+        existing?.let { target ->
+            scope.launch { if (confirmAndDeleteAccount(store, confirm, target)) nav.back() }
         }
     }
 

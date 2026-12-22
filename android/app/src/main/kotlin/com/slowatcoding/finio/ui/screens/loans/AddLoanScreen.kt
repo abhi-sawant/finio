@@ -113,7 +113,7 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
     var principal by rememberSaveable { mutableStateOf(existing?.principal?.let(::jsNumberString) ?: "0") }
     var interestRate by rememberSaveable { mutableStateOf(existing?.interestRate?.let(::jsNumberString) ?: "") }
     var tenureMonths by rememberSaveable { mutableStateOf(existing?.tenureMonths?.toString() ?: "") }
-    var startDate by remember { mutableStateOf(existing?.startDate?.let { LocalDate.parse(localDayKey(it)) }) }
+    var startDate by rememberSaveable { mutableStateOf(existing?.startDate?.let { LocalDate.parse(localDayKey(it)) }) }
     var accountId by rememberSaveable { mutableStateOf(existing?.accountId ?: openAccounts.firstOrNull()?.id ?: "") }
     var categoryId by rememberSaveable {
         mutableStateOf(

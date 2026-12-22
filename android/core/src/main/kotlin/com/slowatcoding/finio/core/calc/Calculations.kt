@@ -629,7 +629,7 @@ fun transactionsToCsv(transactions: List<Transaction>, categories: List<Category
         val safe = if (FORMULA_START.containsMatchIn(v)) "'$v" else v
         return "\"${safe.replace("\"", "\"\"")}\""
     }
-    val header = listOf("Date", "Type", "Amount", "Account", "To Account", "Category", "Note", "Split Detail").joinToString(",")
+    val header = listOf("Date", "Type", "Amount", "Account", "To Account", "Category", "Note", "Split Detail", "Merchant").joinToString(",")
     val rows = transactions.map { t ->
         val splits = t.splits
         val isSplit = !splits.isNullOrEmpty()
@@ -646,6 +646,7 @@ fun transactionsToCsv(transactions: List<Transaction>, categories: List<Category
             escape(if (isSplit) "Split (${splits!!.size})" else catMap[t.categoryId] ?: ""),
             escape(t.note),
             escape(splitDetail),
+            escape(t.merchant ?: ""),
         ).joinToString(",")
     }
     return (listOf(header) + rows).joinToString("\n")

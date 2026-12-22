@@ -328,7 +328,7 @@ fun buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     val datedFlows = input.upcoming.mapNotNull { t ->
         val date = parseIso(t.date) ?: return@mapNotNull null
         if (!isUpcoming(t, now) || date.isAfter(horizon)) return@mapNotNull null
-        ScheduledFlow("tx:${t.id}", t.note, t.categoryId, date, t.type, t.amount, roundMoney(liquidDelta(t, liquid)))
+        ScheduledFlow("tx:${t.id}", t.note.ifEmpty { t.merchant ?: "" }, t.categoryId, date, t.type, t.amount, roundMoney(liquidDelta(t, liquid)))
     }
 
     val scheduled = input.recurring
@@ -336,7 +336,7 @@ fun buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
             futureOccurrences(rule, now, horizon).map { date ->
                 ScheduledFlow(
                     ruleId = rule.id,
-                    note = rule.note,
+                    note = rule.note.ifEmpty { rule.merchant ?: "" },
                     categoryId = rule.categoryId,
                     date = date,
                     type = rule.type,

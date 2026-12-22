@@ -119,7 +119,17 @@ private fun interestCategoryId(categories: List<Category>): String {
  * collapses to a single entry folds back into a plain `categoryId`.
  */
 private fun reassignTransactionCategory(t: Transaction, deletedId: String, fallbackId: String): Transaction {
-    val splits = t.splits
+    val (categoryId, splits) = reassignCategory(t.categoryId, t.splits, deletedId, fallbackId)
+    return t.copy(categoryId = categoryId, splits = splits)
+}
+
+/** The same move on a bare category + splits pair, which transactions and templates share. */
+private fun reassignCategory(
+    current: String,
+    splits: List<TransactionSplit>?,
+    deletedId: String,
+    fallbackId: String,
+): Pair<String, List<TransactionSplit>?> {
     if (!splits.isNullOrEmpty()) {
         val merged = LinkedHashMap<String, Double>()
         for (split in splits) {
@@ -127,10 +137,9 @@ private fun reassignTransactionCategory(t: Transaction, deletedId: String, fallb
             merged[categoryId] = (merged[categoryId] ?: 0.0) + split.amount
         }
         val next = merged.map { (categoryId, amount) -> TransactionSplit(categoryId, amount) }
-        if (next.size == 1) return t.copy(categoryId = next[0].categoryId, splits = null)
-        return t.copy(splits = next)
+        return if (next.size == 1) next[0].categoryId to null else current to next
     }
-    return if (t.categoryId == deletedId) t.copy(categoryId = fallbackId) else t
+    return (if (current == deletedId) fallbackId else current) to splits
 }
 
 /**
@@ -213,6 +222,7 @@ data class NewTemplate(
     val toAccountId: String? = null,
     val categoryId: String,
     val note: String,
+    val merchant: String? = null,
     val labels: List<String> = emptyList(),
     val splits: List<TransactionSplit>? = null,
 )
@@ -244,6 +254,7 @@ data class NewRecurring(
     val toAccountId: String? = null,
     val categoryId: String,
     val note: String,
+    val merchant: String? = null,
     val labels: List<String> = emptyList(),
     val frequency: RecurrenceFrequency,
     val startDate: String,
@@ -575,6 +586,8 @@ class FinanceStore(
                 recurring = s.recurring.filter { it.accountId != id && it.toAccountId != id },
                 loans = s.loans.filter { it.accountId != id },
                 loanPrepayments = s.loanPrepayments.filter { it.loanId !in orphanedLoanIds },
+                // A template without its account could only fail when used.
+                templates = s.templates.filter { it.accountId != id && it.toAccountId != id },
                 goals = s.goals.map { if (it.linkedAccountId == id) it.copy(linkedAccountId = null) else it },
             ),
         )
@@ -911,7 +924,7 @@ class FinanceStore(
 
     /**
      * Transfer and Miscellaneous are permanent. Everything pointing at the deleted category —
-     * transactions (splits included), recurring rules, loans, rules — moves to the catch-all;
+     * transactions and templates (splits included), recurring rules, loans — moves to the catch-all;
      * its budgets are dropped.
      */
     fun deleteCategory(id: String) = atomically { s ->
@@ -926,6 +939,10 @@ class FinanceStore(
                 budgets = s.budgets.filter { it.categoryId != id },
                 transactions = s.transactions.map { reassignTransactionCategory(it, id, fallbackId) },
                 recurring = s.recurring.map { if (it.categoryId == id) it.copy(categoryId = fallbackId) else it },
+                templates = s.templates.map { t ->
+                    val (categoryId, splits) = reassignCategory(t.categoryId, t.splits, id, fallbackId)
+                    t.copy(categoryId = categoryId, splits = splits)
+                },
                 loans = s.loans.map { if (it.categoryId == id) it.copy(categoryId = fallbackId) else it },
             ),
         )
@@ -939,7 +956,7 @@ class FinanceStore(
         publish(s.copy(labels = s.labels.map { if (it.id == id) updates(it).copy(id = id) else it }))
     }
 
-    /** Strips the label from transactions, and drops budgets scoped to it. */
+    /** Strips the label from transactions and templates, and drops budgets scoped to it. */
     fun deleteLabel(id: String) = atomically { s ->
         val anyHasLabel = s.transactions.any { id in it.labels }
         publish(
@@ -948,6 +965,7 @@ class FinanceStore(
                 transactions = if (anyHasLabel) {
                     s.transactions.map { t -> if (id in t.labels) t.copy(labels = t.labels.filter { it != id }) else t }
                 } else s.transactions,
+                templates = s.templates.map { t -> if (id in t.labels) t.copy(labels = t.labels - id) else t },
                 budgets = s.budgets.filter { it.labelId != id },
             ),
         )
@@ -976,7 +994,7 @@ class FinanceStore(
     fun addRecurring(rule: NewRecurring): String = atomically { s ->
         val created = RecurringTransaction(
             id = idGen(), type = rule.type, amount = rule.amount, accountId = rule.accountId,
-            toAccountId = rule.toAccountId, categoryId = rule.categoryId, note = rule.note, labels = rule.labels,
+            toAccountId = rule.toAccountId, categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels,
             frequency = rule.frequency, startDate = rule.startDate, endDate = rule.endDate,
             maxOccurrences = rule.maxOccurrences, occurrenceCount = 0, pausedAt = rule.pausedAt,
             lastRunDate = rule.lastRunDate, createdAt = clock().toIso(), goalId = rule.goalId,
@@ -1038,7 +1056,7 @@ class FinanceStore(
             Transaction(
                 id = idGen(), type = rule.type, amount = amountOf(rule), accountId = rule.accountId,
                 toAccountId = if (rule.type == TransactionType.Transfer && !rule.toAccountId.isNullOrEmpty()) rule.toAccountId else null,
-                categoryId = rule.categoryId, date = date.toIso(), note = rule.note, labels = rule.labels.toList(),
+                categoryId = rule.categoryId, date = date.toIso(), note = rule.note, merchant = rule.merchant, labels = rule.labels.toList(),
                 createdAt = createdAt, recurringId = rule.id,
             )
         }
@@ -1080,10 +1098,14 @@ class FinanceStore(
         val created = TransactionTemplate(
             id = idGen(), name = template.name, type = template.type, amount = template.amount,
             accountId = template.accountId, toAccountId = template.toAccountId, categoryId = template.categoryId,
-            note = template.note, labels = template.labels, createdAt = clock().toIso(), splits = template.splits,
+            note = template.note, merchant = template.merchant, labels = template.labels, createdAt = clock().toIso(), splits = template.splits,
         )
         publish(s.copy(templates = s.templates + created))
         created.id
+    }
+
+    fun updateTemplate(id: String, updates: (TransactionTemplate) -> TransactionTemplate) = atomically { s ->
+        publish(s.copy(templates = s.templates.map { if (it.id == id) updates(it).copy(id = id) else it }))
     }
 
     fun deleteTemplate(id: String) = atomically { s -> publish(s.copy(templates = s.templates.filter { it.id != id })) }

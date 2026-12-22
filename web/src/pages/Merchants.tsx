@@ -159,8 +159,8 @@ export default function Merchants() {
 
         {merchants.length === 0 && (
           <p className="text-muted-foreground py-12 text-center text-sm">
-            No noted {type === 'expense' ? 'spending' : 'income'} yet — add a note to a transaction
-            to see it show up here.
+            No named {type === 'expense' ? 'spending' : 'income'} yet — add a merchant or a note to
+            a transaction to see it show up here.
           </p>
         )}
       </Main>

@@ -323,7 +323,7 @@ fun YearInReviewScreen(nav: FinioNavigator) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            tx.note.ifEmpty { categoryFor[tx.categoryId]?.name ?: "" }.ifEmpty { "Expense" },
+                            tx.note.ifEmpty { tx.merchant ?: categoryFor[tx.categoryId]?.name ?: "" }.ifEmpty { "Expense" },
                             style = FinioType.bodyMedium,
                             color = colors.foreground,
                             maxLines = 1,

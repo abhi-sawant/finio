@@ -62,7 +62,7 @@ import com.slowatcoding.finio.ui.theme.mix
 private val TypeChips = listOf(TransactionType.Expense to "Spending", TransactionType.Income to "Income")
 
 /**
- * Port of web/src/pages/Merchants.tsx — route `/merchants`. Transactions grouped by their note
+ * Port of web/src/pages/Merchants.tsx — route `/merchants`. Transactions grouped by merchant or note
  * (Spending / Income), biggest first; a row expands to its transactions (each opens Edit
  * Transaction) and offers "Create a rule" → Category Rules prefilled with the merchant.
  */
@@ -107,7 +107,7 @@ fun MerchantsScreen(nav: FinioNavigator) {
 
         if (merchants.isEmpty()) {
             Text(
-                "No noted ${if (type == TransactionType.Expense) "spending" else "income"} yet — add a note to a transaction to see it show up here.",
+                "No named ${if (type == TransactionType.Expense) "spending" else "income"} yet — add a merchant or a note to a transaction to see it show up here.",
                 Modifier.fillMaxWidth().padding(vertical = 48.dp),
                 style = FinioType.body,
                 color = colors.mutedForeground,
@@ -216,7 +216,7 @@ private fun MerchantTransaction(
     val category = categories.firstOrNull { it.id == t.categoryId }
     val account = accounts.firstOrNull { it.id == t.accountId }
     val toAccount = t.toAccountId?.let { id -> accounts.firstOrNull { it.id == id } }
-    val title = t.note.ifEmpty { splitTitle ?: category?.name ?: "Transaction" }
+    val title = t.note.ifEmpty { t.merchant ?: splitTitle ?: category?.name ?: "Transaction" }
     val secondary = if (t.type == TransactionType.Transfer && toAccount != null) {
         "${account?.name ?: "?"} → ${toAccount.name}"
     } else {

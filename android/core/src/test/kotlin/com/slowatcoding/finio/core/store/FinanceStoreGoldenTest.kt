@@ -136,6 +136,7 @@ class FinanceStoreGoldenTest {
             "setRecurringPaused" -> JsonNull.also { store.setRecurringPaused(a[0].s, a[1].b, a.getOrNull(2)?.let { it as? JsonObject }?.get("skipMissed")?.b == true) }
             "processRecurring" -> encode(store.processRecurring(), ListSerializer(Transaction.serializer()))
             "addTemplate" -> str(store.addTemplate(dec(a[0])))
+            "updateTemplate" -> JsonNull.also { store.updateTemplate(a[0].s) { patch(it, serializer(), a[1]) } }
             "deleteTemplate" -> JsonNull.also { store.deleteTemplate(a[0].s) }
             "addGoal" -> str(store.addGoal(dec(a[0])))
             "updateGoal" -> JsonNull.also { store.updateGoal(a[0].s) { patch(it, serializer(), a[1]) } }

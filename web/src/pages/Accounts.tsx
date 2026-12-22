@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Plus, ChevronDown, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
@@ -12,7 +13,7 @@ import {
   getTotalCreditOutstanding,
   getTotalDepositValue,
 } from '@/utils/calculations';
-import { accountDeleteBlockers, isDepositAccount } from '@/utils/deposit';
+import { isDepositAccount } from '@/utils/deposit';
 import type { Account } from '@/types';
 import { AccountCard } from '@/components/accounts/AccountCard';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
@@ -28,7 +29,7 @@ export default function Accounts() {
   const confirm = useConfirm();
   const { accounts, posted } = useLedger();
   const transactions = useFinanceStore((s) => s.transactions);
-  const deleteAccount = useFinanceStore((s) => s.deleteAccount);
+  const handleDelete = useDeleteAccount();
   const setAccountArchived = useFinanceStore((s) => s.setAccountArchived);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const trackerMode = useTrackerMode();
@@ -62,29 +63,6 @@ export default function Accounts() {
     }
     return counts;
   }, [transactions]);
-
-  const handleDelete = async (account: Account) => {
-    const blockers = accountDeleteBlockers(accounts, account.id);
-    if (blockers.length > 0) {
-      toast.error(`Can't delete "${account.name}"`, {
-        description: `${blockers.map((b) => `"${b}"`).join(', ')} pay${blockers.length === 1 ? 's' : ''} out to this account. Delete ${blockers.length === 1 ? 'that deposit' : 'those deposits'} first.`,
-      });
-      return;
-    }
-    const txCount = transactions.filter(
-      (t) => t.accountId === account.id || t.toAccountId === account.id,
-    ).length;
-
-    const confirmed = await confirm({
-      title: `Delete "${account.name}"?`,
-      description:
-        txCount > 0
-          ? `${txCount} transaction${txCount === 1 ? '' : 's'} on this account will be deleted too, and this cannot be undone. Archive it instead to close the account but keep its history.`
-          : 'This cannot be undone.',
-      confirmLabel: 'Delete permanently',
-    });
-    if (confirmed) deleteAccount(account.id);
-  };
 
   const handleToggleArchive = async (account: Account) => {
     if (account.archivedAt) {

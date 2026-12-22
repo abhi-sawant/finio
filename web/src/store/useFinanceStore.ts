@@ -507,6 +507,8 @@ export const useFinanceStore = create<FinanceStore>()(
             ),
             // A transfer rule pointing at the deleted account can never fire again either.
             recurring: state.recurring.filter((r) => r.accountId !== id && r.toAccountId !== id),
+            // A template needs its account to add anything.
+            templates: state.templates.filter((t) => t.accountId !== id && t.toAccountId !== id),
             loans: state.loans.filter((l) => l.accountId !== id),
             loanPrepayments: state.loanPrepayments.filter((p) => !orphanedLoanIds.has(p.loanId)),
             // The link is informational only — drop it rather than leave a goal pointing at
@@ -957,6 +959,7 @@ export const useFinanceStore = create<FinanceStore>()(
             loans: state.loans.map((l) =>
               l.categoryId === id ? { ...l, categoryId: fallbackId } : l,
             ),
+            templates: state.templates.map((t) => reassignTransactionCategory(t, id, fallbackId)),
           };
         });
       },
@@ -987,6 +990,9 @@ export const useFinanceStore = create<FinanceStore>()(
                     : t,
                 )
               : state.transactions,
+            templates: state.templates.map((t) =>
+              t.labels.includes(id) ? { ...t, labels: t.labels.filter((lId) => lId !== id) } : t,
+            ),
             // A label-scoped budget has nothing left to measure once its label is gone — it
             // would otherwise linger as an "Unknown label" card. Same cascade as categories.
             budgets: state.budgets.filter((b) => b.labelId !== id),
@@ -1094,6 +1100,7 @@ export const useFinanceStore = create<FinanceStore>()(
           labels: [...rule.labels],
           createdAt,
           recurringId: rule.id,
+          ...(rule.merchant ? { merchant: rule.merchant } : {}),
           ...(rule.type === 'transfer' && rule.toAccountId
             ? { toAccountId: rule.toAccountId }
             : {}),
@@ -1160,6 +1167,12 @@ export const useFinanceStore = create<FinanceStore>()(
         };
         set((state) => ({ templates: [...state.templates, template] }));
         return template.id;
+      },
+
+      updateTemplate: (id, updates) => {
+        set((state) => ({
+          templates: state.templates.map((t) => (t.id === id ? { ...t, ...updates } : t)),
+        }));
       },
 
       deleteTemplate: (id) => {

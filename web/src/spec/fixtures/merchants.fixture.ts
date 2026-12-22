@@ -17,6 +17,7 @@ function tx(
   amount: number,
   date: string,
   type: Transaction['type'] = 'expense',
+  merchant?: string,
 ): Transaction {
   return {
     id,
@@ -28,6 +29,7 @@ function tx(
     note,
     labels: [],
     createdAt: date,
+    ...(merchant !== undefined ? { merchant } : {}),
   };
 }
 
@@ -65,6 +67,14 @@ export default function cases(): GoldenCase[] {
     tx('k', 'Cafe Coffee Day', 249.75, '2026-06-06T10:00:00.000Z'),
     tx('l', 'Tie A', 100, '2026-06-01T10:00:00.000Z'),
     tx('m', 'Tie-A', 100, '2026-06-01T10:00:00.000Z'),
+    // A merchant names the row; the note only does when there isn't one.
+    tx('n', '', 180, '2026-06-07T10:00:00.000Z', 'expense', 'Blue Tokai'),
+    tx('o', 'Coffee with Asha', 220, '2026-06-08T10:00:00.000Z', 'expense', ' Blue Tokai '),
+    tx('p', 'blue tokai', 90, '2026-06-06T10:00:00.000Z', 'expense', ''),
+    tx('q', 'Dinner', 640, '2026-06-08T10:00:00.000Z', 'expense', 'Swiggy'),
+    tx('r', '', 35, '2026-06-08T10:00:00.000Z', 'expense', '7-11'),
+    tx('s', '', 20, '2026-06-08T10:00:00.000Z', 'expense', 'चाय वाला'),
+    tx('t', 'refund', 15, '2026-06-09T10:00:00.000Z', 'income', '   '),
   ];
   for (const type of ['expense', 'income'] as const) {
     out.push(

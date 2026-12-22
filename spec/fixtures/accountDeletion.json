@@ -1,0 +1,496 @@
+{
+  "module": "accountDeletion",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "accountDeletionImpact",
+      "args": [
+        "a",
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "t2",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a"
+            },
+            {
+              "id": "t3",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "r1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            },
+            {
+              "id": "r2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            }
+          ],
+          "loans": [
+            {
+              "id": "l1",
+              "name": "Car",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l2",
+              "name": "Home",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l3",
+              "name": "Gold",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "templates": [
+            {
+              "id": "p1",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a",
+              "name": "p1"
+            },
+            {
+              "id": "p2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "name": "p2"
+            }
+          ]
+        }
+      ],
+      "out": {
+        "transactions": 2,
+        "recurring": 1,
+        "loans": [
+          "Car",
+          "Home"
+        ],
+        "templates": 1
+      }
+    },
+    {
+      "fn": "accountDeletionImpact",
+      "args": [
+        "b",
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "t2",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a"
+            },
+            {
+              "id": "t3",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "r1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            },
+            {
+              "id": "r2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            }
+          ],
+          "loans": [
+            {
+              "id": "l1",
+              "name": "Car",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l2",
+              "name": "Home",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l3",
+              "name": "Gold",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "templates": [
+            {
+              "id": "p1",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a",
+              "name": "p1"
+            },
+            {
+              "id": "p2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "name": "p2"
+            }
+          ]
+        }
+      ],
+      "out": {
+        "transactions": 2,
+        "recurring": 1,
+        "loans": [
+          "Gold"
+        ],
+        "templates": 2
+      }
+    },
+    {
+      "fn": "accountDeletionImpact",
+      "args": [
+        "none",
+        {
+          "transactions": [
+            {
+              "id": "t1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "t2",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a"
+            },
+            {
+              "id": "t3",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "date": "2026-06-01T10:00:00.000Z",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "recurring": [
+            {
+              "id": "r1",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            },
+            {
+              "id": "r2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "frequency": "monthly",
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "occurrenceCount": 0,
+              "lastRunDate": null
+            }
+          ],
+          "loans": [
+            {
+              "id": "l1",
+              "name": "Car",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l2",
+              "name": "Home",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "a",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            },
+            {
+              "id": "l3",
+              "name": "Gold",
+              "principal": 1000,
+              "interestRate": 10,
+              "tenureMonths": 12,
+              "startDate": "2026-06-01T10:00:00.000Z",
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "createdAt": "2026-06-01T10:00:00.000Z"
+            }
+          ],
+          "templates": [
+            {
+              "id": "p1",
+              "type": "transfer",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "toAccountId": "a",
+              "name": "p1"
+            },
+            {
+              "id": "p2",
+              "type": "expense",
+              "amount": 10,
+              "accountId": "b",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-06-01T10:00:00.000Z",
+              "name": "p2"
+            }
+          ]
+        }
+      ],
+      "out": {
+        "transactions": 0,
+        "recurring": 0,
+        "loans": [],
+        "templates": 0
+      }
+    },
+    {
+      "fn": "describeAccountDeletion",
+      "args": [
+        {
+          "transactions": 0,
+          "recurring": 0,
+          "loans": [],
+          "templates": 0
+        }
+      ],
+      "out": "Nothing else uses this account."
+    },
+    {
+      "fn": "describeAccountDeletion",
+      "args": [
+        {
+          "transactions": 1,
+          "recurring": 0,
+          "loans": [],
+          "templates": 0
+        }
+      ],
+      "out": "This also deletes 1 transaction."
+    },
+    {
+      "fn": "describeAccountDeletion",
+      "args": [
+        {
+          "transactions": 12,
+          "recurring": 1,
+          "loans": [],
+          "templates": 0
+        }
+      ],
+      "out": "This also deletes 12 transactions and 1 recurring rule."
+    },
+    {
+      "fn": "describeAccountDeletion",
+      "args": [
+        {
+          "transactions": 12,
+          "recurring": 2,
+          "loans": [
+            "Car"
+          ],
+          "templates": 1
+        }
+      ],
+      "out": "This also deletes 12 transactions, 2 recurring rules, 1 loan (Car) and 1 template."
+    },
+    {
+      "fn": "describeAccountDeletion",
+      "args": [
+        {
+          "transactions": 0,
+          "recurring": 0,
+          "loans": [
+            "Car",
+            "Home"
+          ],
+          "templates": 3
+        }
+      ],
+      "out": "This also deletes 2 loans (Car, Home) and 3 templates."
+    }
+  ]
+}

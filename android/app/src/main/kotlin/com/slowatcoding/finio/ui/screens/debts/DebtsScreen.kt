@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -125,15 +126,31 @@ fun DebtsScreen(nav: FinioNavigator) {
     var color by rememberSaveable { mutableStateOf(COLOR_PALETTE.first()) }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
 
-    var entryPerson by remember { mutableStateOf<EntryTarget?>(null) }
-    var entryAmount by remember { mutableStateOf("") }
-    var entryNote by remember { mutableStateOf("") }
-    var entryDate by remember { mutableStateOf<LocalDateTime?>(null) }
+    // The open dialog's subject is rebuilt from ids after a rotation, so it is never out of date.
+    var entryPerson by rememberSaveable(
+        stateSaver = Saver<EntryTarget?, ArrayList<String>>(
+            save = { t -> t?.let { arrayListOf(it.person.id, it.mode.name, it.editing?.id ?: "") } },
+            restore = { (personId, mode, entryId) ->
+                val editing = debtEntries.find { it.id == entryId }
+                people.find { it.id == personId }
+                    ?.takeIf { entryId.isEmpty() || editing != null }
+                    ?.let { EntryTarget(it, EntryMode.valueOf(mode), editing) }
+            },
+        ),
+    ) { mutableStateOf(null) }
+    var entryAmount by rememberSaveable { mutableStateOf("") }
+    var entryNote by rememberSaveable { mutableStateOf("") }
+    var entryDate by rememberSaveable { mutableStateOf<LocalDateTime?>(null) }
 
-    var settlePerson by remember { mutableStateOf<PersonBalance?>(null) }
-    var settleAmount by remember { mutableStateOf("") }
-    var settleAccountId by remember { mutableStateOf("") }
-    var settleNote by remember { mutableStateOf("") }
+    var settlePerson by rememberSaveable(
+        stateSaver = Saver<PersonBalance?, String>(
+            save = { it?.person?.id },
+            restore = { id -> people.find { it.id == id }?.let { computePersonBalance(it, debtEntries) } },
+        ),
+    ) { mutableStateOf(null) }
+    var settleAmount by rememberSaveable { mutableStateOf("") }
+    var settleAccountId by rememberSaveable { mutableStateOf("") }
+    var settleNote by rememberSaveable { mutableStateOf("") }
 
     val openAccounts = remember(accounts) { activeAccounts(accounts) }
     val balances = remember(people, debtEntries) { people.map { computePersonBalance(it, debtEntries) } }

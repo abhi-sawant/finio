@@ -11,11 +11,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,10 +25,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,17 +64,22 @@ import com.slowatcoding.finio.core.js.finioZone
 import com.slowatcoding.finio.core.js.jsNumberToString
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
+import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionSplit
+import com.slowatcoding.finio.core.model.TransactionTemplate
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.share.SharedTransactionDraft
 import com.slowatcoding.finio.core.share.matchAccountEnding
+import com.slowatcoding.finio.core.store.NewTemplate
 import com.slowatcoding.finio.core.store.NewTransaction
+import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
+import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
@@ -87,6 +93,7 @@ import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioChip
 import com.slowatcoding.finio.ui.components.FinioDateTimePicker
 import com.slowatcoding.finio.ui.components.FinioIconButton
+import com.slowatcoding.finio.ui.components.FinioPopover
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
@@ -97,6 +104,7 @@ import com.slowatcoding.finio.ui.components.NumberPad
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.components.SegmentedPills
 import com.slowatcoding.finio.ui.components.SelectOption
+import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.components.chromeGlass
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.components.toast
@@ -114,16 +122,63 @@ private data class SplitRow(val categoryId: String = "", val amount: String = ""
 
 private fun blankSplitRows() = listOf(SplitRow(), SplitRow())
 
+private fun splitRowsOf(splits: List<TransactionSplit>?) =
+    if (splits.isNullOrEmpty()) blankSplitRows() else splits.map { SplitRow(it.categoryId, jsNumberToString(it.amount)) }
+
+/** Keeps half-typed split rows across a rotation, flattened to category, amount, category, amount… */
+private val SplitRowsSaver = listSaver<SnapshotStateList<SplitRow>, String>(
+    save = { rows -> rows.flatMap { listOf(it.categoryId, it.amount) } },
+    restore = { flat -> flat.chunked(2) { (categoryId, amount) -> SplitRow(categoryId, amount) }.toMutableStateList() },
+)
+
+/** The fields a transaction and a template have in common: what the form starts from. */
+private class FormSeed(
+    val type: TransactionType,
+    val amount: Double,
+    val accountId: String?,
+    val toAccountId: String?,
+    val categoryId: String,
+    val note: String,
+    val merchant: String?,
+    val labels: List<String>,
+    val splits: List<TransactionSplit>?,
+)
+
+private fun Transaction.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
+
+private fun TransactionTemplate.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
+
+/** Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. */
+private fun Account.takesNewMoney() = archivedAt.isNullOrEmpty() && !type.isDeposit()
+
+/** A template can outlive the account it was saved on: leave a closed one for the user to pick. */
+private fun TransactionTemplate.openAccountsOnly(accounts: List<Account>): FormSeed {
+    fun open(id: String?) = id?.takeIf { accounts.any { a -> a.id == it && a.takesNewMoney() } }
+    return FormSeed(type, amount, open(accountId), open(toAccountId), categoryId, note, merchant, labels, splits)
+}
+
 /**
  * Port of web/src/pages/AddTransaction.tsx — routes `/add-transaction`, `/share-target` and
- * `/edit-transaction/:id` (same page, like the web).
+ * `/edit-transaction/:id` (same page, like the web). With [asTemplate] it edits a saved template
+ * instead (`/add-template`, `/edit-template/:id`): the same fields plus a name, and no date.
+ *
+ * Every field is saveable: rotating the phone recreates the screen, and must not wipe the form.
  *
  * @param transactionId non-null on `/edit-transaction/:id` (already EditGuard-ed by the shell).
+ * @param usedTemplateId fills in a new transaction from a template ("Use" on the Templates page).
+ * @param templateId non-null on `/edit-template/:id`.
  * @param draft share-sheet / shortcut draft; seeds a blank form only, never an edit.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: SharedTransactionDraft?) {
+fun AddTransactionScreen(
+    nav: FinioNavigator,
+    transactionId: String?,
+    draft: SharedTransactionDraft?,
+    usedTemplateId: String? = null,
+    asTemplate: Boolean = false,
+    templateId: String? = null,
+) {
     val store = financeStore()
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
@@ -135,19 +190,26 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
     // Snapshotted once: deleting the row from here must not flip the form into "add" mode.
     val existing = remember(transactionId) { transactionId?.let { id -> store.current.transactions.find { it.id == id } } }
 
+    val editingTemplate = remember(templateId) { templateId?.let { id -> store.current.templates.find { it.id == id } } }
+    val seed = remember(existing, editingTemplate, usedTemplateId) {
+        existing?.seed() ?: editingTemplate?.seed()
+            ?: store.current.templates.find { it.id == usedTemplateId }?.openAccountsOnly(store.current.accounts)
+    }
+
     /** The OS-provided draft only ever seeds a blank form. */
     val shared = if (existing != null) null else draft
 
-    var type by remember { mutableStateOf(existing?.type ?: shared?.type ?: TransactionType.Expense) }
-    var amount by remember { mutableStateOf(existing?.let { jsNumberToString(it.amount) } ?: shared?.amount ?: "") }
-    var accountId by remember {
-        mutableStateOf(existing?.accountId
+    var name by rememberSaveable { mutableStateOf(editingTemplate?.name ?: "") }
+    var type by rememberSaveable { mutableStateOf(seed?.type ?: shared?.type ?: TransactionType.Expense) }
+    var amount by rememberSaveable { mutableStateOf(seed?.let { jsNumberToString(it.amount) } ?: shared?.amount ?: "") }
+    var accountId by rememberSaveable {
+        mutableStateOf(seed?.accountId
             ?: matchAccountEnding(shared?.accountEnding, activeAccounts(store.current.accounts))?.id
-            ?: store.current.accounts.firstOrNull { it.archivedAt.isNullOrEmpty() && !it.type.isDeposit() }?.id ?: "")
+            ?: store.current.accounts.firstOrNull { it.takesNewMoney() }?.id ?: "")
     }
-    var toAccountId by remember { mutableStateOf(existing?.toAccountId ?: "") }
-    var categoryId by remember { mutableStateOf(existing?.categoryId ?: "") }
-    var date by remember {
+    var toAccountId by rememberSaveable { mutableStateOf(seed?.toAccountId ?: "") }
+    var categoryId by rememberSaveable { mutableStateOf(seed?.categoryId ?: "") }
+    var date by rememberSaveable {
         mutableStateOf(
             LocalDateTime.parse(
                 existing?.let { toLocalDateTimeInputValue(it.date) }
@@ -156,16 +218,29 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
             ),
         )
     }
-    var note by remember { mutableStateOf(existing?.note ?: shared?.note ?: "") }
-    var merchant by remember { mutableStateOf(existing?.merchant ?: "") }
-    var selectedLabels by remember { mutableStateOf(existing?.labels ?: emptyList()) }
+    var note by rememberSaveable { mutableStateOf(seed?.note ?: shared?.note ?: "") }
+    var merchant by rememberSaveable { mutableStateOf(seed?.merchant ?: "") }
+    var selectedLabels by rememberSaveable { mutableStateOf(seed?.labels ?: emptyList()) }
 
-    var splitMode by remember { mutableStateOf(!existing?.splits.isNullOrEmpty()) }
-    val splitRows = remember {
-        mutableStateListOf<SplitRow>().apply {
-            val splits = existing?.splits
-            if (!splits.isNullOrEmpty()) addAll(splits.map { SplitRow(it.categoryId, jsNumberToString(it.amount)) }) else addAll(blankSplitRows())
-        }
+    var splitMode by rememberSaveable { mutableStateOf(!seed?.splits.isNullOrEmpty()) }
+    val splitRows = rememberSaveable(saver = SplitRowsSaver) { splitRowsOf(seed?.splits).toMutableStateList() }
+    var templatesOpen by remember { mutableStateOf(false) }
+
+    /** Fill the form in from a template. The date stays as it is. */
+    val applyTemplate = { saved: TransactionTemplate ->
+        val t = saved.openAccountsOnly(store.current.accounts)
+        type = t.type
+        amount = jsNumberToString(t.amount)
+        t.accountId?.let { accountId = it }
+        toAccountId = t.toAccountId ?: ""
+        categoryId = t.categoryId
+        merchant = t.merchant ?: ""
+        note = t.note
+        selectedLabels = t.labels
+        splitMode = !t.splits.isNullOrEmpty()
+        splitRows.clear()
+        splitRows.addAll(splitRowsOf(t.splits))
+        templatesOpen = false
     }
 
     val goBack: () -> Unit = { if (!nav.back()) nav.replace(Routes.Dashboard) }
@@ -189,10 +264,10 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
     val noteSuggestions = remember(state.transactions) { distinctValues(state.transactions) { it.note } }
     val merchantSuggestions = remember(state.transactions) { distinctValues(state.transactions) { it.merchant } }
 
-    // Archived accounts and FD/RD deposits are hidden (deposits are funded by the deposit flow), but keep one an existing transaction already sits on.
-    val selectableAccounts = remember(accounts, existing) {
-        val inUse = setOfNotNull(existing?.accountId, existing?.toAccountId?.takeIf { it.isNotEmpty() })
-        accounts.filter { it.id in inUse || (it.archivedAt.isNullOrEmpty() && !it.type.isDeposit()) }
+    // Archived accounts and FD/RD deposits are hidden, but keep one that what is being edited already sits on.
+    val selectableAccounts = remember(accounts, existing, editingTemplate) {
+        val inUse = setOfNotNull(existing?.accountId, existing?.toAccountId, editingTemplate?.accountId, editingTemplate?.toAccountId)
+        accounts.filter { it.id in inUse || it.takesNewMoney() }
     }
 
     val filteredCategories = remember(categories, type) { miscLast(categories.filter { isCategoryValidForType(it, type) }) }
@@ -274,6 +349,14 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
             return@submit
         }
 
+        val templateName = cleanText(name, MAX_NAME_LENGTH)
+            .ifEmpty { cleanText(merchant, MAX_NAME_LENGTH) }
+            .ifEmpty { cleanText(note, MAX_NAME_LENGTH) }
+        if (asTemplate && templateName.isEmpty()) {
+            toast.error("Name the template")
+            return@submit
+        }
+
         submitting[0] = true
         val transferCategory = findTransferCategory(categories)
         val finalCategoryId = when {
@@ -287,7 +370,25 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
         val splits = if (useSplits) splitRows.map { TransactionSplit(it.categoryId, roundMoney(parseFloatJs(it.amount))) } else null
         val to = if (type == TransactionType.Transfer) toAccountId else null
 
-        if (existing != null) {
+        if (asTemplate) {
+            if (editingTemplate != null) {
+                store.updateTemplate(editingTemplate.id) {
+                    it.copy(
+                        name = templateName, type = type, amount = parsedAmount, accountId = accountId, toAccountId = to,
+                        categoryId = finalCategoryId, note = cleanNote, merchant = cleanMerchant, labels = selectedLabels, splits = splits,
+                    )
+                }
+                toast.success("Template updated")
+            } else {
+                store.addTemplate(
+                    NewTemplate(
+                        name = templateName, type = type, amount = parsedAmount, accountId = accountId, toAccountId = to,
+                        categoryId = finalCategoryId, note = cleanNote, merchant = cleanMerchant, labels = selectedLabels, splits = splits,
+                    ),
+                )
+                toast.success("Template saved")
+            }
+        } else if (existing != null) {
             store.updateTransaction(existing.id) {
                 it.copy(
                     type = type, amount = parsedAmount, accountId = accountId, toAccountId = to,
@@ -308,6 +409,11 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
     }
 
     val handleDelete: () -> Unit = {
+        editingTemplate?.let { template ->
+            val undo = store.withUndo { deleteTemplate(template.id) }
+            goBack()
+            undo?.let { undoToast("Template deleted", onUndo = it) }
+        }
         // Cheap and fully reversible, so undo beats a confirm prompt here (as on the web).
         existing?.let { tx ->
             val removed = store.deleteTransaction(tx.id)
@@ -324,14 +430,32 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
             bottomObscured = with(LocalDensity.current) { footerHeight.toDp() },
             header = {
                 BackButton(nav, onBack = goBack)
-                ScreenTitle(if (existing != null) "Edit transaction" else "Add transaction")
-                if (existing != null) {
+                ScreenTitle(
+                    when {
+                        editingTemplate != null -> "Edit template"
+                        asTemplate -> "Add template"
+                        existing != null -> "Edit transaction"
+                        else -> "Add transaction"
+                    },
+                )
+                if (existing != null || editingTemplate != null) {
                     HeaderIconButton(LucideIcons.Trash2, "Delete", onClick = handleDelete, tone = HeaderIconTone.Destructive)
                 } else {
                     HeaderIconSpacer()
                 }
             },
         ) {
+            if (asTemplate) {
+                Column {
+                    FieldLabel("Template name")
+                    FinioTextField(
+                        value = name,
+                        onValueChange = { name = stripLeading(it).take(MAX_NAME_LENGTH) },
+                        placeholder = "e.g. Morning coffee",
+                    )
+                }
+            }
+
             // Type selector — one lavender selected state for every type.
             SegmentedPills(
                 options = listOf(TransactionType.Expense to "Expense", TransactionType.Income to "Income", TransactionType.Transfer to "Transfer"),
@@ -340,7 +464,31 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
             )
 
             Column {
-                FieldLabel("Amount")
+                if (!asTemplate && existing == null && state.templates.isNotEmpty()) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(bottom = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FieldLabel("Amount", bottomGap = 0.dp)
+                        Box {
+                            FinioChip("Use template", selected = false, onClick = { templatesOpen = true }, leadingIcon = LucideIcons.LayoutTemplate)
+                            if (templatesOpen) {
+                                FinioPopover(onDismissRequest = { templatesOpen = false }) {
+                                    TemplateList(
+                                        onPick = applyTemplate,
+                                        onManage = {
+                                            templatesOpen = false
+                                            nav.navigate(Routes.Templates)
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    FieldLabel("Amount")
+                }
                 NumberPad(value = amount, onValueChange = { amount = it })
             }
 
@@ -459,9 +607,11 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
                 }
             }
 
-            Column {
-                FieldLabel("Date & time")
-                FinioDateTimePicker(value = date, onValueChange = { date = it })
+            if (!asTemplate) {
+                Column {
+                    FieldLabel("Date & time")
+                    FinioDateTimePicker(value = date, onValueChange = { date = it })
+                }
             }
 
             SuggestingField("Merchant", "Who was it with...", merchant, merchantSuggestions) { merchant = it }
@@ -510,12 +660,17 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
                 .onSizeChanged { footerHeight = it.height }
                 .background(colors.chromeGlass)
                 .drawBehind { drawLine(colors.glassBorder, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
-                .windowInsetsPadding(WindowInsets.navigationBars)
+                .windowInsetsPadding(bottomEdge())
                 .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
             FinioButton(
-                if (existing != null) "Update transaction" else "Add transaction",
+                when {
+                    editingTemplate != null -> "Update template"
+                    asTemplate -> "Save template"
+                    existing != null -> "Update transaction"
+                    else -> "Add transaction"
+                },
                 onClick = handleSubmit,
                 modifier = Modifier.widthIn(max = 512.dp).fillMaxWidth(),
                 size = ButtonSize.Lg,

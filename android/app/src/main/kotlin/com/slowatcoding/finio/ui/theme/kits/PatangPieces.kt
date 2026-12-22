@@ -8,10 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -47,6 +45,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.slowatcoding.finio.ui.components.bottomEdge
 import com.slowatcoding.finio.ui.navigation.FinioTab
 import com.slowatcoding.finio.ui.shell.tabClickable
 import com.slowatcoding.finio.ui.theme.CssShadow
@@ -228,7 +227,7 @@ internal fun PatangTabBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modif
             .fillMaxWidth()
             .cssShadow(RectangleShape, shadow)
             .background(colors.card)
-            .windowInsetsPadding(WindowInsets.navigationBars)
+            .windowInsetsPadding(bottomEdge())
             .padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

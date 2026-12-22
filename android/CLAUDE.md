@@ -65,7 +65,7 @@ android/
         │   ├── api/       FinioApi (OkHttp, typed endpoints)
         │   ├── backup/    AutoBackup (+ policy, workers, scheduler, host contracts)
         │   ├── files/     BackupFolder (SAF), Documents, ShareExport, BackupRotation
-        │   ├── lock/      BiometricUnlock, AppLifecycleWatcher, BackgroundedAtStore, SecureWindowEffect
+        │   ├── lock/      BiometricUnlock, AppLifecycleWatcher, PickerPause, BackgroundedAtStore, SecureWindowEffect
         │   ├── notify/    NotificationScheduler/Runner/Store, permission requester
         │   └── share/     LaunchTarget, DeepLinks, IncomingIntent
         └── ui/
@@ -95,7 +95,20 @@ android/
 - **Auto-lock** (`AppContainer.onBackground/onForeground`, the port of `useAutoLock`): background →
   stamp `BackgroundedAtStore` (clear it when locked or the lock is off), lock immediately when
   `autoLockMinutes == 0`; foreground → `shouldLockOnResume`. `AppLockState.lock()` dismisses all
-  toasts and clears the stamp. `FLAG_SECURE` is on whenever the lock is enabled.
+  toasts and clears the stamp. `FLAG_SECURE` is on whenever the lock is enabled. A system file or
+  folder picker is another app in front, so open one with `launcher.launchPicker(…)` and call
+  `PickerPause.shared.end()` in its callback: the lock then waits for it, for five minutes at most and
+  only until the screen goes off. Without that, "Lock immediately" interrupts imports and exports.
+- **Rotation recreates the activity.** Anything the user has typed or picked must be in
+  `rememberSaveable`; plain `remember` silently puts a default back, which once changed a rule's start
+  date on save. `LocalDate`/`LocalDateTime` need no saver. For a model object, save its id and look it
+  up again (`DebtsScreen.entryPerson`). Passwords, PINs and passphrases stay in plain `remember`.
+- **Screen edges**: in landscape the navigation buttons and camera cutout are at the sides. Pad with
+  `topEdge()`, `bottomEdge()` or `sideEdges()` (`ui/components/ScreenInsets.kt`), never with a bare
+  `WindowInsets.statusBars`/`navigationBars`.
+- **Stopped backups** show a band on Home: the pure `backupWarning()` (`AutoBackupPolicy.kt`) covers an
+  expired login, a missing backup folder and seven days without a finished backup. It only speaks up
+  for kinds of backup the user turned on.
 - **The foreground pass** (web `Layout.tsx` effects, same order): `processRecurring` (Undo toast) →
   `processMaturities` (toast) → `captureNetWorthSnapshots` → `refreshReminders()` → cloud + local
   auto backups. Runs on cold start **and** on every return to the foreground, but only once the

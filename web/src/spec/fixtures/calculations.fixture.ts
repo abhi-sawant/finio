@@ -1023,7 +1023,7 @@ export default function cases(): GoldenCase[] {
     nasty('c4', '@SUM(1)'),
     nasty('c5', '\tTabbed'),
     nasty('c6', '\rCarriage'),
-    nasty('c7', 'He said "hi", twice'),
+    nasty('c7', 'He said "hi", twice', { merchant: '=Blue "Tokai"' }),
     nasty('c8', 'a=b is fine'),
     nasty('c9', ' =leading space'),
     nasty('c10', 'split', {

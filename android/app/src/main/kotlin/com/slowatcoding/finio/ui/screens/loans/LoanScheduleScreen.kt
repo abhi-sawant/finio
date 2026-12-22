@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -106,7 +107,7 @@ fun LoanScheduleScreen(nav: FinioNavigator, loanId: String) {
 
     val nextDueRow = status?.let { schedule.getOrNull(it.paidInstallments) }
     val defaultYear = nextDueRow?.let { iso(it.date).fullYear } ?: groups.lastOrNull()?.year
-    var openYears by remember { mutableStateOf<Set<Int>?>(null) }
+    var openYears by rememberSaveable { mutableStateOf<Set<Int>?>(null) }
     val expandedYears = openYears ?: setOfNotNull(defaultYear)
     fun toggleYear(year: Int) {
         val next = (openYears ?: setOfNotNull(defaultYear)).toMutableSet()
@@ -372,8 +373,8 @@ private val AMOUNT_INPUT = Regex("""^\d*(\.\d{0,2})?$""")
 @Composable
 private fun PrepayCalculator(loan: LoanScheduleInput, money: MoneyFormatter, onRecord: () -> Unit) {
     val colors = FinioTheme.colors
-    var amount by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf<LocalDate?>(LocalDate.parse(todayKey())) }
+    var amount by rememberSaveable { mutableStateOf("") }
+    var date by rememberSaveable { mutableStateOf<LocalDate?>(LocalDate.parse(todayKey())) }
     val limit = remember(loan) { maxPrepayment(loan) }
     val parsed = parseFloatOrZero(amount)
     val overLimit = parsed > limit + 0.005

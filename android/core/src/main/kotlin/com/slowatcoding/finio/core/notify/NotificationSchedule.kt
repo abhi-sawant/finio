@@ -80,7 +80,7 @@ private fun buildBillEntries(input: NotificationScheduleInput, now: Instant): Li
         // already a real transaction. futureOccurrences honours pause / endDate / maxOccurrences.
         for (occurrence in futureOccurrences(rule, now, horizonEnd)) {
             val categoryName = input.categories.firstOrNull { it.id == rule.categoryId }?.name ?: "Recurring"
-            val name = jsTrim(rule.note).ifEmpty { categoryName }
+            val name = jsTrim(rule.note).ifEmpty { rule.merchant?.ifEmpty { null } ?: categoryName }
 
             entries += ScheduledNotification(
                 id = "bill:${rule.id}:${dayKey(occurrence)}",

@@ -282,6 +282,7 @@ export default async function cases(): Promise<GoldenCase[]> {
       categoryId: 'cat-1',
       note: 'Morning coffee',
       labels: [],
+      merchant: 'Blue Tokai',
     });
     run('addTemplate', T1, {
       name: 'Rent split',
@@ -296,6 +297,7 @@ export default async function cases(): Promise<GoldenCase[]> {
         { categoryId: 'cat-5', amount: 5000 },
       ],
     });
+    run('updateTemplate', T1, tmpl, { amount: 175, name: 'Coffee run' });
     run('deleteTemplate', T1, tmpl);
     run('addCategory', T1, { name: 'Side gigs', icon: 'laptop', color: '#146b54', type: 'income' });
     run('updateCategory', T1, get().categories.at(-1)!.id, { name: 'Side gig income' });
@@ -370,6 +372,7 @@ export default async function cases(): Promise<GoldenCase[]> {
       accountId: bank,
       categoryId: 'cat-11',
       note: 'SIP',
+      merchant: 'Groww',
       labels: ['lbl-6'],
       frequency: 'monthly',
       startDate: iso(2026, 1, 15, 9),

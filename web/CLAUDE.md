@@ -121,7 +121,7 @@ src/
 │   ├── insights.ts           # Insights feed + subscription detection + normalizeNote() (shared with merchants.ts)
 │   ├── loan.ts                # Pure EMI amortization schedule + prepayment "what if" calculator
 │   ├── deposit.ts             # Pure FD/RD valuation, maturity planner, delete-blocker check
-│   ├── merchants.ts           # Groups transactions by note into merchant summaries (heuristic, not an entity)
+│   ├── merchants.ts           # Groups transactions by merchant, else note, into summaries (heuristic, not an entity)
 │   ├── notifications.ts      # Reminder types + due-selection (leaf — imported by the SW)
 │   ├── notificationSchedule.ts # Pure builder: bills, budget breaches, card dues, daily-log nudge → schedule
 │   ├── shareTarget.ts        # Share Target / shortcut param parsing (SMS amount extraction)
@@ -172,6 +172,8 @@ app is rendered above `<Routes>` in `App.tsx` — hydration → app lock → onb
 - `/manage-categories`, `/manage-labels`
 - `/goals`, `/debts`
 - `/loans`, `/add-loan`, `/edit-loan/:id`
+- `/templates`, `/add-template`, `/edit-template/:id` — saved templates; the forms are `AddTransaction` with `asTemplate`. `/add-transaction?template=<id>` starts a transaction from one
+- `/transactions` keeps its search and filters in the address (`q`, `type`, `account`, `category`, `label`, `from`, `to`), always written with `replace`, so Back from a transaction finds them again
 - `/merchants` — grouped view of who transactions went to/came from
 - `/year-in-review` — annual look-back, year-offset navigable
 - `/share-target` — Web Share Target; renders `AddTransaction`. **Must stay an explicit route**, or the `*` catch-all would redirect to `/` and drop the shared payload's query params.
@@ -317,7 +319,13 @@ are explicit devDependencies — they previously resolved only through npm hoist
 
 `virtual:pwa-register` is deliberately never imported: `tsconfig.app.json` declares only
 `["vite/client"]` and there is no `vite-env.d.ts`, so it is a hard `tsc -b` break.
-`navigator.serviceWorker.ready` covers every need. **The PWA is not built under `vite dev`** — use
+`navigator.serviceWorker.ready` covers every need.
+
+Because the new worker takes over at once, a tab that is still open can ask for a page chunk the
+update removed. `useUpdatePrompt` offers **Reload** when the worker changes, and
+[`chunkReload.ts`](src/services/chunkReload.ts) reloads once (30 s guard) when a chunk fails to load.
+
+**The PWA is not built under `vite dev`** — use
 `npm run build && npm run preview` (there is a `finio-preview` launch config).
 
 ---

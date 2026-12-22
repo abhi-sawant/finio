@@ -14,6 +14,7 @@ import {
 import { BudgetHealthBadge, BudgetProgressBar } from '@/components/budgets/BudgetHealthBadge';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { withUndo } from '@/store/withUndo';
 import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency } from '@/utils/formatters';
 import { firstFreeScope } from '@/utils/validation';
@@ -339,7 +340,10 @@ export default function Budgets() {
                     description: 'Your transactions are unaffected — only the limit is removed.',
                     confirmLabel: 'Delete budget',
                   });
-                  if (confirmed) deleteBudget(s.budget.id);
+                  if (!confirmed) return;
+                  const undo = withUndo(() => deleteBudget(s.budget.id));
+                  if (undo)
+                    toast.success('Budget deleted', { action: { label: 'Undo', onClick: undo } });
                 }}
               />
             ))}

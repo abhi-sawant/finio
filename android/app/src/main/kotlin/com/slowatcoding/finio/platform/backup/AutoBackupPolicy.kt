@@ -2,6 +2,7 @@ package com.slowatcoding.finio.platform.backup
 
 import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.js.parseJsDate
+import java.time.Duration
 import java.time.Instant
 
 /*
@@ -33,6 +34,47 @@ fun shouldPromptForBackupUnlock(
     val last = lastBackupAt?.let { parseJsDate(it) }
     if (last != null && todayKey(last) == today) return false
     return true
+}
+
+/** Why automatic backup needs the user, worst first. */
+enum class BackupWarning { SessionExpired, NoFolder, Stale }
+
+/** Days without a finished backup before Home says so. */
+const val STALE_BACKUP_DAYS = 7L
+
+/** When data last reached the cloud account or the backup folder. */
+fun lastBackupTime(lastBackupAt: String?, lastLocalBackupAt: String?): Instant? = listOfNotNull(
+    lastBackupAt?.let { parseJsDate(it) },
+    // A bare day key: start of that day, here.
+    lastLocalBackupAt?.let { parseJsDate("${it}T00:00") },
+).maxOrNull()
+
+/**
+ * Whether Home should warn that the backups the user turned on have stopped. Background runs skip
+ * without a word (no folder, a lost permission, a locked passphrase, no network), so without this
+ * the first sign would be a restore with nothing to restore. Someone who turned on neither kind of
+ * backup is never warned. [since] is when they started using Finio, for a backup that has never run.
+ */
+fun backupWarning(
+    hasData: Boolean,
+    signedIn: Boolean,
+    sessionExpired: Boolean,
+    lastBackupAt: String?,
+    autoLocalBackup: Boolean,
+    folderGranted: Boolean,
+    lastLocalBackupAt: String?,
+    since: String?,
+    now: Instant,
+): BackupWarning? {
+    if (!hasData) return null
+    if (signedIn && sessionExpired) return BackupWarning.SessionExpired
+    fun recent(at: Instant?) = at != null && Duration.between(at, now).toDays() < STALE_BACKUP_DAYS
+    if (signedIn && recent(lastBackupTime(lastBackupAt, null))) return null
+    if (autoLocalBackup && !folderGranted) return BackupWarning.NoFolder
+    if (autoLocalBackup && recent(lastBackupTime(null, lastLocalBackupAt))) return null
+    if (!signedIn && !autoLocalBackup) return null
+    val last = lastBackupTime(lastBackupAt.takeIf { signedIn }, lastLocalBackupAt) ?: since?.let { parseJsDate(it) }
+    return if (last == null || recent(last)) null else BackupWarning.Stale
 }
 
 /** `autoLocalBackupIfNeeded`: enabled → has data → not already done today. */

@@ -15,6 +15,7 @@ import { CloudConflictDialog } from '@/components/CloudConflictDialog';
 import { StorageFullDialog } from '@/components/StorageFullDialog';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { useStoreSync } from '@/hooks/useStoreSync';
+import { useUpdatePrompt } from '@/hooks/useUpdatePrompt';
 
 const Onboarding = lazy(() =>
   import('@/components/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
@@ -43,6 +44,7 @@ const Debts = lazy(() => import('@/pages/Debts'));
 const Loans = lazy(() => import('@/pages/Loans'));
 const AddLoan = lazy(() => import('@/pages/AddLoan'));
 const LoanSchedule = lazy(() => import('@/pages/LoanSchedule'));
+const Templates = lazy(() => import('@/pages/Templates'));
 const Merchants = lazy(() => import('@/pages/Merchants'));
 const YearInReview = lazy(() => import('@/pages/YearInReview'));
 const Login = lazy(() => import('@/pages/auth/Login'));
@@ -84,6 +86,7 @@ function EditGuard({
 const hasAccount = (id: string) => useFinanceStore.getState().accounts.some((a) => a.id === id);
 const hasTransaction = (id: string) =>
   useFinanceStore.getState().transactions.some((t) => t.id === id);
+const hasTemplate = (id: string) => useFinanceStore.getState().templates.some((t) => t.id === id);
 const hasLoan = (id: string) => useFinanceStore.getState().loans.some((l) => l.id === id);
 
 /** Readable before setup, so the landing page's footer links work for a first-time visitor. */
@@ -168,6 +171,16 @@ function AppRoutes() {
             </EditGuard>
           }
         />
+        <Route path="templates" element={<Templates />} />
+        <Route path="add-template" element={<AddTransaction key="template" asTemplate />} />
+        <Route
+          path="edit-template/:id"
+          element={
+            <EditGuard exists={hasTemplate} fallback="/templates">
+              <AddTransaction key="template" asTemplate />
+            </EditGuard>
+          }
+        />
         <Route path="merchants" element={<Merchants />} />
         <Route path="year-in-review" element={<YearInReview />} />
       </Route>
@@ -192,6 +205,7 @@ export default function App() {
   useAutoHide();
   useStoreSync();
   useReminderSync();
+  useUpdatePrompt();
 
   return (
     <ErrorBoundary>

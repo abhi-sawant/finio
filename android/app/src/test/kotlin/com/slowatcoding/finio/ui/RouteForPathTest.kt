@@ -36,6 +36,16 @@ class RouteForPathTest {
     }
 
     @Test
+    fun templates() {
+        assertEquals(Routes.Templates, routeForPath("/templates"))
+        assertEquals(Routes.AddTemplate, routeForPath("/add-template"))
+        assertEquals(Routes.EditTemplate("t1"), routeForPath("/edit-template/t1"))
+        val use = routeForPath("/add-transaction?template=t1") as Routes.AddTransaction
+        assertEquals("t1", use.template)
+        assertNull(use.draft())
+    }
+
+    @Test
     fun addTransactionCarriesTheShortcutDraft() {
         assertEquals(Routes.AddTransaction(), routeForPath("/add-transaction"))
         assertNull(Routes.AddTransaction().draft())

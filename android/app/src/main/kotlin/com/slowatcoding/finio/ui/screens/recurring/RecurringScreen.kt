@@ -50,7 +50,9 @@ import com.slowatcoding.finio.core.store.isRulePaused
 import com.slowatcoding.finio.core.store.lastOccurrenceOnOrBefore
 import com.slowatcoding.finio.core.store.nextDueDate
 import com.slowatcoding.finio.core.store.previewBackfill
+import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.store.withoutPause
+import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
@@ -147,10 +149,11 @@ fun RecurringScreen(nav: FinioNavigator) {
     var toAccountId by rememberSaveable { mutableStateOf("") }
     var categoryId by rememberSaveable { mutableStateOf("") }
     var note by rememberSaveable { mutableStateOf("") }
+    var merchant by rememberSaveable { mutableStateOf("") }
     var frequency by rememberSaveable { mutableStateOf(RecurrenceFrequency.Monthly) }
-    var startDate by remember { mutableStateOf<LocalDateTime?>(nowMinute()) }
+    var startDate by rememberSaveable { mutableStateOf<LocalDateTime?>(nowMinute()) }
     var endMode by rememberSaveable { mutableStateOf(EndMode.Never) }
-    var endDate by remember { mutableStateOf<LocalDate?>(null) }
+    var endDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var maxOccurrences by rememberSaveable { mutableStateOf("") }
     var goalId by rememberSaveable { mutableStateOf("") }
     var pending by remember { mutableStateOf<PendingRule?>(null) }
@@ -172,6 +175,7 @@ fun RecurringScreen(nav: FinioNavigator) {
         toAccountId = ""
         categoryId = ""
         note = ""
+        merchant = ""
         frequency = RecurrenceFrequency.Monthly
         startDate = nowMinute()
         endMode = EndMode.Never
@@ -193,6 +197,7 @@ fun RecurringScreen(nav: FinioNavigator) {
         toAccountId = rule.toAccountId ?: ""
         categoryId = rule.categoryId
         note = rule.note
+        merchant = rule.merchant ?: ""
         frequency = rule.frequency
         startDate = LocalDateTime.parse(toLocalDateTimeInputValue(rule.startDate))
         endMode = when {
@@ -247,6 +252,7 @@ fun RecurringScreen(nav: FinioNavigator) {
             toAccountId = if (type == TransactionType.Transfer) toAccountId else null,
             categoryId = if (type == TransactionType.Transfer) (transferCategory?.id ?: categoryId) else categoryId,
             note = cleanText(note, MAX_NOTE_LENGTH),
+            merchant = cleanText(merchant, MAX_NAME_LENGTH).ifEmpty { null },
             labels = existing?.labels ?: emptyList(),
             frequency = frequency,
             startDate = start.toIso(),
@@ -281,7 +287,7 @@ fun RecurringScreen(nav: FinioNavigator) {
             store.updateRecurring(ruleEditingId) {
                 it.copy(
                     type = rule.type, amount = rule.amount, accountId = rule.accountId, toAccountId = rule.toAccountId,
-                    categoryId = rule.categoryId, note = rule.note, labels = rule.labels, frequency = rule.frequency,
+                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency,
                     startDate = rule.startDate, endDate = rule.endDate, maxOccurrences = rule.maxOccurrences,
                     lastRunDate = lastRunDate, goalId = rule.goalId,
                 )
@@ -290,7 +296,7 @@ fun RecurringScreen(nav: FinioNavigator) {
             store.addRecurring(
                 NewRecurring(
                     type = rule.type, amount = rule.amount, accountId = rule.accountId, toAccountId = rule.toAccountId,
-                    categoryId = rule.categoryId, note = rule.note, labels = rule.labels, frequency = rule.frequency,
+                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency,
                     startDate = rule.startDate, endDate = rule.endDate, maxOccurrences = rule.maxOccurrences,
                     lastRunDate = lastRunDate, goalId = rule.goalId,
                 ),
@@ -403,6 +409,14 @@ fun RecurringScreen(nav: FinioNavigator) {
                             )
                         }
                     }
+                    FormField("Merchant") {
+                        FinioTextField(
+                            merchant,
+                            { merchant = stripLeading(it).take(MAX_NAME_LENGTH) },
+                            Modifier.fillMaxWidth(),
+                            placeholder = "Who is it with...",
+                        )
+                    }
                     FormField("Note") {
                         FinioTextField(
                             note,
@@ -481,7 +495,7 @@ fun RecurringScreen(nav: FinioNavigator) {
                     if (index > 0) FinioDivider()
                     RuleRow(
                         rule = r,
-                        title = r.note.ifEmpty { categories.find { it.id == r.categoryId }?.name ?: "Recurring" },
+                        title = r.note.ifEmpty { r.merchant ?: categories.find { it.id == r.categoryId }?.name ?: "Recurring" },
                         accountsText = if (r.type == TransactionType.Transfer) "${accountName(r.accountId)} → ${accountName(r.toAccountId)}"
                         else accountName(r.accountId),
                         amountText = (when (r.type) {
@@ -506,7 +520,7 @@ fun RecurringScreen(nav: FinioNavigator) {
                                     "Transactions it has already generated are kept — only future occurrences stop.",
                                     confirmLabel = "Delete rule",
                                 )
-                                if (ok) store.deleteRecurring(r.id)
+                                if (ok) store.withUndo { deleteRecurring(r.id) }?.let { undoToast("Recurring rule deleted", onUndo = it) }
                             }
                         },
                     )

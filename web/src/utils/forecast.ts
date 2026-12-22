@@ -331,7 +331,7 @@ export function buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     .map(
       (t): ScheduledFlow => ({
         ruleId: `tx:${t.id}`,
-        note: t.note,
+        note: t.note || t.merchant || '',
         categoryId: t.categoryId,
         date: parseISO(t.date),
         type: t.type,
@@ -344,7 +344,7 @@ export function buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     .flatMap((rule): ScheduledFlow[] =>
       futureOccurrences(rule, now, horizon).map((date) => ({
         ruleId: rule.id,
-        note: rule.note,
+        note: rule.note || rule.merchant || '',
         categoryId: rule.categoryId,
         date,
         type: rule.type,

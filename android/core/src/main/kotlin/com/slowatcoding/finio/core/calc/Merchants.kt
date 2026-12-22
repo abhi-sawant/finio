@@ -5,9 +5,10 @@ import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.util.jsTrim
 
-// Port of web/src/utils/merchants.ts — "spending by merchant" without a schema change. Groups
-// on normalizeNote() (the same key subscription detection uses), so notes that differ only by
-// digits/punctuation collapse; the display name is the group's most common raw note, ties broken
+// Port of web/src/utils/merchants.ts — "spending by merchant". A row's name is its merchant when it
+// has one, otherwise its note. Groups on normalizeNote() (the same key subscription detection
+// uses), so names that differ only by digits/punctuation collapse; the display name is the group's
+// most common raw name, ties broken
 // by recency. A view, not an entity: there is no merchant id anywhere.
 //
 // The web sorts dates with `localeCompare`; ordinal comparison agrees for ISO strings of the same
@@ -15,9 +16,9 @@ import com.slowatcoding.finio.core.util.jsTrim
 
 /** Expense or income — a transfer has no merchant. */
 data class MerchantSummary(
-    /** The normalizeNote() grouping key. */
+    /** The merchantKey() grouping key. */
     val key: String,
-    /** The group's most common raw note. */
+    /** The group's most common raw name. */
     val displayName: String,
     val type: TransactionType,
     val totalAmount: Double,
@@ -28,12 +29,21 @@ data class MerchantSummary(
     val transactions: List<Transaction>,
 )
 
+/** The merchant if there is one, else the note — as typed, trimmed. */
+private fun merchantName(t: Transaction): String = jsTrim(t.merchant ?: "").ifEmpty { jsTrim(t.note) }
+
+/** "" means the row names nobody. A typed merchant always counts, even "7-11" or "चाय वाला". */
+private fun merchantKey(t: Transaction): String {
+    val merchant = jsTrim(t.merchant ?: "")
+    return if (merchant.isNotEmpty()) normalizeNote(merchant).ifEmpty { merchant.lowercase() } else normalizeNote(t.note)
+}
+
 private class NoteCount(var count: Int, var lastDate: String)
 
 private fun pickDisplayName(transactions: List<Transaction>): String {
     val counts = LinkedHashMap<String, NoteCount>()
     for (t in transactions) {
-        val raw = jsTrim(t.note)
+        val raw = merchantName(t)
         val entry = counts[raw]
         if (entry != null) {
             entry.count += 1
@@ -57,15 +67,15 @@ private fun pickDisplayName(transactions: List<Transaction>): String {
 }
 
 /**
- * Group expense or income transactions into merchants. Transfers and blank notes are excluded;
- * splits count by their total `amount`. [type] must be expense or income.
+ * Group expense or income transactions into merchants. Transfers and rows with neither a
+ * merchant nor a note are excluded; splits count by their total `amount`. [type] must be expense or income.
  */
 fun summarizeMerchants(transactions: List<Transaction>, type: TransactionType = TransactionType.Expense): List<MerchantSummary> {
     require(type != TransactionType.Transfer) { "a transfer has no merchant" }
     val groups = LinkedHashMap<String, MutableList<Transaction>>()
     for (t in transactions) {
         if (t.type != type) continue
-        val key = normalizeNote(t.note)
+        val key = merchantKey(t)
         if (key.isEmpty()) continue
         groups.getOrPut(key) { mutableListOf() }.add(t)
     }

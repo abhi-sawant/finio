@@ -55,6 +55,8 @@ object Routes {
         val note: String? = null,
         val date: String? = null,
         val accountEnding: String? = null,
+        /** `?template=`: fill the form in from this saved template. */
+        val template: String? = null,
     ) : FinioRoute {
         /** The OS-provided draft, or null for a plain add. */
         fun draft(): SharedTransactionDraft? {
@@ -70,6 +72,15 @@ object Routes {
 
     /** `/edit-transaction/:id` — guarded: a stale id goes back to Transactions. */
     @Serializable data class EditTransaction(val id: String) : FinioRoute
+
+    /** `/templates` */
+    @Serializable data object Templates : FinioRoute
+
+    /** `/add-template` */
+    @Serializable data object AddTemplate : FinioRoute
+
+    /** `/edit-template/:id` — guarded: a stale id goes back to Templates. */
+    @Serializable data class EditTemplate(val id: String) : FinioRoute
 
     /** `/add-account` */
     @Serializable data object AddAccount : FinioRoute
@@ -143,7 +154,10 @@ fun routeForPath(path: String): FinioRoute {
             "settings" -> Routes.Settings
             "add-transaction", "share-target" ->
                 if (params.isEmpty()) Routes.AddTransaction()
+                else if (params["template"] != null) Routes.AddTransaction(template = params["template"])
                 else Routes.AddTransaction.from(parseSharePayload(params["title"], params["text"], params["url"], params["type"]))
+            "templates" -> Routes.Templates
+            "add-template" -> Routes.AddTemplate
             "add-account" -> Routes.AddAccount
             "manage-categories" -> Routes.ManageCategories
             "manage-labels" -> Routes.ManageLabels
@@ -167,6 +181,7 @@ fun routeForPath(path: String): FinioRoute {
         parts.size == 2 && arg != null -> when (head) {
             "settings" -> Routes.SettingsCategory(arg)
             "edit-transaction" -> Routes.EditTransaction(arg)
+            "edit-template" -> Routes.EditTemplate(arg)
             "edit-account" -> Routes.EditAccount(arg)
             "edit-loan" -> Routes.EditLoan(arg)
             "loan-schedule" -> Routes.LoanSchedule(arg)

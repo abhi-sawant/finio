@@ -270,7 +270,7 @@ export default function Dashboard() {
         return {
           kind: 'recurring' as const,
           rule,
-          label: rule.note || cat?.name || 'Recurring',
+          label: rule.note || rule.merchant || cat?.name || 'Recurring',
           daysUntil,
         };
       }),

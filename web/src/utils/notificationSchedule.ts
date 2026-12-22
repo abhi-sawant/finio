@@ -83,7 +83,7 @@ function buildBillEntries(input: NotificationScheduleInput, now: Date): Schedule
     // maxOccurrences, which is exactly why it beats `nextDueDate` here.
     for (const occurrence of futureOccurrences(rule, now, horizonEnd)) {
       const categoryName = categories.find((c) => c.id === rule.categoryId)?.name ?? 'Recurring';
-      const name = rule.note?.trim() || categoryName;
+      const name = rule.note?.trim() || rule.merchant || categoryName;
 
       entries.push({
         id: `bill:${rule.id}:${dayKey(occurrence)}`,

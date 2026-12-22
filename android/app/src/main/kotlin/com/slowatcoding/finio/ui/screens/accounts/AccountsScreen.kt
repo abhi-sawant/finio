@@ -102,22 +102,7 @@ fun AccountsScreen(nav: FinioNavigator) {
     }
 
     val handleDelete: (Account) -> Unit = { account ->
-        val current = store.current
-        if (!showDeleteBlockedToast(current.accounts, account)) {
-            val txCount = current.transactions.count { it.accountId == account.id || it.toAccountId == account.id }
-            scope.launch {
-                val confirmed = confirm.confirm(
-                    title = "Delete \"${account.name}\"?",
-                    description = if (txCount > 0) {
-                        "$txCount transaction${if (txCount == 1) "" else "s"} on this account will be deleted too, and this cannot be undone. Archive it instead to close the account but keep its history."
-                    } else {
-                        "This cannot be undone."
-                    },
-                    confirmLabel = "Delete permanently",
-                )
-                if (confirmed) store.deleteAccount(account.id)
-            }
-        }
+        scope.launch { confirmAndDeleteAccount(store, confirm, account) }
     }
 
     val handleToggleArchive: (Account) -> Unit = { account ->

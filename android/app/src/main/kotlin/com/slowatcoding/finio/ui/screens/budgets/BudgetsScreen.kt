@@ -49,6 +49,7 @@ import com.slowatcoding.finio.core.period.periodLabel
 import com.slowatcoding.finio.core.period.periodShortLabel
 import com.slowatcoding.finio.core.period.toPeriodType
 import com.slowatcoding.finio.core.store.NewBudget
+import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.util.firstFreeScope
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
@@ -59,6 +60,7 @@ import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.BudgetHealthBadge
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioScreen
@@ -311,7 +313,7 @@ fun BudgetsScreen(nav: FinioNavigator) {
                                         confirmLabel = "Delete budget",
                                     ),
                                 )
-                                if (ok) store.deleteBudget(s.budget.id)
+                                if (ok) store.withUndo { deleteBudget(s.budget.id) }?.let { undoToast("Budget deleted", onUndo = it) }
                             }
                         },
                     )

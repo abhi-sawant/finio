@@ -3,7 +3,10 @@ import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
 import './index.css';
 import './landing/landing.css';
 import { Landing } from './landing/Landing';
+import { reloadOnMissingChunk } from './services/chunkReload';
 import { detectLanding, rememberEntered } from './landing/mode';
+
+reloadOnMissingChunk();
 
 const container = document.getElementById('root')!;
 

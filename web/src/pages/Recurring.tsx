@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { ArrowLeft, Pause, Pencil, Play, PiggyBank, Plus, Repeat, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { withUndo } from '@/store/withUndo';
 import {
   isRulePaused,
   lastOccurrenceOnOrBefore,
@@ -17,7 +18,7 @@ import {
   localDayKey,
   toLocalDateTimeInputValue,
 } from '@/utils/formatters';
-import { MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
+import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
 import { Button } from '@/components/ui/button';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -98,6 +99,7 @@ export default function Recurring() {
   const [accountId, setAccountId] = useState(accounts[0]?.id ?? '');
   const [toAccountId, setToAccountId] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [merchant, setMerchant] = useState('');
   const [note, setNote] = useState('');
   const [frequency, setFrequency] = useState<RecurrenceFrequency>('monthly');
   const [startDate, setStartDate] = useState(toLocalDateTimeInputValue(new Date()));
@@ -129,6 +131,7 @@ export default function Recurring() {
     setAccountId(accounts[0]?.id ?? '');
     setToAccountId('');
     setCategoryId('');
+    setMerchant('');
     setNote('');
     setFrequency('monthly');
     setStartDate(toLocalDateTimeInputValue(new Date()));
@@ -150,6 +153,7 @@ export default function Recurring() {
     setAccountId(rule.accountId);
     setToAccountId(rule.toAccountId ?? '');
     setCategoryId(rule.categoryId);
+    setMerchant(rule.merchant ?? '');
     setNote(rule.note);
     setFrequency(rule.frequency);
     setStartDate(toLocalDateTimeInputValue(rule.startDate));
@@ -212,6 +216,9 @@ export default function Recurring() {
       ...(resolvedMax !== undefined ? { maxOccurrences: resolvedMax } : {}),
       ...(existing?.pausedAt ? { pausedAt: existing.pausedAt } : {}),
       ...(goalId ? { goalId } : {}),
+      ...(cleanText(merchant, MAX_NAME_LENGTH)
+        ? { merchant: cleanText(merchant, MAX_NAME_LENGTH) }
+        : {}),
     };
   };
 
@@ -231,6 +238,7 @@ export default function Recurring() {
       toAccountId: rule.toAccountId,
       categoryId: rule.categoryId,
       note: rule.note,
+      merchant: rule.merchant,
       labels: rule.labels,
       frequency: rule.frequency,
       startDate: rule.startDate,
@@ -447,6 +455,23 @@ export default function Recurring() {
 
             <div>
               <Label
+                htmlFor="recurring-merchant"
+                className="text-muted-foreground mb-1.5 block text-xs font-medium"
+              >
+                Merchant
+              </Label>
+              <Input
+                id="recurring-merchant"
+                type="text"
+                placeholder="Who is it with..."
+                value={merchant}
+                maxLength={MAX_NAME_LENGTH}
+                onChange={(e) => setMerchant(stripLeading(e.target.value))}
+              />
+            </div>
+
+            <div>
+              <Label
                 htmlFor="recurring-note"
                 className="text-muted-foreground mb-1.5 block text-xs font-medium"
               >
@@ -604,7 +629,7 @@ export default function Recurring() {
                   <div className={`flex items-center gap-3 ${paused ? 'opacity-50' : ''}`}>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">
-                        {r.note || cat?.name || 'Recurring'}
+                        {r.note || r.merchant || cat?.name || 'Recurring'}
                       </p>
                       <p className="text-muted-foreground truncate text-xs">
                         {FREQ_LABEL[r.frequency]} ·{' '}
@@ -676,7 +701,12 @@ export default function Recurring() {
                               'Transactions it has already generated are kept — only future occurrences stop.',
                             confirmLabel: 'Delete rule',
                           });
-                          if (confirmed) deleteRecurring(r.id);
+                          if (!confirmed) return;
+                          const undo = withUndo(() => deleteRecurring(r.id));
+                          if (undo)
+                            toast.success('Recurring rule deleted', {
+                              action: { label: 'Undo', onClick: undo },
+                            });
                         }}
                         className="h-7 w-7"
                         aria-label="Delete rule"

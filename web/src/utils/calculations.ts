@@ -693,6 +693,8 @@ export function transactionsToCsv(
     'Category',
     'Note',
     'Split Detail',
+    // Last, so the columns before it keep their positions in sheets people already have.
+    'Merchant',
   ].join(',');
   const rows = transactions.map((t) => {
     const isSplit = !!t.splits && t.splits.length > 0;
@@ -710,6 +712,7 @@ export function transactionsToCsv(
       escape(isSplit ? `Split (${t.splits!.length})` : (catMap.get(t.categoryId) ?? '')),
       escape(t.note ?? ''),
       escape(splitDetail),
+      escape(t.merchant ?? ''),
     ].join(',');
   });
   return [header, ...rows].join('\n');

@@ -15,14 +15,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
@@ -82,7 +80,7 @@ fun LazyListState.headerScrolled(): Boolean {
 
 /**
  * The page header (header.tsx): transparent on the paper at rest, glass-chrome with a white
- * hairline once [scrolled]. Draws under the status bar (edge to edge) and pads its row below it;
+ * hairline once [scrolled]. Draws under the status bar (edge to edge) and pads its row clear of it;
  * the row is centred at [ContentMaxWidth], 12dp/32dp sides, 12dp tall padding, space-between.
  *
  * Android has no backdrop blur behind arbitrary content, so the scrolled header is translucency
@@ -106,7 +104,7 @@ fun FinioHeader(
                 val y = size.height - 0.5.dp.toPx()
                 drawLine(hairline, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
             }
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .windowInsetsPadding(topEdge()),
         contentAlignment = Alignment.TopCenter,
     ) {
         CompositionLocalProvider(LocalContentColor provides colors.foreground) {
@@ -145,7 +143,7 @@ fun FinioMain(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val wide = isWideLayout()
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxWidth().windowInsetsPadding(sideEdges()), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
                 .widthIn(max = ContentMaxWidth)

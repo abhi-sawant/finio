@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -34,6 +35,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -47,9 +49,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.slowatcoding.finio.core.backup.hasBackupData
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatDate
 import com.slowatcoding.finio.core.format.formatPercentChange
+import com.slowatcoding.finio.core.format.formatShortDate
+import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
@@ -58,6 +63,10 @@ import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.di.appContainer
+import com.slowatcoding.finio.platform.backup.BackupWarning
+import com.slowatcoding.finio.platform.backup.backupWarning
+import com.slowatcoding.finio.platform.backup.lastBackupTime
+import com.slowatcoding.finio.platform.files.BackupFolder
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.SectionLoader
@@ -65,6 +74,7 @@ import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.components.AlertBand
 import com.slowatcoding.finio.ui.components.CategoryIcon
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -92,8 +102,11 @@ import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
+import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Port of web/src/pages/Dashboard.tsx — route `/` (tab). Header: the user's name with the
@@ -112,6 +125,27 @@ fun DashboardScreen(nav: FinioNavigator) {
         state.goals, state.goalContributions, state.people, state.debtEntries, state.settings.monthStartDay, state.settings.trackingMode,
     ) { computeDashboardData(state, ledger) }
 
+    // The granted folder is asked of the system, so off the main thread; "granted" until it answers.
+    val context = LocalContext.current
+    val folderGranted by produceState(true, state.lastLocalBackupAt, state.settings.autoLocalBackup) {
+        value = withContext(Dispatchers.IO) { BackupFolder(context).isGranted() }
+    }
+    val today = rememberToday()
+    val backupWarning = remember(state.accounts, state.transactions, auth, state.settings, folderGranted, state.lastLocalBackupAt, today) {
+        backupWarning(
+            hasData = state.hasBackupData(),
+            signedIn = auth.isSignedIn,
+            sessionExpired = auth.sessionExpired,
+            lastBackupAt = auth.lastBackupAt,
+            autoLocalBackup = state.settings.autoLocalBackup,
+            folderGranted = folderGranted,
+            lastLocalBackupAt = state.lastLocalBackupAt,
+            since = state.settings.onboardedAt,
+            now = nowInstant(),
+        )
+    }
+    val lastBackup = lastBackupLabel(auth.lastBackupAt.takeIf { auth.isSignedIn }, state.lastLocalBackupAt, today)
+
     var alertsOpen by rememberSaveable { mutableStateOf(false) }
     var howOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -126,12 +160,11 @@ fun DashboardScreen(nav: FinioNavigator) {
             )
             Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Icon(LucideIcons.ShieldCheck, null, Modifier.size(12.dp), tint = colors.positive)
-                val lastBackup = auth.lastBackupAt?.let(::parseIso)
                 Text(
                     when {
+                        auth.isSignedIn && auth.sessionExpired -> "Cloud backup paused · sign in again"
+                        lastBackup != null -> "Kept on this device · backed up $lastBackup"
                         !auth.isSignedIn -> "Kept only on this device"
-                        auth.sessionExpired -> "Cloud backup paused · sign in again"
-                        lastBackup != null -> "Kept on this device · backed up ${formatDistanceToNow(lastBackup)}"
                         else -> "Kept on this device · cloud backup on"
                     },
                     style = FinioType.caption,
@@ -151,6 +184,8 @@ fun DashboardScreen(nav: FinioNavigator) {
             return@FinioScreen
         }
         val hasAccounts = state.accounts.isNotEmpty()
+
+        backupWarning?.let { BackupWarningBand(it, lastBackup, nav) }
 
         Hero(data, money, hasAccounts, nav, onHow = { howOpen = true })
 
@@ -238,6 +273,49 @@ fun DashboardScreen(nav: FinioNavigator) {
                     color = colors.mutedForeground,
                 )
             }
+        }
+    }
+}
+
+/** "5 minutes ago" for the cloud; the folder's date has no time, so it reads "today" or a date. */
+private fun lastBackupLabel(cloudAt: String?, localDay: String?, today: LocalDate): String? {
+    val cloud = lastBackupTime(cloudAt, null)
+    val local = lastBackupTime(null, localDay)
+    return when {
+        cloud != null && (local == null || cloud >= local) -> formatDistanceToNow(cloud)
+        localDay == null -> null
+        localDay == today.toString() -> "today"
+        localDay == today.minusDays(1).toString() -> "yesterday"
+        else -> "on ${formatShortDate(localDay)}"
+    }
+}
+
+/** Automatic backup has stopped: what is wrong, when the last one was, and the way to fix it. */
+@Composable
+private fun BackupWarningBand(warning: BackupWarning, lastBackup: String?, nav: FinioNavigator) {
+    val colors = FinioTheme.colors
+    val (title, action) = when (warning) {
+        BackupWarning.SessionExpired -> "Cloud backup has stopped. Sign in again to resume it." to "Sign in"
+        BackupWarning.NoFolder -> "Daily backup isn't saving. It needs a folder to save to." to "Fix"
+        BackupWarning.Stale -> "Automatic backup hasn't run lately." to "Check"
+    }
+    AlertBand(
+        Modifier.clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
+            nav.navigate(if (warning == BackupWarning.SessionExpired) Routes.Login else Routes.SettingsCategory("backup"))
+        },
+        icon = LucideIcons.CloudUpload,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = FinioType.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = colors.warningBandForeground)
+                Text(
+                    if (lastBackup != null) "Last backup: $lastBackup" else "Nothing has been backed up yet",
+                    Modifier.padding(top = 2.dp),
+                    style = FinioType.caption,
+                    color = colors.warningBandForeground.copy(alpha = colors.warningBandForeground.alpha * 0.8f),
+                )
+            }
+            Text(action, Modifier.padding(start = 12.dp), style = FinioType.label.copy(fontWeight = FontWeight.SemiBold), color = colors.warningBandAccent)
         }
     }
 }
@@ -560,7 +638,7 @@ private fun DashboardTransactionRow(
     val account = accounts.find { it.id == tx.accountId }
     val toAccount = tx.toAccountId?.let { id -> accounts.find { it.id == id } }
     val splitTitle = if (isSplit) splits!!.joinToString(" + ") { s -> categories.find { it.id == s.categoryId }?.name ?: "Unknown" } else null
-    val title = tx.note.ifEmpty { splitTitle ?: category?.name ?: "Transaction" }
+    val title = tx.note.ifEmpty { tx.merchant ?: splitTitle ?: category?.name ?: "Transaction" }
     val secondary = if (tx.type == TransactionType.Transfer && toAccount != null) {
         "${account?.name ?: "?"} → ${toAccount.name}"
     } else {

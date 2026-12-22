@@ -1,5 +1,6 @@
 package com.slowatcoding.finio.ui.screens.settings
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.slowatcoding.finio.core.model.TrackingMode
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -80,8 +81,8 @@ fun ProfileSection() {
     val scope = rememberCoroutineScope()
     val colors = FinioTheme.colors
 
-    var editingName by remember { mutableStateOf(false) }
-    var nameValue by remember { mutableStateOf(settings.userName) }
+    var editingName by rememberSaveable { mutableStateOf(false) }
+    var nameValue by rememberSaveable { mutableStateOf(settings.userName) }
     var showMonthStartPicker by remember { mutableStateOf(false) }
     var showSwitchToFull by remember { mutableStateOf(false) }
 

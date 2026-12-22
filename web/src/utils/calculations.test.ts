@@ -441,8 +441,8 @@ describe('transactionsToCsv', () => {
   it('exports a plain transaction with an empty split detail column', () => {
     const csv = transactionsToCsv([tx({ type: 'expense', amount: 500 })], categories, accounts);
     const [header, row] = csv.split('\n');
-    expect(header).toBe('Date,Type,Amount,Account,To Account,Category,Note,Split Detail');
-    expect(row.endsWith(',""')).toBe(true);
+    expect(header).toBe('Date,Type,Amount,Account,To Account,Category,Note,Split Detail,Merchant');
+    expect(row.endsWith(',"",""')).toBe(true);
     expect(row).toContain('"Food"');
   });
 
