@@ -28,9 +28,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
                     "debts, and every other record you create are stored in the app's private storage on this device. " +
                     "None of this data is transmitted anywhere unless you explicitly turn on cloud backup or cloud sync. " +
                     "Uninstalling the app or clearing its storage deletes it, since we never receive a copy in the first place. " +
-                    "Bank statements you import are read on your device and are not kept. The optional payment inbox (off until " +
-                    "you turn it on) reads notifications to find payments. What it finds stays on your phone, is never part of a " +
-                    "backup, and is never sent to us.",
+                    "Bank statements you import are read on your device and are not kept.",
             )
         }
 

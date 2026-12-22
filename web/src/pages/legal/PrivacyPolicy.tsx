@@ -41,9 +41,7 @@ export default function PrivacyPolicy() {
             local storage. None of this data is transmitted anywhere unless you explicitly turn on
             cloud backup or cloud sync. Uninstalling the app or clearing site data deletes it, since
             we never receive a copy in the first place. Bank statements you import are read on your
-            device and are not kept. On Android, the optional payment inbox (off until you turn it
-            on) reads notifications to find payments. What it finds stays on your phone, is never
-            part of a backup, and is never sent to us.
+            device and are not kept.
           </Section>
 
           <Section title="2. What we collect if you create a cloud account">

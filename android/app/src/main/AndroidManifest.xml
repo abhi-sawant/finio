@@ -72,17 +72,6 @@
             </intent-filter>
         </service>
 
-        <!-- Payment inbox. Runs only after the user grants "Notification access"; only the system can bind it. -->
-        <service
-            android:name=".platform.alerts.PaymentNotificationListener"
-            android:exported="false"
-            android:label="@string/payment_listener_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
-
         <!-- Share-sheet export of backups/CSVs (platform/files/ShareExport); cache/exports only. -->
         <provider
             android:name="androidx.core.content.FileProvider"

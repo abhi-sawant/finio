@@ -35,7 +35,6 @@ val MoreNavItems: List<MoreNavItem> = listOf(
     MoreNavItem(Routes.Loans, LucideIcons.Landmark, "Loans", "EMIs, schedule and prepayments"),
     MoreNavItem(Routes.Merchants, LucideIcons.Store, "Merchants", "Where your money goes, grouped by name"),
     MoreNavItem(Routes.ImportStatement(), LucideIcons.FileUp, "Import statement", "Add transactions from your bank's CSV or Excel file"),
-    MoreNavItem(Routes.PaymentInbox, LucideIcons.BellRing, "Payment inbox", "Payments spotted in your notifications, to check and add"),
     MoreNavItem(Routes.YearInReview, LucideIcons.PartyPopper, "Year in review", "Your financial year, looked back on"),
 )
 

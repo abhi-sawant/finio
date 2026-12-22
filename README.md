@@ -256,9 +256,6 @@ you open the app, and the Settings screen says so plainly rather than pretending
 - **Home-screen widget** — what is safe to spend today, with a button to add a transaction. Amounts stay
   hidden when you hide them in the app or use the app lock.
 - **Quick Settings tile** — add a transaction from anywhere.
-- **Payment inbox** — off until you turn it on. Finio picks up payment notifications from your bank, UPI and
-  SMS apps and lists them for you to add or dismiss. They stay on the phone, never enter a backup, and
-  nothing is recorded until you add it. Chats and emails are skipped, and Finio never asks to read your SMS.
 
 ### App Lock
 

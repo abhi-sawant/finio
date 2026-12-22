@@ -32,12 +32,11 @@
 
     <string name="share_export_chooser">Share export</string>
 
-    <!-- Home-screen widget, Quick Settings tile and the payment inbox's notification access. -->
+    <!-- Home-screen widget and Quick Settings tile. -->
     <string name="widget_name">Safe to spend</string>
     <string name="widget_label">Safe to spend today</string>
     <string name="widget_sample_figure">₹1,250</string>
     <string name="widget_sample_caption">₹18,750 left · 15 days to go</string>
     <string name="widget_description">What is safe to spend today, and a button to add a transaction</string>
     <string name="tile_add_transaction">Add transaction</string>
-    <string name="payment_listener_name">Finio payment inbox</string>
 </resources>

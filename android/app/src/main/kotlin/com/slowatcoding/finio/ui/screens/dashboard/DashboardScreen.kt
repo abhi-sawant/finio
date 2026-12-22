@@ -194,22 +194,6 @@ fun DashboardScreen(nav: FinioNavigator) {
 
         Hero(data, money, hasAccounts, nav, onHow = { howOpen = true })
 
-        val waiting = appContainer().paymentAlerts.state.collectAsStateWithLifecycle().value.alerts.size
-        if (waiting > 0) {
-            FinioCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(12.dp), onClick = { nav.navigate(Routes.PaymentInbox) }) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(LucideIcons.BellRing, null, Modifier.size(18.dp), tint = colors.primary)
-                    Text(
-                        "$waiting payment${if (waiting == 1) "" else "s"} to check and add",
-                        Modifier.weight(1f),
-                        style = FinioType.bodyMedium,
-                        color = colors.foreground,
-                    )
-                    Icon(LucideIcons.ChevronRight, null, Modifier.size(16.dp), tint = colors.mutedForeground)
-                }
-            }
-        }
-
         // One alert surfaced, the rest collapsed behind a review sheet.
         data.attentionItems.firstOrNull()?.let { top ->
             AlertBand(

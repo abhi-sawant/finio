@@ -35,8 +35,6 @@ import com.slowatcoding.finio.core.store.decodePersisted
 import com.slowatcoding.finio.core.update.ReleaseInfo
 import com.slowatcoding.finio.core.update.shouldPromptUpdate
 import com.slowatcoding.finio.core.store.encodePersisted
-import com.slowatcoding.finio.platform.alerts.PaymentAlertStore
-import com.slowatcoding.finio.platform.alerts.PersistedPaymentAlerts
 import com.slowatcoding.finio.platform.api.FinioApi
 import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.util.getErrorMessage
@@ -144,15 +142,12 @@ class AppContainer(private val app: Application) {
     private val authFile = JsonFileStore(dir, StoreFiles.AUTH)
     private val backupCryptoFile = JsonFileStore(dir, StoreFiles.BACKUP_CRYPTO)
 
-    private val paymentAlertsFile = JsonFileStore(dir, StoreFiles.PAYMENT_ALERTS)
-
     private val financeWriter = DebouncedJsonWriter(financeFile, scope)
     private val lockWriter = DebouncedJsonWriter(lockFile, scope, delayMs = 0)
     private val unhideWriter = DebouncedJsonWriter(unhideFile, scope, delayMs = 0)
     private val authWriter = DebouncedJsonWriter(authFile, scope, delayMs = 0)
     private val backupCryptoWriter = DebouncedJsonWriter(backupCryptoFile, scope, delayMs = 0)
-    private val paymentAlertsWriter = DebouncedJsonWriter(paymentAlertsFile, scope, delayMs = 0)
-    private val writers = listOf(financeWriter, lockWriter, unhideWriter, authWriter, backupCryptoWriter, paymentAlertsWriter)
+    private val writers = listOf(financeWriter, lockWriter, unhideWriter, authWriter, backupCryptoWriter)
 
     /** `finio-lock-bg` — when the app was last backgrounded (see [onBackground]). */
     val backgroundedAt = BackgroundedAtStore(dir)
@@ -216,11 +211,6 @@ class AppContainer(private val app: Application) {
         persist = { p -> backupCryptoWriter.schedule { PlatformJson.encodeToString(PersistedBackupCrypto.serializer(), p) } },
     )
 
-    /** The payment inbox (Android only) — never part of a backup. */
-    val paymentAlerts = PaymentAlertStore(
-        persist = { p -> paymentAlertsWriter.schedule { PlatformJson.encodeToString(PersistedPaymentAlerts.serializer(), p) } },
-    )
-
     /** The optional PHP backend. */
     val api = FinioApi()
 
@@ -254,13 +244,15 @@ class AppContainer(private val app: Application) {
         auth.hydrate(authFile.read(PersistedAuth.serializer()))
         backupCrypto.hydrate(backupCryptoFile.read(PersistedBackupCrypto.serializer()))
         unhidePin.hydrate(unhideFile.read(PersistedUnhidePin.serializer()))
-        paymentAlerts.hydrate(paymentAlertsFile.read(PersistedPaymentAlerts.serializer()))
         financeStore.keepAmountsHidden = ::isUnhideProtected
         appLock.hydrate(
             persisted = lockFile.read(PersistedAppLock.serializer()),
             backgroundedAt = backgroundedAt.read(),
             now = System.currentTimeMillis(),
         )
+
+        // The first 4.0.0 build kept payments it found in notifications here. That feature is gone, so its data goes too.
+        scope.launch(Dispatchers.IO) { JsonFileStore(dir, StoreFiles.RETIRED_PAYMENT_ALERTS).delete() }
 
         scope.launch {
             val text = withContext(Dispatchers.IO) { financeFile.readText() }

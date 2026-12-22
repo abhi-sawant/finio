@@ -101,7 +101,6 @@ import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
-import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
@@ -201,9 +200,7 @@ private fun TransactionTemplate.openAccountsOnly(accounts: List<Account>): FormS
  * @param usedTemplateId fills in a new transaction from a template ("Use" on the Templates page).
  * @param templateId non-null on `/edit-template/:id`.
  * @param templateSourceId `/add-template?from=`: starts the template from this transaction.
- * @param draft share-sheet / shortcut / payment-alert draft; seeds a blank form only, never an edit.
- * @param draftMerchant who a payment alert says it was with.
- * @param alertId the payment alert this records; saving takes it out of the inbox.
+ * @param draft share-sheet / shortcut draft; seeds a blank form only, never an edit.
  * @param refundOfId `/add-transaction?refundOf=`: records money back for that expense.
  */
 @Composable
@@ -215,12 +212,9 @@ fun AddTransactionScreen(
     asTemplate: Boolean = false,
     templateId: String? = null,
     templateSourceId: String? = null,
-    draftMerchant: String? = null,
-    alertId: String? = null,
     refundOfId: String? = null,
 ) {
     val store = financeStore()
-    val container = appContainer()
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
@@ -298,7 +292,7 @@ fun AddTransactionScreen(
     var categoryId by rememberSaveable {
         mutableStateOf(
             seed?.categoryId?.ifEmpty { null }
-                ?: if (shared != null && seed == null) suggestCategory(shared.type, draftMerchant.orEmpty(), shared.note) else "",
+                ?: if (shared != null && seed == null) suggestCategory(shared.type, "", shared.note) else "",
         )
     }
     var refundOf by rememberSaveable { mutableStateOf(existing?.refundOf ?: refunded?.id ?: "") }
@@ -317,7 +311,7 @@ fun AddTransactionScreen(
         )
     }
     var note by rememberSaveable { mutableStateOf(seed?.note ?: shared?.note ?: "") }
-    var merchant by rememberSaveable { mutableStateOf(seed?.merchant ?: draftMerchant ?: "") }
+    var merchant by rememberSaveable { mutableStateOf(seed?.merchant ?: "") }
     var selectedLabels by rememberSaveable { mutableStateOf(seed?.labels ?: emptyList()) }
 
     var splitMode by rememberSaveable { mutableStateOf(!seed?.splits.isNullOrEmpty()) }
@@ -560,7 +554,6 @@ fun AddTransactionScreen(
                     refundOf = refundedExpense?.id,
                 ),
             )
-            alertId?.let(container.paymentAlerts::remove)
             toast.success("Transaction added")
             if (addAnother) {
                 startNextEntry()

@@ -222,7 +222,7 @@ Users update at different times, so an old app will meet rows from a new one.
 | ------ | ---------- |
 | All 14 collections in a backup | `Account.balance`, `lastLocalBackupAt` |
 | Per space: `monthStartDay`, `weekStartsOn`, `trackingMode` (they change the figures) | Per device: `theme`, `amoledDark`, `hideAmounts`, `userName`, `autoLocalBackup`, every `notify*`, `onboardedAt` |
-| | App lock, unhide PIN, backup encryption, visual theme, payment inbox, unsaved drafts |
+| | App lock, unhide PIN, backup encryption, visual theme, unsaved drafts |
 
 A settings row per space holds the three shared settings. Say in the UI that they apply to everyone.
 
@@ -262,7 +262,7 @@ space key ──HKDF──▶ encryption key (AES-256-GCM) + MAC key (row keys)
 - **Household**: create, invite, members, leave. A ledger switcher sits in the page header once there is
   more than one.
 - **Several ledgers on a device** means one persisted blob per space, and a store that can be re-pointed.
-  Reminders, the widget, share targets and the payment inbox each need to know which ledger they mean:
+  Reminders, the widget and share targets each need to know which ledger they mean:
   reminders cover all of them, the others use the last one opened.
 - An optional "added by" on a transaction in a household. It lives in the synced envelope, not on
   `Transaction`, so backups don't change.

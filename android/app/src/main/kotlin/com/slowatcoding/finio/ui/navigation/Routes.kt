@@ -1,11 +1,9 @@
 package com.slowatcoding.finio.ui.navigation
 
 import com.slowatcoding.finio.core.model.TransactionType
-import com.slowatcoding.finio.core.share.PaymentAlert
 import com.slowatcoding.finio.core.share.SharedTransactionDraft
 import com.slowatcoding.finio.core.share.parseSharePayload
 import com.slowatcoding.finio.platform.share.DeepLinks
-import com.slowatcoding.finio.core.js.jsNumberToString
 import kotlinx.serialization.Serializable
 
 /**
@@ -61,10 +59,6 @@ object Routes {
         val template: String? = null,
         /** `?refundOf=`: money back for this expense. */
         val refundOf: String? = null,
-        /** Who a payment alert says it was with. */
-        val merchant: String? = null,
-        /** The payment alert this records. */
-        val alert: String? = null,
     ) : FinioRoute {
         /** The OS-provided draft, or null for a plain add. */
         fun draft(): SharedTransactionDraft? {
@@ -74,17 +68,6 @@ object Routes {
         }
 
         companion object {
-            /** From the payment inbox: everything the notification said, ready to check. */
-            fun from(alert: PaymentAlert) = AddTransaction(
-                type = alert.type.wire,
-                amount = jsNumberToString(alert.amount),
-                note = "",
-                date = alert.day,
-                accountEnding = alert.accountEnding,
-                merchant = alert.party,
-                alert = alert.id,
-            )
-
             fun from(draft: SharedTransactionDraft) = AddTransaction(draft.type.wire, draft.amount, draft.note, draft.date, draft.accountEnding)
         }
     }
@@ -118,9 +101,6 @@ object Routes {
 
     /** `/bills` — what is due on which day of a month. */
     @Serializable data object BillCalendar : FinioRoute
-
-    /** `/payment-inbox` — payment notifications waiting to be added (Android only). */
-    @Serializable data object PaymentInbox : FinioRoute
 
     @Serializable data object ManageCategories : FinioRoute
     @Serializable data object ManageLabels : FinioRoute
@@ -204,7 +184,6 @@ fun routeForPath(path: String): FinioRoute {
             "add-loan" -> Routes.AddLoan
             "bills" -> Routes.BillCalendar
             "import-statement" -> Routes.ImportStatement(params["account"])
-            "payment-inbox" -> Routes.PaymentInbox
             "merchants" -> Routes.Merchants
             "year-in-review" -> Routes.YearInReview
             "login" -> Routes.Login

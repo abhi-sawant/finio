@@ -63,7 +63,7 @@ android/
 │       ├── backup/     BackupPayload (collectBackupPayload), BackupMeta
 │       ├── crypto/     PinCrypto, BackupCrypto (AES-GCM envelope), JsJson
 │       ├── applock/    AppLock (shouldLockOnResume, penalty ladder, countdown)
-│       ├── share/      ShareTarget (parseSharePayload), BankAlert (payment notifications), WhatwgUrl
+│       ├── share/      ShareTarget (parseSharePayload), WhatwgUrl
 │       ├── update/     AppUpdate (is a newer release out)
 │       ├── format/     Formatters (formatCurrency, formatShortDate…)
 │       ├── data/       DefaultData, ColorPalette, SampleData (deterministic onboarding dataset)
@@ -82,7 +82,6 @@ android/
         │   ├── files/     BackupFolder (SAF), Documents, ShareExport, BackupRotation
         │   ├── lock/      BiometricUnlock, AppLifecycleWatcher, PickerPause, BackgroundedAtStore, SecureWindowEffect
         │   ├── notify/    NotificationScheduler/Runner/Store, permission requester
-        │   ├── alerts/    Payment inbox: PaymentNotificationListener, which apps to skip, PaymentAlertStore
         │   ├── widget/    SafeToSpendWidget (RemoteViews), its content, AddTransactionTile
         │   └── share/     LaunchTarget, DeepLinks, IncomingIntent
         └── ui/
@@ -102,7 +101,7 @@ android/
   before the first frame — the web's `onRehydrateStorage`). The finance store decodes on IO;
   `FinanceStore.isHydrated` flips when it lands.
 - **Persistence**: every store change goes through a `DebouncedJsonWriter` (finance 300ms; lock,
-  unhide PIN, auth, backup-crypto and the payment inbox immediately — a failed-PIN count must survive the app being killed), and
+  unhide PIN, auth and backup-crypto immediately — a failed-PIN count must survive the app being killed), and
   all writers are `flushBlocking()`ed when the process goes to the background.
 - **Gates** (`ui/shell/FinioRoot.kt`), each rendered *instead of* the app and none ever navigating,
   in App.tsx's order: hydration → lock → onboarding → `AppShell`. The NavController, its graph and
@@ -162,15 +161,8 @@ second after any change to the data it reads, on going to the background, and in
 it shows anything, so a reminder is never about something already done. `AppContainer.disableReminders()` = `teardownNotifications()` (wipes
 schedule + ledger, cancels workers) — for the Settings "off" switch.
 
-### Payment inbox, widget and tile (Android only)
+### Widget and tile (Android only)
 
-- **`PaymentNotificationListener`** runs only with Android's "Notification access" and does nothing until
-  the inbox's own switch is on. `mayHoldPayment()` skips chats, mail and Finio itself before any text is
-  read; `parsePaymentAlert()` (core) keeps only messages that say money moved, so OTPs, offers, requests
-  and reminders are dropped unread by the rest of the app. Never log a notification's text. An alert
-  becomes a transaction only through Add transaction (`Routes.AddTransaction.from(alert)`), which removes
-  it from the inbox on save. No SMS permission: Google Play would have to approve it.
-  To try it: `adb shell cmd notification allow_listener …`, then `cmd notification post -S bigtext -t …`.
 - **`SafeToSpendWidget`** uses the same `computeDashboardData()` as Home. Its figures are hidden with
   "hide amounts" and whenever the app lock is on. It redraws half a second after a data, lock or day
   change, and hourly. It must fit one row (about 80dp), so all three lines stay on one line each.

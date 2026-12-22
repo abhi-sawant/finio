@@ -27,8 +27,6 @@ first.
   of counting as income.
 - **On Android:** a home-screen widget showing what is safe to spend, a Quick Settings tile for adding a
   transaction, and "Hide in recent apps".
-- **Payment inbox on Android,** off until you turn it on. Finio lists payment notifications from your
-  bank, UPI and SMS apps for you to add or dismiss. They stay on the phone and never enter a backup.
 - **A page for every account,** with everything that moved it and the balance after each transaction.
 - **Faster entry.** Each type remembers its last account, your most used categories and labels come
   first, and "Save and add another" keeps the account and date. Finio warns you before you leave a

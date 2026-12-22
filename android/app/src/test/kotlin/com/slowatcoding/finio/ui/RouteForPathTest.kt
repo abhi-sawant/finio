@@ -1,7 +1,6 @@
 package com.slowatcoding.finio.ui
 
 import com.slowatcoding.finio.core.model.TransactionType
-import com.slowatcoding.finio.core.share.PaymentAlert
 import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.navigation.routeForLaunch
 import com.slowatcoding.finio.ui.navigation.routeForPath
@@ -31,24 +30,9 @@ class RouteForPathTest {
         assertEquals(Routes.ImportStatement(), routeForPath("/import-statement"))
         assertEquals(Routes.ImportStatement("a1"), routeForPath("/import-statement?account=a1"))
         assertEquals(Routes.BillCalendar, routeForPath("/bills"))
-        assertEquals(Routes.PaymentInbox, routeForPath("/payment-inbox"))
         val refund = routeForPath("/add-transaction?refundOf=t1") as Routes.AddTransaction
         assertEquals("t1", refund.refundOf)
         assertNull(refund.draft())
-    }
-
-    @Test
-    fun aPaymentAlertFillsInTheForm() {
-        val route = Routes.AddTransaction.from(
-            PaymentAlert("p1", "Bank", "com.bank", "text", TransactionType.Income, 450.5, "Asha", "1234", "2026-10-03", "2026-10-03T06:00:00.000Z"),
-        )
-        val draft = route.draft()!!
-        assertEquals(TransactionType.Income, draft.type)
-        assertEquals("450.5", draft.amount)
-        assertEquals("2026-10-03", draft.date)
-        assertEquals("1234", draft.accountEnding)
-        assertEquals("Asha", route.merchant)
-        assertEquals("p1", route.alert)
     }
 
     @Test

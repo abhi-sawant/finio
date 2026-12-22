@@ -16,7 +16,7 @@ backup only. The repo is a monorepo with one product shipped on two clients:
 Shared docs stay at the root: [README.md](README.md) (user/self-hoster facing),
 [design.md](design.md) (the "Mudra" visual system — both clients implement it),
 [PRODUCT.md](PRODUCT.md) (who it is for and why), [CHANGELOG.md](CHANGELOG.md). `docs/` holds plans for
-work that isn't built; `design-prototypes/` holds the static theme prototypes.
+work that isn't built or was taken out; `design-prototypes/` holds the static theme prototypes.
 
 ## Keep these docs current
 
@@ -247,9 +247,10 @@ Enums: `AccountType` (savings/cash/credit/fd/rd/investment), `TransactionType` (
   already recorded are left out (`matchExisting`), and imported or matched lines are ticked off at once.
 - **The bill calendar stores nothing.** `buildBillCalendar()` works out each month from rules, loans, card
   statements and deposits. A new kind of dated obligation must be added there.
-- **The payment inbox (Android only) is not part of the product's data.** It lives in
-  `finio-payment-alerts.json`, never in `Settings`, the finance store or a backup, and nothing in it is a
-  transaction until the user saves it.
+- **The Android app must not declare SMS, notification-listener or accessibility access.** Play Protect
+  blocks APKs downloaded outside Google Play that do, in India at least, even when the feature is off. That
+  is why the payment inbox was taken out of 4.0.0 ([docs/payment-inbox.md](docs/payment-inbox.md)). Check
+  the merged manifest when adding a library.
 - **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay, weekStartsOn })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
 - **Transactions-only mode keeps no balances.** With `Settings.trackingMode === 'transactions'` every
   balance write in the store stands down, no net-worth snapshot is taken, and screens hide whatever rests

@@ -23,13 +23,13 @@ Finio is a privacy-first personal finance app: a web app (PWA) and a native Andr
 
 ## Operating Context
 
-Used in short, frequent sessions (quick add of an expense, often via the FAB, share-target from SMS, or manifest shortcuts) and in longer monthly reviews (analytics, year in review, budgets). Both apps have reminders, an optional PIN/biometric screen lock, an optional PIN before hidden amounts are shown, and local auto-backups. Android adds a home-screen widget, a Quick Settings tile and an opt-in payment inbox.
+Used in short, frequent sessions (quick add of an expense, often via the FAB, share-target from SMS, or manifest shortcuts) and in longer monthly reviews (analytics, year in review, budgets). Both apps have reminders, an optional PIN/biometric screen lock, an optional PIN before hidden amounts are shown, and local auto-backups. Android adds a home-screen widget and a Quick Settings tile.
 
 ## Capabilities and Constraints
 
 - Web: React 19 + TypeScript + Vite + Tailwind CSS 4 + shadcn/ui (base-nova, @base-ui/react); Zustand stores persisted to localStorage; hand-written service worker. Android: Kotlin + Jetpack Compose, data in JSON files on the device.
 - INR only; financial months honour a user-set start day; transfers, splits, refunds, templates, recurring rules, loans, deposits, investments and property, goals, debts, merchants, bill calendar, net worth snapshots, forecast, insights, year in review. A transactions-only mode keeps no balances.
-- No bank connection or aggregation. Entries are typed in, shared from a bank message, imported from a statement file (CSV, .xls, .xlsx) read on the device, or, on Android, added from the payment inbox. Nothing found in a notification is recorded until the user adds it.
+- No bank connection or aggregation. Entries are typed in, shared from a bank message, or imported from a statement file (CSV, .xls, .xlsx) read on the device. Finio does not read notifications or SMS: Play Protect blocks a downloaded APK that can (docs/payment-inbox.md).
 - Investment values are entered by hand; there are no live prices.
 - Cloud backup is a daily copy, not sync between devices. Households, receipt photos and subcategories are not built (docs/sync-receipts-subcategories.md).
 - Terminology: accounts, transactions, categories, labels, budgets, recurring, templates, goals, debts, loans, merchants, investments, bill calendar, refunds, statements.
