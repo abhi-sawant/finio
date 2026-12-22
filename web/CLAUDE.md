@@ -86,6 +86,9 @@ src/
 │   └── ThemeProvider.tsx      # dark/light/system theme context
 ├── sw/sw.ts                  # Hand-written service worker (own TS project — see PWA below)
 ├── hooks/
+│   ├── useToday.ts           # The current day; changes at midnight and on return to the app
+│   ├── useLedger.ts          # What screens show figures from: current balances, posted / reportable / upcoming
+│   ├── useReminderSync.ts    # Rebuilds the reminder schedule after every relevant change
 │   ├── useAutoLock.ts        # visibilitychange/pagehide → re-lock after the grace window
 │   ├── useAutoHide.ts        # hide amounts on page hide / cold start when the unhide PIN opts in
 │   └── useLongPress.ts       # Pointer-based long-press (transaction rows, template FAB)

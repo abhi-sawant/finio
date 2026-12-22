@@ -1,10 +1,14 @@
 package com.slowatcoding.finio.core.calc
 
+import com.slowatcoding.finio.core.js.endOfDay
 import com.slowatcoding.finio.core.js.format
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.js.toIso
+import com.slowatcoding.finio.core.loan.loansOutstandingAt
 import com.slowatcoding.finio.core.model.Account
+import com.slowatcoding.finio.core.model.Loan
+import com.slowatcoding.finio.core.model.LoanPrepayment
 import com.slowatcoding.finio.core.model.NetWorthSnapshot
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.money.roundMoney
@@ -24,6 +28,10 @@ import kotlin.math.max
 // backwards through today's transactions — exact until history changes. Completed financial
 // months are therefore read from a NetWorthSnapshot frozen when they closed; anything without a
 // snapshot (the current month, pre-snapshot history) is reconstructed and marked as such.
+//
+// A snapshot holds account balances only. What is still owed on loans is worked out from each loan's
+// schedule for every point, snapshot or not, so adding a loan corrects the whole line instead of
+// putting a cliff in it.
 
 /** How many financial months the chart covers by default. */
 const val DEFAULT_NET_WORTH_MONTHS = 12
@@ -34,7 +42,7 @@ const val MAX_SNAPSHOT_BACKFILL = 12
 data class NetWorthComponents(
     /** Sum of every positive balance across open accounts. */
     val assets: Double,
-    /** Sum of every negative balance as a positive number — credit outstanding. */
+    /** Every negative balance as a positive number, plus (in the trend) what loans still owe. */
     val liabilities: Double,
     /** `assets - liabilities`, identical to `getNetWorth`. */
     val netWorth: Double,
@@ -58,20 +66,51 @@ fun netWorthComponents(accounts: List<Account>): NetWorthComponents =
 fun snapshotPeriodKey(date: Instant, monthStartDay: Int = DEFAULT_MONTH_START_DAY): String =
     format(periodRange(PeriodType.Monthly, date, monthStartDay).start, "yyyy-MM")
 
-/** Each open account's balance at the end of [asOf], by reversing everything recorded after it. */
+/**
+ * Each account's balance at the end of [asOf], by reversing everything recorded after it. An account
+ * closed *after* [asOf] was still open then, so it counts: a deposit that matured on the 1st must be
+ * in the previous month's figure, or its money is missing from both sides.
+ */
 fun accountBalancesAt(accounts: List<Account>, transactions: List<Transaction>, asOf: Instant): LinkedHashMap<String, Double> {
     val cutoff = asOf.toEpochMilli()
     val later = transactions.filter { t -> parseIso(t.date)?.let { it.toEpochMilli() > cutoff } ?: false }
     val deltas = sumTransactionDeltas(later.map { it.balanceTx() })
 
     val out = LinkedHashMap<String, Double>()
-    for (a in activeAccounts(accounts)) out[a.id] = roundMoney(a.balance - (deltas[a.id] ?: 0.0))
+    for (a in accounts) {
+        val archivedAt = a.archivedAt
+        if (!archivedAt.isNullOrEmpty() && parseIso(archivedAt)?.isAfter(asOf) != true) continue
+        out[a.id] = roundMoney(a.balance - (deltas[a.id] ?: 0.0))
+    }
     return out
 }
 
 /** Reconstructed assets/liabilities/net worth at the end of [asOf]. */
 fun netWorthAt(accounts: List<Account>, transactions: List<Transaction>, asOf: Instant): NetWorthComponents =
     componentsFromBalances(accountBalancesAt(accounts, transactions, asOf).values)
+
+/** Net worth at [asOf] with what loans still owed then counted as a liability. */
+fun netWorthWithLoansAt(
+    accounts: List<Account>,
+    transactions: List<Transaction>,
+    loans: List<Loan>,
+    prepayments: List<LoanPrepayment>,
+    asOf: Instant,
+): NetWorthComponents {
+    val base = netWorthAt(accounts, transactions, asOf)
+    return withLoans(base.assets, base.liabilities, loans, prepayments, asOf)
+}
+
+private fun withLoans(
+    assets: Double,
+    accountLiabilities: Double,
+    loans: List<Loan>,
+    prepayments: List<LoanPrepayment>,
+    asOf: Instant,
+): NetWorthComponents {
+    val liabilities = roundMoney(accountLiabilities + loansOutstandingAt(loans, prepayments, asOf))
+    return NetWorthComponents(assets, liabilities, roundMoney(assets - liabilities))
+}
 
 enum class NetWorthSource(val wire: String) { Snapshot("snapshot"), Reconstructed("reconstructed") }
 
@@ -96,6 +135,8 @@ data class NetWorthSeriesInput(
     val accounts: List<Account>,
     val transactions: List<Transaction>,
     val snapshots: List<NetWorthSnapshot>,
+    val loans: List<Loan> = emptyList(),
+    val loanPrepayments: List<LoanPrepayment> = emptyList(),
     val now: Instant? = null,
     val monthStartDay: Int? = null,
     /** Number of financial months to include, ending with the one in progress. */
@@ -120,25 +161,27 @@ fun buildNetWorthSeries(input: NetWorthSeriesInput): List<NetWorthPoint> {
 
         val snapshot = if (isCurrent) null else byKey[key]
         if (snapshot != null) {
+            // The web yields an Invalid Date for an unparseable snapshot date; fall back to
+            // the period end rather than carry a non-date.
+            val date = parseIso(snapshot.date) ?: range.end
+            val c = withLoans(snapshot.assets, snapshot.liabilities, input.loans, input.loanPrepayments, date)
             points += NetWorthPoint(
                 key = key,
                 label = label,
                 shortLabel = shortLabel,
-                // The web yields an Invalid Date for an unparseable snapshot date; fall back to
-                // the period end rather than carry a non-date.
-                date = parseIso(snapshot.date) ?: range.end,
-                assets = snapshot.assets,
-                liabilities = snapshot.liabilities,
-                netWorth = roundMoney(snapshot.assets - snapshot.liabilities),
+                date = date,
+                assets = c.assets,
+                liabilities = c.liabilities,
+                netWorth = c.netWorth,
                 source = NetWorthSource.Snapshot,
                 isCurrent = isCurrent,
             )
             continue
         }
 
-        // The live month is "as of now", not as of a period end that hasn't arrived.
-        val asOf = if (isCurrent) now else range.end
-        val c = netWorthAt(input.accounts, input.transactions, asOf)
+        // The live month is "as of today", not as of a period end that hasn't arrived.
+        val asOf = if (isCurrent) endOfDay(now) else range.end
+        val c = netWorthWithLoansAt(input.accounts, input.transactions, input.loans, input.loanPrepayments, asOf)
         points += NetWorthPoint(key, label, shortLabel, asOf, c.assets, c.liabilities, c.netWorth, NetWorthSource.Reconstructed, isCurrent)
     }
     return points

@@ -5,6 +5,7 @@ import {
   NOTIFICATION_HORIZON_DAYS,
   NOTIFICATION_SYNC_TAG,
   NOTIFY_HOUR,
+  notificationTitle,
   selectDueNotifications,
   type ScheduledNotification,
 } from '@/utils/notifications';
@@ -92,5 +93,26 @@ export default function cases(): GoldenCase[] {
     ),
   );
   out.push(gc('selectDueNotifications', [[], [], NOW], selectDueNotifications([], new Set(), NOW)));
+
+  const due = new Date(2026, 5, 20).getTime();
+  const plain = entry({ id: 'plain' });
+  const bill = entry({ id: 'bill', title: 'Bill due {due}', dueAt: due });
+  const card = entry({
+    id: 'card',
+    title: 'Card payment due {due}',
+    overdueTitle: 'Card payment is overdue',
+    dueAt: due,
+  });
+  for (const e of [plain, bill, card]) {
+    for (const now of [
+      new Date(2026, 5, 17, 9),
+      new Date(2026, 5, 18, 23, 59),
+      new Date(2026, 5, 19, 0, 1),
+      new Date(2026, 5, 20, 22),
+      new Date(2026, 5, 21, 9),
+    ]) {
+      out.push(gc('notificationTitle', [e, now.getTime()], notificationTitle(e, now.getTime())));
+    }
+  }
   return out;
 }

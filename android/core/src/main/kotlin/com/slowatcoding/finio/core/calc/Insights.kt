@@ -261,6 +261,9 @@ private fun formatSpikeTitle(categoryName: String, change: Double, months: Int):
 /** Pace-based insights need at least this many elapsed days, or the projection is noise. */
 private const val MIN_PACE_DAYS = 7
 
+/** A category needs at least this many entries this month before "you're spending less" is news. */
+private const val MIN_PRAISE_ENTRIES = 2
+
 private fun severityOrder(s: InsightSeverity): Int = when (s) {
     InsightSeverity.Warn -> 0
     InsightSeverity.Info -> 1
@@ -283,6 +286,36 @@ private fun paceToFullPeriod(amount: Double, range: PeriodRange, now: Instant): 
     val elapsed = daysElapsedInPeriod(range, now)
     if (elapsed <= 0) return amount
     return roundMoney((amount / elapsed) * daysInPeriod(range))
+}
+
+/** Expenses grouped by category and note — the closest thing to "the same bill". */
+private fun billGroups(rows: List<Transaction>): LinkedHashMap<String, MutableList<Transaction>> {
+    val groups = LinkedHashMap<String, MutableList<Transaction>>()
+    for (t in rows) {
+        if (t.type != TransactionType.Expense) continue
+        groups.getOrPut("${t.categoryId}|${normalizeNote(t.note)}") { mutableListOf() } += t
+    }
+    return groups
+}
+
+/**
+ * Expenses that happen once a period, so scaling them by the days elapsed would invent money: rent
+ * paid on the 2nd is not on its way to being paid fifteen times. Either a recurring rule posted it,
+ * or it appears once this period and once in an earlier one for about the same amount.
+ */
+private fun fixedExpenseIds(rows: List<Transaction>, priorPeriods: List<List<Transaction>>): Set<String> {
+    val priors = priorPeriods.map { billGroups(it) }
+    val fixed = HashSet<String>()
+    for ((key, group) in billGroups(rows)) {
+        for (t in group) if (!t.recurringId.isNullOrEmpty()) fixed += t.id
+        if (group.size != 1) continue
+        val seenBefore = priors.any { prior ->
+            val earlier = prior[key]
+            earlier?.size == 1 && amountsMatch(earlier[0].amount, group[0].amount)
+        }
+        if (seenBefore) fixed += group[0].id
+    }
+    return fixed
 }
 
 private data class Movement(val categoryId: String, val projected: Double, val baseline: Double, val change: Double)
@@ -336,14 +369,28 @@ fun buildInsights(input: InsightInput, formatAmount: (Double) -> String): List<I
         }
 
         val current = categorySpend(rows)
+        val fixedIds = fixedExpenseIds(rows, priorMonths)
+        val fixed = categorySpend(rows.filter { it.id in fixedIds })
+        val entryCounts = HashMap<String, Int>()
+        for (t in rows) {
+            if (t.type != TransactionType.Expense) continue
+            for (id in transactionCategoryAmounts(t).map { it.categoryId }.toSet()) {
+                entryCounts[id] = (entryCounts[id] ?: 0) + 1
+            }
+        }
+        // An empty or barely-started category may just not be logged yet, so it is no reason to praise.
+        val canPraise = elapsed * 2 >= daysInPeriod(range)
         val movements = mutableListOf<Movement>()
         for ((categoryId, baselineTotal) in baselines) {
             val baseline = roundMoney(baselineTotal / priorMonths.size)
             if (baseline < MIN_NOTABLE_AMOUNT) continue
             // Pace-adjusted, or a three-day-old month always reads as a collapse in spending.
-            val projected = paceToFullPeriod(current[categoryId] ?: 0.0, range, now)
+            val fixedAmount = fixed[categoryId] ?: 0.0
+            val variable = (current[categoryId] ?: 0.0) - fixedAmount
+            val projected = roundMoney(fixedAmount + paceToFullPeriod(variable, range, now))
             val change = (projected - baseline) / baseline
             if (abs(change) < NOTABLE_CHANGE) continue
+            if (change < 0 && (!canPraise || (entryCounts[categoryId] ?: 0) < MIN_PRAISE_ENTRIES)) continue
             movements += Movement(categoryId, projected, baseline, change)
         }
 
@@ -392,16 +439,27 @@ fun buildInsights(input: InsightInput, formatAmount: (Double) -> String): List<I
         )
     }
 
+    fun projectBudget(status: BudgetStatus): Double {
+        val periodRows = transactionsInPeriod(input.transactions, status.range)
+        val priors = (0 until BASELINE_MONTHS).map { i ->
+            transactionsInPeriod(input.transactions, shiftPeriod(status.range, -(i + 1)))
+        }
+        val ids = fixedExpenseIds(periodRows, priors)
+        val fixed = periodRows.filter { it.id in ids }.fold(0.0) { sum, t -> sum + budgetMatchedAmount(status.budget, t) }
+        return roundMoney(fixed + paceToFullPeriod(status.spent - fixed, status.range, now))
+    }
     val onPace = (if (hasPace) statuses else emptyList())
-        .filter { !it.isOver && paceToFullPeriod(it.spent, it.range, now) > it.limit && it.limit > 0 }
-        .sortedWith { a, b -> jsCompare(b.percent - a.percent) }
-    for (status in onPace.take(1)) {
+        .filter { !it.isOver && it.limit > 0 }
+        .map { it to projectBudget(it) }
+        .filter { (status, projected) -> projected > status.limit }
+        .sortedWith { a, b -> jsCompare(b.first.percent - a.first.percent) }
+    for ((status, projected) in onPace.take(1)) {
         insights += Insight(
             id = "budget-pace:${budgetScopeKey(status.budget)}:$periodKey",
             kind = InsightKind.BudgetPace,
             severity = InsightSeverity.Warn,
             title = "${budgetName(status.budget)} is on pace to go over",
-            detail = "At this rate you'll spend ${money(paceToFullPeriod(status.spent, status.range, now))} against a ${money(status.limit)} limit.",
+            detail = "At this rate you'll spend ${money(projected)} against a ${money(status.limit)} limit.",
             action = InsightAction.Navigate("/budgets", "Review budgets"),
         )
     }

@@ -27,6 +27,7 @@ class NotificationsGoldenTest {
                     c.arg(2).d.toLong(),
                 ),
             )
+            "notificationTitle" -> JsonPrimitive(notificationTitle(Golden.decode(c.arg(0)), c.arg(1).d.toLong()))
             else -> null
         }
     }

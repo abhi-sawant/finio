@@ -5,6 +5,7 @@ import com.slowatcoding.finio.core.calc.SnapshotPlanInput
 import com.slowatcoding.finio.core.calc.TRANSFER_CATEGORY_ID
 import com.slowatcoding.finio.core.calc.budgetScopeKey
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.isUpcoming
 import com.slowatcoding.finio.core.calc.planNetWorthSnapshots
 import com.slowatcoding.finio.core.data.MISC_CATEGORY_ID
 import com.slowatcoding.finio.core.data.NewSampleAccount
@@ -31,10 +32,11 @@ import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseJsDate
 import com.slowatcoding.finio.core.js.startOfDay
 import com.slowatcoding.finio.core.js.toIso
-import com.slowatcoding.finio.core.loan.LoanPrepaymentInput
-import com.slowatcoding.finio.core.loan.LoanScheduleInput
 import com.slowatcoding.finio.core.loan.calculateEmi
+import com.slowatcoding.finio.core.loan.loanInstallmentAmount
+import com.slowatcoding.finio.core.loan.loanScheduleInput
 import com.slowatcoding.finio.core.loan.maxPrepayment
+import com.slowatcoding.finio.core.loan.syncLoanRules
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.Budget
@@ -85,11 +87,9 @@ import kotlin.math.sign
 // Differences from the Zustand store, all deliberate:
 //  - `Partial<T>` updates are `(T) -> T` transforms (the id is always kept). A transform can clear
 //    an optional field by setting it to null, which the TS did with an explicit `undefined`.
-//  - `addLoanPrepayment` closes a fully-repaid loan inside the same atomic step, where the TS used
-//    a second `set`; the final state is identical.
 //  - "Settle up" is a real atomic action ([FinanceStore.settleUp]) instead of two calls from
 //    the Debts page.
-//  - The settlement undo stashes are per store instance rather than module-level.
+//  - The undo stashes for linked rows are per store instance rather than module-level.
 
 /** Default category for interest a deposit pays out — the built-in "Interest". */
 private const val INTEREST_CATEGORY_ID = "cat-23"
@@ -362,8 +362,22 @@ class FinanceStore(
      */
     private val removedSettlementTransactions = HashMap<String, Transaction>()
 
-    /** The reverse: settled entries removed because their transaction was deleted, keyed by transaction id. */
-    private val removedSettlementEntries = HashMap<String, DebtEntry>()
+    /** Rows in other ledgers that exist because a transaction does. */
+    private class LinkedRows {
+        val debtEntries = mutableListOf<DebtEntry>()
+        val goalContributions = mutableListOf<GoalContribution>()
+        val loanPrepayments = mutableListOf<LoanPrepayment>()
+    }
+
+    /**
+     * The reverse, for every kind of linked row: a "Settled up" entry, the contribution a
+     * goal-funding rule posted, and a loan prepayment. Kept by transaction id when that transaction
+     * is deleted, so restoring it (Undo) brings them back too.
+     */
+    private val removedLinks = HashMap<String, LinkedRows>()
+
+    /** The transaction removed together with a deleted prepayment, by prepayment id, for undo. */
+    private val removedPrepaymentTransactions = HashMap<String, Transaction>()
 
     private val isTransactionsOnly: Boolean get() = _state.value.settings.trackingMode == TrackingMode.Transactions
 
@@ -379,6 +393,101 @@ class FinanceStore(
 
     private fun publish(next: FinanceState) {
         _state.value = next
+    }
+
+    // ---- Linked rows ------------------------------------------------------------------------
+
+    /** Marks a loan paid off and stops its EMI rule, stamping both with the same moment. */
+    private fun closeLoan(s: FinanceState, loanId: String, at: String): FinanceState {
+        val ruleId = s.loans.find { it.id == loanId }?.recurringId
+        return s.copy(
+            loans = s.loans.map { if (it.id == loanId) it.copy(closedAt = at) else it },
+            recurring = s.recurring.map { if (it.id == ruleId) it.copy(pausedAt = at) else it },
+        )
+    }
+
+    /**
+     * Reopens a loan. EMIs that fell due while it was closed are treated as paid outside Finio, as
+     * when a loan is first added — resuming must not charge them all at once.
+     */
+    private fun reopenLoan(s: FinanceState, loanId: String): FinanceState {
+        val ruleId = s.loans.find { it.id == loanId }?.recurringId
+        return s.copy(
+            loans = s.loans.map { if (it.id == loanId) it.copy(closedAt = null) else it },
+            recurring = s.recurring.map {
+                if (it.id == ruleId && !it.pausedAt.isNullOrEmpty()) skipMissedOccurrences(withoutPause(it), clock(), true) else it
+            },
+        )
+    }
+
+    /** Lengthens each loan's rule again, and reopens a loan that one of these prepayments had closed. */
+    private fun afterPrepaymentsRemoved(s: FinanceState, removed: List<LoanPrepayment>): FinanceState {
+        var next = s
+        for (p in removed) {
+            // `addLoanPrepayment` closes with the prepayment's own timestamp, so a loan the user
+            // closed by hand is left closed.
+            if (next.loans.any { it.id == p.loanId && it.closedAt == p.createdAt }) next = reopenLoan(next, p.loanId)
+        }
+        return next.copy(recurring = syncLoanRules(next.recurring, next.loans, next.loanPrepayments))
+    }
+
+    /** Shortens each loan's rule to match, and closes a loan these prepayments clear. */
+    private fun afterPrepaymentsAdded(s: FinanceState, added: List<LoanPrepayment>): FinanceState {
+        var next = s
+        for (p in added) {
+            val loan = next.loans.find { it.id == p.loanId } ?: continue
+            if (loan.closedAt.isNullOrEmpty() && maxPrepayment(loanScheduleInput(loan, next.loanPrepayments), clock()) <= 0) {
+                next = closeLoan(next, loan.id, p.createdAt)
+            }
+        }
+        return next.copy(recurring = syncLoanRules(next.recurring, next.loans, next.loanPrepayments))
+    }
+
+    /** Takes out everything a deleted transaction carries with it, stashed for undo. */
+    private fun removeLinkedRows(s: FinanceState, transactionIds: Set<String>): FinanceState {
+        for (id in transactionIds) removedLinks.remove(id)
+        fun stash(id: String?): LinkedRows? =
+            if (!id.isNullOrEmpty() && id in transactionIds) removedLinks.getOrPut(id) { LinkedRows() } else null
+
+        val removedPrepayments = mutableListOf<LoanPrepayment>()
+        val next = s.copy(
+            debtEntries = s.debtEntries.filter { e -> stash(e.settledTransactionId)?.debtEntries?.add(e) == null },
+            goalContributions = s.goalContributions.filter { c -> stash(c.transactionId)?.goalContributions?.add(c) == null },
+            loanPrepayments = s.loanPrepayments.filter { p ->
+                val rows = stash(p.transactionId) ?: return@filter true
+                rows.loanPrepayments += p
+                removedPrepayments += p
+                false
+            },
+        )
+        return if (removedPrepayments.isEmpty()) next else afterPrepaymentsRemoved(next, removedPrepayments)
+    }
+
+    /** Puts back the rows stashed for these transaction ids (never duplicates). */
+    private fun restoreLinkedRows(s: FinanceState, transactionIds: List<String>): FinanceState {
+        val back = LinkedRows()
+        for (id in transactionIds) {
+            val rows = removedLinks.remove(id) ?: continue
+            back.debtEntries += rows.debtEntries.filter { row -> s.debtEntries.none { it.id == row.id } }
+            back.goalContributions += rows.goalContributions.filter { row -> s.goalContributions.none { it.id == row.id } }
+            back.loanPrepayments += rows.loanPrepayments.filter { row -> s.loanPrepayments.none { it.id == row.id } }
+        }
+        val next = s.copy(
+            debtEntries = back.debtEntries + s.debtEntries,
+            goalContributions = back.goalContributions + s.goalContributions,
+            loanPrepayments = back.loanPrepayments + s.loanPrepayments,
+        )
+        return if (back.loanPrepayments.isEmpty()) next else afterPrepaymentsAdded(next, back.loanPrepayments)
+    }
+
+    /** Carries an edited transaction's amount and date over to its contribution or prepayment. */
+    private fun syncLinkedRows(s: FinanceState, tx: Transaction): FinanceState {
+        val next = s.copy(
+            goalContributions = s.goalContributions.map { if (it.transactionId == tx.id) it.copy(amount = tx.amount, date = tx.date) else it },
+        )
+        if (s.loanPrepayments.none { it.transactionId == tx.id }) return next
+        val prepayments = s.loanPrepayments.map { if (it.transactionId == tx.id) it.copy(amount = tx.amount, date = tx.date) else it }
+        return next.copy(loanPrepayments = prepayments, recurring = syncLoanRules(s.recurring, s.loans, prepayments))
     }
 
     // ---- Hydration / plumbing ---------------------------------------------------------------
@@ -698,43 +807,33 @@ class FinanceStore(
                 },
             )
         }
-        publish(next)
+        publish(if (synced) syncLinkedRows(next, updated) else next)
     }
 
-    /** Removes the transaction (and any settled entry linked to it) and reverses its delta. Returns it for undo. */
+    /**
+     * Reverses the transaction's delta and removes it, along with the settled debt, goal contribution
+     * or loan prepayment it belongs to: each pair is one event. Returns it for undo.
+     */
     fun deleteTransaction(id: String): Transaction? = atomically { s ->
         val tx = s.transactions.find { it.id == id } ?: return@atomically null
-        val settled = s.debtEntries.filter { it.settledTransactionId == id }
-        for (e in settled) removedSettlementEntries[id] = e
-        publish(
-            s.copy(
-                transactions = s.transactions.filter { it.id != id },
-                accounts = applyBalanceDelta(s.accounts, tx, -1),
-                debtEntries = if (settled.isNotEmpty()) s.debtEntries.filter { it.settledTransactionId != id } else s.debtEntries,
-            ),
-        )
+        publish(withoutTransaction(s, tx))
         tx
     }
 
-    private fun restoreSettlementEntries(entries: List<DebtEntry>, transactionIds: List<String>): List<DebtEntry> {
-        val back = mutableListOf<DebtEntry>()
-        for (id in transactionIds) {
-            val entry = removedSettlementEntries.remove(id)
-            if (entry != null && entries.none { it.id == entry.id }) back += entry
-        }
-        return if (back.isNotEmpty()) back + entries else entries
-    }
+    private fun withoutTransaction(s: FinanceState, tx: Transaction): FinanceState = removeLinkedRows(
+        s.copy(transactions = s.transactions.filter { it.id != tx.id }, accounts = applyBalanceDelta(s.accounts, tx, -1)),
+        setOf(tx.id),
+    )
+
+    private fun withTransactionRestored(s: FinanceState, tx: Transaction): FinanceState = restoreLinkedRows(
+        s.copy(transactions = listOf(tx) + s.transactions, accounts = applyBalanceDelta(s.accounts, tx, 1)),
+        listOf(tx.id),
+    )
 
     /** Re-insert a deleted transaction verbatim (same id, same delta). A repeat is a no-op. */
     fun restoreTransaction(transaction: Transaction) = atomically { s ->
         if (s.transactions.any { it.id == transaction.id }) return@atomically
-        publish(
-            s.copy(
-                transactions = listOf(transaction) + s.transactions,
-                accounts = applyBalanceDelta(s.accounts, transaction, 1),
-                debtEntries = restoreSettlementEntries(s.debtEntries, listOf(transaction.id)),
-            ),
-        )
+        publish(withTransactionRestored(s, transaction))
     }
 
     fun bulkDeleteTransactions(ids: Collection<String>): List<Transaction> = atomically { s ->
@@ -743,19 +842,7 @@ class FinanceStore(
         if (removed.isEmpty()) return@atomically emptyList()
         var accounts = s.accounts
         for (tx in removed) accounts = applyBalanceDelta(accounts, tx, -1)
-        for (e in s.debtEntries) {
-            val txId = e.settledTransactionId
-            if (!txId.isNullOrEmpty() && txId in idSet) removedSettlementEntries[txId] = e
-        }
-        publish(
-            s.copy(
-                transactions = s.transactions.filter { it.id !in idSet },
-                accounts = accounts,
-                debtEntries = s.debtEntries.filter { e ->
-                    !(!e.settledTransactionId.isNullOrEmpty() && e.settledTransactionId in idSet)
-                },
-            ),
-        )
+        publish(removeLinkedRows(s.copy(transactions = s.transactions.filter { it.id !in idSet }, accounts = accounts), idSet))
         removed
     }
 
@@ -766,11 +853,7 @@ class FinanceStore(
         var accounts = s.accounts
         for (tx in toRestore) accounts = applyBalanceDelta(accounts, tx, 1)
         publish(
-            s.copy(
-                transactions = toRestore + s.transactions,
-                accounts = accounts,
-                debtEntries = restoreSettlementEntries(s.debtEntries, toRestore.map { it.id }),
-            ),
+            restoreLinkedRows(s.copy(transactions = toRestore + s.transactions, accounts = accounts), toRestore.map { it.id }),
         )
     }
 
@@ -906,9 +989,24 @@ class FinanceStore(
         publish(s.copy(recurring = s.recurring.map { if (it.id == id) updates(it).copy(id = id) else it }))
     }
 
-    fun setRecurringPaused(id: String, paused: Boolean) = atomically { s ->
-        val now = clock().toIso()
-        publish(s.copy(recurring = s.recurring.map { if (it.id == id) it.copy(pausedAt = if (paused) now else null) else it }))
+    /**
+     * Pause or resume a rule. Resuming posts whatever fell due meanwhile on the next
+     * [processRecurring], unless [skipMissed] moves the rule past it.
+     */
+    fun setRecurringPaused(id: String, paused: Boolean, skipMissed: Boolean = false) = atomically { s ->
+        val now = clock()
+        publish(
+            s.copy(
+                recurring = s.recurring.map { rule ->
+                    when {
+                        rule.id != id -> rule
+                        paused -> rule.copy(pausedAt = now.toIso())
+                        !skipMissed -> withoutPause(rule)
+                        else -> skipMissedOccurrences(withoutPause(rule), now, s.loans.any { it.recurringId == id })
+                    }
+                },
+            ),
+        )
     }
 
     fun deleteRecurring(id: String) = atomically { s -> publish(s.copy(recurring = s.recurring.filter { it.id != id })) }
@@ -919,13 +1017,26 @@ class FinanceStore(
      */
     fun processRecurring(): List<Transaction> = atomically { s ->
         val now = clock()
-        val plan = planRecurring(s.recurring, s.accounts.map { it.id }, now)
-        if (plan.occurrences.isEmpty()) return@atomically emptyList()
+        // Loans changed before rules followed their prepayments still have over-long ones.
+        val rules = syncLoanRules(s.recurring, s.loans, s.loanPrepayments)
+        val plan = planRecurring(rules, s.accounts.map { it.id }, now)
+        if (plan.occurrences.isEmpty()) {
+            if (rules !== s.recurring) publish(s.copy(recurring = rules))
+            return@atomically emptyList()
+        }
+
+        val generatedByRule = HashMap<String, Int>()
+        fun amountOf(rule: RecurringTransaction): Double {
+            val nth = (generatedByRule[rule.id] ?: 0) + 1
+            generatedByRule[rule.id] = nth
+            val loan = s.loans.find { it.recurringId == rule.id } ?: return rule.amount
+            return loanInstallmentAmount(loan, s.loanPrepayments, rule.occurrenceCount + nth, rule.amount)
+        }
 
         val createdAt = now.toIso()
         val newTxns = plan.occurrences.map { (rule, date) ->
             Transaction(
-                id = idGen(), type = rule.type, amount = rule.amount, accountId = rule.accountId,
+                id = idGen(), type = rule.type, amount = amountOf(rule), accountId = rule.accountId,
                 toAccountId = if (rule.type == TransactionType.Transfer && !rule.toAccountId.isNullOrEmpty()) rule.toAccountId else null,
                 categoryId = rule.categoryId, date = date.toIso(), note = rule.note, labels = rule.labels.toList(),
                 createdAt = createdAt, recurringId = rule.id,
@@ -936,22 +1047,30 @@ class FinanceStore(
 
         val goalIds = s.goals.map { it.id }.toSet()
         val newContributions = plan.occurrences
-            .filter { (rule) -> !rule.goalId.isNullOrEmpty() && rule.goalId in goalIds }
-            .map { (rule, date) ->
+            .zip(newTxns)
+            .filter { (planned) -> !planned.rule.goalId.isNullOrEmpty() && planned.rule.goalId in goalIds }
+            .map { (planned, tx) ->
                 GoalContribution(
-                    id = idGen(), goalId = rule.goalId!!, amount = rule.amount, date = date.toIso(),
-                    note = rule.note, createdAt = createdAt,
+                    id = idGen(), goalId = planned.rule.goalId!!, amount = planned.rule.amount, date = tx.date,
+                    note = planned.rule.note, createdAt = createdAt, transactionId = tx.id,
                 )
             }
 
-        publish(
-            s.copy(
-                transactions = newTxns + s.transactions,
-                accounts = accounts,
-                recurring = plan.rules,
-                goalContributions = if (newContributions.isNotEmpty()) newContributions + s.goalContributions else s.goalContributions,
-            ),
+        var next = s.copy(
+            transactions = newTxns + s.transactions,
+            accounts = accounts,
+            recurring = plan.rules,
+            goalContributions = if (newContributions.isNotEmpty()) newContributions + s.goalContributions else s.goalContributions,
         )
+        // A loan whose last installment was just posted is paid off.
+        for (loan in s.loans) {
+            val rule = plan.rules.find { it.id == loan.recurringId } ?: continue
+            val limit = rule.maxOccurrences ?: continue
+            if (loan.closedAt.isNullOrEmpty() && rule.id in generatedByRule && rule.occurrenceCount >= limit) {
+                next = closeLoan(next, loan.id, createdAt)
+            }
+        }
+        publish(next)
         newTxns
     }
 
@@ -1237,21 +1356,16 @@ class FinanceStore(
                 )
             }
         } else s.recurring
-        publish(s.copy(loans = s.loans.map { if (it.id == id) next else it }, recurring = recurring))
+        val loans = s.loans.map { if (it.id == id) next else it }
+        publish(s.copy(loans = loans, recurring = syncLoanRules(recurring, loans, s.loanPrepayments)))
     }
 
     /** Marks the loan paid off (or reopens it) and pauses/resumes its EMI rule. */
-    fun setLoanClosed(id: String, closed: Boolean) = atomically { s -> withLoanClosed(s, id, closed)?.let(::publish) }
-
-    private fun withLoanClosed(s: FinanceState, id: String, closed: Boolean): FinanceState? {
-        val target = s.loans.find { it.id == id } ?: return null
-        val now = clock().toIso()
-        val loans = s.loans.map { if (it.id != id) it else it.copy(closedAt = if (closed) now else null) }
-        val ruleId = target.recurringId
-        val recurring = if (!ruleId.isNullOrEmpty()) {
-            s.recurring.map { if (it.id != ruleId) it else it.copy(pausedAt = if (closed) now else null) }
-        } else s.recurring
-        return s.copy(loans = loans, recurring = recurring)
+    fun setLoanClosed(id: String, closed: Boolean) = atomically { s ->
+        if (s.loans.none { it.id == id }) return@atomically
+        if (closed) return@atomically publish(closeLoan(s, id, clock().toIso()))
+        val reopened = reopenLoan(s, id)
+        publish(reopened.copy(recurring = syncLoanRules(reopened.recurring, reopened.loans, s.loanPrepayments)))
     }
 
     /** Removes the loan, its prepayments and its EMI rule — never the EMIs already posted. */
@@ -1274,16 +1388,7 @@ class FinanceStore(
     fun addLoanPrepayment(prepayment: NewLoanPrepayment): String? = atomically { s ->
         val loan = s.loans.find { it.id == prepayment.loanId } ?: return@atomically null
         val now = clock()
-        val owed = maxPrepayment(
-            LoanScheduleInput(
-                principal = loan.principal,
-                interestRate = loan.interestRate,
-                tenureMonths = loan.tenureMonths,
-                startDate = loan.startDate,
-                prepayments = s.loanPrepayments.filter { it.loanId == loan.id }.map { LoanPrepaymentInput(it.amount, it.date) },
-            ),
-            now,
-        )
+        val owed = maxPrepayment(loanScheduleInput(loan, s.loanPrepayments), now)
         val amount = roundMoney(min(prepayment.amount, owed))
         if (amount <= 0) return@atomically null
         val createdAt = now.toIso()
@@ -1296,27 +1401,39 @@ class FinanceStore(
             id = idGen(), loanId = prepayment.loanId, amount = amount, date = prepayment.date, note = prepayment.note,
             transactionId = transaction.id, createdAt = createdAt,
         )
-        var next = s.copy(
+        val next = s.copy(
             transactions = listOf(transaction) + s.transactions,
             accounts = applyBalanceDelta(s.accounts, transaction, 1),
             loanPrepayments = listOf(created) + s.loanPrepayments,
         )
         // Clearing the whole balance finishes the loan, same as closing it by hand.
-        if (amount >= owed) next = withLoanClosed(next, loan.id, true) ?: next
-        publish(next)
+        publish(afterPrepaymentsAdded(next, listOf(created)))
         created.id
     }
 
-    /** Removes the ledger row only; the expense it created is real money and stays. */
+    /**
+     * Removes the prepayment and the transaction it created — one event — and reopens the loan if
+     * this payment had closed it. Returns the removed row for undo.
+     */
     fun deleteLoanPrepayment(id: String): LoanPrepayment? = atomically { s ->
         val prepayment = s.loanPrepayments.find { it.id == id } ?: return@atomically null
-        publish(s.copy(loanPrepayments = s.loanPrepayments.filter { it.id != id }))
+        val linked = prepayment.transactionId?.takeIf { it.isNotEmpty() }?.let { txId -> s.transactions.find { it.id == txId } }
+        if (linked != null) {
+            removedPrepaymentTransactions[id] = linked
+            publish(withoutTransaction(s, linked))
+        } else {
+            val next = s.copy(loanPrepayments = s.loanPrepayments.filter { it.id != id })
+            publish(afterPrepaymentsRemoved(next, listOf(prepayment)))
+        }
         prepayment
     }
 
     fun restoreLoanPrepayment(prepayment: LoanPrepayment) = atomically { s ->
-        if (s.loanPrepayments.any { it.id == prepayment.id }) return@atomically
-        publish(s.copy(loanPrepayments = listOf(prepayment) + s.loanPrepayments))
+        val linked = removedPrepaymentTransactions.remove(prepayment.id)
+        val next = if (linked != null && s.transactions.none { it.id == linked.id }) withTransactionRestored(s, linked) else s
+        // Restoring the transaction brings the prepayment back; also guards a double undo.
+        if (next.loanPrepayments.any { it.id == prepayment.id }) return@atomically publish(next)
+        publish(afterPrepaymentsAdded(next.copy(loanPrepayments = listOf(prepayment) + next.loanPrepayments), listOf(prepayment)))
     }
 
     // ---- Settings, reset, import ------------------------------------------------------------
@@ -1336,7 +1453,9 @@ class FinanceStore(
      * posting an adjustment transaction; accounts not listed keep their opening balance.
      */
     fun switchToFullMode(currentBalances: Map<String, Double>) = atomically { s ->
-        val deltas = sumTransactionDeltas(s.transactions.balanceTxs())
+        // What the user typed is the balance today, so upcoming transactions are not in it yet.
+        val now = clock()
+        val deltas = sumTransactionDeltas(s.transactions.filter { !isUpcoming(it, now) }.balanceTxs())
         val accounts = s.accounts.map { a ->
             val entered = currentBalances[a.id] ?: return@map a
             a.copy(openingBalance = roundMoney(entered - (deltas[a.id] ?: 0.0)))

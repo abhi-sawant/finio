@@ -100,7 +100,8 @@ android/
   `processMaturities` (toast) → `captureNetWorthSnapshots` → `refreshReminders()` → cloud + local
   auto backups. Runs on cold start **and** on every return to the foreground, but only once the
   gates are down (hydrated, unlocked, onboarded) — on the web it lives in `Layout`, which only
-  mounts behind them. (The web runs it only on hydration — improvements.md §1.4; Android fixes it.)
+  mounts behind them. It also runs when the day changes while the app is open (`AppContainer.today`,
+  driven by a clock receiver registered only in the foreground).
 - **Daily unlock prompt** (web `BackupUnlockPrompt`): the backup key is memory-only, so every process
   start is locked and the silent upload skips. `AppContainer.maybePromptBackupUnlock()` runs at the end
   of the foreground pass and, via the pure `shouldPromptForBackupUnlock` (`AutoBackupPolicy.kt`), raises
@@ -122,8 +123,9 @@ android/
 
 `AppContainer.refreshReminders()` = web `refreshNotificationSchedule()`: rebuilds the schedule with
 core `buildNotificationSchedule` and `NotificationScheduler.publish`es it; without permission (or
-with reminders off) it writes an empty schedule but keeps the fired ledger. Call it after any
-reminder-preference change. `AppContainer.disableReminders()` = `teardownNotifications()` (wipes
+with reminders off) it writes an empty schedule but keeps the fired ledger. It runs by itself one
+second after any change to the data it reads, on going to the background, and in the worker before
+it shows anything, so a reminder is never about something already done. `AppContainer.disableReminders()` = `teardownNotifications()` (wipes
 schedule + ledger, cancels workers) — for the Settings "off" switch.
 
 ---
@@ -144,6 +146,11 @@ val statuses = rememberDerived(state.budgets, state.transactions, monthStartDay)
     computeBudgetStatuses(…)
 }                                            // null until the first result → SectionLoader()
 ```
+
+**Figures come from `rememberLedger()`, not `state.transactions` / `state.accounts`** (web
+`useLedger`): balances as of today, and what counts as income or spending. The raw lists are for
+editing and for listing rows. `rememberDerived` always recomputes when the day changes; a plain
+`remember` whose result depends on today needs `rememberToday()` as a key.
 
 Store actions are synchronous, atomic and safe on the main thread. Never re-implement domain
 logic in a screen — call the `core` function the web page calls (same names). Other stores:

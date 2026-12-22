@@ -5,9 +5,12 @@ import {
   isRuleFinished,
   lastOccurrenceOnOrBefore,
   nextDueDate,
-  nextOccurrence,
+  occurrenceAt,
   planRecurring,
   previewBackfill,
+  skipMissedOccurrences,
+  upcomingRuleExpenses,
+  withoutPause,
 } from './recurring';
 import type { RecurringTransaction } from '@/types';
 
@@ -32,13 +35,101 @@ function rule(
 
 const NOW = new Date('2026-06-15T12:00:00.000Z');
 
-describe('nextOccurrence', () => {
-  it('advances by the rule frequency', () => {
+describe('occurrenceAt', () => {
+  it('steps by the rule frequency', () => {
     const base = new Date('2026-03-10T00:00:00.000Z');
-    expect(nextOccurrence(base, 'daily').toISOString()).toBe('2026-03-11T00:00:00.000Z');
-    expect(nextOccurrence(base, 'weekly').toISOString()).toBe('2026-03-17T00:00:00.000Z');
-    expect(nextOccurrence(base, 'monthly').toISOString()).toBe('2026-04-10T00:00:00.000Z');
-    expect(nextOccurrence(base, 'yearly').toISOString()).toBe('2027-03-10T00:00:00.000Z');
+    expect(occurrenceAt(base, 'daily', 1).toISOString()).toBe('2026-03-11T00:00:00.000Z');
+    expect(occurrenceAt(base, 'weekly', 1).toISOString()).toBe('2026-03-17T00:00:00.000Z');
+    expect(occurrenceAt(base, 'monthly', 1).toISOString()).toBe('2026-04-10T00:00:00.000Z');
+    expect(occurrenceAt(base, 'yearly', 1).toISOString()).toBe('2027-03-10T00:00:00.000Z');
+  });
+});
+
+describe('rules on the 29th to 31st', () => {
+  const start = new Date(2026, 0, 31, 9).toISOString();
+  const days = (dates: Date[]) => dates.map((d) => `${d.getMonth() + 1}/${d.getDate()}`);
+
+  it('return to the start day after a short month', () => {
+    const plan = planRecurring(
+      [rule({ id: 'r', startDate: start })],
+      ['acc-1'],
+      new Date(2026, 4, 31, 12),
+    );
+    expect(days(plan.occurrences.map((o) => o.date))).toEqual([
+      '1/31',
+      '2/28',
+      '3/31',
+      '4/30',
+      '5/31',
+    ]);
+  });
+
+  it('recover a rule that had already drifted, without charging a month twice', () => {
+    const drifted = rule({
+      id: 'r',
+      startDate: start,
+      lastRunDate: new Date(2026, 2, 28, 9).toISOString(),
+      occurrenceCount: 3,
+    });
+    expect(days([nextDueDate(drifted)!])).toEqual(['4/30']);
+    expect(planRecurring([drifted], ['acc-1'], new Date(2026, 2, 31, 12)).occurrences).toEqual([]);
+  });
+
+  it('follow a changed start date', () => {
+    const moved = rule({
+      id: 'r',
+      startDate: new Date(2026, 0, 25, 9).toISOString(),
+      lastRunDate: new Date(2026, 5, 10, 9).toISOString(),
+    });
+    expect(days([nextDueDate(moved)!])).toEqual(['7/25']);
+  });
+});
+
+describe('skipMissedOccurrences', () => {
+  const paused = rule({
+    id: 'r',
+    startDate: new Date(2026, 0, 10, 9).toISOString(),
+    lastRunDate: new Date(2026, 1, 10, 9).toISOString(),
+    occurrenceCount: 2,
+    maxOccurrences: 12,
+    pausedAt: '2026-02-20T00:00:00.000Z',
+  });
+  const now = new Date(2026, 5, 15, 12);
+
+  it('leaves nothing due and keeps the schedule', () => {
+    const resumed = skipMissedOccurrences(withoutPause(paused), now);
+    expect(resumed).not.toHaveProperty('pausedAt');
+    expect(planRecurring([resumed], ['acc-1'], now).occurrences).toEqual([]);
+    expect(nextDueDate(resumed)).toEqual(new Date(2026, 6, 10, 9));
+    expect(resumed.occurrenceCount).toBe(2);
+  });
+
+  it('can use the missed ones up against the limit', () => {
+    expect(skipMissedOccurrences(paused, now, true).occurrenceCount).toBe(6);
+  });
+});
+
+describe('upcomingRuleExpenses', () => {
+  it('reserves every charge left in the period, not only this week', () => {
+    const now = new Date(2026, 5, 5, 12);
+    const rules = [
+      rule({
+        id: 'rent',
+        amount: 20000,
+        startDate: new Date(2026, 0, 28, 9).toISOString(),
+        lastRunDate: new Date(2026, 4, 28, 9).toISOString(),
+      }),
+      rule({
+        id: 'maid',
+        amount: 500,
+        frequency: 'weekly',
+        startDate: new Date(2026, 5, 1, 9).toISOString(),
+        lastRunDate: new Date(2026, 5, 1, 9).toISOString(),
+      }),
+      rule({ id: 'pay', type: 'income', startDate: new Date(2026, 5, 20).toISOString() }),
+    ];
+    // The 28th, plus the 8th, 15th, 22nd and 29th.
+    expect(upcomingRuleExpenses(rules, now, new Date(2026, 5, 30, 23, 59))).toBe(22000);
   });
 });
 

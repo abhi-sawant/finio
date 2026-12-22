@@ -1,5 +1,6 @@
 import { addMonths, parseISO } from 'date-fns';
 import { roundMoney } from '@/store/balance';
+import type { Loan, LoanPrepayment, RecurringTransaction } from '@/types';
 
 /**
  * Loan amortization — pure, so the EMI math and the "what if I prepay" calculator are testable
@@ -233,4 +234,80 @@ export function groupScheduleByYear(schedule: AmortizationRow[]): ScheduleYearGr
     group.totalPrincipal = roundMoney(group.totalPrincipal + row.principal + row.prepayment);
   }
   return groups;
+}
+
+/** A stored loan and the prepayments on record for it, as the schedule functions take them. */
+export function loanScheduleInput(loan: Loan, prepayments: LoanPrepayment[]): LoanScheduleInput {
+  return {
+    principal: loan.principal,
+    interestRate: loan.interestRate,
+    tenureMonths: loan.tenureMonths,
+    startDate: loan.startDate,
+    prepayments: prepayments
+      .filter((p) => p.loanId === loan.id)
+      .map((p) => ({ amount: p.amount, date: p.date })),
+  };
+}
+
+/**
+ * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule. Prepayments
+ * shorten the schedule, and a rule still capped at the original tenure would keep charging after
+ * the loan is finished. Returns the same array when nothing changes.
+ */
+export function syncLoanRules(
+  recurring: RecurringTransaction[],
+  loans: Loan[],
+  prepayments: LoanPrepayment[],
+): RecurringTransaction[] {
+  const limits = new Map<string, number>();
+  for (const loan of loans) {
+    if (!loan.recurringId || loan.closedAt) continue;
+    limits.set(
+      loan.recurringId,
+      buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).length,
+    );
+  }
+  let changed = false;
+  const next = recurring.map((rule) => {
+    const limit = limits.get(rule.id);
+    if (!limit || rule.maxOccurrences === limit) return rule;
+    changed = true;
+    return { ...rule, maxOccurrences: limit };
+  });
+  return changed ? next : recurring;
+}
+
+/**
+ * What installment `number` (1-based) really costs. Every EMI is the same except the last, which is
+ * only what is left. A rule amount the user has changed by hand is left alone.
+ */
+export function loanInstallmentAmount(
+  loan: Loan,
+  prepayments: LoanPrepayment[],
+  number: number,
+  ruleAmount: number,
+): number {
+  const emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths);
+  if (ruleAmount !== emi) return ruleAmount;
+  const schedule = buildAmortizationSchedule(loanScheduleInput(loan, prepayments));
+  return number === schedule.length ? schedule[number - 1].emi : ruleAmount;
+}
+
+/**
+ * Everything owed across all loans at `asOf`, from their schedules. A loan counts from a month
+ * before its first EMI (when the money was borrowed) until it is closed.
+ */
+export function loansOutstandingAt(
+  loans: Loan[],
+  prepayments: LoanPrepayment[],
+  asOf: Date,
+): number {
+  const known = prepayments.filter((p) => parseISO(p.date) <= asOf);
+  let total = 0;
+  for (const loan of loans) {
+    if (loan.closedAt && parseISO(loan.closedAt) <= asOf) continue;
+    if (asOf < addMonths(parseISO(loan.startDate), -1)) continue;
+    total += loanStatus(loanScheduleInput(loan, known), asOf).outstandingBalance;
+  }
+  return roundMoney(total);
 }

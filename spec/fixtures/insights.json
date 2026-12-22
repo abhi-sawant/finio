@@ -3625,8 +3625,8 @@
           "id": "spike:cat-28:2026-06",
           "kind": "category-spike",
           "severity": "warn",
-          "title": "Uncategorized is 3.3× your 3-month average",
-          "detail": "On pace for ₹73,333.33 this month, against ₹22,000 on average."
+          "title": "Uncategorized is 167% above your 3-month average",
+          "detail": "On pace for ₹58,666.67 this month, against ₹22,000 on average."
         },
         {
           "id": "budget-over:category:cat-28:2026-06",
@@ -3785,7 +3785,7 @@
           "id": "spike:cat-28:2026-06",
           "kind": "category-spike",
           "severity": "warn",
-          "title": "Uncategorized is 3.3× your 3-month average",
+          "title": "Uncategorized is 167% above your 3-month average",
           "detail": "On pace for ₹•••• this month, against ₹•••• on average."
         },
         {
@@ -3884,13 +3884,6 @@
           "severity": "info",
           "title": "Uncategorized is 71% of this month's spending",
           "detail": "₹•••• of ₹•••• total."
-        },
-        {
-          "id": "drop:cat-15:2026-06",
-          "kind": "category-drop",
-          "severity": "good",
-          "title": "Travel is down 100% on your average",
-          "detail": "On pace for ₹•••• this month, against ₹•••• on average."
         }
       ]
     },
@@ -3987,8 +3980,8 @@
           "id": "spike:cat-28:2026-06",
           "kind": "category-spike",
           "severity": "warn",
-          "title": "Uncategorized is 3.3× your 3-month average",
-          "detail": "On pace for Rs73333.33 this month, against Rs22000 on average."
+          "title": "Uncategorized is 167% above your 3-month average",
+          "detail": "On pace for Rs58666.67 this month, against Rs22000 on average."
         },
         {
           "id": "budget-over:category:cat-28:2026-06",
@@ -4079,13 +4072,6 @@
               "nextDate": "2026-06-22T01:30:00.000Z"
             }
           }
-        },
-        {
-          "id": "share:cat-28:2026-06",
-          "kind": "category-share",
-          "severity": "info",
-          "title": "Uncategorized is 71% of this month's spending",
-          "detail": "Rs44000 of Rs61714.05 total."
         }
       ]
     },
@@ -4306,11 +4292,11 @@
           "detail": "On pace for Rs2777.6 this month, against Rs1446 on average."
         },
         {
-          "id": "spike:cat-25:2026-03",
+          "id": "spike:cat-1:2026-03",
           "kind": "category-spike",
           "severity": "warn",
-          "title": "Uncategorized is 71% above your 3-month average",
-          "detail": "On pace for Rs4865.06 this month, against Rs2837.75 on average."
+          "title": "Food is 55% above your 3-month average",
+          "detail": "On pace for Rs4238.47 this month, against Rs2739.5 on average."
         },
         {
           "id": "budget-over:label:lbl-2:2026-03",
@@ -4341,7 +4327,7 @@
           "kind": "budget-pace",
           "severity": "warn",
           "title": "Overall spending is on pace to go over",
-          "detail": "At this rate you'll spend Rs77613.54 against a Rs60000 limit.",
+          "detail": "At this rate you'll spend Rs63089 against a Rs60000 limit.",
           "action": {
             "type": "navigate",
             "to": "/budgets",
@@ -4548,8 +4534,8 @@
           "id": "spike:cat-28:2026-06",
           "kind": "category-spike",
           "severity": "warn",
-          "title": "Uncategorized is 3.3× your 3-month average",
-          "detail": "On pace for Rs73333.33 this month, against Rs22000 on average."
+          "title": "Uncategorized is 167% above your 3-month average",
+          "detail": "On pace for Rs58666.67 this month, against Rs22000 on average."
         },
         {
           "id": "budget-over:category:cat-28:2026-06",
@@ -4647,13 +4633,6 @@
           "severity": "info",
           "title": "Uncategorized is 71% of this month's spending",
           "detail": "Rs44000 of Rs61714.05 total."
-        },
-        {
-          "id": "drop:cat-15:2026-06",
-          "kind": "category-drop",
-          "severity": "good",
-          "title": "Travel is down 100% on your average",
-          "detail": "On pace for Rs0 this month, against Rs6000 on average."
         }
       ]
     },
@@ -4730,15 +4709,7 @@
         },
         "plain"
       ],
-      "out": [
-        {
-          "id": "spike:cat-food:2026-06",
-          "kind": "category-spike",
-          "severity": "warn",
-          "title": "Food is 100% above your 3-month average",
-          "detail": "On pace for Rs8000 this month, against Rs4000 on average."
-        }
-      ]
+      "out": []
     },
     {
       "fn": "buildInsights",
@@ -4813,15 +4784,7 @@
         },
         "currency"
       ],
-      "out": [
-        {
-          "id": "spike:cat-food:2026-06",
-          "kind": "category-spike",
-          "severity": "warn",
-          "title": "Food is 100% above your 3-month average",
-          "detail": "On pace for ₹8,000 this month, against ₹4,000 on average."
-        }
-      ]
+      "out": []
     },
     {
       "fn": "buildInsights",
@@ -5345,15 +5308,7 @@
         },
         "plain"
       ],
-      "out": [
-        {
-          "id": "drop:cat-food:2026-06",
-          "kind": "category-drop",
-          "severity": "good",
-          "title": "Food is down 80% on your average",
-          "detail": "On pace for Rs800 this month, against Rs4000 on average."
-        }
-      ]
+      "out": []
     },
     {
       "fn": "buildInsights",
@@ -5417,15 +5372,7 @@
         },
         "currency"
       ],
-      "out": [
-        {
-          "id": "drop:cat-food:2026-06",
-          "kind": "category-drop",
-          "severity": "good",
-          "title": "Food is down 80% on your average",
-          "detail": "On pace for ₹800 this month, against ₹4,000 on average."
-        }
-      ]
+      "out": []
     },
     {
       "fn": "buildInsights",

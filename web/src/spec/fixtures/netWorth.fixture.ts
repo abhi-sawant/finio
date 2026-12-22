@@ -1,4 +1,4 @@
-import type { Account, NetWorthSnapshot, Transaction } from '@/types';
+import type { Account, Loan, LoanPrepayment, NetWorthSnapshot, Transaction } from '@/types';
 import {
   DEFAULT_NET_WORTH_MONTHS,
   MAX_SNAPSHOT_BACKFILL,
@@ -106,6 +106,47 @@ export default function cases(): GoldenCase[] {
       ),
     );
   }
+
+  const loans: Loan[] = [
+    {
+      id: 'loan-1',
+      name: 'Car',
+      principal: 300000,
+      interestRate: 9.5,
+      tenureMonths: 36,
+      startDate: '2026-02-05T00:00:00.000Z',
+      accountId: accounts[0].id,
+      categoryId: 'cat-27',
+      createdAt: '2026-02-01T00:00:00.000Z',
+    },
+  ];
+  const loanPrepayments: LoanPrepayment[] = [
+    {
+      id: 'lp-1',
+      loanId: 'loan-1',
+      amount: 50000,
+      date: '2026-04-10T00:00:00.000Z',
+      note: '',
+      createdAt: '2026-04-10T00:00:00.000Z',
+    },
+  ];
+  out.push(
+    gc(
+      'buildNetWorthSeries',
+      [
+        {
+          snapshots: L('snapshots'),
+          now: NOW,
+          loans,
+          loanPrepayments,
+          accounts: L('accounts'),
+          transactions: L('transactions'),
+        },
+      ],
+      buildNetWorthSeries({ snapshots, now: NOW, loans, loanPrepayments, accounts, transactions }),
+      'loans',
+    ),
+  );
 
   const planInputs: Array<{
     accounts?: string | Account[];

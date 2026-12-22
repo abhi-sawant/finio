@@ -1,11 +1,13 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Plus, Repeat, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useAuthStore } from '@/store/useAuthStore';
+import { syncFromOtherWindows } from '@/store/financeStorage';
 import { useLongPress } from '@/hooks/useLongPress';
+import { useToday } from '@/hooks/useToday';
 import { formatCurrency } from '@/utils/formatters';
 import { isSessionExpiredError } from '@/services/api';
 import { autoBackupIfNeeded, autoLocalBackupIfNeeded } from '@/services/backup';
@@ -70,11 +72,15 @@ export function Layout() {
     });
   };
 
-  // Process recurring rules once on hydration. Posts silently, so the toast doubles as the
-  // "recurring inbox" — a lightweight review step that lets a wrong amount or a stale rule be
-  // undone before it's noticed anywhere else, without blocking app start on a confirmation.
-  useEffect(() => {
-    if (!isHydrated) return;
+  /**
+   * Everything that falls due with time: recurring charges, then deposit maturities (so an RD's last
+   * installment is in before its payout), then the snapshot of any month that has closed, then the
+   * reminders (so a bill just posted isn't announced as upcoming). Safe to repeat; it does nothing
+   * when nothing is due.
+   */
+  const runDueWork = useCallback(() => {
+    // Posts silently, so the toast doubles as the "recurring inbox" — a lightweight review step
+    // that lets a wrong amount or a stale rule be undone before it's noticed anywhere else.
     const generated = processRecurring();
     if (generated.length > 0) {
       const ids = generated.map((t) => t.id);
@@ -83,17 +89,10 @@ export function Layout() {
         { action: { label: 'Undo', onClick: () => bulkDeleteTransactions(ids) } },
       );
     }
-  }, [isHydrated, processRecurring, bulkDeleteTransactions]);
 
-  // Pay out any fixed/recurring deposit that has reached maturity. After recurring processing,
-  // so an RD's final installment is in before its payout, and before snapshots, so the month it
-  // matured in counts the money where it landed. No Undo: maturity is a fact, not a guess.
-  useEffect(() => {
-    if (!isHydrated) return;
-    const posted = processMaturities();
-    if (posted.length === 0) return;
+    // No Undo: maturity is a fact, not a guess.
     const { accounts, settings } = useFinanceStore.getState();
-    for (const tx of posted) {
+    for (const tx of processMaturities()) {
       if (tx.type !== 'transfer') continue;
       const deposit = accounts.find((a) => a.id === tx.accountId);
       const target = accounts.find((a) => a.id === tx.toAccountId);
@@ -101,15 +100,33 @@ export function Layout() {
         `${deposit?.type === 'rd' ? 'RD' : 'FD'} "${deposit?.name ?? ''}" matured — ${formatCurrency(tx.amount, false, settings.hideAmounts)} credited to ${target?.name ?? 'its account'}`,
       );
     }
-  }, [isHydrated, processMaturities]);
 
-  // Freeze the net worth of any financial month that has closed since the last visit. Silent
-  // by design — it records history rather than changing anything the user did. It runs after
-  // recurring processing so a month's own generated transactions are counted in its snapshot.
+    captureNetWorthSnapshots();
+    void refreshNotificationSchedule();
+  }, [processRecurring, processMaturities, captureNetWorthSnapshots, bulkDeleteTransactions]);
+
+  useEffect(() => {
+    if (isHydrated) runDueWork();
+  }, [isHydrated, runDueWork]);
+
+  // An installed app can stay open for days, so look again when the day changes and whenever the
+  // user comes back. Only the focused window does it: two open at midnight would both post the rent.
+  const today = useToday();
   useEffect(() => {
     if (!isHydrated) return;
-    captureNetWorthSnapshots();
-  }, [isHydrated, captureNetWorthSnapshots]);
+    const onReturn = () => {
+      if (document.visibilityState !== 'visible' || !document.hasFocus()) return;
+      syncFromOtherWindows();
+      runDueWork();
+    };
+    onReturn();
+    window.addEventListener('focus', onReturn);
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      window.removeEventListener('focus', onReturn);
+      document.removeEventListener('visibilitychange', onReturn);
+    };
+  }, [isHydrated, today, runDueWork]);
 
   // Trigger an auto cloud backup (24h cadence) once both stores are ready.
   useEffect(() => {
@@ -126,7 +143,7 @@ export function Layout() {
         });
       }
     });
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when stores are ready
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when stores are ready
   }, [isHydrated, isAuthLoaded]);
 
   // Trigger a local auto-backup download (once per day) for non-logged-in users.
@@ -134,14 +151,6 @@ export function Layout() {
     if (!isHydrated || !isAuthLoaded) return;
     autoLocalBackupIfNeeded();
   }, [isHydrated, isAuthLoaded]);
-
-  // Rebuild the reminder schedule and fire anything already due. Runs after `processRecurring`
-  // above, which matters: a bill it has just turned into a real transaction is history, not an
-  // upcoming one to warn about. No-ops unless the user has granted notification permission.
-  useEffect(() => {
-    if (!isHydrated) return;
-    refreshNotificationSchedule();
-  }, [isHydrated]);
 
   // Coming back to a backgrounded tab is the other moment a reminder can land. Only the cheap
   // "show what's due" pass runs here — one IndexedDB read when there is nothing to do.

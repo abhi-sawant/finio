@@ -5,11 +5,13 @@ import com.slowatcoding.finio.core.calc.BudgetPeriodOptions
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.budgetHealth
 import com.slowatcoding.finio.core.calc.computeBudgetStatuses
+import com.slowatcoding.finio.core.calc.currentAccounts
 import com.slowatcoding.finio.core.calc.getCreditCardDueInfo
+import com.slowatcoding.finio.core.calc.isUpcoming
+import com.slowatcoding.finio.core.calc.reportableTransactions
 import com.slowatcoding.finio.core.format.formatCurrency
 import com.slowatcoding.finio.core.js.addDays
 import com.slowatcoding.finio.core.js.format
-import com.slowatcoding.finio.core.js.jsRound
 import com.slowatcoding.finio.core.js.parseJsDate
 import com.slowatcoding.finio.core.js.setHours
 import com.slowatcoding.finio.core.js.startOfDay
@@ -19,6 +21,7 @@ import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.core.model.Budget
 import com.slowatcoding.finio.core.model.Category
+import com.slowatcoding.finio.core.model.DebtEntry
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.RecurringTransaction
 import com.slowatcoding.finio.core.model.Transaction
@@ -45,6 +48,8 @@ data class NotificationScheduleInput(
     val prefs: NotificationPrefs,
     /** Expense-tracker mode: no balances, so no card dues, and no balance talk in the nudge. */
     val trackerMode: Boolean = false,
+    /** So a settled personal debt is not counted as budget spending. */
+    val debtEntries: List<DebtEntry> = emptyList(),
 )
 
 /** `yyyy-MM-dd` in local time — the occurrence's identity, independent of the lead time. */
@@ -58,15 +63,6 @@ private fun dayKey(date: Instant): String = format(date, "yyyy-MM-dd")
 private fun leadFireAt(dueDate: Instant, leadDays: Int, now: Instant): Long {
     val target = setHours(startOfDay(subDays(dueDate, leadDays)), NOTIFY_HOUR)
     return max(now.toEpochMilli(), target.toEpochMilli())
-}
-
-private fun relativeDueLabel(dueDate: Instant, now: Instant): String {
-    val days = jsRound(
-        (startOfDay(dueDate).toEpochMilli() - startOfDay(now).toEpochMilli()) / (24.0 * 60 * 60 * 1000),
-    ).toLong()
-    if (days <= 0) return "today"
-    if (days == 1L) return "tomorrow"
-    return "in $days days"
 }
 
 private fun money(amount: Double, prefs: NotificationPrefs): String =
@@ -91,7 +87,8 @@ private fun buildBillEntries(input: NotificationScheduleInput, now: Instant): Li
                 kind = NotificationKind.Bill,
                 fireAt = leadFireAt(occurrence, prefs.notifyLeadDays, now),
                 expiresAt = startOfDay(addDays(occurrence, 1)).toEpochMilli(),
-                title = "Bill due ${relativeDueLabel(occurrence, now)}",
+                title = "Bill due $DUE_PLACEHOLDER",
+                dueAt = occurrence.toEpochMilli(),
                 body = "$name · ${money(rule.amount, prefs)}",
                 url = "/recurring",
             )
@@ -106,7 +103,7 @@ private fun buildBudgetEntries(input: NotificationScheduleInput, now: Instant): 
 
     val statuses = computeBudgetStatuses(
         input.budgets,
-        input.transactions,
+        reportableTransactions(input.transactions, input.debtEntries, now),
         BudgetPeriodOptions(monthStartDay = input.monthStartDay, now = now),
     )
     val entries = mutableListOf<ScheduledNotification>()
@@ -144,9 +141,11 @@ private fun buildCreditEntries(input: NotificationScheduleInput, now: Instant): 
     if (!prefs.notifyCreditDue || input.trackerMode) return emptyList()
 
     val entries = mutableListOf<ScheduledNotification>()
-    for (account in activeAccounts(input.accounts).filter { it.type == AccountType.Credit }) {
+    val accounts = currentAccounts(input.accounts, input.transactions, now)
+    val transactions = input.transactions.filter { !isUpcoming(it, now) }
+    for (account in activeAccounts(accounts).filter { it.type == AccountType.Credit }) {
         // Null unless the card has a statement cycle configured and something outstanding.
-        val dueInfo = getCreditCardDueInfo(account, now) ?: continue
+        val dueInfo = getCreditCardDueInfo(account, transactions, now) ?: continue
 
         entries += ScheduledNotification(
             id = "credit:${account.id}:${dayKey(dueInfo.dueDate)}",
@@ -154,8 +153,9 @@ private fun buildCreditEntries(input: NotificationScheduleInput, now: Instant): 
             fireAt = leadFireAt(dueInfo.dueDate, prefs.notifyLeadDays, now),
             // A day longer than a bill: an already-overdue card is still worth surfacing.
             expiresAt = startOfDay(addDays(dueInfo.dueDate, 2)).toEpochMilli(),
-            title = if (dueInfo.isOverdue) "${account.name} payment is overdue"
-            else "${account.name} payment due ${relativeDueLabel(dueInfo.dueDate, now)}",
+            title = "${account.name} payment due $DUE_PLACEHOLDER",
+            overdueTitle = "${account.name} payment is overdue",
+            dueAt = dueInfo.dueDate.toEpochMilli(),
             body = "${money(dueInfo.outstanding, prefs)} outstanding · min ${money(dueInfo.minimumDue, prefs)}",
             url = "/accounts",
         )

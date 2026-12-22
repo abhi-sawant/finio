@@ -288,6 +288,8 @@ data class GoalContribution(
     val date: String,
     val note: String,
     val createdAt: String,
+    /** The recurring transaction this was posted alongside. Deleting that deletes this too. */
+    val transactionId: String? = null,
 )
 
 @Serializable

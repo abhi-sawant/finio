@@ -47,6 +47,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatDate
 import com.slowatcoding.finio.core.format.formatPercentChange
 import com.slowatcoding.finio.core.js.parseIso
@@ -56,13 +57,13 @@ import com.slowatcoding.finio.core.model.Category
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
-import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.components.AlertBand
 import com.slowatcoding.finio.ui.components.CategoryIcon
@@ -105,10 +106,11 @@ fun DashboardScreen(nav: FinioNavigator) {
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
 
+    val ledger = rememberLedger()
     val data = rememberDerived(
-        state.accounts, state.transactions, state.categories, state.budgets, state.labels, state.recurring,
+        ledger, state.categories, state.budgets, state.labels, state.recurring,
         state.goals, state.goalContributions, state.people, state.debtEntries, state.settings.monthStartDay, state.settings.trackingMode,
-    ) { computeDashboardData(state) }
+    ) { computeDashboardData(state, ledger) }
 
     var alertsOpen by rememberSaveable { mutableStateOf(false) }
     var howOpen by rememberSaveable { mutableStateOf(false) }
@@ -224,14 +226,14 @@ fun DashboardScreen(nav: FinioNavigator) {
                 data.overallBudget?.let { overall ->
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         HowRow("Budget left this ${data.periodNoun}", money(overall.remaining))
-                        HowRow("Bills due in the next 7 days", "− ${money(data.upcomingBillsTotal)}")
+                        HowRow("Bills still due this ${data.periodNoun}", "− ${money(data.upcomingBillsTotal)}")
                         HowRow("Days to go", "÷ ${data.daysLeftInPeriod}")
                         FinioDivider()
                         HowRow("Safe to spend each day", money(data.safePerDay, precise = false), total = true)
                     }
                 }
                 Text(
-                    "Rounded down to the rupee. Only bills from your recurring list count, and card payments you haven't scheduled aren't included.",
+                    "Rounded down to the rupee. Bills are the ones on your recurring list and any expense you've dated ahead. Card payments you haven't scheduled aren't included.",
                     style = FinioType.caption,
                     color = colors.mutedForeground,
                 )
@@ -280,7 +282,8 @@ private fun attentionDetail(item: AlertItem, money: MoneyFormatter, accounts: Li
     is AlertItem.Budget ->
         "${money(item.status.spent, compact = true)} of ${money(item.status.limit, compact = true)} · ${jsRound(item.status.percent)}%"
     is AlertItem.Credit ->
-        "${money(item.dueInfo.outstanding, compact = true)} · min ${money(item.dueInfo.minimumDue, compact = true)}"
+        "${money(item.dueInfo.outstanding, compact = true)} · " +
+            if (item.dueInfo.minimumDue > 0) "min ${money(item.dueInfo.minimumDue, compact = true)}" else "minimum paid"
     is AlertItem.Recurring -> "Recurring · from ${accounts.find { it.id == item.rule.accountId }?.name ?: "account"}"
 }
 
@@ -326,7 +329,7 @@ private fun Hero(data: DashboardData, money: MoneyFormatter, hasAccounts: Boolea
             )
             if (data.upcomingBillsTotal > 0 && !overall.isOver) {
                 Text(
-                    "After ${money(data.upcomingBillsTotal, compact = true)} of bills due this week",
+                    "After ${money(data.upcomingBillsTotal, compact = true)} of bills still due this ${data.periodNoun}",
                     Modifier.padding(top = 4.dp),
                     style = FinioType.caption,
                     color = colors.mutedForeground,

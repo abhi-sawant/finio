@@ -1,10 +1,33 @@
 import {
   NOTE_MAX_LENGTH,
+  extractAccountEnding,
   extractAmount,
+  extractDate,
+  extractParty,
   inferTransactionType,
+  matchAccountEnding,
   parseSharePayload,
 } from '@/utils/shareTarget';
 import { gc, type GoldenCase } from '../golden';
+
+const NOW = new Date(2026, 9, 10, 12);
+
+/** Real-world message shapes (names and numbers made up). */
+const messages = [
+  'Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)',
+  'ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901',
+  'Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800',
+  'Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901',
+  'INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67',
+  'Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26',
+  'Refund of Rs 340 from ZOMATO credited to your card ending with 4321',
+  'Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26',
+  'You are paid Rs 700 by Sam',
+  'Rs 10 debited on 05-10-19 at OLD SHOP',
+  'Rs 10 debited on 05-10-27 at FUTURE SHOP',
+  'Rs 60 debited from a/c **55 to VPA chai.point@ybl',
+  'Lunch at Cafe 12-10-26',
+];
 
 const texts = [
   '',
@@ -195,7 +218,31 @@ export default function cases(): GoldenCase[] {
   ];
   for (const u of urls) payloads.push({ url: u }, { text: u });
   for (const p of payloads) {
-    out.push(gc('parseSharePayload', [p], parseSharePayload(p)));
+    out.push(gc('parseSharePayload', [p, NOW], parseSharePayload(p, NOW)));
+  }
+  for (const m of messages) {
+    out.push(gc('inferTransactionType', [m], inferTransactionType(m)));
+    out.push(gc('extractAccountEnding', [m], extractAccountEnding(m)));
+    out.push(gc('extractDate', [m, NOW], extractDate(m, NOW)));
+    for (const type of ['expense', 'income'] as const) {
+      out.push(gc('extractParty', [m, type], extractParty(m, type)));
+    }
+    out.push(gc('parseSharePayload', [{ text: m }, NOW], parseSharePayload({ text: m }, NOW)));
+  }
+  const accounts = [
+    { id: 'a', name: 'HDFC 1234' },
+    { id: 'b', name: 'Card xx4321' },
+    { id: 'c', name: 'Joint 4321' },
+    { id: 'd', name: 'Cash' },
+  ];
+  for (const ending of ['1234', '4321', '234', '999']) {
+    out.push(
+      gc(
+        'matchAccountEnding',
+        [ending, accounts],
+        matchAccountEnding(ending, accounts)?.id ?? null,
+      ),
+    );
   }
   return out;
 }

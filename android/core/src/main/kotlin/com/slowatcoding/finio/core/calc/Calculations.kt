@@ -9,6 +9,7 @@ import com.slowatcoding.finio.core.js.addDays
 import com.slowatcoding.finio.core.js.addMonths
 import com.slowatcoding.finio.core.js.dayOfMonth
 import com.slowatcoding.finio.core.js.differenceInCalendarDays
+import com.slowatcoding.finio.core.js.endOfDay
 import com.slowatcoding.finio.core.js.fullYear
 import com.slowatcoding.finio.core.js.jsToFixed
 import com.slowatcoding.finio.core.js.localDate
@@ -29,6 +30,7 @@ import com.slowatcoding.finio.core.model.Person
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionSplit
 import com.slowatcoding.finio.core.model.TransactionType
+import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.DEFAULT_MONTH_START_DAY
 import com.slowatcoding.finio.core.period.PeriodRange
 import com.slowatcoding.finio.core.period.PeriodType
@@ -41,6 +43,8 @@ import com.slowatcoding.finio.core.period.periodStart
 import com.slowatcoding.finio.core.period.shiftPeriod
 import com.slowatcoding.finio.core.period.toPeriodType
 import com.slowatcoding.finio.core.util.jsTrim
+import com.slowatcoding.finio.core.store.balanceTx
+import com.slowatcoding.finio.core.store.sumTransactionDeltas
 import java.time.Instant
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -146,7 +150,9 @@ fun getCreditUtilization(account: Account): Double {
 private const val DEFAULT_MINIMUM_DUE_PERCENT = 5.0
 
 data class CreditCardDueInfo(
+    /** Still to pay on the last statement — not the card's whole balance. */
     val outstanding: Double,
+    /** What is left of the statement's minimum payment; 0 once that much has been paid. */
     val minimumDue: Double,
     val dueDate: Instant,
     /** Negative once the due date has passed. */
@@ -155,30 +161,49 @@ data class CreditCardDueInfo(
 )
 
 /**
- * The bill from a credit account's most recently closed statement. "Outstanding" is today's
- * balance (there is no per-statement snapshot). Null when the account isn't an open credit
- * account, has no statement cycle configured, or has nothing outstanding.
+ * The bill from a credit account's most recently closed statement. The statement balance is worked
+ * out by reversing everything dated after the close, and whatever was paid in since then comes off
+ * it — so a purchase made after the close belongs to the next bill and never makes this one look
+ * unpaid.
+ *
+ * Null when the account isn't an open credit account, has no statement cycle configured, or has
+ * nothing left to pay on that statement. `account.balance` and [transactions] must describe the same
+ * set of transactions.
  */
-fun getCreditCardDueInfo(account: Account, now: Instant = nowInstant()): CreditCardDueInfo? {
+fun getCreditCardDueInfo(account: Account, transactions: List<Transaction>, now: Instant = nowInstant()): CreditCardDueInfo? {
     if (account.type != AccountType.Credit || !account.archivedAt.isNullOrEmpty()) return null
     val statementCloseDay = account.statementCloseDay
     val paymentDueDaysRaw = account.paymentDueDays
     if (statementCloseDay == null || statementCloseDay == 0 || paymentDueDaysRaw == null) return null
-
-    val outstanding = abs(min(account.balance, 0.0))
-    if (outstanding <= 0) return null
 
     val closeDay = normalizeMonthStartDay(statementCloseDay)
     val paymentDueDays = max(0, paymentDueDaysRaw)
     val closeThisMonth = localDate(now.fullYear, now.month0, closeDay)
     val recentClose = if (now.dayOfMonth >= closeDay) closeThisMonth else addMonths(closeThisMonth, -1)
     val dueDate = addDays(recentClose, paymentDueDays)
+
+    val cutoff = endOfDay(recentClose)
+    val later = transactions.filter { t ->
+        (t.accountId == account.id || t.toAccountId == account.id) && parseIso(t.date)?.isAfter(cutoff) == true
+    }
+    val change = sumTransactionDeltas(later.map { it.balanceTx() })[account.id] ?: 0.0
+    val statement = max(0.0, roundMoney(change - account.balance))
+    val today = endOfDay(now)
+    val paid = later
+        .filter { t ->
+            parseIso(t.date)?.isAfter(today) == false &&
+                (t.toAccountId == account.id || (t.type == TransactionType.Income && t.accountId == account.id))
+        }
+        .fold(0.0) { sum, t -> sum + t.amount }
+    val outstanding = roundMoney(statement - paid)
+    if (outstanding <= 0) return null
+
     val daysUntilDue = differenceInCalendarDays(dueDate, now)
     val minimumDuePercent = account.minimumDuePercent ?: DEFAULT_MINIMUM_DUE_PERCENT
 
     return CreditCardDueInfo(
         outstanding = outstanding,
-        minimumDue = (outstanding * minimumDuePercent) / 100,
+        minimumDue = min(outstanding, max(0.0, roundMoney((statement * minimumDuePercent) / 100 - paid))),
         dueDate = dueDate,
         daysUntilDue = daysUntilDue,
         isOverdue = daysUntilDue < 0,

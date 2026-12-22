@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
+import { roundMoney } from '@/store/balance';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { formatInputAmount } from '@/utils/formatters';
 import { COLOR_PALETTE } from '@/data/colorPalette';
@@ -65,7 +67,8 @@ export default function AddAccount() {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const { id } = useParams();
-  const accounts = useFinanceStore((s) => s.accounts);
+  // Balances here are as of today; the stored ones also include transactions dated ahead.
+  const { accounts } = useLedger();
   const addAccount = useFinanceStore((s) => s.addAccount);
   const updateAccount = useFinanceStore((s) => s.updateAccount);
   const deleteAccount = useFinanceStore((s) => s.deleteAccount);
@@ -236,7 +239,10 @@ export default function AddAccount() {
     };
 
     if (existing) {
-      updateAccount(existing.id, data);
+      // The store keeps the balance with upcoming transactions in it, so put them back in.
+      const stored = useFinanceStore.getState().accounts.find((a) => a.id === existing.id);
+      const upcoming = (stored?.balance ?? existing.balance) - existing.balance;
+      updateAccount(existing.id, { ...data, balance: roundMoney(data.balance + upcoming) });
       toast.success('Account updated');
     } else {
       addAccount(data);

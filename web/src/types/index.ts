@@ -334,6 +334,8 @@ export interface GoalContribution {
   amount: number;
   date: string;
   note: string;
+  /** The recurring transaction this was posted alongside. Deleting that deletes this too. */
+  transactionId?: string;
   createdAt: string;
 }
 
@@ -626,8 +628,8 @@ export interface FinanceStore {
     prepayment: Omit<LoanPrepayment, 'id' | 'createdAt' | 'transactionId'>,
   ) => string | null;
   /**
-   * Removes the ledger row only — same convention as a settled debt entry, the transaction it
-   * created stays in history. Returns the removed row so callers can undo.
+   * Removes the prepayment and the transaction it created, and reopens the loan if this payment had
+   * closed it. Returns the removed row so callers can undo.
    */
   deleteLoanPrepayment: (id: string) => LoanPrepayment | null;
   /** Re-insert a previously deleted prepayment verbatim — same id, no double-undo. */
@@ -658,7 +660,11 @@ export interface FinanceStore {
   ) => string;
   updateRecurring: (id: string, updates: Partial<Omit<RecurringTransaction, 'id'>>) => void;
   /** Pause or resume a rule without losing its schedule or history. */
-  setRecurringPaused: (id: string, paused: boolean) => void;
+  /**
+   * Pause or resume a rule. Resuming posts whatever fell due meanwhile on the next
+   * `processRecurring()`, unless `skipMissed` moves the rule past it.
+   */
+  setRecurringPaused: (id: string, paused: boolean, options?: { skipMissed?: boolean }) => void;
   deleteRecurring: (id: string) => void;
   /**
    * Generate any due transactions from recurring rules. Returns the generated rows (empty if

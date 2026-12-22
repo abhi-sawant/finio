@@ -42399,9 +42399,9 @@
           "income": 34411.87,
           "expenses": 61714.05
         },
-        "netWorthStart": 544912.87,
+        "netWorthStart": 548712.87,
         "netWorthEnd": 784358.81,
-        "netWorthChange": 239445.94,
+        "netWorthChange": 235645.94,
         "biggestExpense": "rent-202601"
       }
     },
@@ -42625,9 +42625,9 @@
           "income": 87912.37,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 544912.87,
-        "netWorthChange": 196012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 548712.87,
+        "netWorthChange": 194812.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -42756,8 +42756,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -43247,9 +43247,9 @@
           "income": 85412.37,
           "expenses": 50073.25
         },
-        "netWorthStart": 513481.62,
+        "netWorthStart": 517281.62,
         "netWorthEnd": 784358.81,
-        "netWorthChange": 270877.19,
+        "netWorthChange": 267077.19,
         "biggestExpense": "rent-202602"
       }
     },
@@ -43473,9 +43473,9 @@
           "income": 85000,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": 164581.62,
+        "netWorthStart": 353900,
+        "netWorthEnd": 517281.62,
+        "netWorthChange": 163381.62,
         "biggestExpense": "rent-202511"
       }
     },
@@ -43604,8 +43604,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -44095,9 +44095,9 @@
           "income": 34411.87,
           "expenses": 61714.05
         },
-        "netWorthStart": 544912.87,
-        "netWorthEnd": 522912.87,
-        "netWorthChange": -22000,
+        "netWorthStart": 548712.87,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": -22724,
         "biggestExpense": "rent-202601"
       }
     },
@@ -44321,9 +44321,9 @@
           "income": 87912.37,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 544912.87,
-        "netWorthChange": 196012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 548712.87,
+        "netWorthChange": 194812.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -44452,8 +44452,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -44669,8 +44669,8 @@
         ],
         "busiestMonth": null,
         "netWorthStart": 762771.18,
-        "netWorthEnd": 522912.87,
-        "netWorthChange": -239858.31,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": -236782.31,
         "biggestExpense": null
       }
     },
@@ -44894,9 +44894,9 @@
           "income": 85000,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 522912.87,
-        "netWorthChange": 174012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": 172088.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -45025,8 +45025,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -45156,8 +45156,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -45431,9 +45431,9 @@
           "income": 85412.37,
           "expenses": 50073.25
         },
-        "netWorthStart": 513481.62,
-        "netWorthEnd": 522912.87,
-        "netWorthChange": 9431.25,
+        "netWorthStart": 517281.62,
+        "netWorthEnd": 525988.87,
+        "netWorthChange": 8707.25,
         "biggestExpense": "rent-202602"
       }
     },
@@ -45706,9 +45706,9 @@
           "income": 34411.87,
           "expenses": 61714.05
         },
-        "netWorthStart": 544912.87,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": -31431.25,
+        "netWorthStart": 548712.87,
+        "netWorthEnd": 602281.62,
+        "netWorthChange": 53568.75,
         "biggestExpense": "rent-202601"
       }
     },
@@ -45932,9 +45932,9 @@
           "income": 87912.37,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 544912.87,
-        "netWorthChange": 196012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 548712.87,
+        "netWorthChange": 194812.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -46063,8 +46063,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -46280,8 +46280,8 @@
         ],
         "busiestMonth": null,
         "netWorthStart": 762771.18,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": -249289.56,
+        "netWorthEnd": 602281.62,
+        "netWorthChange": -160489.56,
         "biggestExpense": null
       }
     },
@@ -46554,9 +46554,9 @@
           "income": 85412.37,
           "expenses": 50073.25
         },
-        "netWorthStart": 513481.62,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": 0,
+        "netWorthStart": 517281.62,
+        "netWorthEnd": 602281.62,
+        "netWorthChange": 85000,
         "biggestExpense": "rent-202602"
       }
     },
@@ -46780,9 +46780,9 @@
           "income": 85000,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": 164581.62,
+        "netWorthStart": 353900,
+        "netWorthEnd": 517281.62,
+        "netWorthChange": 163381.62,
         "biggestExpense": "rent-202511"
       }
     },
@@ -46911,8 +46911,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -47128,8 +47128,8 @@
         ],
         "busiestMonth": null,
         "netWorthStart": 762771.18,
-        "netWorthEnd": 513481.62,
-        "netWorthChange": -249289.56,
+        "netWorthEnd": 602281.62,
+        "netWorthChange": -160489.56,
         "biggestExpense": null
       }
     },
@@ -47353,9 +47353,9 @@
           "income": 87912.37,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 544912.87,
-        "netWorthChange": 196012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 548712.87,
+        "netWorthChange": 194812.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -47484,8 +47484,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -47615,8 +47615,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -47890,8 +47890,8 @@
           "income": 34411.87,
           "expenses": 61714.05
         },
-        "netWorthStart": 544912.87,
-        "netWorthEnd": 544912.87,
+        "netWorthStart": 548712.87,
+        "netWorthEnd": 548712.87,
         "netWorthChange": 0,
         "biggestExpense": "rent-202601"
       }
@@ -48116,9 +48116,9 @@
           "income": 85000,
           "expenses": 32310.25
         },
-        "netWorthStart": 348900,
-        "netWorthEnd": 544912.87,
-        "netWorthChange": 196012.87,
+        "netWorthStart": 353900,
+        "netWorthEnd": 548712.87,
+        "netWorthChange": 194812.87,
         "biggestExpense": "rent-202511"
       }
     },
@@ -48247,8 +48247,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -48378,8 +48378,8 @@
           }
         ],
         "busiestMonth": null,
-        "netWorthStart": 348900,
-        "netWorthEnd": 348900,
+        "netWorthStart": 353900,
+        "netWorthEnd": 353900,
         "netWorthChange": 0,
         "biggestExpense": null
       }
@@ -48653,8 +48653,8 @@
           "income": 85412.37,
           "expenses": 50073.25
         },
-        "netWorthStart": 513481.62,
-        "netWorthEnd": 544912.87,
+        "netWorthStart": 517281.62,
+        "netWorthEnd": 548712.87,
         "netWorthChange": 31431.25,
         "biggestExpense": "rent-202602"
       }

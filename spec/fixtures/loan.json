@@ -15173,6 +15173,2162 @@
         []
       ],
       "out": []
+    },
+    {
+      "fn": "loanScheduleInput",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      ],
+      "out": {
+        "principal": 100000,
+        "interestRate": 12,
+        "tenureMonths": 12,
+        "startDate": "2026-01-05T00:00:00.000Z",
+        "prepayments": []
+      }
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        8884.88
+      ],
+      "out": 8884.85
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "plain",
+      "args": [
+        {
+          "id": "plain",
+          "name": "plain",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-plain",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanScheduleInput",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      ],
+      "out": {
+        "principal": 100000,
+        "interestRate": 12,
+        "tenureMonths": 12,
+        "startDate": "2026-01-05T00:00:00.000Z",
+        "prepayments": [
+          {
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        8884.88
+      ],
+      "out": 1929.19
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "prepaid",
+      "args": [
+        {
+          "id": "prepaid",
+          "name": "prepaid",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-prepaid",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanScheduleInput",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      ],
+      "out": {
+        "principal": 100000,
+        "interestRate": 12,
+        "tenureMonths": 12,
+        "startDate": "2026-01-05T00:00:00.000Z",
+        "prepayments": []
+      }
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        8884.88
+      ],
+      "out": 8884.85
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "closed",
+      "args": [
+        {
+          "id": "closed",
+          "name": "closed",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "recurringId": "rule-closed",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "closedAt": "2026-05-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanScheduleInput",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      ],
+      "out": {
+        "principal": 100000,
+        "interestRate": 12,
+        "tenureMonths": 12,
+        "startDate": "2026-01-05T00:00:00.000Z",
+        "prepayments": []
+      }
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        1,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        7,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        8,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        8884.88
+      ],
+      "out": 8884.85
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        12,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        8884.88
+      ],
+      "out": 8884.88
+    },
+    {
+      "fn": "loanInstallmentAmount",
+      "name": "no-rule",
+      "args": [
+        {
+          "id": "no-rule",
+          "name": "no-rule",
+          "principal": 100000,
+          "interestRate": 12,
+          "tenureMonths": 12,
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        13,
+        5000
+      ],
+      "out": 5000
+    },
+    {
+      "fn": "syncLoanRules",
+      "args": [
+        [
+          {
+            "id": "rule-plain",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-prepaid",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-closed",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-other",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ]
+      ],
+      "out": [
+        {
+          "id": "rule-plain",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-prepaid",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 8,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-closed",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-other",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "syncLoanRules",
+      "args": [
+        [
+          {
+            "id": "rule-plain",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-prepaid",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-closed",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "rule-other",
+            "type": "expense",
+            "amount": 8884.88,
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "maxOccurrences": 12,
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        []
+      ],
+      "out": [
+        {
+          "id": "rule-plain",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-prepaid",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-closed",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "rule-other",
+          "type": "expense",
+          "amount": 8884.88,
+          "accountId": "bank",
+          "categoryId": "cat-27",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2026-01-05T00:00:00.000Z",
+          "maxOccurrences": 12,
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2025-11-30T18:30:00.000Z"
+      ],
+      "out": 0
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2025-12-19T18:30:00.000Z"
+      ],
+      "out": 400000
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2026-04-09T06:30:00.000Z"
+      ],
+      "out": 271936.88
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2026-04-11T06:30:00.000Z"
+      ],
+      "out": 231936.88
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2026-05-01T18:30:00.000Z"
+      ],
+      "out": 163952.66
+    },
+    {
+      "fn": "loansOutstandingAt",
+      "args": [
+        [
+          {
+            "id": "plain",
+            "name": "plain",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-plain",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "prepaid",
+            "name": "prepaid",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-prepaid",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "closed",
+            "name": "closed",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "recurringId": "rule-closed",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "closedAt": "2026-05-01T00:00:00.000Z"
+          },
+          {
+            "id": "no-rule",
+            "name": "no-rule",
+            "principal": 100000,
+            "interestRate": 12,
+            "tenureMonths": 12,
+            "startDate": "2026-01-05T00:00:00.000Z",
+            "accountId": "bank",
+            "categoryId": "cat-27",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "p1",
+            "loanId": "prepaid",
+            "amount": 40000,
+            "date": "2026-04-10T00:00:00.000Z",
+            "note": "",
+            "createdAt": "2026-04-10T00:00:00.000Z"
+          }
+        ],
+        "2027-05-31T18:30:00.000Z"
+      ],
+      "out": 0
     }
   ]
 }

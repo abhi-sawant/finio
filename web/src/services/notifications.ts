@@ -25,6 +25,8 @@ const PERIODIC_SYNC_INTERVAL_MS = 12 * 60 * 60 * 1000;
 
 /** Mirrors `backup.ts`'s `backupInProgress` — also the StrictMode double-mount guard. */
 let refreshInFlight = false;
+/** A refresh asked for while one was running, so the last change is never the one left out. */
+let refreshAgain = false;
 
 export function isNotificationSupported(): boolean {
   return (
@@ -144,7 +146,10 @@ export async function runDueNotifications(now = new Date()): Promise<number> {
  * upcoming), on resume, and whenever a reminder preference changes.
  */
 export async function refreshNotificationSchedule(now = new Date()): Promise<void> {
-  if (refreshInFlight) return;
+  if (refreshInFlight) {
+    refreshAgain = true;
+    return;
+  }
   refreshInFlight = true;
 
   try {
@@ -160,6 +165,7 @@ export async function refreshNotificationSchedule(now = new Date()): Promise<voi
         budgets: state.budgets,
         transactions: state.transactions,
         accounts: state.accounts,
+        debtEntries: state.debtEntries,
         categories: state.categories,
         labels: state.labels,
         monthStartDay: normalizeMonthStartDay(state.settings.monthStartDay),
@@ -176,6 +182,10 @@ export async function refreshNotificationSchedule(now = new Date()): Promise<voi
     /* silent: reminders are a convenience, never a reason to interrupt the app */
   } finally {
     refreshInFlight = false;
+    if (refreshAgain) {
+      refreshAgain = false;
+      void refreshNotificationSchedule();
+    }
   }
 }
 

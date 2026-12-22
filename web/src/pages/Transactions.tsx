@@ -4,6 +4,9 @@ import { Search, Filter, X, Download, Tag, Tags, Trash2, Plus } from 'lucide-rea
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
+import { useToday } from '@/hooks/useToday';
+import { isUpcoming } from '@/utils/ledger';
 import { cn } from '@/lib/utils';
 import { downloadBlob } from '@/services/download';
 import { formatCurrency, formatDate, todayKey } from '@/utils/formatters';
@@ -52,6 +55,8 @@ type DateGroup = { date: string; transactions: Transaction[] };
 export default function Transactions() {
   const navigate = useNavigate();
   const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable } = useLedger();
+  const today = useToday();
   const categories = useFinanceStore((s) => s.categories);
   const accounts = useFinanceStore((s) => s.accounts);
   const labels = useFinanceStore((s) => s.labels);
@@ -155,15 +160,18 @@ export default function Transactions() {
     toDate,
   ]);
 
+  // Upcoming rows and settled debts are listed, but are not income or spending.
   const { totalIncome, totalExpense } = useMemo(() => {
+    const counted = new Set(reportable.map((t) => t.id));
     let income = 0;
     let expense = 0;
     for (const t of filtered) {
+      if (!counted.has(t.id)) continue;
       if (t.type === 'income') income += t.amount;
       else if (t.type === 'expense') expense += t.amount;
     }
     return { totalIncome: income, totalExpense: expense };
-  }, [filtered]);
+  }, [filtered, reportable]);
 
   // Each virtual item is a whole day, so a day's rows can share one glass card. Days are short
   // (a handful of rows), so virtualizing per day keeps the DOM small at any ledger size.
@@ -586,6 +594,9 @@ export default function Transactions() {
           >
             {items.map((virtualItem) => {
               const group = groups[virtualItem.index];
+              const heading = isUpcoming(group.transactions[0], new Date(today))
+                ? `Upcoming · ${formatDate(group.date)}`
+                : formatDate(group.date);
               return (
                 <section
                   key={virtualItem.key}
@@ -595,10 +606,10 @@ export default function Transactions() {
                     transform: `translateY(${virtualItem.start - virtualizer.options.scrollMargin}px)`,
                   }}
                   className="absolute top-0 left-0 w-full pb-3"
-                  aria-label={formatDate(group.date)}
+                  aria-label={heading}
                 >
                   <h2 className="text-muted-foreground ps-2 pb-1.5 text-xs font-medium">
-                    {formatDate(group.date)}
+                    {heading}
                   </h2>
                   <div className="card-elevated divide-border divide-y overflow-hidden rounded-md">
                     {group.transactions.map((tx) => (

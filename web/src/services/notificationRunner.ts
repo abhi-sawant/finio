@@ -1,5 +1,5 @@
 import { claimFired, readFiredIds, readSchedule } from '@/services/notificationDb';
-import { selectDueNotifications } from '@/utils/notifications';
+import { notificationTitle, selectDueNotifications } from '@/utils/notifications';
 
 /**
  * Show whatever is due. Called from two places with two different registrations: the app passes
@@ -21,7 +21,7 @@ export async function fireDueNotifications(
     // two costs a missed reminder rather than a duplicated one.
     if (!(await claimFired(entry.id, now))) continue;
 
-    await registration.showNotification(entry.title, {
+    await registration.showNotification(notificationTitle(entry, now), {
       body: entry.body,
       // Same id → a re-show replaces rather than stacks. Safe only because ids are occurrence-
       // keyed and unique; loosening that would silently swallow legitimate reminders.

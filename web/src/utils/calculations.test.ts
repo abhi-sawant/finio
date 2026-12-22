@@ -714,11 +714,11 @@ describe('getCreditUtilization', () => {
 
 describe('getCreditCardDueInfo', () => {
   it('is null for a non-credit account', () => {
-    expect(getCreditCardDueInfo(creditAccount({ type: 'savings' }))).toBeNull();
+    expect(getCreditCardDueInfo(creditAccount({ type: 'savings' }), [])).toBeNull();
   });
 
   it('is null without a statement cycle configured', () => {
-    expect(getCreditCardDueInfo(creditAccount())).toBeNull();
+    expect(getCreditCardDueInfo(creditAccount(), [])).toBeNull();
   });
 
   it('is null for an archived account', () => {
@@ -727,17 +727,51 @@ describe('getCreditCardDueInfo', () => {
       paymentDueDays: 20,
       archivedAt: '2026-06-01T00:00:00.000Z',
     });
-    expect(getCreditCardDueInfo(account)).toBeNull();
+    expect(getCreditCardDueInfo(account, [])).toBeNull();
+  });
+
+  it('ignores what was bought after the statement closed', () => {
+    const account = creditAccount({ balance: -1300, statementCloseDay: 5, paymentDueDays: 20 });
+    const later = tx({
+      id: 'later',
+      type: 'expense',
+      amount: 300,
+      accountId: account.id,
+      date: at(2026, 7, 8).toISOString(),
+    });
+    expect(getCreditCardDueInfo(account, [later], at(2026, 7, 10))?.outstanding).toBe(1000);
+  });
+
+  it('is settled once the statement is paid, even with new spending on the card', () => {
+    const account = creditAccount({ balance: -300, statementCloseDay: 5, paymentDueDays: 20 });
+    const rows = [
+      tx({
+        id: 'pay',
+        type: 'transfer',
+        amount: 1000,
+        accountId: 'bank',
+        toAccountId: account.id,
+        date: at(2026, 7, 7).toISOString(),
+      }),
+      tx({
+        id: 'later',
+        type: 'expense',
+        amount: 300,
+        accountId: account.id,
+        date: at(2026, 7, 8).toISOString(),
+      }),
+    ];
+    expect(getCreditCardDueInfo(account, rows, at(2026, 7, 30))).toBeNull();
   });
 
   it('is null when nothing is outstanding', () => {
     const account = creditAccount({ balance: 0, statementCloseDay: 5, paymentDueDays: 20 });
-    expect(getCreditCardDueInfo(account)).toBeNull();
+    expect(getCreditCardDueInfo(account, [])).toBeNull();
   });
 
   it("anchors to this month's close day once it has passed", () => {
     const account = creditAccount({ balance: -1000, statementCloseDay: 5, paymentDueDays: 20 });
-    const info = getCreditCardDueInfo(account, at(2026, 7, 10));
+    const info = getCreditCardDueInfo(account, [], at(2026, 7, 10));
     expect(info?.dueDate).toEqual(at(2026, 7, 25, 0));
     expect(info?.daysUntilDue).toBe(15);
     expect(info?.isOverdue).toBe(false);
@@ -745,7 +779,7 @@ describe('getCreditCardDueInfo', () => {
 
   it("falls back to last month's close day before this month's has arrived", () => {
     const account = creditAccount({ balance: -1000, statementCloseDay: 5, paymentDueDays: 20 });
-    const info = getCreditCardDueInfo(account, at(2026, 7, 3));
+    const info = getCreditCardDueInfo(account, [], at(2026, 7, 3));
     expect(info?.dueDate).toEqual(at(2026, 6, 25, 0));
     expect(info?.isOverdue).toBe(true);
     expect(info?.daysUntilDue).toBeLessThan(0);
@@ -753,7 +787,7 @@ describe('getCreditCardDueInfo', () => {
 
   it('defaults the minimum due to 5% of the outstanding balance', () => {
     const account = creditAccount({ balance: -1000, statementCloseDay: 5, paymentDueDays: 20 });
-    const info = getCreditCardDueInfo(account, at(2026, 7, 10));
+    const info = getCreditCardDueInfo(account, [], at(2026, 7, 10));
     expect(info?.minimumDue).toBe(50);
   });
 
@@ -764,7 +798,7 @@ describe('getCreditCardDueInfo', () => {
       paymentDueDays: 20,
       minimumDuePercent: 10,
     });
-    const info = getCreditCardDueInfo(account, at(2026, 7, 10));
+    const info = getCreditCardDueInfo(account, [], at(2026, 7, 10));
     expect(info?.minimumDue).toBe(100);
   });
 });

@@ -4,12 +4,16 @@ import com.slowatcoding.finio.core.js.addDays
 import com.slowatcoding.finio.core.js.addMonths
 import com.slowatcoding.finio.core.js.addWeeks
 import com.slowatcoding.finio.core.js.addYears
+import com.slowatcoding.finio.core.js.differenceInCalendarDays
+import com.slowatcoding.finio.core.js.fullYear
 import com.slowatcoding.finio.core.js.isAfter
+import com.slowatcoding.finio.core.js.month0
 import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.RecurrenceFrequency
 import com.slowatcoding.finio.core.model.RecurringTransaction
 import com.slowatcoding.finio.core.model.TransactionType
+import com.slowatcoding.finio.core.money.roundMoney
 import java.time.Instant
 import kotlin.math.max
 import kotlin.math.min
@@ -22,12 +26,33 @@ const val MAX_OCCURRENCES_PER_RULE = 365
 /** Upper bound on the walk in [lastOccurrenceOnOrBefore] — ~55 years of a daily rule. */
 private const val MAX_SCAN_STEPS = 20_000
 
-fun nextOccurrence(date: Instant, freq: RecurrenceFrequency): Instant = when (freq) {
-    RecurrenceFrequency.Daily -> addDays(date, 1)
-    RecurrenceFrequency.Weekly -> addWeeks(date, 1)
-    RecurrenceFrequency.Monthly -> addMonths(date, 1)
-    RecurrenceFrequency.Yearly -> addYears(date, 1)
+/**
+ * Occurrence [index] (0-based) of a schedule. Always counted from the start date, never from the
+ * previous run: stepping from 28 February would leave a rule that starts on the 31st on the 28th
+ * for good.
+ */
+fun occurrenceAt(start: Instant, freq: RecurrenceFrequency, index: Int): Instant = when (freq) {
+    RecurrenceFrequency.Daily -> addDays(start, index)
+    RecurrenceFrequency.Weekly -> addWeeks(start, index)
+    RecurrenceFrequency.Monthly -> addMonths(start, index)
+    RecurrenceFrequency.Yearly -> addYears(start, index)
 }
+
+/**
+ * The index of the period [date] falls in. Compared by calendar month or year rather than by exact
+ * date, so a run recorded on the wrong day (a 28th from before this was anchored) still counts as
+ * that month's run and is never charged twice.
+ */
+private fun occurrenceIndex(start: Instant, freq: RecurrenceFrequency, date: Instant): Int = when (freq) {
+    RecurrenceFrequency.Daily -> differenceInCalendarDays(date, start)
+    RecurrenceFrequency.Weekly -> Math.floorDiv(differenceInCalendarDays(date, start), 7)
+    RecurrenceFrequency.Monthly -> (date.fullYear - start.fullYear) * 12 + (date.month0 - start.month0)
+    RecurrenceFrequency.Yearly -> date.fullYear - start.fullYear
+}
+
+/** The index of the occurrence due after [last]: 0 when the rule never ran, or ran before [start]. */
+private fun nextIndex(start: Instant, freq: RecurrenceFrequency, last: Instant?): Int =
+    if (last == null || differenceInCalendarDays(last, start) < 0) 0 else occurrenceIndex(start, freq, last) + 1
 
 private fun parseDate(value: String?): Instant? = if (value.isNullOrEmpty()) null else parseIso(value)
 
@@ -49,8 +74,8 @@ fun remainingOccurrences(rule: RecurringTransaction): Double {
  */
 fun nextDueDate(rule: RecurringTransaction): Instant? {
     if (remainingOccurrences(rule) <= 0) return null
-    val last = parseDate(rule.lastRunDate)
-    val next = (if (last != null) nextOccurrence(last, rule.frequency) else parseDate(rule.startDate)) ?: return null
+    val start = parseDate(rule.startDate) ?: return null
+    val next = occurrenceAt(start, rule.frequency, nextIndex(start, rule.frequency, parseDate(rule.lastRunDate)))
     val end = parseDate(rule.endDate)
     if (end != null && isAfter(next, end)) return null
     return next
@@ -67,8 +92,8 @@ fun lastOccurrenceOnOrBefore(startDate: String, frequency: RecurrenceFrequency, 
     val start = parseDate(startDate)
     if (start == null || isAfter(start, now)) return null
     var last: Instant = start
-    repeat(MAX_SCAN_STEPS) {
-        val next = nextOccurrence(last, frequency)
+    for (step in 1..MAX_SCAN_STEPS) {
+        val next = occurrenceAt(start, frequency, step)
         if (isAfter(next, now)) return last
         last = next
     }
@@ -90,19 +115,19 @@ fun futureOccurrences(
     cap: Int = MAX_OCCURRENCES_PER_RULE,
 ): List<Instant> {
     if (isRulePaused(rule)) return emptyList()
+    val start = parseDate(rule.startDate) ?: return emptyList()
     val end = parseDate(rule.endDate)
     val dates = mutableListOf<Instant>()
     var remaining = remainingOccurrences(rule)
-    var cursor = nextDueDate(rule)
+    val first = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate))
 
     for (step in 0 until MAX_SCAN_STEPS) {
-        val c = cursor
-        if (c == null || remaining <= 0 || dates.size >= cap) break
+        if (remaining <= 0 || dates.size >= cap) break
+        val c = occurrenceAt(start, rule.frequency, first + step)
         if (isAfter(c, to)) break
         if (end != null && isAfter(c, end)) break
         remaining -= 1
         if (isAfter(c, from)) dates += c
-        cursor = nextOccurrence(c, rule.frequency)
     }
     return dates
 }
@@ -138,9 +163,9 @@ fun planRecurring(rules: List<RecurringTransaction>, knownAccountIds: Iterable<S
         val allowance = min(remainingOccurrences(rule), MAX_OCCURRENCES_PER_RULE.toDouble())
         if (allowance <= 0) return@map rule
 
-        val last = parseDate(rule.lastRunDate)
-        var next = (if (last != null) nextOccurrence(last, rule.frequency) else parseDate(rule.startDate))
-            ?: return@map rule
+        val start = parseDate(rule.startDate) ?: return@map rule
+        var index = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate))
+        var next = occurrenceAt(start, rule.frequency, index)
 
         val end = parseDate(rule.endDate)
         var lastRun: Instant? = null
@@ -150,7 +175,8 @@ fun planRecurring(rules: List<RecurringTransaction>, knownAccountIds: Iterable<S
             occurrences += PlannedOccurrence(rule, next)
             ruleGenerated += 1
             lastRun = next
-            next = nextOccurrence(next, rule.frequency)
+            index += 1
+            next = occurrenceAt(start, rule.frequency, index)
         }
 
         if (ruleGenerated == MAX_OCCURRENCES_PER_RULE && !isAfter(next, now) && !(end != null && isAfter(next, end))) {
@@ -188,3 +214,30 @@ fun previewBackfill(rule: RecurringTransaction, knownAccountIds: Iterable<String
         capped = plan.cappedRuleIds.isNotEmpty(),
     )
 }
+
+/** A paused rule with its pause lifted. */
+fun withoutPause(rule: RecurringTransaction): RecurringTransaction = rule.copy(pausedAt = null)
+
+/**
+ * The rule as it should be when it starts again without its missed occurrences: parked on the last
+ * one that already passed. [countMissed] also uses them up against `maxOccurrences` — right for a
+ * loan, whose schedule moves on by date whether or not Finio posted the EMI.
+ */
+fun skipMissedOccurrences(rule: RecurringTransaction, now: Instant, countMissed: Boolean = false): RecurringTransaction {
+    val missed = futureOccurrences(withoutPause(rule), Instant.EPOCH, now, MAX_SCAN_STEPS)
+    if (missed.isEmpty()) return rule
+    return rule.copy(
+        lastRunDate = missed.last().toIso(),
+        occurrenceCount = rule.occurrenceCount + if (countMissed) missed.size else 0,
+    )
+}
+
+/**
+ * What expense rules will still charge up to [until], today included — the money a "safe to spend"
+ * figure has to hold back. Counts every occurrence, so a weekly rule is reserved for each week left.
+ */
+fun upcomingRuleExpenses(rules: List<RecurringTransaction>, now: Instant, until: Instant): Double =
+    roundMoney(
+        rules.filter { it.type == TransactionType.Expense }
+            .fold(0.0) { sum, rule -> sum + futureOccurrences(rule, now, until).size * rule.amount },
+    )

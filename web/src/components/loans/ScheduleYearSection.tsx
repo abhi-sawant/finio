@@ -29,6 +29,9 @@ export const ScheduleYearSection = memo(function ScheduleYearSection({
   hideAmounts,
 }: ScheduleYearSectionProps) {
   const count = group.rows.length;
+  const paidCount = group.rows.filter((row) => row.month <= paidInstallments).length;
+  const yearStatus =
+    paidCount === count ? 'paid' : paidCount === 0 ? 'due' : `· ${paidCount} of ${count} paid`;
   const panelId = `schedule-year-${group.year}`;
 
   return (
@@ -45,7 +48,7 @@ export const ScheduleYearSection = memo(function ScheduleYearSection({
           <span className="text-muted-foreground">
             {' · '}
             {count} EMI{count === 1 ? '' : 's'} ·{' '}
-            {formatCurrency(group.totalPaid, false, hideAmounts, { precise: false })} paid
+            {formatCurrency(group.totalPaid, false, hideAmounts, { precise: false })} {yearStatus}
           </span>
         </span>
         <ChevronDown

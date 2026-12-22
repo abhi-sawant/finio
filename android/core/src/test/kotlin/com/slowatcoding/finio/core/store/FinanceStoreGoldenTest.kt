@@ -133,7 +133,7 @@ class FinanceStoreGoldenTest {
             "deleteBudget" -> JsonNull.also { store.deleteBudget(a[0].s) }
             "addRecurring" -> str(store.addRecurring(dec(a[0])))
             "updateRecurring" -> JsonNull.also { store.updateRecurring(a[0].s) { patch(it, serializer(), a[1]) } }
-            "setRecurringPaused" -> JsonNull.also { store.setRecurringPaused(a[0].s, a[1].b) }
+            "setRecurringPaused" -> JsonNull.also { store.setRecurringPaused(a[0].s, a[1].b, a.getOrNull(2)?.let { it as? JsonObject }?.get("skipMissed")?.b == true) }
             "processRecurring" -> encode(store.processRecurring(), ListSerializer(Transaction.serializer()))
             "addTemplate" -> str(store.addTemplate(dec(a[0])))
             "deleteTemplate" -> JsonNull.also { store.deleteTemplate(a[0].s) }

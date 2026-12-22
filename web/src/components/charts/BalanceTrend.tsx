@@ -9,6 +9,7 @@ import {
   Tooltip,
 } from 'recharts';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { subDays, format, differenceInDays } from 'date-fns';
 import { monthPeriodStart, addPeriods, normalizeMonthStartDay } from '@/utils/period';
 import { formatCurrency, localDayKey } from '@/utils/formatters';
@@ -24,14 +25,13 @@ interface Props {
 }
 
 export function BalanceTrend({ from, to }: Props) {
-  const transactions = useFinanceStore((s) => s.transactions);
-  const accounts = useFinanceStore((s) => s.accounts);
+  const { accounts, posted: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
 
   const data = useMemo(() => {
     const today = new Date();
-    // Matches the net worth shown elsewhere: closed accounts are excluded.
+    // Account balances only, closed accounts left out. Loans belong to the net worth chart.
     const currentBalance = getNetWorth(accounts);
 
     // Build daily delta map from ALL transactions for accurate balance reconstruction.

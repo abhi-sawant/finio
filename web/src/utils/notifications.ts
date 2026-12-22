@@ -30,6 +30,9 @@ export const DAILY_LOG_HOUR = 21;
  */
 export const MAX_NOTIFICATIONS_PER_RUN = 3;
 
+/** Stands for "today", "tomorrow" or "in 3 days" inside a stored title. */
+export const DUE_PLACEHOLDER = '{due}';
+
 export type NotificationKind = 'bill' | 'budget' | 'credit' | 'daily';
 
 export interface ScheduledNotification {
@@ -44,7 +47,15 @@ export interface ScheduledNotification {
   fireAt: number;
   /** Epoch ms after which it is stale and must never fire. */
   expiresAt: number;
+  /**
+   * May contain `DUE_PLACEHOLDER`, filled in by `notificationTitle` at the moment it is shown. The
+   * schedule can be days old by then, so "due in 2 days" must never be written in advance.
+   */
   title: string;
+  /** Epoch ms of the day it is due, for a title that says when. */
+  dueAt?: number;
+  /** Used instead of `title` once the due day has passed. */
+  overdueTitle?: string;
   body: string;
   /** In-app path to open when the notification is clicked. */
   url: string;
@@ -78,4 +89,18 @@ export function selectDueNotifications(
     .filter((entry) => entry.fireAt <= now && now < entry.expiresAt && !firedIds.has(entry.id))
     .sort((a, b) => a.fireAt - b.fireAt)
     .slice(0, MAX_NOTIFICATIONS_PER_RUN);
+}
+
+function startOfLocalDay(ms: number): number {
+  const date = new Date(ms);
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+/** The title to show at `now`, with the due day worded relative to that moment. */
+export function notificationTitle(entry: ScheduledNotification, now: number): string {
+  if (entry.dueAt === undefined) return entry.title;
+  const days = Math.round((startOfLocalDay(entry.dueAt) - startOfLocalDay(now)) / 86_400_000);
+  if (days < 0 && entry.overdueTitle) return entry.overdueTitle;
+  const due = days <= 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
+  return entry.title.replace(DUE_PLACEHOLDER, () => due);
 }

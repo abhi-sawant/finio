@@ -1,16 +1,24 @@
-import { addDays, differenceInCalendarDays, format, parseISO, startOfDay } from 'date-fns';
+import {
+  addDays,
+  addMonths,
+  differenceInCalendarDays,
+  format,
+  parseISO,
+  startOfDay,
+} from 'date-fns';
 import { roundMoney } from '@/store/balance';
 import { futureOccurrences } from '@/store/recurring';
 import { activeAccounts, isLiquidAccount, transactionCategoryAmounts } from './calculations';
+import { isUpcoming } from './ledger';
 import { amountsMatch, normalizeNote } from './insights';
 import type { Account, RecurringTransaction, Transaction, TransactionType } from '@/types';
 
 /**
  * Cash-flow forecast.
  *
- * Projects *liquid* cash — open, non-credit accounts — forward from two inputs the app already
- * has: recurring rules (known amounts on known dates) and the recent per-category spending
- * average (everything else). Spending on a credit card doesn't move liquid cash on the day it
+ * Projects *liquid* cash — open, non-credit accounts — forward from what the app already has:
+ * recurring rules and transactions dated ahead (known amounts on known dates), income that arrives
+ * every month without a rule, and the recent per-category spending average (everything else). Spending on a credit card doesn't move liquid cash on the day it
  * happens, so it only appears here when the card payment transfer does; that keeps the two
  * halves of the projection consistent rather than double-counting card spend.
  */
@@ -60,7 +68,88 @@ export function liquidDelta(
   return fromLiquid ? -item.amount : item.amount;
 }
 
+/** How far back regular income is looked for: enough for three or four paydays. */
+const INCOME_LOOKBACK_DAYS = 125;
+
+/** How far one month's pay may sit from the typical one and still be the same income. */
+const INCOME_TOLERANCE = 0.25;
+
+/** Income that arrives about once a month but has no recurring rule — usually a salary. */
+export interface RegularIncome {
+  key: string;
+  note: string;
+  categoryId: string;
+  accountId: string;
+  /** The median of the payments seen. */
+  amount: number;
+  /** ISO date of the latest payment; the next is expected a month later. */
+  lastDate: string;
+}
+
+/**
+ * Finds monthly income nobody made a rule for. Without it the forecast has spending but no pay, and
+ * always falls. Needs two payments 26–35 days apart, close in amount, with the latest still recent.
+ */
+export function detectRegularIncome(
+  transactions: Transaction[],
+  recurring: RecurringTransaction[],
+  accounts: Account[],
+  now = new Date(),
+): RegularIncome[] {
+  const liquid = liquidAccountIds(accounts);
+  const from = startOfDay(addDays(now, -INCOME_LOOKBACK_DAYS));
+  const rules = recurring.filter((rule) => rule.type === 'income');
+
+  const groups = new Map<string, Transaction[]>();
+  for (const t of transactions) {
+    if (t.type !== 'income' || t.recurringId || !liquid.has(t.accountId)) continue;
+    const date = parseISO(t.date);
+    if (Number.isNaN(date.getTime()) || date < from || date > now) continue;
+    const note = normalizeNote(t.note);
+    const covered = rules.some(
+      (rule) =>
+        (rule.accountId === t.accountId && rule.categoryId === t.categoryId) ||
+        (note !== '' && normalizeNote(rule.note) === note),
+    );
+    if (covered) continue;
+    const key = `${t.accountId}|${note || t.categoryId}`;
+    const group = groups.get(key);
+    if (group) group.push(t);
+    else groups.set(key, [t]);
+  }
+
+  const found: RegularIncome[] = [];
+  for (const [key, rows] of groups) {
+    if (rows.length < 2) continue;
+    const sorted = [...rows].sort((a, b) => a.date.localeCompare(b.date));
+    const regular = sorted.every((t, i) => {
+      if (i === 0) return true;
+      const gap = differenceInCalendarDays(parseISO(t.date), parseISO(sorted[i - 1].date));
+      return gap >= 26 && gap <= 35;
+    });
+    if (!regular) continue;
+
+    const amounts = sorted.map((t) => t.amount).sort((a, b) => a - b);
+    const mid = Math.floor(amounts.length / 2);
+    const typical = amounts.length % 2 === 0 ? (amounts[mid - 1] + amounts[mid]) / 2 : amounts[mid];
+    if (amounts.some((amount) => Math.abs(amount - typical) > typical * INCOME_TOLERANCE)) continue;
+
+    const latest = sorted[sorted.length - 1];
+    if (differenceInCalendarDays(now, parseISO(latest.date)) > 40) continue;
+    found.push({
+      key,
+      note: latest.note,
+      categoryId: latest.categoryId,
+      accountId: latest.accountId,
+      amount: roundMoney(typical),
+      lastDate: latest.date,
+    });
+  }
+  return found.sort((a, b) => b.amount - a.amount);
+}
+
 export interface ScheduledFlow {
+  /** The rule's id, `income:<key>` for detected income, or `tx:<id>` for a dated transaction. */
   ruleId: string;
   note: string;
   categoryId: string;
@@ -96,8 +185,12 @@ export interface CashFlowForecast {
   endBalance: number;
   /** One point per day, starting with today at the current balance. */
   points: ForecastPoint[];
-  /** Every projected recurring occurrence in the window, chronologically. */
+  /** Every projected dated flow in the window, chronologically. */
   scheduled: ScheduledFlow[];
+  /** Monthly income that was detected rather than set up as a rule. */
+  regularIncome: RegularIncome[];
+  /** Whether any income at all is in the projection. */
+  hasIncome: boolean;
   /** Per-category everyday spend, biggest first. */
   categoryAverages: CategoryAverage[];
   /** Estimated everyday (non-recurring) spend per day. */
@@ -114,8 +207,12 @@ export interface CashFlowForecast {
 }
 
 export interface ForecastInput {
+  /** Balances as of today (see `currentAccounts`). */
   accounts: Account[];
+  /** What counts as income and spending (see `reportableTransactions`). */
   transactions: Transaction[];
+  /** Transactions dated after today, which `accounts` leaves out. */
+  upcoming?: Transaction[];
   recurring: RecurringTransaction[];
   now?: Date;
   days?: number;
@@ -204,8 +301,47 @@ export function buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     { now, lookbackDays: input.lookbackDays, recurring: input.recurring },
   );
 
+  const regularIncome = detectRegularIncome(
+    input.transactions,
+    input.recurring,
+    input.accounts,
+    now,
+  );
+  const incomeFlows = regularIncome.flatMap((income) => {
+    const flows: ScheduledFlow[] = [];
+    const last = parseISO(income.lastDate);
+    for (let i = 1; ; i += 1) {
+      const date = addMonths(last, i);
+      if (date > horizon) break;
+      if (startOfDay(date) <= today) continue;
+      flows.push({
+        ruleId: `income:${income.key}`,
+        note: income.note,
+        categoryId: income.categoryId,
+        date,
+        type: 'income',
+        amount: income.amount,
+        delta: income.amount,
+      });
+    }
+    return flows;
+  });
+  const datedFlows = (input.upcoming ?? [])
+    .filter((t) => isUpcoming(t, now) && parseISO(t.date) <= horizon)
+    .map(
+      (t): ScheduledFlow => ({
+        ruleId: `tx:${t.id}`,
+        note: t.note,
+        categoryId: t.categoryId,
+        date: parseISO(t.date),
+        type: t.type,
+        amount: t.amount,
+        delta: roundMoney(liquidDelta(t, liquid)),
+      }),
+    );
+
   const scheduled: ScheduledFlow[] = input.recurring
-    .flatMap((rule) =>
+    .flatMap((rule): ScheduledFlow[] =>
       futureOccurrences(rule, now, horizon).map((date) => ({
         ruleId: rule.id,
         note: rule.note,
@@ -216,6 +352,7 @@ export function buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
         delta: roundMoney(liquidDelta(rule, liquid)),
       })),
     )
+    .concat(incomeFlows, datedFlows)
     // A rule posting only to a credit card or moving cash between two liquid accounts has no
     // effect on the projection, and listing it would just be noise.
     .filter((flow) => flow.delta !== 0)
@@ -272,6 +409,8 @@ export function buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     endBalance: balance,
     points,
     scheduled,
+    regularIncome,
+    hasIncome: scheduled.some((flow) => flow.type === 'income'),
     categoryAverages: averages,
     dailyEstimate,
     lookbackDays,

@@ -51,7 +51,7 @@ class CalculationsGoldenTest {
             "getTotalCreditOutstanding" -> JsonPrimitive(getTotalCreditOutstanding(ledger.decodeArg(c, 0)))
             "getTotalDepositValue" -> JsonPrimitive(getTotalDepositValue(ledger.decodeArg(c, 0), c.arg(1).instantArg))
             "getCreditCardDueInfo" -> nullable(
-                getCreditCardDueInfo(Golden.decode(c.arg(0)), c.arg(1).instantArg)?.let {
+                getCreditCardDueInfo(Golden.decode(c.arg(0)), txs(c, 1), c.arg(2).instantArg)?.let {
                     buildJsonObject {
                         put("outstanding", JsonPrimitive(it.outstanding))
                         put("minimumDue", JsonPrimitive(it.minimumDue))

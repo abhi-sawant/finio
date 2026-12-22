@@ -950,7 +950,8 @@
     {
       "fn": "parseSharePayload",
       "args": [
-        {}
+        {},
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -964,7 +965,8 @@
         {
           "title": "Swiggy",
           "text": "Rs 99 debited"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -977,7 +979,8 @@
       "args": [
         {
           "text": "Rs 1,234.50 debited"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -990,7 +993,8 @@
       "args": [
         {
           "text": "Lunch with Sam"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1003,7 +1007,8 @@
       "args": [
         {
           "text": "https://zomato.com/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1016,7 +1021,8 @@
       "args": [
         {
           "text": "  https://zomato.com/x  "
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1030,7 +1036,8 @@
         {
           "title": "Order",
           "text": "https://zomato.com/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1043,7 +1050,8 @@
       "args": [
         {
           "text": "https://zomato.com/x extra"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1057,7 +1065,8 @@
         {
           "text": "Rs 5000 credited",
           "type": "expense"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1071,7 +1080,8 @@
         {
           "text": "Rs 10 debited",
           "type": "nonsense"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1085,7 +1095,8 @@
         {
           "text": "Rs 10 credited",
           "type": ""
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "income",
@@ -1099,7 +1110,8 @@
         {
           "text": "Rs 10 debited",
           "type": "income"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "income",
@@ -1113,7 +1125,8 @@
         {
           "text": "Rs 10 debited",
           "type": "transfer"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "transfer",
@@ -1127,7 +1140,8 @@
         {
           "text": "Rs 10 debited",
           "type": "Income"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1140,7 +1154,8 @@
       "args": [
         {
           "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1153,7 +1168,8 @@
       "args": [
         {
           "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bcd"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1166,7 +1182,8 @@
       "args": [
         {
           "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀tail"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1181,7 +1198,8 @@
           "title": "   ",
           "text": "   ",
           "url": "   "
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1197,7 +1215,8 @@
           "text": null,
           "url": null,
           "type": null
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1211,7 +1230,8 @@
         {
           "title": "﻿Swiggy﻿",
           "text": " Rs 40　"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1226,7 +1246,8 @@
           "title": "Swiggy",
           "text": "Rs 40",
           "url": "https://www.swiggy.com/o/1"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1240,7 +1261,8 @@
         {
           "title": "Swiggy\n",
           "text": "\nRs 40"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1254,7 +1276,8 @@
         {
           "title": "Salary",
           "url": "https://bank.example/credit?amt=Rs%20500"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "income",
@@ -1267,7 +1290,8 @@
       "args": [
         {
           "url": "https://bank.example/x Rs 500"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1281,7 +1305,8 @@
         {
           "title": "Rs 25",
           "url": "not a url"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1294,7 +1319,8 @@
       "args": [
         {
           "url": "https://www.swiggy.com/order/123"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1307,7 +1333,8 @@
       "args": [
         {
           "text": "https://www.swiggy.com/order/123"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1320,7 +1347,8 @@
       "args": [
         {
           "url": "https://zomato.com/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1333,7 +1361,8 @@
       "args": [
         {
           "text": "https://zomato.com/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1346,7 +1375,8 @@
       "args": [
         {
           "url": "HTTPS://WWW.Example.COM"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1359,7 +1389,8 @@
       "args": [
         {
           "text": "HTTPS://WWW.Example.COM"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1372,7 +1403,8 @@
       "args": [
         {
           "url": "http://user:pw@host.com:8080/p"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1385,7 +1417,8 @@
       "args": [
         {
           "text": "http://user:pw@host.com:8080/p"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1398,7 +1431,8 @@
       "args": [
         {
           "url": "http://www.www.x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1411,7 +1445,8 @@
       "args": [
         {
           "text": "http://www.www.x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1424,7 +1459,8 @@
       "args": [
         {
           "url": "https://xn--nxasmq6b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1437,7 +1473,8 @@
       "args": [
         {
           "text": "https://xn--nxasmq6b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1450,7 +1487,8 @@
       "args": [
         {
           "url": "https://münchen.de/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1463,7 +1501,8 @@
       "args": [
         {
           "text": "https://münchen.de/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1476,7 +1515,8 @@
       "args": [
         {
           "url": "https://www.例え.jp"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1489,7 +1529,8 @@
       "args": [
         {
           "text": "https://www.例え.jp"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1502,7 +1543,8 @@
       "args": [
         {
           "url": "http://192.168.0.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1515,7 +1557,8 @@
       "args": [
         {
           "text": "http://192.168.0.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1528,7 +1571,8 @@
       "args": [
         {
           "url": "http://0x7f.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1541,7 +1585,8 @@
       "args": [
         {
           "text": "http://0x7f.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1554,7 +1599,8 @@
       "args": [
         {
           "url": "http://[::1]:80/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1567,7 +1613,8 @@
       "args": [
         {
           "text": "http://[::1]:80/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1580,7 +1627,8 @@
       "args": [
         {
           "url": "http://[2001:DB8:0:0:0:0:0:1]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1593,7 +1641,8 @@
       "args": [
         {
           "text": "http://[2001:DB8:0:0:0:0:0:1]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1606,7 +1655,8 @@
       "args": [
         {
           "url": "http://[::ffff:1.2.3.4]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1619,7 +1669,8 @@
       "args": [
         {
           "text": "http://[::ffff:1.2.3.4]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1632,7 +1683,8 @@
       "args": [
         {
           "url": "http://[1:0:0:2:0:0:0:3]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1645,7 +1697,8 @@
       "args": [
         {
           "text": "http://[1:0:0:2:0:0:0:3]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1658,7 +1711,8 @@
       "args": [
         {
           "url": "http://[0:0:1::]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1671,7 +1725,8 @@
       "args": [
         {
           "text": "http://[0:0:1::]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1684,7 +1739,8 @@
       "args": [
         {
           "url": "ftp://files.example.org/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1697,7 +1753,8 @@
       "args": [
         {
           "text": "ftp://files.example.org/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1710,7 +1767,8 @@
       "args": [
         {
           "url": "ws://a.b"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1723,7 +1781,8 @@
       "args": [
         {
           "text": "ws://a.b"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1736,7 +1795,8 @@
       "args": [
         {
           "url": "file:///etc/passwd"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1749,7 +1809,8 @@
       "args": [
         {
           "text": "file:///etc/passwd"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1762,7 +1823,8 @@
       "args": [
         {
           "url": "file://server/share"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1775,7 +1837,8 @@
       "args": [
         {
           "text": "file://server/share"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1788,7 +1851,8 @@
       "args": [
         {
           "url": "file://localhost/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1801,7 +1865,8 @@
       "args": [
         {
           "text": "file://localhost/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1814,7 +1879,8 @@
       "args": [
         {
           "url": "file://C:/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1827,7 +1893,8 @@
       "args": [
         {
           "text": "file://C:/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1840,7 +1907,8 @@
       "args": [
         {
           "url": "mailto:a@b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1853,7 +1921,8 @@
       "args": [
         {
           "text": "mailto:a@b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1866,7 +1935,8 @@
       "args": [
         {
           "url": "foo://Host.Example/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1879,7 +1949,8 @@
       "args": [
         {
           "text": "foo://Host.Example/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1892,7 +1963,8 @@
       "args": [
         {
           "url": "foo://Höst/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1905,7 +1977,8 @@
       "args": [
         {
           "text": "foo://Höst/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1918,7 +1991,8 @@
       "args": [
         {
           "url": "foo://www.Host/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1931,7 +2005,8 @@
       "args": [
         {
           "text": "foo://www.Host/x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1944,7 +2019,8 @@
       "args": [
         {
           "url": "foo:bar"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1957,7 +2033,8 @@
       "args": [
         {
           "text": "foo:bar"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1970,7 +2047,8 @@
       "args": [
         {
           "url": "not a url"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1983,7 +2061,8 @@
       "args": [
         {
           "text": "not a url"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -1996,7 +2075,8 @@
       "args": [
         {
           "url": "https://"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2009,7 +2089,8 @@
       "args": [
         {
           "text": "https://"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2022,7 +2103,8 @@
       "args": [
         {
           "url": "http:example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2035,7 +2117,8 @@
       "args": [
         {
           "text": "http:example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2048,7 +2131,8 @@
       "args": [
         {
           "url": "http:\\\\example.com\\x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2061,7 +2145,8 @@
       "args": [
         {
           "text": "http:\\\\example.com\\x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2074,7 +2159,8 @@
       "args": [
         {
           "url": "  https://example.com  "
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2087,7 +2173,8 @@
       "args": [
         {
           "text": "  https://example.com  "
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2100,7 +2187,8 @@
       "args": [
         {
           "url": "https://exa mple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2113,7 +2201,8 @@
       "args": [
         {
           "text": "https://exa mple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2126,7 +2215,8 @@
       "args": [
         {
           "url": "https://ex%41mple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2139,7 +2229,8 @@
       "args": [
         {
           "text": "https://ex%41mple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2152,7 +2243,8 @@
       "args": [
         {
           "url": "https://ex%zzmple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2165,7 +2257,8 @@
       "args": [
         {
           "text": "https://ex%zzmple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2178,7 +2271,8 @@
       "args": [
         {
           "url": "https://example.com."
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2191,7 +2285,8 @@
       "args": [
         {
           "text": "https://example.com."
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2204,7 +2299,8 @@
       "args": [
         {
           "url": "http://1.2.3.4.5/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2217,7 +2313,8 @@
       "args": [
         {
           "text": "http://1.2.3.4.5/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2230,7 +2327,8 @@
       "args": [
         {
           "url": "http://256.1.1.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2243,7 +2341,8 @@
       "args": [
         {
           "text": "http://256.1.1.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2256,7 +2355,8 @@
       "args": [
         {
           "url": "http://1.2.3/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2269,7 +2369,8 @@
       "args": [
         {
           "text": "http://1.2.3/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2282,7 +2383,8 @@
       "args": [
         {
           "url": "http://4294967295/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2295,7 +2397,8 @@
       "args": [
         {
           "text": "http://4294967295/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2308,7 +2411,8 @@
       "args": [
         {
           "url": "http://4294967296/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2321,7 +2425,8 @@
       "args": [
         {
           "text": "http://4294967296/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2334,7 +2439,8 @@
       "args": [
         {
           "url": "http://0/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2347,7 +2453,8 @@
       "args": [
         {
           "text": "http://0/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2360,7 +2467,8 @@
       "args": [
         {
           "url": "http://08/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2373,7 +2481,8 @@
       "args": [
         {
           "text": "http://08/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2386,7 +2495,8 @@
       "args": [
         {
           "url": "http://0x/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2399,7 +2509,8 @@
       "args": [
         {
           "text": "http://0x/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2412,7 +2523,8 @@
       "args": [
         {
           "url": "http://1.0x/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2425,7 +2537,8 @@
       "args": [
         {
           "text": "http://1.0x/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2438,7 +2551,8 @@
       "args": [
         {
           "url": "http://010.0.0.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2451,7 +2565,8 @@
       "args": [
         {
           "text": "http://010.0.0.1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2464,7 +2579,8 @@
       "args": [
         {
           "url": "http://1.2.3.4./"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2477,7 +2593,8 @@
       "args": [
         {
           "text": "http://1.2.3.4./"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2490,7 +2607,8 @@
       "args": [
         {
           "url": "javascript:alert(1)"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2503,7 +2621,8 @@
       "args": [
         {
           "text": "javascript:alert(1)"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2516,7 +2635,8 @@
       "args": [
         {
           "url": "www.example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2529,7 +2649,8 @@
       "args": [
         {
           "text": "www.example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2542,7 +2663,8 @@
       "args": [
         {
           "url": "//example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2555,7 +2677,8 @@
       "args": [
         {
           "text": "//example.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2568,7 +2691,8 @@
       "args": [
         {
           "url": "https://a@b@c.com/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2581,7 +2705,8 @@
       "args": [
         {
           "text": "https://a@b@c.com/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2594,7 +2719,8 @@
       "args": [
         {
           "url": "https://example.com:99999/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2607,7 +2733,8 @@
       "args": [
         {
           "text": "https://example.com:99999/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2620,7 +2747,8 @@
       "args": [
         {
           "url": "https://example.com:65535/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2633,7 +2761,8 @@
       "args": [
         {
           "text": "https://example.com:65535/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2646,7 +2775,8 @@
       "args": [
         {
           "url": "https://example.com:/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2659,7 +2789,8 @@
       "args": [
         {
           "text": "https://example.com:/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2672,7 +2803,8 @@
       "args": [
         {
           "url": "https://example.com:abc/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2685,7 +2817,8 @@
       "args": [
         {
           "text": "https://example.com:abc/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2698,7 +2831,8 @@
       "args": [
         {
           "url": "https://ＥＸＡＭＰＬＥ．com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2711,7 +2845,8 @@
       "args": [
         {
           "text": "https://ＥＸＡＭＰＬＥ．com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2724,7 +2859,8 @@
       "args": [
         {
           "url": "http://EXAMPLE.com#frag"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2737,7 +2873,8 @@
       "args": [
         {
           "text": "http://EXAMPLE.com#frag"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2750,7 +2887,8 @@
       "args": [
         {
           "url": "http://example.com?q"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2763,7 +2901,8 @@
       "args": [
         {
           "text": "http://example.com?q"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2776,7 +2915,8 @@
       "args": [
         {
           "url": "http://-x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2789,7 +2929,8 @@
       "args": [
         {
           "text": "http://-x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2802,7 +2943,8 @@
       "args": [
         {
           "url": "http://x_y.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2815,7 +2957,8 @@
       "args": [
         {
           "text": "http://x_y.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2828,7 +2971,8 @@
       "args": [
         {
           "url": "https://www./"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2841,7 +2985,8 @@
       "args": [
         {
           "text": "https://www./"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2854,7 +2999,8 @@
       "args": [
         {
           "url": "https://www."
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2867,7 +3013,8 @@
       "args": [
         {
           "text": "https://www."
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2880,7 +3027,8 @@
       "args": [
         {
           "url": "data:text/plain,hi"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2893,7 +3041,8 @@
       "args": [
         {
           "text": "data:text/plain,hi"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2906,7 +3055,8 @@
       "args": [
         {
           "url": "android-app://com.x/y"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2919,7 +3069,8 @@
       "args": [
         {
           "text": "android-app://com.x/y"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2932,7 +3083,8 @@
       "args": [
         {
           "url": "intent://scan/#Intent;scheme=zxing;end"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2945,7 +3097,8 @@
       "args": [
         {
           "text": "intent://scan/#Intent;scheme=zxing;end"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2958,7 +3111,8 @@
       "args": [
         {
           "url": "https://exa\tmple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2971,7 +3125,8 @@
       "args": [
         {
           "text": "https://exa\tmple.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2984,7 +3139,8 @@
       "args": [
         {
           "url": "https://@x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -2997,7 +3153,8 @@
       "args": [
         {
           "text": "https://@x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3010,7 +3167,8 @@
       "args": [
         {
           "url": "https://x.com@"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3023,7 +3181,8 @@
       "args": [
         {
           "text": "https://x.com@"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3036,7 +3195,8 @@
       "args": [
         {
           "url": "http://a:b@/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3049,7 +3209,8 @@
       "args": [
         {
           "text": "http://a:b@/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3062,7 +3223,8 @@
       "args": [
         {
           "url": "https://x..com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3075,7 +3237,8 @@
       "args": [
         {
           "text": "https://x..com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3088,7 +3251,8 @@
       "args": [
         {
           "url": "http://[1:2]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3101,7 +3265,8 @@
       "args": [
         {
           "text": "http://[1:2]/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3114,7 +3279,8 @@
       "args": [
         {
           "url": "http://[::1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3127,7 +3293,8 @@
       "args": [
         {
           "text": "http://[::1/"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3140,7 +3307,8 @@
       "args": [
         {
           "url": "https://ex<ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3153,7 +3321,8 @@
       "args": [
         {
           "text": "https://ex<ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3166,7 +3335,8 @@
       "args": [
         {
           "url": "https://ex^ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3179,7 +3349,8 @@
       "args": [
         {
           "text": "https://ex^ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3192,7 +3363,8 @@
       "args": [
         {
           "url": "https://ex ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3205,7 +3377,8 @@
       "args": [
         {
           "text": "https://ex ample.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3218,7 +3391,8 @@
       "args": [
         {
           "url": "https://a​b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3231,7 +3405,8 @@
       "args": [
         {
           "text": "https://a​b.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3244,7 +3419,8 @@
       "args": [
         {
           "url": "https://Ⅷ.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3257,7 +3433,8 @@
       "args": [
         {
           "text": "https://Ⅷ.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3270,7 +3447,8 @@
       "args": [
         {
           "url": "sc:\\x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3283,7 +3461,8 @@
       "args": [
         {
           "text": "sc:\\x"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3296,7 +3475,8 @@
       "args": [
         {
           "url": "1http://x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3309,7 +3489,8 @@
       "args": [
         {
           "text": "1http://x.com"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3322,7 +3503,8 @@
       "args": [
         {
           "url": "h+t-t.p://x.com/y"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
@@ -3335,13 +3517,804 @@
       "args": [
         {
           "text": "h+t-t.p://x.com/y"
-        }
+        },
+        "2026-10-10T06:30:00.000Z"
       ],
       "out": {
         "type": "expense",
         "amount": "",
         "note": "h+t-t.p://x.com/y"
       }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)"
+      ],
+      "out": "1234"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-05"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)",
+        "expense"
+      ],
+      "out": "SWIGGY"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref No 512345678901)"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "450",
+        "note": "SWIGGY",
+        "date": "2026-10-05",
+        "accountEnding": "1234"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901"
+      ],
+      "out": "789"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-05"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901",
+        "expense"
+      ],
+      "out": "BLUE TOKAI"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "ICICI Bank Acct XX789 debited for Rs 1,250.50 on 05-Oct-26; BLUE TOKAI credited. UPI:512345678901"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "1250.5",
+        "note": "BLUE TOKAI",
+        "date": "2026-10-05",
+        "accountEnding": "789"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800"
+      ],
+      "out": "4321"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-04"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800",
+        "expense"
+      ],
+      "out": "AMAZON PAY"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Rs.99.00 spent on your HDFC Bank Card ending 4321 at AMAZON PAY on 2026-10-04. Not you? Call 1800"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "99",
+        "note": "AMAZON PAY",
+        "date": "2026-10-04",
+        "accountEnding": "4321"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901"
+      ],
+      "out": "9876"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-03"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901",
+        "expense"
+      ],
+      "out": "RAVI KUMAR"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901",
+        "income"
+      ],
+      "out": "HDFC Bank A"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Sent Rs.500.00 from HDFC Bank A/C *9876 To RAVI KUMAR On 03/10/26 Ref 512345678901"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "500",
+        "note": "RAVI KUMAR",
+        "date": "2026-10-03",
+        "accountEnding": "9876"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67"
+      ],
+      "out": "income"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67"
+      ],
+      "out": "1234"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-01"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67",
+        "expense"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67",
+        "income"
+      ],
+      "out": "ACME PVT LTD"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "INR 85,000.00 credited to your A/c No. XX1234 on 01/10/2026 by ACME PVT LTD. Avl bal INR 1,02,345.67"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "income",
+        "amount": "85000",
+        "note": "ACME PVT LTD",
+        "date": "2026-10-01",
+        "accountEnding": "1234"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26"
+      ],
+      "out": "income"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26"
+      ],
+      "out": "1234"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": "2026-10-02"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26",
+        "expense"
+      ],
+      "out": "ravi.k"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26",
+        "income"
+      ],
+      "out": "ravi.k"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Dear Customer, Rs 200 received in A/c XX1234 from VPA ravi.k@okaxis on 02-10-26"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "income",
+        "amount": "200",
+        "note": "ravi.k",
+        "date": "2026-10-02",
+        "accountEnding": "1234"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Refund of Rs 340 from ZOMATO credited to your card ending with 4321"
+      ],
+      "out": "income"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Refund of Rs 340 from ZOMATO credited to your card ending with 4321"
+      ],
+      "out": "4321"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Refund of Rs 340 from ZOMATO credited to your card ending with 4321",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Refund of Rs 340 from ZOMATO credited to your card ending with 4321",
+        "expense"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Refund of Rs 340 from ZOMATO credited to your card ending with 4321",
+        "income"
+      ],
+      "out": "ZOMATO"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Refund of Rs 340 from ZOMATO credited to your card ending with 4321"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "income",
+        "amount": "340",
+        "note": "ZOMATO",
+        "accountEnding": "4321"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26"
+      ],
+      "out": "1234"
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26",
+        "expense"
+      ],
+      "out": "ATM"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Rs 2000 withdrawn from A/c XX1234 at ATM on 31-02-26"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "2000",
+        "note": "ATM",
+        "accountEnding": "1234"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "You are paid Rs 700 by Sam"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "You are paid Rs 700 by Sam"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "You are paid Rs 700 by Sam",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "You are paid Rs 700 by Sam",
+        "expense"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "You are paid Rs 700 by Sam",
+        "income"
+      ],
+      "out": "Sam"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "You are paid Rs 700 by Sam"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "700",
+        "note": "You are paid Rs 700 by Sam"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Rs 10 debited on 05-10-19 at OLD SHOP"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Rs 10 debited on 05-10-19 at OLD SHOP"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Rs 10 debited on 05-10-19 at OLD SHOP",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 10 debited on 05-10-19 at OLD SHOP",
+        "expense"
+      ],
+      "out": "OLD SHOP"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 10 debited on 05-10-19 at OLD SHOP",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Rs 10 debited on 05-10-19 at OLD SHOP"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "10",
+        "note": "OLD SHOP"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Rs 10 debited on 05-10-27 at FUTURE SHOP"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Rs 10 debited on 05-10-27 at FUTURE SHOP"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Rs 10 debited on 05-10-27 at FUTURE SHOP",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 10 debited on 05-10-27 at FUTURE SHOP",
+        "expense"
+      ],
+      "out": "FUTURE SHOP"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 10 debited on 05-10-27 at FUTURE SHOP",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Rs 10 debited on 05-10-27 at FUTURE SHOP"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "10",
+        "note": "FUTURE SHOP"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Rs 60 debited from a/c **55 to VPA chai.point@ybl"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Rs 60 debited from a/c **55 to VPA chai.point@ybl"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Rs 60 debited from a/c **55 to VPA chai.point@ybl",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 60 debited from a/c **55 to VPA chai.point@ybl",
+        "expense"
+      ],
+      "out": "chai.point"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Rs 60 debited from a/c **55 to VPA chai.point@ybl",
+        "income"
+      ],
+      "out": "chai.point"
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Rs 60 debited from a/c **55 to VPA chai.point@ybl"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "60",
+        "note": "chai.point"
+      }
+    },
+    {
+      "fn": "inferTransactionType",
+      "args": [
+        "Lunch at Cafe 12-10-26"
+      ],
+      "out": "expense"
+    },
+    {
+      "fn": "extractAccountEnding",
+      "args": [
+        "Lunch at Cafe 12-10-26"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractDate",
+      "args": [
+        "Lunch at Cafe 12-10-26",
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Lunch at Cafe 12-10-26",
+        "expense"
+      ],
+      "out": "Cafe"
+    },
+    {
+      "fn": "extractParty",
+      "args": [
+        "Lunch at Cafe 12-10-26",
+        "income"
+      ],
+      "out": null
+    },
+    {
+      "fn": "parseSharePayload",
+      "args": [
+        {
+          "text": "Lunch at Cafe 12-10-26"
+        },
+        "2026-10-10T06:30:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": "",
+        "note": "Lunch at Cafe 12-10-26"
+      }
+    },
+    {
+      "fn": "matchAccountEnding",
+      "args": [
+        "1234",
+        [
+          {
+            "id": "a",
+            "name": "HDFC 1234"
+          },
+          {
+            "id": "b",
+            "name": "Card xx4321"
+          },
+          {
+            "id": "c",
+            "name": "Joint 4321"
+          },
+          {
+            "id": "d",
+            "name": "Cash"
+          }
+        ]
+      ],
+      "out": "a"
+    },
+    {
+      "fn": "matchAccountEnding",
+      "args": [
+        "4321",
+        [
+          {
+            "id": "a",
+            "name": "HDFC 1234"
+          },
+          {
+            "id": "b",
+            "name": "Card xx4321"
+          },
+          {
+            "id": "c",
+            "name": "Joint 4321"
+          },
+          {
+            "id": "d",
+            "name": "Cash"
+          }
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "matchAccountEnding",
+      "args": [
+        "234",
+        [
+          {
+            "id": "a",
+            "name": "HDFC 1234"
+          },
+          {
+            "id": "b",
+            "name": "Card xx4321"
+          },
+          {
+            "id": "c",
+            "name": "Joint 4321"
+          },
+          {
+            "id": "d",
+            "name": "Cash"
+          }
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "matchAccountEnding",
+      "args": [
+        "999",
+        [
+          {
+            "id": "a",
+            "name": "HDFC 1234"
+          },
+          {
+            "id": "b",
+            "name": "Card xx4321"
+          },
+          {
+            "id": "c",
+            "name": "Joint 4321"
+          },
+          {
+            "id": "d",
+            "name": "Cash"
+          }
+        ]
+      ],
+      "out": null
     }
   ]
 }

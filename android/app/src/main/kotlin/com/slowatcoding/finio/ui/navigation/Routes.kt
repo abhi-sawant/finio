@@ -53,16 +53,18 @@ object Routes {
         val type: String? = null,
         val amount: String? = null,
         val note: String? = null,
+        val date: String? = null,
+        val accountEnding: String? = null,
     ) : FinioRoute {
         /** The OS-provided draft, or null for a plain add. */
         fun draft(): SharedTransactionDraft? {
             if (type == null && amount == null && note == null) return null
             val parsedType = TransactionType.entries.find { it.wire == type } ?: TransactionType.Expense
-            return SharedTransactionDraft(parsedType, amount ?: "", note ?: "")
+            return SharedTransactionDraft(parsedType, amount ?: "", note ?: "", date, accountEnding)
         }
 
         companion object {
-            fun from(draft: SharedTransactionDraft) = AddTransaction(draft.type.wire, draft.amount, draft.note)
+            fun from(draft: SharedTransactionDraft) = AddTransaction(draft.type.wire, draft.amount, draft.note, draft.date, draft.accountEnding)
         }
     }
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency } from '@/utils/formatters';
 import { buildSpendingCalendar, type CalendarDay } from '@/utils/analytics';
 import { normalizeMonthStartDay, periodRange, shiftPeriod } from '@/utils/period';
@@ -21,7 +22,7 @@ function dayClasses(day: CalendarDay): string {
 }
 
 export function SpendingHeatmap() {
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
 

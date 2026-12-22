@@ -11,6 +11,9 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
+import { useToday } from '@/hooks/useToday';
+import { upcomingExpenseTotal } from '@/utils/ledger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { useAuthStore } from '@/store/useAuthStore';
 import { formatCurrency, formatPercentChange, shouldCompactGroup } from '@/utils/formatters';
@@ -43,7 +46,7 @@ import { ACCOUNT_TYPE_LABEL, noteStyle } from '@/components/accounts/note';
 import { GoalIcon } from '@/components/goals/GoalIcon';
 import { PersonIcon } from '@/components/people/PersonIcon';
 import { normalizeMonthStartDay, periodRange } from '@/utils/period';
-import { isRulePaused, nextDueDate } from '@/store/recurring';
+import { isRulePaused, nextDueDate, upcomingRuleExpenses } from '@/store/recurring';
 
 import { TransactionItem } from '@/components/transactions/TransactionItem';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
@@ -62,7 +65,8 @@ const BUDGET_PERIOD_NOUN = { weekly: 'week', monthly: 'month', yearly: 'year' } 
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const accounts = useFinanceStore((s) => s.accounts);
+  const { accounts, posted, reportable } = useLedger();
+  const today = useToday();
   const transactions = useFinanceStore((s) => s.transactions);
   const categories = useFinanceStore((s) => s.categories);
   const budgets = useFinanceStore((s) => s.budgets);
@@ -85,12 +89,12 @@ export default function Dashboard() {
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
 
   const monthTxns = useMemo(
-    () => getCurrentMonthTransactions(transactions, monthStartDay),
-    [transactions, monthStartDay],
+    () => getCurrentMonthTransactions(reportable, monthStartDay),
+    [reportable, monthStartDay],
   );
   const prevMonthTxns = useMemo(
-    () => getPreviousMonthTransactions(transactions, monthStartDay),
-    [transactions, monthStartDay],
+    () => getPreviousMonthTransactions(reportable, monthStartDay),
+    [reportable, monthStartDay],
   );
   const openAccounts = useMemo(() => activeAccounts(accounts), [accounts]);
   const totalBalance = useMemo(() => getTotalAccountBalance(accounts), [accounts]);
@@ -103,17 +107,14 @@ export default function Dashboard() {
     () => shouldCompactGroup(openAccounts.map((a) => accountDisplayValue(a))),
     [openAccounts],
   );
-  const recentTxns = useMemo(
-    () => sortTransactionsDateDesc(transactions).slice(0, 5),
-    [transactions],
-  );
+  const recentTxns = useMemo(() => sortTransactionsDateDesc(posted).slice(0, 5), [posted]);
   const stats = useMemo(
     () => getDashboardStats(monthTxns, prevMonthTxns, categories, { monthStartDay }),
     [monthTxns, prevMonthTxns, categories, monthStartDay],
   );
   const allBudgetStatuses = useMemo(
-    () => computeBudgetStatuses(budgets, transactions, { monthStartDay }),
-    [budgets, transactions, monthStartDay],
+    () => computeBudgetStatuses(budgets, reportable, { monthStartDay }),
+    [budgets, reportable, monthStartDay],
   );
   const overallBudget = useMemo(
     () => allBudgetStatuses.find((s) => !s.budget.labelId && s.budget.categoryId === '') ?? null,
@@ -123,9 +124,9 @@ export default function Dashboard() {
   // divided by the days left in the financial month.
   const budgetPeriod = overallBudget?.budget.period ?? 'monthly';
   const daysLeftInPeriod = useMemo(() => {
-    const range = periodRange(budgetPeriod, new Date(), monthStartDay);
-    return Math.max(1, differenceInCalendarDays(range.end, new Date()) + 1);
-  }, [budgetPeriod, monthStartDay]);
+    const range = periodRange(budgetPeriod, new Date(today), monthStartDay);
+    return Math.max(1, differenceInCalendarDays(range.end, new Date(today)) + 1);
+  }, [budgetPeriod, monthStartDay, today]);
   const periodNoun = BUDGET_PERIOD_NOUN[budgetPeriod];
   // The overall budget always gets its own hero card below, so it's excluded from the
   // collapsed alert list — otherwise a near-limit overall budget would state the same fact twice.
@@ -139,7 +140,7 @@ export default function Dashboard() {
     [allBudgetStatuses, overallBudget],
   );
   const upcomingRecurring = useMemo(() => {
-    const now = new Date();
+    const now = new Date(today);
     // Paused and finished rules have no next bill to warn about.
     return recurring
       .filter((rule) => !isRulePaused(rule))
@@ -150,30 +151,35 @@ export default function Dashboard() {
       })
       .filter(({ daysUntil }) => daysUntil >= 0 && daysUntil <= 7)
       .sort((a, b) => a.nextDue.getTime() - b.nextDue.getTime());
-  }, [recurring]);
-  // Only expense rules draw down the budget, and only those landing before the period ends —
-  // a bill due after rollover belongs to next period's budget.
-  const upcomingBillsTotal = useMemo(
-    () =>
-      upcomingRecurring
-        .filter(({ rule, daysUntil }) => rule.type === 'expense' && daysUntil < daysLeftInPeriod)
-        .reduce((sum, { rule }) => sum + rule.amount, 0),
-    [upcomingRecurring, daysLeftInPeriod],
-  );
+  }, [recurring, today]);
+  // Everything already known to leave before the period ends, not just this week's: rent due on the
+  // 28th is as spoken for on the 5th as it is on the 27th.
+  const upcomingBillsTotal = useMemo(() => {
+    const until = periodRange(budgetPeriod, new Date(today), monthStartDay).end;
+    const now = new Date();
+    return (
+      upcomingRuleExpenses(recurring, now, until) +
+      upcomingExpenseTotal(transactions, debtEntries, now, until)
+    );
+  }, [recurring, transactions, debtEntries, budgetPeriod, monthStartDay, today]);
   // Floored, never rounded: a "safe" figure that rounds up could overspend by a rupee.
   const safePerDay = overallBudget
     ? Math.floor(Math.max(overallBudget.remaining - upcomingBillsTotal, 0) / daysLeftInPeriod)
     : 0;
   // How far through the budget's period today is — Shunya's month line reads it.
   const periodElapsed = useMemo(() => {
-    const range = periodRange(overallBudget?.budget.period ?? 'monthly', new Date(), monthStartDay);
+    const range = periodRange(
+      overallBudget?.budget.period ?? 'monthly',
+      new Date(today),
+      monthStartDay,
+    );
     const span = range.end.getTime() - range.start.getTime();
     return span > 0 ? Math.min(Math.max((Date.now() - range.start.getTime()) / span, 0), 1) : 0;
-  }, [overallBudget?.budget.period, monthStartDay]);
+  }, [overallBudget?.budget.period, monthStartDay, today]);
   // What the themes' hero pieces draw from (ui/extras/hero-info.ts).
   const heroInfo = useMemo(() => {
     if (!overallBudget) return null;
-    const range = periodRange(overallBudget.budget.period, new Date(), monthStartDay);
+    const range = periodRange(overallBudget.budget.period, new Date(today), monthStartDay);
     const totalDays = differenceInCalendarDays(range.end, range.start) + 1;
     const money = (n: number) => formatCurrency(n, true, hideAmounts);
     return {
@@ -189,11 +195,19 @@ export default function Dashboard() {
       limitText: money(overallBudget.limit),
       remainingText: money(Math.abs(overallBudget.remaining)),
     };
-  }, [overallBudget, monthStartDay, periodElapsed, daysLeftInPeriod, safePerDay, hideAmounts]);
+  }, [
+    overallBudget,
+    monthStartDay,
+    periodElapsed,
+    daysLeftInPeriod,
+    safePerDay,
+    hideAmounts,
+    today,
+  ]);
   const periodLabel = useMemo(() => {
-    const range = periodRange('monthly', new Date(), monthStartDay);
+    const range = periodRange('monthly', new Date(today), monthStartDay);
     return `${format(range.start, 'd MMM')} – ${format(range.end, 'd MMM')}`;
-  }, [monthStartDay]);
+  }, [monthStartDay, today]);
   const prevMonthIncome = useMemo(() => getTotalIncome(prevMonthTxns), [prevMonthTxns]);
   const prevMonthExpenses = useMemo(() => getTotalExpenses(prevMonthTxns), [prevMonthTxns]);
   // In-progress goals, closest to done first — completed ones have nothing left to track.
@@ -222,11 +236,11 @@ export default function Dashboard() {
     return openAccounts
       .filter((a) => a.type === 'credit')
       .flatMap((account) => {
-        const dueInfo = getCreditCardDueInfo(account);
+        const dueInfo = getCreditCardDueInfo(account, posted);
         return dueInfo && dueInfo.daysUntilDue <= 7 ? [{ account, dueInfo }] : [];
       })
       .sort((a, b) => a.dueInfo.daysUntilDue - b.dueInfo.daysUntilDue);
-  }, [openAccounts, trackerMode]);
+  }, [openAccounts, posted, trackerMode]);
 
   const dueLabel = (daysUntil: number) =>
     daysUntil < 0
@@ -280,7 +294,7 @@ export default function Dashboard() {
       return `${formatCurrency(item.status.spent, true, hideAmounts)} of ${formatCurrency(item.status.limit, true, hideAmounts)} · ${Math.round(item.status.percent)}%`;
     }
     if (item.kind === 'credit') {
-      return `${formatCurrency(item.dueInfo.outstanding, true, hideAmounts)} · min ${formatCurrency(item.dueInfo.minimumDue, true, hideAmounts)}`;
+      return `${formatCurrency(item.dueInfo.outstanding, true, hideAmounts)} · ${item.dueInfo.minimumDue > 0 ? `min ${formatCurrency(item.dueInfo.minimumDue, true, hideAmounts)}` : 'minimum paid'}`;
     }
     return `Recurring · from ${accounts.find((a) => a.id === item.rule.accountId)?.name ?? 'account'}`;
   };
@@ -344,8 +358,8 @@ export default function Dashboard() {
               </p>
               {upcomingBillsTotal > 0 && !overallBudget.isOver && (
                 <p className="text-muted-foreground mt-1 text-xs">
-                  After {formatCurrency(upcomingBillsTotal, true, hideAmounts)} of bills due this
-                  week
+                  After {formatCurrency(upcomingBillsTotal, true, hideAmounts)} of bills still due
+                  this {periodNoun}
                 </p>
               )}
               {!overallBudget.isOver && (
@@ -483,7 +497,7 @@ export default function Dashboard() {
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">Bills due in the next 7 days</dt>
+                  <dt className="text-muted-foreground">Bills still due this {periodNoun}</dt>
                   <dd className="font-medium">
                     − {formatCurrency(upcomingBillsTotal, false, hideAmounts)}
                   </dd>
@@ -501,8 +515,8 @@ export default function Dashboard() {
               </dl>
             )}
             <p className="text-muted-foreground text-xs">
-              Rounded down to the rupee. Only bills from your recurring list count, and card
-              payments you haven't scheduled aren't included.
+              Rounded down to the rupee. Bills are the ones on your recurring list and any expense
+              you've dated ahead. Card payments you haven't scheduled aren't included.
             </p>
           </DialogContent>
         </Dialog>

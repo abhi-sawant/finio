@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractAmount,
+  extractDate,
   inferTransactionType,
+  matchAccountEnding,
   NOTE_MAX_LENGTH,
   parseSharePayload,
 } from './shareTarget';
@@ -111,5 +113,45 @@ describe('parseSharePayload', () => {
 
   it('returns an empty draft for an empty share', () => {
     expect(parseSharePayload({})).toEqual({ type: 'expense', amount: '', note: '' });
+  });
+});
+
+describe('bank messages', () => {
+  const now = new Date(2026, 9, 10, 12);
+
+  it('reads a debit that mentions the shop being credited as an expense', () => {
+    const text =
+      'Your A/c XX1234 is debited for Rs 450.00 on 05-10-26 and credited to SWIGGY (UPI Ref 5123)';
+    expect(parseSharePayload({ text }, now)).toEqual({
+      type: 'expense',
+      amount: '450',
+      note: 'SWIGGY',
+      date: '2026-10-05',
+      accountEnding: '1234',
+    });
+  });
+
+  it('still reads money arriving as income', () => {
+    const text = 'Rs 200 received in A/c XX1234 from RAVI KUMAR on 02-10-26';
+    expect(parseSharePayload({ text }, now)).toMatchObject({
+      type: 'income',
+      note: 'RAVI KUMAR',
+      date: '2026-10-02',
+    });
+  });
+
+  it('ignores a date that is impossible or in the future', () => {
+    expect(extractDate('debited on 31-02-26', now)).toBeNull();
+    expect(extractDate('debited on 05-10-27', now)).toBeNull();
+  });
+
+  it('only picks an account when exactly one matches', () => {
+    const accounts = [
+      { id: 'a', name: 'HDFC 1234' },
+      { id: 'b', name: 'Axis 4321' },
+      { id: 'c', name: 'Joint 4321' },
+    ];
+    expect(matchAccountEnding('1234', accounts)?.id).toBe('a');
+    expect(matchAccountEnding('4321', accounts)).toBeNull();
   });
 });

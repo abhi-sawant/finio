@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { Camera, TrendingDown, TrendingUp } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency, formatPercentChange } from '@/utils/formatters';
 import { buildNetWorthSeries } from '@/utils/netWorth';
 import { normalizeMonthStartDay } from '@/utils/period';
@@ -31,8 +32,9 @@ const RANGES = [
 ] as const;
 
 export function NetWorthTrend() {
-  const accounts = useFinanceStore((s) => s.accounts);
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { accounts, posted: transactions } = useLedger();
+  const loans = useFinanceStore((s) => s.loans);
+  const loanPrepayments = useFinanceStore((s) => s.loanPrepayments);
   const snapshots = useFinanceStore((s) => s.netWorthSnapshots);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
@@ -40,8 +42,17 @@ export function NetWorthTrend() {
   const [months, setMonths] = useState<number>(12);
 
   const series = useMemo(
-    () => buildNetWorthSeries({ accounts, transactions, snapshots, months, monthStartDay }),
-    [accounts, transactions, snapshots, months, monthStartDay],
+    () =>
+      buildNetWorthSeries({
+        accounts,
+        transactions,
+        snapshots,
+        loans,
+        loanPrepayments,
+        months,
+        monthStartDay,
+      }),
+    [accounts, transactions, snapshots, loans, loanPrepayments, months, monthStartDay],
   );
 
   const chartData = useMemo(
@@ -163,6 +174,8 @@ export function NetWorthTrend() {
             ? `${snapshotCount} of these months ${snapshotCount === 1 ? 'is a' : 'are'} saved snapshot${snapshotCount === 1 ? '' : 's'} — editing old transactions won't rewrite them. `
             : ''}
           Months without a snapshot are reconstructed from your current history.
+          {loans.length > 0 &&
+            ' What you still owe on loans is taken off using each loan’s repayment schedule.'}
         </span>
       </p>
     </section>

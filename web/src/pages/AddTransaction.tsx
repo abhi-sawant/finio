@@ -6,10 +6,15 @@ import { CategoryGrid } from '@/components/categories/CategoryGrid';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { roundMoney } from '@/store/balance';
-import { findTransferCategory, isCategoryValidForType, miscLast } from '@/utils/calculations';
+import {
+  activeAccounts,
+  findTransferCategory,
+  isCategoryValidForType,
+  miscLast,
+} from '@/utils/calculations';
 import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText } from '@/utils/validation';
-import { parseSharePayload } from '@/utils/shareTarget';
-import { formatCurrency, toLocalDateTimeInputValue } from '@/utils/formatters';
+import { matchAccountEnding, parseSharePayload } from '@/utils/shareTarget';
+import { formatCurrency, toLocalDateTimeInputValue, todayKey } from '@/utils/formatters';
 import { Button } from '@/components/ui/button';
 import { DateTimePicker } from '@/components/ui/date-time-picker';
 import { Input } from '@/components/ui/input';
@@ -78,6 +83,7 @@ export default function AddTransaction() {
   const [amount, setAmount] = useState(existing?.amount?.toString() ?? shared?.amount ?? '');
   const [accountId, setAccountId] = useState(
     existing?.accountId ??
+      matchAccountEnding(shared?.accountEnding, activeAccounts(accounts))?.id ??
       accounts.find((a) => !a.archivedAt && a.type !== 'fd' && a.type !== 'rd')?.id ??
       '',
   );
@@ -86,7 +92,9 @@ export default function AddTransaction() {
   const [date, setDate] = useState(
     existing?.date
       ? toLocalDateTimeInputValue(existing.date)
-      : toLocalDateTimeInputValue(new Date()),
+      : shared?.date && shared.date !== todayKey()
+        ? `${shared.date}T12:00`
+        : toLocalDateTimeInputValue(new Date()),
   );
   const [note, setNote] = useState(existing?.note ?? shared?.note ?? '');
   const [merchant, setMerchant] = useState(existing?.merchant ?? '');

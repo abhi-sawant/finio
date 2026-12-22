@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Target, ChevronRight, Repeat, CalendarIcon, CalendarX } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { formatCurrency, formatShortDate, shouldCompactGroup } from '@/utils/formatters';
 import { getTotalIncome, getTotalExpenses } from '@/utils/calculations';
@@ -38,7 +39,7 @@ const FILTER_CHIPS: { value: Exclude<FilterType, 'custom'>; label: string }[] = 
 
 export default function Analytics() {
   const navigate = useNavigate();
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const budgets = useFinanceStore((s) => s.budgets);
   const recurring = useFinanceStore((s) => s.recurring);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));

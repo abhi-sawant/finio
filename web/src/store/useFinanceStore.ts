@@ -19,7 +19,13 @@ import {
   roundMoney,
   sumTransactionDeltas,
 } from './balance';
-import { lastOccurrenceOnOrBefore, planRecurring, previewBackfill } from './recurring';
+import {
+  lastOccurrenceOnOrBefore,
+  planRecurring,
+  previewBackfill,
+  skipMissedOccurrences,
+  withoutPause,
+} from './recurring';
 import { FINANCE_STORAGE_KEY, financeStorage, setFinanceRehydrator } from './financeStorage';
 import { TRANSFER_CATEGORY_ID, budgetScopeKey, isCategoryValidForType } from '@/utils/calculations';
 import {
@@ -30,7 +36,14 @@ import {
   planMaturities,
   rdInstallmentsOnOrBefore,
 } from '@/utils/deposit';
-import { calculateEmi, maxPrepayment } from '@/utils/loan';
+import { isUpcoming } from '@/utils/ledger';
+import {
+  calculateEmi,
+  loanInstallmentAmount,
+  loanScheduleInput,
+  maxPrepayment,
+  syncLoanRules,
+} from '@/utils/loan';
 import { planNetWorthSnapshots } from '@/utils/netWorth';
 import { normalizeMonthStartDay } from '@/utils/period';
 import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText } from '@/utils/validation';
@@ -121,23 +134,183 @@ export function isProtectedCategory(id: string): boolean {
  */
 const removedSettlementTransactions = new Map<string, Transaction>();
 
-/**
- * The reverse direction: "Settled up" debt entries removed because their transaction was deleted
- * (from the Transactions page, a bulk delete…), keyed by transaction id, so restoring the
- * transaction (Undo) brings its entry back too. In-memory only, like the map above.
- */
-const removedSettlementEntries = new Map<string, DebtEntry>();
-
-/** Puts back the settlement entries stashed for these transaction ids (never duplicates). */
-function restoreSettlementEntries(entries: DebtEntry[], transactionIds: string[]): DebtEntry[] {
-  const back: DebtEntry[] = [];
-  for (const id of transactionIds) {
-    const entry = removedSettlementEntries.get(id);
-    removedSettlementEntries.delete(id);
-    if (entry && !entries.some((e) => e.id === entry.id)) back.push(entry);
-  }
-  return back.length > 0 ? [...back, ...entries] : entries;
+/** Rows in other ledgers that exist because a transaction does. */
+interface LinkedRows {
+  debtEntries: DebtEntry[];
+  goalContributions: GoalContribution[];
+  loanPrepayments: LoanPrepayment[];
 }
+
+/**
+ * The reverse direction, for every kind of linked row: a "Settled up" entry, the contribution a
+ * goal-funding rule posted, and a loan prepayment. Kept by transaction id when that transaction is
+ * deleted, so restoring it (Undo) brings them back too. In-memory only, like the map above.
+ */
+const removedLinks = new Map<string, LinkedRows>();
+
+type LinkedState = Pick<
+  FinanceStore,
+  'debtEntries' | 'goalContributions' | 'loanPrepayments' | 'loans' | 'recurring'
+>;
+
+/** Marks a loan paid off and stops its EMI rule, stamping both with the same moment. */
+function closeLoan<T extends Pick<LinkedState, 'loans' | 'recurring'>>(
+  state: T,
+  loanId: string,
+  at: string,
+): Pick<LinkedState, 'loans' | 'recurring'> {
+  const ruleId = state.loans.find((l) => l.id === loanId)?.recurringId;
+  return {
+    loans: state.loans.map((l) => (l.id === loanId ? { ...l, closedAt: at } : l)),
+    recurring: state.recurring.map((r) => (r.id === ruleId ? { ...r, pausedAt: at } : r)),
+  };
+}
+
+/**
+ * Reopens a loan. EMIs that fell due while it was closed are treated as paid outside Finio, as when
+ * a loan is first added — resuming must not charge them all at once.
+ */
+function reopenLoan<T extends Pick<LinkedState, 'loans' | 'recurring'>>(
+  state: T,
+  loanId: string,
+): Pick<LinkedState, 'loans' | 'recurring'> {
+  const ruleId = state.loans.find((l) => l.id === loanId)?.recurringId;
+  return {
+    loans: state.loans.map((l) => {
+      if (l.id !== loanId || !l.closedAt) return l;
+      const reopened = { ...l };
+      delete reopened.closedAt;
+      return reopened;
+    }),
+    recurring: state.recurring.map((r) =>
+      r.id === ruleId && r.pausedAt ? skipMissedOccurrences(withoutPause(r), new Date(), true) : r,
+    ),
+  };
+}
+
+/** Everything a deleted transaction takes with it, stashed for undo. */
+function removeLinkedRows(state: LinkedState, transactionIds: Set<string>): Partial<LinkedState> {
+  const linked = (id: string | undefined): id is string => !!id && transactionIds.has(id);
+  const stash = (id: string): LinkedRows => {
+    const rows = removedLinks.get(id) ?? {
+      debtEntries: [],
+      goalContributions: [],
+      loanPrepayments: [],
+    };
+    removedLinks.set(id, rows);
+    return rows;
+  };
+  for (const id of transactionIds) removedLinks.delete(id);
+
+  const debtEntries = state.debtEntries.filter((e) => {
+    if (!linked(e.settledTransactionId)) return true;
+    stash(e.settledTransactionId).debtEntries.push(e);
+    return false;
+  });
+  const goalContributions = state.goalContributions.filter((c) => {
+    if (!linked(c.transactionId)) return true;
+    stash(c.transactionId).goalContributions.push(c);
+    return false;
+  });
+  const removedPrepayments: LoanPrepayment[] = [];
+  const loanPrepayments = state.loanPrepayments.filter((p) => {
+    if (!linked(p.transactionId)) return true;
+    stash(p.transactionId).loanPrepayments.push(p);
+    removedPrepayments.push(p);
+    return false;
+  });
+
+  return {
+    ...(debtEntries.length !== state.debtEntries.length && { debtEntries }),
+    ...(goalContributions.length !== state.goalContributions.length && { goalContributions }),
+    ...(removedPrepayments.length > 0 && {
+      loanPrepayments,
+      ...afterPrepaymentsRemoved(state, loanPrepayments, removedPrepayments),
+    }),
+  };
+}
+
+/** Lengthens each loan's rule again, and reopens a loan that one of these prepayments had closed. */
+function afterPrepaymentsRemoved(
+  state: LinkedState,
+  remaining: LoanPrepayment[],
+  removed: LoanPrepayment[],
+): Pick<LinkedState, 'loans' | 'recurring'> {
+  let next = { loans: state.loans, recurring: state.recurring };
+  for (const p of removed) {
+    // `addLoanPrepayment` closes with the prepayment's own timestamp, so a loan the user closed by
+    // hand is left closed.
+    if (next.loans.some((l) => l.id === p.loanId && l.closedAt === p.createdAt)) {
+      next = reopenLoan(next, p.loanId);
+    }
+  }
+  return { ...next, recurring: syncLoanRules(next.recurring, next.loans, remaining) };
+}
+
+/** Shortens each loan's rule to match, and closes a loan these prepayments clear. */
+function afterPrepaymentsAdded(
+  state: LinkedState,
+  all: LoanPrepayment[],
+  added: LoanPrepayment[],
+): Pick<LinkedState, 'loans' | 'recurring'> {
+  let next = { loans: state.loans, recurring: state.recurring };
+  for (const p of added) {
+    const loan = next.loans.find((l) => l.id === p.loanId);
+    if (loan && !loan.closedAt && maxPrepayment(loanScheduleInput(loan, all)) <= 0) {
+      next = closeLoan(next, loan.id, p.createdAt);
+    }
+  }
+  return { ...next, recurring: syncLoanRules(next.recurring, next.loans, all) };
+}
+
+/** Puts back the rows stashed for these transaction ids (never duplicates). */
+function restoreLinkedRows(state: LinkedState, transactionIds: string[]): Partial<LinkedState> {
+  const back: LinkedRows = { debtEntries: [], goalContributions: [], loanPrepayments: [] };
+  for (const id of transactionIds) {
+    const rows = removedLinks.get(id);
+    removedLinks.delete(id);
+    if (!rows) continue;
+    back.debtEntries.push(...missingFrom(state.debtEntries, rows.debtEntries));
+    back.goalContributions.push(...missingFrom(state.goalContributions, rows.goalContributions));
+    back.loanPrepayments.push(...missingFrom(state.loanPrepayments, rows.loanPrepayments));
+  }
+  const loanPrepayments = [...back.loanPrepayments, ...state.loanPrepayments];
+  return {
+    ...(back.debtEntries.length > 0 && {
+      debtEntries: [...back.debtEntries, ...state.debtEntries],
+    }),
+    ...(back.goalContributions.length > 0 && {
+      goalContributions: [...back.goalContributions, ...state.goalContributions],
+    }),
+    ...(back.loanPrepayments.length > 0 && {
+      loanPrepayments,
+      ...afterPrepaymentsAdded(state, loanPrepayments, back.loanPrepayments),
+    }),
+  };
+}
+
+/** Carries an edited transaction's amount and date over to its contribution or prepayment. */
+function syncLinkedRows(state: LinkedState, tx: Transaction): Partial<LinkedState> {
+  const follow = <T extends { transactionId?: string; amount: number; date: string }>(row: T): T =>
+    row.transactionId === tx.id ? { ...row, amount: tx.amount, date: tx.date } : row;
+  const hasContribution = state.goalContributions.some((c) => c.transactionId === tx.id);
+  const hasPrepayment = state.loanPrepayments.some((p) => p.transactionId === tx.id);
+  const loanPrepayments = hasPrepayment ? state.loanPrepayments.map(follow) : [];
+  return {
+    ...(hasContribution && { goalContributions: state.goalContributions.map(follow) }),
+    ...(hasPrepayment && {
+      loanPrepayments,
+      recurring: syncLoanRules(state.recurring, state.loans, loanPrepayments),
+    }),
+  };
+}
+
+function missingFrom<T extends { id: string }>(existing: T[], rows: T[]): T[] {
+  return rows.filter((row) => !existing.some((e) => e.id === row.id));
+}
+
+/** The transaction removed together with a deleted prepayment, by prepayment id, for undo. */
+const removedPrepaymentTransactions = new Map<string, Transaction>();
 
 /** Whether the app is in transactions-only mode, where no account balance is maintained. */
 function isExpenseTracker(): boolean {
@@ -620,6 +793,7 @@ export const useFinanceStore = create<FinanceStore>()(
                   : e,
               ),
             }),
+            ...(synced && syncLinkedRows(state, updatedTx)),
           };
         });
       },
@@ -628,19 +802,14 @@ export const useFinanceStore = create<FinanceStore>()(
         const tx = get().transactions.find((t) => t.id === id);
         if (!tx) return null;
 
-        set((state) => {
-          // A settlement transaction and its "Settled up" debt entry are one event — deleting
-          // the money must not leave the debt marked as settled.
-          const settled = state.debtEntries.filter((e) => e.settledTransactionId === id);
-          for (const e of settled) removedSettlementEntries.set(id, e);
-          return {
-            transactions: state.transactions.filter((t) => t.id !== id),
-            accounts: applyBalanceDelta(state.accounts, tx, -1),
-            ...(settled.length > 0 && {
-              debtEntries: state.debtEntries.filter((e) => e.settledTransactionId !== id),
-            }),
-          };
-        });
+        // A settlement and its "Settled up" entry, a prepayment and its loan, a goal-funding
+        // charge and its contribution: each pair is one event, so deleting the money must not
+        // leave the other half standing.
+        set((state) => ({
+          transactions: state.transactions.filter((t) => t.id !== id),
+          accounts: applyBalanceDelta(state.accounts, tx, -1),
+          ...removeLinkedRows(state, new Set([id])),
+        }));
         return tx;
       },
 
@@ -652,7 +821,7 @@ export const useFinanceStore = create<FinanceStore>()(
           return {
             transactions: [transaction, ...state.transactions],
             accounts: applyBalanceDelta(state.accounts, transaction, 1),
-            debtEntries: restoreSettlementEntries(state.debtEntries, [transaction.id]),
+            ...restoreLinkedRows(state, [transaction.id]),
           };
         });
       },
@@ -665,17 +834,10 @@ export const useFinanceStore = create<FinanceStore>()(
         set((state) => {
           let accounts = state.accounts;
           for (const tx of removed) accounts = applyBalanceDelta(accounts, tx, -1);
-          for (const e of state.debtEntries) {
-            if (e.settledTransactionId && idSet.has(e.settledTransactionId)) {
-              removedSettlementEntries.set(e.settledTransactionId, e);
-            }
-          }
           return {
             transactions: state.transactions.filter((t) => !idSet.has(t.id)),
             accounts,
-            debtEntries: state.debtEntries.filter(
-              (e) => !(e.settledTransactionId && idSet.has(e.settledTransactionId)),
-            ),
+            ...removeLinkedRows(state, idSet),
           };
         });
         return removed;
@@ -693,8 +855,8 @@ export const useFinanceStore = create<FinanceStore>()(
           return {
             transactions: [...toRestore, ...state.transactions],
             accounts,
-            debtEntries: restoreSettlementEntries(
-              state.debtEntries,
+            ...restoreLinkedRows(
+              state,
               toRestore.map((t) => t.id),
             ),
           };
@@ -874,16 +1036,15 @@ export const useFinanceStore = create<FinanceStore>()(
         }));
       },
 
-      setRecurringPaused: (id, paused) => {
+      setRecurringPaused: (id, paused, { skipMissed = false } = {}) => {
         set((state) => ({
           recurring: state.recurring.map((r) => {
             if (r.id !== id) return r;
             if (paused) return { ...r, pausedAt: new Date().toISOString() };
-            // Drop the key rather than storing undefined, so a resumed rule serializes
-            // identically to one that was never paused.
-            const resumed = { ...r };
-            delete resumed.pausedAt;
-            return resumed;
+            const resumed = withoutPause(r);
+            if (!skipMissed) return resumed;
+            const isLoanRule = state.loans.some((l) => l.recurringId === id);
+            return skipMissedOccurrences(resumed, new Date(), isLoanRule);
           }),
         }));
       },
@@ -894,18 +1055,38 @@ export const useFinanceStore = create<FinanceStore>()(
 
       processRecurring: () => {
         const state = get();
+        // Loans changed before rules followed their prepayments still have over-long ones.
+        const rules = syncLoanRules(state.recurring, state.loans, state.loanPrepayments);
         const plan = planRecurring(
-          state.recurring,
+          rules,
           state.accounts.map((a) => a.id),
           new Date(),
         );
-        if (plan.occurrences.length === 0) return [];
+        if (plan.occurrences.length === 0) {
+          if (rules !== state.recurring) set({ recurring: rules });
+          return [];
+        }
+
+        const generatedByRule = new Map<string, number>();
+        const amountOf = (rule: RecurringTransaction): number => {
+          const nth = (generatedByRule.get(rule.id) ?? 0) + 1;
+          generatedByRule.set(rule.id, nth);
+          const loan = state.loans.find((l) => l.recurringId === rule.id);
+          return loan
+            ? loanInstallmentAmount(
+                loan,
+                state.loanPrepayments,
+                rule.occurrenceCount + nth,
+                rule.amount,
+              )
+            : rule.amount;
+        };
 
         const createdAt = new Date().toISOString();
         const newTxns: Transaction[] = plan.occurrences.map(({ rule, date }) => ({
           id: generateUUID(),
           type: rule.type,
-          amount: rule.amount,
+          amount: amountOf(rule),
           accountId: rule.accountId,
           categoryId: rule.categoryId,
           date: date.toISOString(),
@@ -927,21 +1108,41 @@ export const useFinanceStore = create<FinanceStore>()(
           // time. Skipped if the goal has since been deleted — `deleteGoal` clears the link,
           // but a stale one from a backup restore must not resurrect a contribution to nothing.
           const goalIds = new Set(s.goals.map((g) => g.id));
-          const newContributions: GoalContribution[] = plan.occurrences
-            .filter(({ rule }) => rule.goalId && goalIds.has(rule.goalId))
-            .map(({ rule, date }) => ({
-              id: generateUUID(),
-              goalId: rule.goalId as string,
-              amount: rule.amount,
-              date: date.toISOString(),
-              note: rule.note,
-              createdAt,
-            }));
+          const newContributions: GoalContribution[] = plan.occurrences.flatMap(
+            ({ rule, date }, i) =>
+              rule.goalId && goalIds.has(rule.goalId)
+                ? [
+                    {
+                      id: generateUUID(),
+                      goalId: rule.goalId,
+                      amount: rule.amount,
+                      date: date.toISOString(),
+                      note: rule.note,
+                      transactionId: newTxns[i].id,
+                      createdAt,
+                    },
+                  ]
+                : [],
+          );
+
+          // A loan whose last installment was just posted is paid off.
+          let loanState = { loans: s.loans, recurring: plan.rules };
+          for (const loan of s.loans) {
+            const rule = plan.rules.find((r) => r.id === loan.recurringId);
+            if (
+              !loan.closedAt &&
+              rule?.maxOccurrences !== undefined &&
+              generatedByRule.has(rule.id) &&
+              rule.occurrenceCount >= rule.maxOccurrences
+            ) {
+              loanState = closeLoan(loanState, loan.id, createdAt);
+            }
+          }
 
           return {
             transactions: [...newTxns, ...s.transactions],
             accounts,
-            recurring: plan.rules,
+            ...loanState,
             ...(newContributions.length > 0
               ? { goalContributions: [...newContributions, ...s.goalContributions] }
               : {}),
@@ -1244,39 +1445,20 @@ export const useFinanceStore = create<FinanceStore>()(
               )
             : state.recurring;
 
-          return {
-            loans: state.loans.map((l) => (l.id === id ? next : l)),
-            recurring,
-          };
+          const loans = state.loans.map((l) => (l.id === id ? next : l));
+          return { loans, recurring: syncLoanRules(recurring, loans, state.loanPrepayments) };
         });
       },
 
       setLoanClosed: (id, closed) => {
         set((state) => {
-          const target = state.loans.find((l) => l.id === id);
-          if (!target) return state;
-
-          const loans = state.loans.map((l) => {
-            if (l.id !== id) return l;
-            if (closed) return { ...l, closedAt: new Date().toISOString() };
-            if (!l.closedAt) return l;
-            const reopened = { ...l };
-            delete reopened.closedAt;
-            return reopened;
-          });
-
-          const recurring = target.recurringId
-            ? state.recurring.map((r) => {
-                if (r.id !== target.recurringId) return r;
-                if (closed) return { ...r, pausedAt: new Date().toISOString() };
-                if (!r.pausedAt) return r;
-                const resumed = { ...r };
-                delete resumed.pausedAt;
-                return resumed;
-              })
-            : state.recurring;
-
-          return { loans, recurring };
+          if (!state.loans.some((l) => l.id === id)) return state;
+          if (closed) return closeLoan(state, id, new Date().toISOString());
+          const reopened = reopenLoan(state, id);
+          return {
+            ...reopened,
+            recurring: syncLoanRules(reopened.recurring, reopened.loans, state.loanPrepayments),
+          };
         });
       },
 
@@ -1296,15 +1478,7 @@ export const useFinanceStore = create<FinanceStore>()(
       addLoanPrepayment: (prepaymentData) => {
         const loan = get().loans.find((l) => l.id === prepaymentData.loanId);
         if (!loan) return null;
-        const owed = maxPrepayment({
-          principal: loan.principal,
-          interestRate: loan.interestRate,
-          tenureMonths: loan.tenureMonths,
-          startDate: loan.startDate,
-          prepayments: get()
-            .loanPrepayments.filter((p) => p.loanId === loan.id)
-            .map((p) => ({ amount: p.amount, date: p.date })),
-        });
+        const owed = maxPrepayment(loanScheduleInput(loan, get().loanPrepayments));
         const amount = roundMoney(Math.min(prepaymentData.amount, owed));
         if (amount <= 0) return null;
         const createdAt = new Date().toISOString();
@@ -1326,32 +1500,53 @@ export const useFinanceStore = create<FinanceStore>()(
           transactionId: transaction.id,
           createdAt,
         };
-        set((state) => ({
-          transactions: [transaction, ...state.transactions],
-          accounts: applyBalanceDelta(state.accounts, transaction, 1),
-          loanPrepayments: [prepayment, ...state.loanPrepayments],
-        }));
-        // Clearing the whole balance finishes the loan, same as closing it by hand.
-        if (amount >= owed) get().setLoanClosed(loan.id, true);
+        set((state) => {
+          const loanPrepayments = [prepayment, ...state.loanPrepayments];
+          return {
+            transactions: [transaction, ...state.transactions],
+            accounts: applyBalanceDelta(state.accounts, transaction, 1),
+            loanPrepayments,
+            // Clearing the whole balance finishes the loan, same as closing it by hand.
+            ...afterPrepaymentsAdded(state, loanPrepayments, [prepayment]),
+          };
+        });
         return prepayment.id;
       },
 
       deleteLoanPrepayment: (id) => {
         const prepayment = get().loanPrepayments.find((p) => p.id === id);
         if (!prepayment) return null;
-        // Same convention as a settled debt entry: only the ledger row goes — the transaction
-        // it created is real money that already moved, and stays in history.
-        set((state) => ({
-          loanPrepayments: state.loanPrepayments.filter((p) => p.id !== id),
-        }));
+        // The prepayment and the money that left the account are one event, so both go. Deleting
+        // the transaction takes the prepayment with it.
+        const transaction = prepayment.transactionId
+          ? get().deleteTransaction(prepayment.transactionId)
+          : null;
+        if (transaction) {
+          removedPrepaymentTransactions.set(id, transaction);
+          return prepayment;
+        }
+        set((state) => {
+          const loanPrepayments = state.loanPrepayments.filter((p) => p.id !== id);
+          return {
+            loanPrepayments,
+            ...afterPrepaymentsRemoved(state, loanPrepayments, [prepayment]),
+          };
+        });
         return prepayment;
       },
 
       restoreLoanPrepayment: (prepayment) => {
+        const transaction = removedPrepaymentTransactions.get(prepayment.id);
+        removedPrepaymentTransactions.delete(prepayment.id);
+        if (transaction) get().restoreTransaction(transaction);
         set((state) => {
-          // Guard against a double undo re-inserting the same row twice.
+          // Restoring the transaction brings the prepayment back; also guards a double undo.
           if (state.loanPrepayments.some((p) => p.id === prepayment.id)) return state;
-          return { loanPrepayments: [prepayment, ...state.loanPrepayments] };
+          const loanPrepayments = [prepayment, ...state.loanPrepayments];
+          return {
+            loanPrepayments,
+            ...afterPrepaymentsAdded(state, loanPrepayments, [prepayment]),
+          };
         });
       },
 
@@ -1367,7 +1562,11 @@ export const useFinanceStore = create<FinanceStore>()(
 
       switchToFullMode: (currentBalances) => {
         set((state) => {
-          const deltas = sumTransactionDeltas(state.transactions);
+          // What the user typed is the balance today, so upcoming transactions are not in it yet.
+          const now = new Date();
+          const deltas = sumTransactionDeltas(
+            state.transactions.filter((t) => !isUpcoming(t, now)),
+          );
           const accounts = state.accounts.map((a) => {
             const entered = currentBalances[a.id];
             if (entered === undefined) return a;

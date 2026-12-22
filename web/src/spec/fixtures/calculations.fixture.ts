@@ -495,6 +495,29 @@ const byId = (rows: Transaction[], ...wanted: string[]) =>
 
 const statusOut = (s: BudgetStatus) => ({ ...s, budget: s.budget.id });
 
+/** A purchase before the July close, one after it, a payment, a refund and one dated ahead. */
+function cardRows(cardId: string): Transaction[] {
+  const row = (id: string, type: Transaction['type'], amount: number, date: Date, extra = {}) => ({
+    id,
+    type,
+    amount,
+    accountId: cardId,
+    categoryId: 'cat-1',
+    date: date.toISOString(),
+    note: '',
+    labels: [],
+    createdAt: date.toISOString(),
+    ...extra,
+  });
+  return [
+    row('card-old', 'expense', 700.5, at(2026, 6, 10, 9)),
+    row('card-new', 'expense', 300.25, at(2026, 7, 6, 9)),
+    row('card-pay', 'transfer', 200, at(2026, 7, 7, 9), { accountId: 'bank', toAccountId: cardId }),
+    row('card-refund', 'income', 50, at(2026, 7, 7, 10)),
+    row('card-other', 'expense', 9999, at(2026, 7, 7, 10), { accountId: 'bank' }),
+  ];
+}
+
 export default function cases(): GoldenCase[] {
   const ledger = buildLedger();
   const { accounts, transactions: txns, categories, labels, budgets } = ledger;
@@ -607,7 +630,14 @@ export default function cases(): GoldenCase[] {
     if (a.type !== 'credit') continue;
     out.push(gc('getCreditUtilization', [a], getCreditUtilization(a)));
     for (const now of dueNows) {
-      out.push(gc('getCreditCardDueInfo', [a, now], getCreditCardDueInfo(a, now)));
+      out.push(gc('getCreditCardDueInfo', [a, [], now], getCreditCardDueInfo(a, [], now)));
+      out.push(
+        gc(
+          'getCreditCardDueInfo',
+          [a, cardRows(a.id), now],
+          getCreditCardDueInfo(a, cardRows(a.id), now),
+        ),
+      );
     }
   }
 

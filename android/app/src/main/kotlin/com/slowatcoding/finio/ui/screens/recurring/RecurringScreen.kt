@@ -50,6 +50,7 @@ import com.slowatcoding.finio.core.store.isRulePaused
 import com.slowatcoding.finio.core.store.lastOccurrenceOnOrBefore
 import com.slowatcoding.finio.core.store.nextDueDate
 import com.slowatcoding.finio.core.store.previewBackfill
+import com.slowatcoding.finio.core.store.withoutPause
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
@@ -87,10 +88,10 @@ import com.slowatcoding.finio.ui.screens.budgets.PlanningEmpty
 import com.slowatcoding.finio.ui.screens.budgets.jsNumberString
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.launch
 
 private val FREQ_LABEL = linkedMapOf(
     RecurrenceFrequency.Daily to "Daily",
@@ -153,6 +154,7 @@ fun RecurringScreen(nav: FinioNavigator) {
     var maxOccurrences by rememberSaveable { mutableStateOf("") }
     var goalId by rememberSaveable { mutableStateOf("") }
     var pending by remember { mutableStateOf<PendingRule?>(null) }
+    var resuming by remember { mutableStateOf<Pair<RecurringTransaction, BackfillPreview>?>(null) }
 
     val filteredCategories = remember(categories, type) {
         miscLast(
@@ -316,6 +318,18 @@ fun RecurringScreen(nav: FinioNavigator) {
         commit(rule, editingId, false)
     }
 
+    fun resume(rule: RecurringTransaction, skipMissed: Boolean) {
+        store.setRecurringPaused(rule.id, false, skipMissed)
+        announceGenerated("Rule resumed", store.processRecurring(), "due transaction")
+        resuming = null
+    }
+
+    /** A pause usually means those charges never happened, so ask before posting them. */
+    fun handleResume(rule: RecurringTransaction) {
+        val missed = previewBackfill(withoutPause(rule), allAccounts.map { it.id }, nowInstant())
+        if (missed.count > 0) resuming = rule to missed else resume(rule, false)
+    }
+
     fun accountName(id: String?) = allAccounts.find { it.id == id }?.name ?: "Unknown"
 
     FinioScreen(header = {
@@ -477,12 +491,11 @@ fun RecurringScreen(nav: FinioNavigator) {
                         }) + money(r.amount, compact = true),
                         goalName = r.goalId?.let { id -> goals.find { it.id == id }?.name },
                         onTogglePause = {
-                            val paused = isRulePaused(r)
-                            store.setRecurringPaused(r.id, !paused)
-                            if (!paused) {
-                                toast.success("Rule paused")
+                            if (isRulePaused(r)) {
+                                handleResume(r)
                             } else {
-                                announceGenerated("Rule resumed", store.processRecurring(), "due transaction")
+                                store.setRecurringPaused(r.id, true)
+                                toast.success("Rule paused")
                             }
                         },
                         onEdit = { startEdit(r) },
@@ -498,6 +511,27 @@ fun RecurringScreen(nav: FinioNavigator) {
                         },
                     )
                 }
+            }
+        }
+    }
+
+    resuming?.let { (rule, missed) ->
+        FinioDialog(onDismissRequest = { resuming = null }, title = "Add the missed payments?") {
+            val strong = SpanStyle(color = colors.foreground, fontWeight = FontWeight.SemiBold)
+            Text(
+                buildAnnotatedString {
+                    append("While this rule was paused, ")
+                    withStyle(strong) { append("${missed.count} transaction${if (missed.count == 1) "" else "s"}") }
+                    append(" totalling ")
+                    withStyle(strong) { append(money(missed.total)) }
+                    append(" would have been added. Skip them if those payments never happened.")
+                },
+                style = FinioType.body,
+                color = colors.mutedForeground,
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FinioButton("Skip missed payments", { resume(rule, true) }, Modifier.fillMaxWidth())
+                FinioButton("Add them", { resume(rule, false) }, Modifier.fillMaxWidth(), variant = ButtonVariant.Outline)
             }
         }
     }

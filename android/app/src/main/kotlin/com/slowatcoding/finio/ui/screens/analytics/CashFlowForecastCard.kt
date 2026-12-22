@@ -1,6 +1,7 @@
 package com.slowatcoding.finio.ui.screens.analytics
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -52,8 +54,11 @@ import com.slowatcoding.finio.ui.charts.XTicks
 import com.slowatcoding.finio.ui.charts.monotonePath
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.icons.LucideIcons
+import com.slowatcoding.finio.ui.navigation.FinioNavigator
+import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
@@ -68,18 +73,22 @@ private val Horizons = listOf(30 to "30d", 60 to "60d", 90 to "90d")
  * flows and the everyday-spend estimate.
  */
 @Composable
-fun CashFlowForecastCard(modifier: Modifier = Modifier) {
+fun CashFlowForecastCard(nav: FinioNavigator, modifier: Modifier = Modifier) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
     var days by rememberSaveable { mutableIntStateOf(90) }
-    val accounts = state.accounts
-    val transactions = state.transactions
+    val ledger = rememberLedger()
     val recurring = state.recurring
     val categories = state.categories
 
-    val forecast = rememberDerived(accounts, transactions, recurring, days) {
-        buildCashFlowForecast(ForecastInput(accounts = accounts, transactions = transactions, recurring = recurring, days = days))
+    val forecast = rememberDerived(ledger, recurring, days) {
+        buildCashFlowForecast(
+            ForecastInput(
+                accounts = ledger.accounts, transactions = ledger.reportable, upcoming = ledger.upcoming,
+                recurring = recurring, days = days,
+            ),
+        )
     } ?: return
     if (forecast.isEmpty) return
 
@@ -105,7 +114,7 @@ fun CashFlowForecastCard(modifier: Modifier = Modifier) {
             }
         }
         Text(
-            "Liquid cash projected from your recurring rules plus your last ${forecast.lookbackDays} days " +
+            "Liquid cash projected from your recurring rules, regular income and your last ${forecast.lookbackDays} days " +
                 "of everyday spending. Credit cards are excluded until the payment leaves an account.",
             Modifier.padding(bottom = 12.dp),
             style = FinioType.caption,
@@ -232,13 +241,29 @@ fun CashFlowForecastCard(modifier: Modifier = Modifier) {
 
         if (forecast.dailyEstimate > 0) {
             val leaders = forecast.categoryAverages.take(3).joinToString(", ") { categoryName(it.categoryId) }
+            val expected = forecast.regularIncome.joinToString(" and ") {
+                "${compact(it.amount)} from ${it.note.ifEmpty { categoryName(it.categoryId) }}"
+            }
             Text(
-                "Everyday spend estimated at ${compact(forecast.dailyEstimate)} a day" +
+                (if (expected.isNotEmpty()) "Expects $expected each month, going by past payments. " else "") +
+                    (if (!forecast.hasIncome) "No regular income found, so this shows spending only. " else "") +
+                    "Everyday spend estimated at ${compact(forecast.dailyEstimate)} a day" +
                     (if (forecast.categoryAverages.isNotEmpty()) ", led by $leaders" else "") + ".",
                 Modifier.padding(top = 12.dp),
                 style = FinioType.caption,
                 color = colors.mutedForeground,
             )
+            if (!forecast.hasIncome) {
+                Text(
+                    "Add your salary as a recurring rule",
+                    Modifier
+                        .clip(FinioShapes.sm)
+                        .clickable(role = Role.Button) { nav.navigate(Routes.Recurring) }
+                        .padding(vertical = 8.dp),
+                    style = FinioType.label,
+                    color = colors.primary,
+                )
+            }
         }
     }
 }

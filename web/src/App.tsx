@@ -13,6 +13,7 @@ import { UnhidePinDialogs } from '@/components/UnhidePinDialogs';
 import { BackupUnlockPrompt } from '@/components/BackupUnlockPrompt';
 import { CloudConflictDialog } from '@/components/CloudConflictDialog';
 import { StorageFullDialog } from '@/components/StorageFullDialog';
+import { useReminderSync } from '@/hooks/useReminderSync';
 import { useStoreSync } from '@/hooks/useStoreSync';
 
 const Onboarding = lazy(() =>
@@ -190,6 +191,7 @@ export default function App() {
   useAutoLock();
   useAutoHide();
   useStoreSync();
+  useReminderSync();
 
   return (
     <ErrorBoundary>

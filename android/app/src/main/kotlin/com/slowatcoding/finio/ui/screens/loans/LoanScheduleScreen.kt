@@ -56,6 +56,7 @@ import com.slowatcoding.finio.core.loan.loanStatus
 import com.slowatcoding.finio.core.loan.maxPrepayment
 import com.slowatcoding.finio.core.loan.scheduleInput
 import com.slowatcoding.finio.core.loan.simulatePrepaymentImpact
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.MoneyFormatter
@@ -100,7 +101,7 @@ fun LoanScheduleScreen(nav: FinioNavigator, loanId: String) {
         loan?.scheduleInput(state.loanPrepayments.filter { it.loanId == loan.id })
     }
     val schedule = remember(input) { input?.let(::buildAmortizationSchedule).orEmpty() }
-    val status = remember(input) { input?.let { loanStatus(it) } }
+    val status = remember(input, rememberToday()) { input?.let { loanStatus(it) } }
     val groups = remember(schedule) { groupScheduleByYear(schedule) }
 
     val nextDueRow = status?.let { schedule.getOrNull(it.paidInstallments) }
@@ -260,6 +261,12 @@ private fun ScheduleYearSection(
 ) {
     val colors = FinioTheme.colors
     val count = group.rows.size
+    val paidCount = group.rows.count { it.month <= paidInstallments }
+    val yearStatus = when (paidCount) {
+        count -> "paid"
+        0 -> "due"
+        else -> "· $paidCount of $count paid"
+    }
     val turn by animateFloatAsState(if (expanded) 180f else 0f, tween(150), label = "year")
     Column {
         Row(
@@ -275,7 +282,7 @@ private fun ScheduleYearSection(
                 buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = colors.foreground)) { append("${group.year}") }
                     withStyle(SpanStyle(color = colors.mutedForeground)) {
-                        append(" · $count EMI${if (count == 1) "" else "s"} · ${money(group.totalPaid, precise = false)} paid")
+                        append(" · $count EMI${if (count == 1) "" else "s"} · ${money(group.totalPaid, precise = false)} $yearStatus")
                     }
                 },
                 Modifier.weight(1f),

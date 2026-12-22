@@ -16,6 +16,7 @@ import com.slowatcoding.finio.MainActivity
 import com.slowatcoding.finio.R
 import com.slowatcoding.finio.core.notify.NotificationKind
 import com.slowatcoding.finio.core.notify.ScheduledNotification
+import com.slowatcoding.finio.core.notify.notificationTitle
 import com.slowatcoding.finio.core.notify.selectDueNotifications
 import com.slowatcoding.finio.platform.share.DeepLinks
 
@@ -88,7 +89,7 @@ object NotificationRunner {
         val notification = NotificationCompat.Builder(context, NotificationChannels.idFor(entry.kind))
             .setSmallIcon(R.drawable.ic_stat_finio)
             .setColor(ACCENT)
-            .setContentTitle(entry.title)
+            .setContentTitle(notificationTitle(entry, System.currentTimeMillis()))
             .setContentText(entry.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(entry.body))
             .setContentIntent(contentIntent(context, entry.url, entry.id.hashCode()))

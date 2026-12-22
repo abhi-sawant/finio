@@ -9,8 +9,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { Link } from 'react-router';
 import { AlertTriangle, TrendingDown, Wallet } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import {
   formatCurrency,
   formatDayMonth,
@@ -35,8 +37,7 @@ const HORIZONS = [
 ] as const;
 
 export function CashFlowForecast() {
-  const accounts = useFinanceStore((s) => s.accounts);
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { accounts, reportable: transactions, upcoming: dated } = useLedger();
   const recurring = useFinanceStore((s) => s.recurring);
   const categories = useFinanceStore((s) => s.categories);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
@@ -44,8 +45,8 @@ export function CashFlowForecast() {
   const [days, setDays] = useState<number>(90);
 
   const forecast = useMemo(
-    () => buildCashFlowForecast({ accounts, transactions, recurring, days }),
-    [accounts, transactions, recurring, days],
+    () => buildCashFlowForecast({ accounts, transactions, upcoming: dated, recurring, days }),
+    [accounts, transactions, dated, recurring, days],
   );
 
   const chartData = useMemo(
@@ -89,8 +90,9 @@ export function CashFlowForecast() {
         </div>
       </div>
       <p className="text-muted-foreground mb-3 text-xs">
-        Liquid cash projected from your recurring rules plus your last {forecast.lookbackDays} days
-        of everyday spending. Credit cards are excluded until the payment leaves an account.
+        Liquid cash projected from your recurring rules, regular income and your last{' '}
+        {forecast.lookbackDays} days of everyday spending. Credit cards are excluded until the
+        payment leaves an account.
       </p>
 
       <div
@@ -218,6 +220,27 @@ export function CashFlowForecast() {
 
       {forecast.dailyEstimate > 0 && (
         <p className="text-muted-foreground mt-3 text-xs">
+          {forecast.regularIncome.length > 0 && (
+            <>
+              Expects{' '}
+              {forecast.regularIncome
+                .map(
+                  (income) =>
+                    `${money(income.amount)} from ${income.note || categoryName(income.categoryId)}`,
+                )
+                .join(' and ')}{' '}
+              each month, going by past payments.{' '}
+            </>
+          )}
+          {!forecast.hasIncome && (
+            <>
+              No regular income found, so this shows spending only.{' '}
+              <Link to="/recurring" className="text-primary font-medium hover:underline">
+                Add your salary
+              </Link>{' '}
+              as a recurring rule to include it.{' '}
+            </>
+          )}
           Everyday spend estimated at {money(forecast.dailyEstimate)} a day
           {forecast.categoryAverages.length > 0 && (
             <>

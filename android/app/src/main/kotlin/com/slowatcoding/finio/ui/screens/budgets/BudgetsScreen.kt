@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.BudgetPeriodOptions
 import com.slowatcoding.finio.core.calc.BudgetStatus
+import com.slowatcoding.finio.core.calc.budgetHealth
 import com.slowatcoding.finio.core.calc.budgetScopeKey
 import com.slowatcoding.finio.core.calc.computeBudgetHistory
 import com.slowatcoding.finio.core.calc.computeBudgetStatuses
@@ -56,6 +57,7 @@ import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.components.BudgetHealthBadge
 import com.slowatcoding.finio.ui.components.FinioCard
@@ -72,16 +74,15 @@ import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.BudgetProgressBar
-import com.slowatcoding.finio.core.calc.budgetHealth
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import com.slowatcoding.finio.ui.theme.mix
-import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 private const val OVERALL_SCOPE = "__overall__"
 
@@ -151,8 +152,9 @@ fun BudgetsScreen(nav: FinioNavigator) {
     val takenScopes = remember(budgets) { budgets.map { encodeScope(it) }.toSet() }
     val allScopesTaken = firstFreeScope(scopeCandidates, takenScopes) == null
 
-    val statuses = rememberDerived(budgets, state.transactions, monthStartDay) {
-        computeBudgetStatuses(budgets, state.transactions, BudgetPeriodOptions(monthStartDay))
+    val transactions = rememberLedger().reportable
+    val statuses = rememberDerived(budgets, transactions, monthStartDay) {
+        computeBudgetStatuses(budgets, transactions, BudgetPeriodOptions(monthStartDay))
             // Overall first, then whatever is closest to its limit.
             .sortedWith { a, b ->
                 val aOverall = a.budget.labelId.isNullOrEmpty() && a.budget.categoryId == ""
@@ -334,10 +336,10 @@ private fun BudgetCard(
     onDelete: () -> Unit,
 ) {
     val colors = FinioTheme.colors
-    val state by collectFinanceState()
+    val transactions = rememberLedger().reportable
     val budget = status.budget
-    val history = rememberDerived(expanded, budget, state.transactions, monthStartDay) {
-        if (expanded) computeBudgetHistory(budget, state.transactions, BudgetPeriodOptions(monthStartDay), 6) else emptyList()
+    val history = rememberDerived(expanded, budget, transactions, monthStartDay) {
+        if (expanded) computeBudgetHistory(budget, transactions, BudgetPeriodOptions(monthStartDay), 6) else emptyList()
     }
     val density = LocalDensity.current.density
     // The overall budget wears the register hatch (as on the Dashboard); a scoped one its own colour.

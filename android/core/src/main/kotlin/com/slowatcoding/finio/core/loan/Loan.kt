@@ -6,9 +6,11 @@ import com.slowatcoding.finio.core.js.fullYear
 import com.slowatcoding.finio.core.js.isAfter
 import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.nowInstant
+import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
+import com.slowatcoding.finio.core.model.RecurringTransaction
 import com.slowatcoding.finio.core.money.roundMoney
 import kotlinx.serialization.Serializable
 import java.time.Instant
@@ -220,4 +222,61 @@ fun groupScheduleByYear(schedule: List<AmortizationRow>): List<ScheduleYearGroup
         group.principal = roundMoney(group.principal + row.principal + row.prepayment)
     }
     return groups.map { ScheduleYearGroup(it.year, it.rows.toList(), it.paid, it.interest, it.principal) }
+}
+
+/** A stored loan and the prepayments recorded against it, as schedule input. */
+fun loanScheduleInput(loan: Loan, prepayments: List<LoanPrepayment>): LoanScheduleInput =
+    loan.scheduleInput(prepayments.filter { it.loanId == loan.id })
+
+/**
+ * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule. Prepayments
+ * shorten the schedule, and a rule still capped at the original tenure would keep charging after the
+ * loan is finished. Returns the same list when nothing changes.
+ */
+fun syncLoanRules(
+    recurring: List<RecurringTransaction>,
+    loans: List<Loan>,
+    prepayments: List<LoanPrepayment>,
+): List<RecurringTransaction> {
+    val limits = HashMap<String, Int>()
+    for (loan in loans) {
+        val ruleId = loan.recurringId
+        if (ruleId.isNullOrEmpty() || !loan.closedAt.isNullOrEmpty()) continue
+        limits[ruleId] = buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).size
+    }
+    var changed = false
+    val next = recurring.map { rule ->
+        val limit = limits[rule.id] ?: 0
+        if (limit == 0 || rule.maxOccurrences == limit) return@map rule
+        changed = true
+        rule.copy(maxOccurrences = limit)
+    }
+    return if (changed) next else recurring
+}
+
+/**
+ * What installment [number] (1-based) really costs. Every EMI is the same except the last, which is
+ * only what is left. A rule amount the user has changed by hand is left alone.
+ */
+fun loanInstallmentAmount(loan: Loan, prepayments: List<LoanPrepayment>, number: Int, ruleAmount: Double): Double {
+    val emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)
+    if (ruleAmount != emi) return ruleAmount
+    val schedule = buildAmortizationSchedule(loanScheduleInput(loan, prepayments))
+    return if (schedule.isNotEmpty() && number == schedule.size) schedule.last().emi else ruleAmount
+}
+
+/**
+ * Everything owed across all loans at [asOf], from their schedules. A loan counts from a month
+ * before its first EMI (when the money was borrowed) until it is closed.
+ */
+fun loansOutstandingAt(loans: List<Loan>, prepayments: List<LoanPrepayment>, asOf: Instant): Double {
+    val known = prepayments.filter { p -> parseIso(p.date)?.let { !it.isAfter(asOf) } ?: false }
+    var total = 0.0
+    for (loan in loans) {
+        val closedAt = loan.closedAt?.takeIf { it.isNotEmpty() }?.let(::parseIso)
+        if (closedAt != null && !closedAt.isAfter(asOf)) continue
+        if (asOf.isBefore(addMonths(iso(loan.startDate), -1))) continue
+        total += loanStatus(loanScheduleInput(loan, known), asOf).outstandingBalance
+    }
+    return roundMoney(total)
 }

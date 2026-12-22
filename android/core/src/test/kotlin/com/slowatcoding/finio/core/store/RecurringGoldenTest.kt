@@ -2,6 +2,7 @@ package com.slowatcoding.finio.core.store
 
 import com.slowatcoding.finio.core.golden.Golden
 import com.slowatcoding.finio.core.golden.i
+import com.slowatcoding.finio.core.golden.i
 import com.slowatcoding.finio.core.golden.s
 import com.slowatcoding.finio.core.model.RecurrenceFrequency
 import com.slowatcoding.finio.core.model.RecurringTransaction
@@ -32,7 +33,7 @@ class RecurringGoldenTest {
     fun matchesTypeScript() = Golden.verify("recurring") { c ->
         when (c.fn) {
             "MAX_OCCURRENCES_PER_RULE" -> JsonPrimitive(MAX_OCCURRENCES_PER_RULE)
-            "nextOccurrence" -> nextOccurrence(c.arg(0).instant, Golden.decode<RecurrenceFrequency>(c.arg(1))).json()
+            "occurrenceAt" -> occurrenceAt(c.arg(0).instant, Golden.decode<RecurrenceFrequency>(c.arg(1)), c.arg(2).i).json()
             "isRulePaused" -> JsonPrimitive(isRulePaused(rule(c.arg(0))))
             "remainingOccurrences" -> remainingOccurrences(rule(c.arg(0))).let { if (it.isInfinite()) JsonNull else JsonPrimitive(it) }
             "nextDueDate" -> nextDueDate(rule(c.arg(0))).json()

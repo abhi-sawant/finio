@@ -1,6 +1,7 @@
-import { format, parseISO } from 'date-fns';
+import { endOfDay, format, parseISO } from 'date-fns';
 import { sumTransactionDeltas, roundMoney } from '@/store/balance';
 import { activeAccounts } from './calculations';
+import { loansOutstandingAt } from './loan';
 import {
   DEFAULT_MONTH_START_DAY,
   periodLabel,
@@ -8,7 +9,7 @@ import {
   shiftPeriod,
   type PeriodRange,
 } from './period';
-import type { Account, NetWorthSnapshot, Transaction } from '@/types';
+import type { Account, Loan, LoanPrepayment, NetWorthSnapshot, Transaction } from '@/types';
 
 /**
  * Net worth over time.
@@ -23,6 +24,10 @@ import type { Account, NetWorthSnapshot, Transaction } from '@/types';
  * `NetWorthSnapshot` recorded at (or shortly after) the time they closed; anything without a
  * snapshot — the current month, and history from before snapshots existed — is reconstructed
  * and marked as such.
+ *
+ * A snapshot holds account balances only. What is still owed on loans is worked out from each
+ * loan's schedule for every point, snapshot or not, so adding a loan corrects the whole line
+ * instead of putting a cliff in it.
  */
 
 /** How many financial months the chart covers by default. */
@@ -34,7 +39,7 @@ export const MAX_SNAPSHOT_BACKFILL = 12;
 export interface NetWorthComponents {
   /** Sum of every positive balance across open accounts. */
   assets: number;
-  /** Sum of every negative balance as a positive number — credit outstanding. */
+  /** Every negative balance as a positive number, plus (in the trend) what loans still owe. */
   liabilities: number;
   /** `assets - liabilities`, identical to `getNetWorth`. */
   netWorth: number;
@@ -61,9 +66,12 @@ export function snapshotPeriodKey(date: Date, monthStartDay = DEFAULT_MONTH_STAR
 }
 
 /**
- * What each open account's balance was at the end of `asOf`, by reversing every transaction
- * recorded after it. Exact for the history currently in the store — which is precisely why
- * completed months get snapshotted rather than recomputed forever.
+ * What each account's balance was at the end of `asOf`, by reversing every transaction recorded
+ * after it. Exact for the history currently in the store — which is precisely why completed months
+ * get snapshotted rather than recomputed forever.
+ *
+ * An account closed *after* `asOf` was still open then, so it counts: a deposit that matured on the
+ * 1st must be in the previous month's figure, or its money is missing from both sides.
  */
 export function accountBalancesAt(
   accounts: Account[],
@@ -78,7 +86,9 @@ export function accountBalancesAt(
   const deltas = sumTransactionDeltas(later);
 
   return new Map(
-    activeAccounts(accounts).map((a) => [a.id, roundMoney(a.balance - (deltas.get(a.id) ?? 0))]),
+    accounts
+      .filter((a) => !a.archivedAt || parseISO(a.archivedAt).getTime() > cutoff)
+      .map((a) => [a.id, roundMoney(a.balance - (deltas.get(a.id) ?? 0))]),
   );
 }
 
@@ -91,6 +101,27 @@ export function netWorthAt(
   return componentsFromBalances(
     Array.from(accountBalancesAt(accounts, transactions, asOf).values()),
   );
+}
+
+/** Net worth at `asOf` with what loans still owed then counted as a liability. */
+export function netWorthWithLoansAt(
+  accounts: Account[],
+  transactions: Transaction[],
+  loans: Loan[],
+  prepayments: LoanPrepayment[],
+  asOf: Date,
+): NetWorthComponents {
+  return withLoans(netWorthAt(accounts, transactions, asOf), loans, prepayments, asOf);
+}
+
+function withLoans(
+  base: { assets: number; liabilities: number },
+  loans: Loan[],
+  prepayments: LoanPrepayment[],
+  asOf: Date,
+): NetWorthComponents {
+  const liabilities = roundMoney(base.liabilities + loansOutstandingAt(loans, prepayments, asOf));
+  return { assets: base.assets, liabilities, netWorth: roundMoney(base.assets - liabilities) };
 }
 
 export interface NetWorthPoint extends NetWorthComponents {
@@ -111,6 +142,8 @@ export interface NetWorthSeriesInput {
   accounts: Account[];
   transactions: Transaction[];
   snapshots: NetWorthSnapshot[];
+  loans?: Loan[];
+  loanPrepayments?: LoanPrepayment[];
   now?: Date;
   monthStartDay?: number;
   /** Number of financial months to include, ending with the one in progress. */
@@ -127,6 +160,8 @@ export function buildNetWorthSeries(input: NetWorthSeriesInput): NetWorthPoint[]
   const months = Math.max(1, input.months ?? DEFAULT_NET_WORTH_MONTHS);
   const current = periodRange('monthly', now, monthStartDay);
   const byKey = new Map(input.snapshots.map((s) => [s.periodKey, s]));
+  const loans = input.loans ?? [];
+  const prepayments = input.loanPrepayments ?? [];
 
   const points: NetWorthPoint[] = [];
   for (let i = months - 1; i >= 0; i -= 1) {
@@ -143,23 +178,21 @@ export function buildNetWorthSeries(input: NetWorthSeriesInput): NetWorthPoint[]
         label,
         shortLabel,
         date: parseISO(snapshot.date),
-        assets: snapshot.assets,
-        liabilities: snapshot.liabilities,
-        netWorth: roundMoney(snapshot.assets - snapshot.liabilities),
+        ...withLoans(snapshot, loans, prepayments, parseISO(snapshot.date)),
         source: 'snapshot',
         isCurrent,
       });
       continue;
     }
 
-    // The live month is "as of now", not as of a period end that hasn't arrived.
-    const asOf = isCurrent ? now : range.end;
+    // The live month is "as of today", not as of a period end that hasn't arrived.
+    const asOf = isCurrent ? endOfDay(now) : range.end;
     points.push({
       key,
       label,
       shortLabel,
       date: asOf,
-      ...netWorthAt(input.accounts, input.transactions, asOf),
+      ...netWorthWithLoansAt(input.accounts, input.transactions, loans, prepayments, asOf),
       source: 'reconstructed',
       isCurrent,
     });

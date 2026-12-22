@@ -16507,6 +16507,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -18552,6 +18554,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -18837,6 +18841,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -19135,6 +19141,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -20031,6 +20039,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -20940,6 +20950,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -21225,6 +21237,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -21523,6 +21537,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-1",
@@ -23519,6 +23535,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -25534,6 +25552,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -25807,6 +25827,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -26111,6 +26133,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -26959,6 +26983,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -27838,6 +27864,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -28111,6 +28139,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -28415,6 +28445,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -30408,6 +30440,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -32432,6 +32466,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -32733,6 +32769,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -33065,6 +33103,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -33922,6 +33962,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -34810,6 +34852,8 @@
             "delta": -56.5
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -35111,6 +35155,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -35443,6 +35489,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -35479,7 +35527,7 @@
       ],
       "out": {
         "startBalance": 632141.18,
-        "endBalance": 209842.18,
+        "endBalance": 1229842.18,
         "points": [
           {
             "date": "2026-06-17T18:30:00.000Z",
@@ -35540,15 +35588,15 @@
           {
             "date": "2026-06-24T18:30:00.000Z",
             "key": "2026-06-25",
-            "balance": 625192.98,
-            "scheduledIn": 0,
+            "balance": 710192.98,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-06-25T18:30:00.000Z",
             "key": "2026-06-26",
-            "balance": 624200.38,
+            "balance": 709200.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35556,7 +35604,7 @@
           {
             "date": "2026-06-26T18:30:00.000Z",
             "key": "2026-06-27",
-            "balance": 623207.78,
+            "balance": 708207.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35564,7 +35612,7 @@
           {
             "date": "2026-06-27T18:30:00.000Z",
             "key": "2026-06-28",
-            "balance": 622215.18,
+            "balance": 707215.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35572,7 +35620,7 @@
           {
             "date": "2026-06-28T18:30:00.000Z",
             "key": "2026-06-29",
-            "balance": 621222.58,
+            "balance": 706222.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35580,7 +35628,7 @@
           {
             "date": "2026-06-29T18:30:00.000Z",
             "key": "2026-06-30",
-            "balance": 620229.98,
+            "balance": 705229.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35588,7 +35636,7 @@
           {
             "date": "2026-06-30T18:30:00.000Z",
             "key": "2026-07-01",
-            "balance": 619237.38,
+            "balance": 704237.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35596,7 +35644,7 @@
           {
             "date": "2026-07-01T18:30:00.000Z",
             "key": "2026-07-02",
-            "balance": 618244.78,
+            "balance": 703244.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35604,7 +35652,7 @@
           {
             "date": "2026-07-02T18:30:00.000Z",
             "key": "2026-07-03",
-            "balance": 617252.18,
+            "balance": 702252.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35612,7 +35660,7 @@
           {
             "date": "2026-07-03T18:30:00.000Z",
             "key": "2026-07-04",
-            "balance": 616259.58,
+            "balance": 701259.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35620,7 +35668,7 @@
           {
             "date": "2026-07-04T18:30:00.000Z",
             "key": "2026-07-05",
-            "balance": 615266.98,
+            "balance": 700266.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35628,7 +35676,7 @@
           {
             "date": "2026-07-05T18:30:00.000Z",
             "key": "2026-07-06",
-            "balance": 614274.38,
+            "balance": 699274.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35636,7 +35684,7 @@
           {
             "date": "2026-07-06T18:30:00.000Z",
             "key": "2026-07-07",
-            "balance": 613281.78,
+            "balance": 698281.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35644,7 +35692,7 @@
           {
             "date": "2026-07-07T18:30:00.000Z",
             "key": "2026-07-08",
-            "balance": 612289.18,
+            "balance": 697289.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35652,7 +35700,7 @@
           {
             "date": "2026-07-08T18:30:00.000Z",
             "key": "2026-07-09",
-            "balance": 611296.58,
+            "balance": 696296.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35660,7 +35708,7 @@
           {
             "date": "2026-07-09T18:30:00.000Z",
             "key": "2026-07-10",
-            "balance": 605303.98,
+            "balance": 690303.98,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -35668,7 +35716,7 @@
           {
             "date": "2026-07-10T18:30:00.000Z",
             "key": "2026-07-11",
-            "balance": 604311.38,
+            "balance": 689311.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35676,7 +35724,7 @@
           {
             "date": "2026-07-11T18:30:00.000Z",
             "key": "2026-07-12",
-            "balance": 603318.78,
+            "balance": 688318.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35684,7 +35732,7 @@
           {
             "date": "2026-07-12T18:30:00.000Z",
             "key": "2026-07-13",
-            "balance": 602326.18,
+            "balance": 687326.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35692,7 +35740,7 @@
           {
             "date": "2026-07-13T18:30:00.000Z",
             "key": "2026-07-14",
-            "balance": 601333.58,
+            "balance": 686333.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35700,7 +35748,7 @@
           {
             "date": "2026-07-14T18:30:00.000Z",
             "key": "2026-07-15",
-            "balance": 600340.98,
+            "balance": 685340.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35708,7 +35756,7 @@
           {
             "date": "2026-07-15T18:30:00.000Z",
             "key": "2026-07-16",
-            "balance": 599348.38,
+            "balance": 684348.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35716,7 +35764,7 @@
           {
             "date": "2026-07-16T18:30:00.000Z",
             "key": "2026-07-17",
-            "balance": 598355.78,
+            "balance": 683355.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35724,7 +35772,7 @@
           {
             "date": "2026-07-17T18:30:00.000Z",
             "key": "2026-07-18",
-            "balance": 597363.18,
+            "balance": 682363.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35732,7 +35780,7 @@
           {
             "date": "2026-07-18T18:30:00.000Z",
             "key": "2026-07-19",
-            "balance": 596370.58,
+            "balance": 681370.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35740,7 +35788,7 @@
           {
             "date": "2026-07-19T18:30:00.000Z",
             "key": "2026-07-20",
-            "balance": 595377.98,
+            "balance": 680377.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35748,7 +35796,7 @@
           {
             "date": "2026-07-20T18:30:00.000Z",
             "key": "2026-07-21",
-            "balance": 594385.38,
+            "balance": 679385.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35756,7 +35804,7 @@
           {
             "date": "2026-07-21T18:30:00.000Z",
             "key": "2026-07-22",
-            "balance": 593392.78,
+            "balance": 678392.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35764,7 +35812,7 @@
           {
             "date": "2026-07-22T18:30:00.000Z",
             "key": "2026-07-23",
-            "balance": 592400.18,
+            "balance": 677400.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35772,7 +35820,7 @@
           {
             "date": "2026-07-23T18:30:00.000Z",
             "key": "2026-07-24",
-            "balance": 591407.58,
+            "balance": 676407.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35780,15 +35828,15 @@
           {
             "date": "2026-07-24T18:30:00.000Z",
             "key": "2026-07-25",
-            "balance": 590414.98,
-            "scheduledIn": 0,
+            "balance": 760414.98,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-07-25T18:30:00.000Z",
             "key": "2026-07-26",
-            "balance": 589422.38,
+            "balance": 759422.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35796,7 +35844,7 @@
           {
             "date": "2026-07-26T18:30:00.000Z",
             "key": "2026-07-27",
-            "balance": 588429.78,
+            "balance": 758429.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35804,7 +35852,7 @@
           {
             "date": "2026-07-27T18:30:00.000Z",
             "key": "2026-07-28",
-            "balance": 587437.18,
+            "balance": 757437.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35812,7 +35860,7 @@
           {
             "date": "2026-07-28T18:30:00.000Z",
             "key": "2026-07-29",
-            "balance": 586444.58,
+            "balance": 756444.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35820,7 +35868,7 @@
           {
             "date": "2026-07-29T18:30:00.000Z",
             "key": "2026-07-30",
-            "balance": 585451.98,
+            "balance": 755451.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35828,7 +35876,7 @@
           {
             "date": "2026-07-30T18:30:00.000Z",
             "key": "2026-07-31",
-            "balance": 584459.38,
+            "balance": 754459.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35836,7 +35884,7 @@
           {
             "date": "2026-07-31T18:30:00.000Z",
             "key": "2026-08-01",
-            "balance": 583466.78,
+            "balance": 753466.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35844,7 +35892,7 @@
           {
             "date": "2026-08-01T18:30:00.000Z",
             "key": "2026-08-02",
-            "balance": 582474.18,
+            "balance": 752474.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35852,7 +35900,7 @@
           {
             "date": "2026-08-02T18:30:00.000Z",
             "key": "2026-08-03",
-            "balance": 581481.58,
+            "balance": 751481.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35860,7 +35908,7 @@
           {
             "date": "2026-08-03T18:30:00.000Z",
             "key": "2026-08-04",
-            "balance": 580488.98,
+            "balance": 750488.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35868,7 +35916,7 @@
           {
             "date": "2026-08-04T18:30:00.000Z",
             "key": "2026-08-05",
-            "balance": 579496.38,
+            "balance": 749496.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35876,7 +35924,7 @@
           {
             "date": "2026-08-05T18:30:00.000Z",
             "key": "2026-08-06",
-            "balance": 578503.78,
+            "balance": 748503.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35884,7 +35932,7 @@
           {
             "date": "2026-08-06T18:30:00.000Z",
             "key": "2026-08-07",
-            "balance": 577511.18,
+            "balance": 747511.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35892,7 +35940,7 @@
           {
             "date": "2026-08-07T18:30:00.000Z",
             "key": "2026-08-08",
-            "balance": 576518.58,
+            "balance": 746518.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35900,7 +35948,7 @@
           {
             "date": "2026-08-08T18:30:00.000Z",
             "key": "2026-08-09",
-            "balance": 575525.98,
+            "balance": 745525.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35908,7 +35956,7 @@
           {
             "date": "2026-08-09T18:30:00.000Z",
             "key": "2026-08-10",
-            "balance": 569533.38,
+            "balance": 739533.38,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -35916,7 +35964,7 @@
           {
             "date": "2026-08-10T18:30:00.000Z",
             "key": "2026-08-11",
-            "balance": 568540.78,
+            "balance": 738540.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35924,7 +35972,7 @@
           {
             "date": "2026-08-11T18:30:00.000Z",
             "key": "2026-08-12",
-            "balance": 567548.18,
+            "balance": 737548.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35932,7 +35980,7 @@
           {
             "date": "2026-08-12T18:30:00.000Z",
             "key": "2026-08-13",
-            "balance": 566555.58,
+            "balance": 736555.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35940,7 +35988,7 @@
           {
             "date": "2026-08-13T18:30:00.000Z",
             "key": "2026-08-14",
-            "balance": 565562.98,
+            "balance": 735562.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35948,7 +35996,7 @@
           {
             "date": "2026-08-14T18:30:00.000Z",
             "key": "2026-08-15",
-            "balance": 564570.38,
+            "balance": 734570.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35956,7 +36004,7 @@
           {
             "date": "2026-08-15T18:30:00.000Z",
             "key": "2026-08-16",
-            "balance": 563577.78,
+            "balance": 733577.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35964,7 +36012,7 @@
           {
             "date": "2026-08-16T18:30:00.000Z",
             "key": "2026-08-17",
-            "balance": 562585.18,
+            "balance": 732585.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35972,7 +36020,7 @@
           {
             "date": "2026-08-17T18:30:00.000Z",
             "key": "2026-08-18",
-            "balance": 561592.58,
+            "balance": 731592.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35980,7 +36028,7 @@
           {
             "date": "2026-08-18T18:30:00.000Z",
             "key": "2026-08-19",
-            "balance": 560599.98,
+            "balance": 730599.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35988,7 +36036,7 @@
           {
             "date": "2026-08-19T18:30:00.000Z",
             "key": "2026-08-20",
-            "balance": 559607.38,
+            "balance": 729607.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -35996,7 +36044,7 @@
           {
             "date": "2026-08-20T18:30:00.000Z",
             "key": "2026-08-21",
-            "balance": 558614.78,
+            "balance": 728614.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36004,7 +36052,7 @@
           {
             "date": "2026-08-21T18:30:00.000Z",
             "key": "2026-08-22",
-            "balance": 557622.18,
+            "balance": 727622.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36012,7 +36060,7 @@
           {
             "date": "2026-08-22T18:30:00.000Z",
             "key": "2026-08-23",
-            "balance": 556629.58,
+            "balance": 726629.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36020,7 +36068,7 @@
           {
             "date": "2026-08-23T18:30:00.000Z",
             "key": "2026-08-24",
-            "balance": 555636.98,
+            "balance": 725636.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36028,15 +36076,15 @@
           {
             "date": "2026-08-24T18:30:00.000Z",
             "key": "2026-08-25",
-            "balance": 554644.38,
-            "scheduledIn": 0,
+            "balance": 809644.38,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-08-25T18:30:00.000Z",
             "key": "2026-08-26",
-            "balance": 553651.78,
+            "balance": 808651.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36044,7 +36092,7 @@
           {
             "date": "2026-08-26T18:30:00.000Z",
             "key": "2026-08-27",
-            "balance": 552659.18,
+            "balance": 807659.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36052,7 +36100,7 @@
           {
             "date": "2026-08-27T18:30:00.000Z",
             "key": "2026-08-28",
-            "balance": 551666.58,
+            "balance": 806666.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36060,7 +36108,7 @@
           {
             "date": "2026-08-28T18:30:00.000Z",
             "key": "2026-08-29",
-            "balance": 550673.98,
+            "balance": 805673.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36068,7 +36116,7 @@
           {
             "date": "2026-08-29T18:30:00.000Z",
             "key": "2026-08-30",
-            "balance": 549681.38,
+            "balance": 804681.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36076,7 +36124,7 @@
           {
             "date": "2026-08-30T18:30:00.000Z",
             "key": "2026-08-31",
-            "balance": 548688.78,
+            "balance": 803688.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36084,7 +36132,7 @@
           {
             "date": "2026-08-31T18:30:00.000Z",
             "key": "2026-09-01",
-            "balance": 547696.18,
+            "balance": 802696.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36092,7 +36140,7 @@
           {
             "date": "2026-09-01T18:30:00.000Z",
             "key": "2026-09-02",
-            "balance": 546703.58,
+            "balance": 801703.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36100,7 +36148,7 @@
           {
             "date": "2026-09-02T18:30:00.000Z",
             "key": "2026-09-03",
-            "balance": 545710.98,
+            "balance": 800710.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36108,7 +36156,7 @@
           {
             "date": "2026-09-03T18:30:00.000Z",
             "key": "2026-09-04",
-            "balance": 544718.38,
+            "balance": 799718.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36116,7 +36164,7 @@
           {
             "date": "2026-09-04T18:30:00.000Z",
             "key": "2026-09-05",
-            "balance": 543725.78,
+            "balance": 798725.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36124,7 +36172,7 @@
           {
             "date": "2026-09-05T18:30:00.000Z",
             "key": "2026-09-06",
-            "balance": 542733.18,
+            "balance": 797733.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36132,7 +36180,7 @@
           {
             "date": "2026-09-06T18:30:00.000Z",
             "key": "2026-09-07",
-            "balance": 541740.58,
+            "balance": 796740.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36140,7 +36188,7 @@
           {
             "date": "2026-09-07T18:30:00.000Z",
             "key": "2026-09-08",
-            "balance": 540747.98,
+            "balance": 795747.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36148,7 +36196,7 @@
           {
             "date": "2026-09-08T18:30:00.000Z",
             "key": "2026-09-09",
-            "balance": 539755.38,
+            "balance": 794755.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36156,7 +36204,7 @@
           {
             "date": "2026-09-09T18:30:00.000Z",
             "key": "2026-09-10",
-            "balance": 533762.78,
+            "balance": 788762.78,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -36164,7 +36212,7 @@
           {
             "date": "2026-09-10T18:30:00.000Z",
             "key": "2026-09-11",
-            "balance": 532770.18,
+            "balance": 787770.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36172,7 +36220,7 @@
           {
             "date": "2026-09-11T18:30:00.000Z",
             "key": "2026-09-12",
-            "balance": 531777.58,
+            "balance": 786777.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36180,7 +36228,7 @@
           {
             "date": "2026-09-12T18:30:00.000Z",
             "key": "2026-09-13",
-            "balance": 530784.98,
+            "balance": 785784.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36188,7 +36236,7 @@
           {
             "date": "2026-09-13T18:30:00.000Z",
             "key": "2026-09-14",
-            "balance": 529792.38,
+            "balance": 784792.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36196,7 +36244,7 @@
           {
             "date": "2026-09-14T18:30:00.000Z",
             "key": "2026-09-15",
-            "balance": 528799.78,
+            "balance": 783799.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36204,7 +36252,7 @@
           {
             "date": "2026-09-15T18:30:00.000Z",
             "key": "2026-09-16",
-            "balance": 527807.18,
+            "balance": 782807.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36212,7 +36260,7 @@
           {
             "date": "2026-09-16T18:30:00.000Z",
             "key": "2026-09-17",
-            "balance": 526814.58,
+            "balance": 781814.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36220,7 +36268,7 @@
           {
             "date": "2026-09-17T18:30:00.000Z",
             "key": "2026-09-18",
-            "balance": 525821.98,
+            "balance": 780821.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36228,7 +36276,7 @@
           {
             "date": "2026-09-18T18:30:00.000Z",
             "key": "2026-09-19",
-            "balance": 524829.38,
+            "balance": 779829.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36236,7 +36284,7 @@
           {
             "date": "2026-09-19T18:30:00.000Z",
             "key": "2026-09-20",
-            "balance": 523836.78,
+            "balance": 778836.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36244,7 +36292,7 @@
           {
             "date": "2026-09-20T18:30:00.000Z",
             "key": "2026-09-21",
-            "balance": 522844.18,
+            "balance": 777844.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36252,7 +36300,7 @@
           {
             "date": "2026-09-21T18:30:00.000Z",
             "key": "2026-09-22",
-            "balance": 521851.58,
+            "balance": 776851.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36260,7 +36308,7 @@
           {
             "date": "2026-09-22T18:30:00.000Z",
             "key": "2026-09-23",
-            "balance": 520858.98,
+            "balance": 775858.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36268,7 +36316,7 @@
           {
             "date": "2026-09-23T18:30:00.000Z",
             "key": "2026-09-24",
-            "balance": 519866.38,
+            "balance": 774866.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36276,15 +36324,15 @@
           {
             "date": "2026-09-24T18:30:00.000Z",
             "key": "2026-09-25",
-            "balance": 518873.78,
-            "scheduledIn": 0,
+            "balance": 858873.78,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-09-25T18:30:00.000Z",
             "key": "2026-09-26",
-            "balance": 517881.18,
+            "balance": 857881.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36292,7 +36340,7 @@
           {
             "date": "2026-09-26T18:30:00.000Z",
             "key": "2026-09-27",
-            "balance": 516888.58,
+            "balance": 856888.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36300,7 +36348,7 @@
           {
             "date": "2026-09-27T18:30:00.000Z",
             "key": "2026-09-28",
-            "balance": 515895.98,
+            "balance": 855895.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36308,7 +36356,7 @@
           {
             "date": "2026-09-28T18:30:00.000Z",
             "key": "2026-09-29",
-            "balance": 514903.38,
+            "balance": 854903.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36316,7 +36364,7 @@
           {
             "date": "2026-09-29T18:30:00.000Z",
             "key": "2026-09-30",
-            "balance": 513910.78,
+            "balance": 853910.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36324,7 +36372,7 @@
           {
             "date": "2026-09-30T18:30:00.000Z",
             "key": "2026-10-01",
-            "balance": 512918.18,
+            "balance": 852918.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36332,7 +36380,7 @@
           {
             "date": "2026-10-01T18:30:00.000Z",
             "key": "2026-10-02",
-            "balance": 511925.58,
+            "balance": 851925.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36340,7 +36388,7 @@
           {
             "date": "2026-10-02T18:30:00.000Z",
             "key": "2026-10-03",
-            "balance": 510932.98,
+            "balance": 850932.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36348,7 +36396,7 @@
           {
             "date": "2026-10-03T18:30:00.000Z",
             "key": "2026-10-04",
-            "balance": 509940.38,
+            "balance": 849940.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36356,7 +36404,7 @@
           {
             "date": "2026-10-04T18:30:00.000Z",
             "key": "2026-10-05",
-            "balance": 508947.78,
+            "balance": 848947.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36364,7 +36412,7 @@
           {
             "date": "2026-10-05T18:30:00.000Z",
             "key": "2026-10-06",
-            "balance": 507955.18,
+            "balance": 847955.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36372,7 +36420,7 @@
           {
             "date": "2026-10-06T18:30:00.000Z",
             "key": "2026-10-07",
-            "balance": 506962.58,
+            "balance": 846962.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36380,7 +36428,7 @@
           {
             "date": "2026-10-07T18:30:00.000Z",
             "key": "2026-10-08",
-            "balance": 505969.98,
+            "balance": 845969.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36388,7 +36436,7 @@
           {
             "date": "2026-10-08T18:30:00.000Z",
             "key": "2026-10-09",
-            "balance": 504977.38,
+            "balance": 844977.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36396,7 +36444,7 @@
           {
             "date": "2026-10-09T18:30:00.000Z",
             "key": "2026-10-10",
-            "balance": 498984.78,
+            "balance": 838984.78,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -36404,7 +36452,7 @@
           {
             "date": "2026-10-10T18:30:00.000Z",
             "key": "2026-10-11",
-            "balance": 497992.18,
+            "balance": 837992.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36412,7 +36460,7 @@
           {
             "date": "2026-10-11T18:30:00.000Z",
             "key": "2026-10-12",
-            "balance": 496999.58,
+            "balance": 836999.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36420,7 +36468,7 @@
           {
             "date": "2026-10-12T18:30:00.000Z",
             "key": "2026-10-13",
-            "balance": 496006.98,
+            "balance": 836006.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36428,7 +36476,7 @@
           {
             "date": "2026-10-13T18:30:00.000Z",
             "key": "2026-10-14",
-            "balance": 495014.38,
+            "balance": 835014.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36436,7 +36484,7 @@
           {
             "date": "2026-10-14T18:30:00.000Z",
             "key": "2026-10-15",
-            "balance": 494021.78,
+            "balance": 834021.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36444,7 +36492,7 @@
           {
             "date": "2026-10-15T18:30:00.000Z",
             "key": "2026-10-16",
-            "balance": 493029.18,
+            "balance": 833029.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36452,7 +36500,7 @@
           {
             "date": "2026-10-16T18:30:00.000Z",
             "key": "2026-10-17",
-            "balance": 492036.58,
+            "balance": 832036.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36460,7 +36508,7 @@
           {
             "date": "2026-10-17T18:30:00.000Z",
             "key": "2026-10-18",
-            "balance": 491043.98,
+            "balance": 831043.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36468,7 +36516,7 @@
           {
             "date": "2026-10-18T18:30:00.000Z",
             "key": "2026-10-19",
-            "balance": 490051.38,
+            "balance": 830051.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36476,7 +36524,7 @@
           {
             "date": "2026-10-19T18:30:00.000Z",
             "key": "2026-10-20",
-            "balance": 489058.78,
+            "balance": 829058.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36484,7 +36532,7 @@
           {
             "date": "2026-10-20T18:30:00.000Z",
             "key": "2026-10-21",
-            "balance": 488066.18,
+            "balance": 828066.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36492,7 +36540,7 @@
           {
             "date": "2026-10-21T18:30:00.000Z",
             "key": "2026-10-22",
-            "balance": 487073.58,
+            "balance": 827073.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36500,7 +36548,7 @@
           {
             "date": "2026-10-22T18:30:00.000Z",
             "key": "2026-10-23",
-            "balance": 486080.98,
+            "balance": 826080.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36508,7 +36556,7 @@
           {
             "date": "2026-10-23T18:30:00.000Z",
             "key": "2026-10-24",
-            "balance": 485088.38,
+            "balance": 825088.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36516,15 +36564,15 @@
           {
             "date": "2026-10-24T18:30:00.000Z",
             "key": "2026-10-25",
-            "balance": 484095.78,
-            "scheduledIn": 0,
+            "balance": 909095.78,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-10-25T18:30:00.000Z",
             "key": "2026-10-26",
-            "balance": 483103.18,
+            "balance": 908103.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36532,7 +36580,7 @@
           {
             "date": "2026-10-26T18:30:00.000Z",
             "key": "2026-10-27",
-            "balance": 482110.58,
+            "balance": 907110.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36540,7 +36588,7 @@
           {
             "date": "2026-10-27T18:30:00.000Z",
             "key": "2026-10-28",
-            "balance": 481117.98,
+            "balance": 906117.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36548,7 +36596,7 @@
           {
             "date": "2026-10-28T18:30:00.000Z",
             "key": "2026-10-29",
-            "balance": 480125.38,
+            "balance": 905125.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36556,7 +36604,7 @@
           {
             "date": "2026-10-29T18:30:00.000Z",
             "key": "2026-10-30",
-            "balance": 479132.78,
+            "balance": 904132.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36564,7 +36612,7 @@
           {
             "date": "2026-10-30T18:30:00.000Z",
             "key": "2026-10-31",
-            "balance": 478140.18,
+            "balance": 903140.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36572,7 +36620,7 @@
           {
             "date": "2026-10-31T18:30:00.000Z",
             "key": "2026-11-01",
-            "balance": 477147.58,
+            "balance": 902147.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36580,7 +36628,7 @@
           {
             "date": "2026-11-01T18:30:00.000Z",
             "key": "2026-11-02",
-            "balance": 476154.98,
+            "balance": 901154.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36588,7 +36636,7 @@
           {
             "date": "2026-11-02T18:30:00.000Z",
             "key": "2026-11-03",
-            "balance": 475162.38,
+            "balance": 900162.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36596,7 +36644,7 @@
           {
             "date": "2026-11-03T18:30:00.000Z",
             "key": "2026-11-04",
-            "balance": 474169.78,
+            "balance": 899169.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36604,7 +36652,7 @@
           {
             "date": "2026-11-04T18:30:00.000Z",
             "key": "2026-11-05",
-            "balance": 473177.18,
+            "balance": 898177.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36612,7 +36660,7 @@
           {
             "date": "2026-11-05T18:30:00.000Z",
             "key": "2026-11-06",
-            "balance": 472184.58,
+            "balance": 897184.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36620,7 +36668,7 @@
           {
             "date": "2026-11-06T18:30:00.000Z",
             "key": "2026-11-07",
-            "balance": 471191.98,
+            "balance": 896191.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36628,7 +36676,7 @@
           {
             "date": "2026-11-07T18:30:00.000Z",
             "key": "2026-11-08",
-            "balance": 470199.38,
+            "balance": 895199.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36636,7 +36684,7 @@
           {
             "date": "2026-11-08T18:30:00.000Z",
             "key": "2026-11-09",
-            "balance": 469206.78,
+            "balance": 894206.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36644,7 +36692,7 @@
           {
             "date": "2026-11-09T18:30:00.000Z",
             "key": "2026-11-10",
-            "balance": 463214.18,
+            "balance": 888214.18,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -36652,7 +36700,7 @@
           {
             "date": "2026-11-10T18:30:00.000Z",
             "key": "2026-11-11",
-            "balance": 462221.58,
+            "balance": 887221.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36660,7 +36708,7 @@
           {
             "date": "2026-11-11T18:30:00.000Z",
             "key": "2026-11-12",
-            "balance": 461228.98,
+            "balance": 886228.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36668,7 +36716,7 @@
           {
             "date": "2026-11-12T18:30:00.000Z",
             "key": "2026-11-13",
-            "balance": 460236.38,
+            "balance": 885236.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36676,7 +36724,7 @@
           {
             "date": "2026-11-13T18:30:00.000Z",
             "key": "2026-11-14",
-            "balance": 459243.78,
+            "balance": 884243.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36684,7 +36732,7 @@
           {
             "date": "2026-11-14T18:30:00.000Z",
             "key": "2026-11-15",
-            "balance": 458251.18,
+            "balance": 883251.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36692,7 +36740,7 @@
           {
             "date": "2026-11-15T18:30:00.000Z",
             "key": "2026-11-16",
-            "balance": 457258.58,
+            "balance": 882258.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36700,7 +36748,7 @@
           {
             "date": "2026-11-16T18:30:00.000Z",
             "key": "2026-11-17",
-            "balance": 456265.98,
+            "balance": 881265.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36708,7 +36756,7 @@
           {
             "date": "2026-11-17T18:30:00.000Z",
             "key": "2026-11-18",
-            "balance": 455273.38,
+            "balance": 880273.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36716,7 +36764,7 @@
           {
             "date": "2026-11-18T18:30:00.000Z",
             "key": "2026-11-19",
-            "balance": 454280.78,
+            "balance": 879280.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36724,7 +36772,7 @@
           {
             "date": "2026-11-19T18:30:00.000Z",
             "key": "2026-11-20",
-            "balance": 453288.18,
+            "balance": 878288.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36732,7 +36780,7 @@
           {
             "date": "2026-11-20T18:30:00.000Z",
             "key": "2026-11-21",
-            "balance": 452295.58,
+            "balance": 877295.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36740,7 +36788,7 @@
           {
             "date": "2026-11-21T18:30:00.000Z",
             "key": "2026-11-22",
-            "balance": 451302.98,
+            "balance": 876302.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36748,7 +36796,7 @@
           {
             "date": "2026-11-22T18:30:00.000Z",
             "key": "2026-11-23",
-            "balance": 450310.38,
+            "balance": 875310.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36756,7 +36804,7 @@
           {
             "date": "2026-11-23T18:30:00.000Z",
             "key": "2026-11-24",
-            "balance": 449317.78,
+            "balance": 874317.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36764,15 +36812,15 @@
           {
             "date": "2026-11-24T18:30:00.000Z",
             "key": "2026-11-25",
-            "balance": 448325.18,
-            "scheduledIn": 0,
+            "balance": 958325.18,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-11-25T18:30:00.000Z",
             "key": "2026-11-26",
-            "balance": 447332.58,
+            "balance": 957332.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36780,7 +36828,7 @@
           {
             "date": "2026-11-26T18:30:00.000Z",
             "key": "2026-11-27",
-            "balance": 446339.98,
+            "balance": 956339.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36788,7 +36836,7 @@
           {
             "date": "2026-11-27T18:30:00.000Z",
             "key": "2026-11-28",
-            "balance": 445347.38,
+            "balance": 955347.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36796,7 +36844,7 @@
           {
             "date": "2026-11-28T18:30:00.000Z",
             "key": "2026-11-29",
-            "balance": 444354.78,
+            "balance": 954354.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36804,7 +36852,7 @@
           {
             "date": "2026-11-29T18:30:00.000Z",
             "key": "2026-11-30",
-            "balance": 443362.18,
+            "balance": 953362.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36812,7 +36860,7 @@
           {
             "date": "2026-11-30T18:30:00.000Z",
             "key": "2026-12-01",
-            "balance": 442369.58,
+            "balance": 952369.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36820,7 +36868,7 @@
           {
             "date": "2026-12-01T18:30:00.000Z",
             "key": "2026-12-02",
-            "balance": 441376.98,
+            "balance": 951376.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36828,7 +36876,7 @@
           {
             "date": "2026-12-02T18:30:00.000Z",
             "key": "2026-12-03",
-            "balance": 440384.38,
+            "balance": 950384.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36836,7 +36884,7 @@
           {
             "date": "2026-12-03T18:30:00.000Z",
             "key": "2026-12-04",
-            "balance": 439391.78,
+            "balance": 949391.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36844,7 +36892,7 @@
           {
             "date": "2026-12-04T18:30:00.000Z",
             "key": "2026-12-05",
-            "balance": 438399.18,
+            "balance": 948399.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36852,7 +36900,7 @@
           {
             "date": "2026-12-05T18:30:00.000Z",
             "key": "2026-12-06",
-            "balance": 437406.58,
+            "balance": 947406.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36860,7 +36908,7 @@
           {
             "date": "2026-12-06T18:30:00.000Z",
             "key": "2026-12-07",
-            "balance": 436413.98,
+            "balance": 946413.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36868,7 +36916,7 @@
           {
             "date": "2026-12-07T18:30:00.000Z",
             "key": "2026-12-08",
-            "balance": 435421.38,
+            "balance": 945421.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36876,7 +36924,7 @@
           {
             "date": "2026-12-08T18:30:00.000Z",
             "key": "2026-12-09",
-            "balance": 434428.78,
+            "balance": 944428.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36884,7 +36932,7 @@
           {
             "date": "2026-12-09T18:30:00.000Z",
             "key": "2026-12-10",
-            "balance": 428436.18,
+            "balance": 938436.18,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -36892,7 +36940,7 @@
           {
             "date": "2026-12-10T18:30:00.000Z",
             "key": "2026-12-11",
-            "balance": 427443.58,
+            "balance": 937443.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36900,7 +36948,7 @@
           {
             "date": "2026-12-11T18:30:00.000Z",
             "key": "2026-12-12",
-            "balance": 426450.98,
+            "balance": 936450.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36908,7 +36956,7 @@
           {
             "date": "2026-12-12T18:30:00.000Z",
             "key": "2026-12-13",
-            "balance": 425458.38,
+            "balance": 935458.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36916,7 +36964,7 @@
           {
             "date": "2026-12-13T18:30:00.000Z",
             "key": "2026-12-14",
-            "balance": 424465.78,
+            "balance": 934465.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36924,7 +36972,7 @@
           {
             "date": "2026-12-14T18:30:00.000Z",
             "key": "2026-12-15",
-            "balance": 423473.18,
+            "balance": 933473.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36932,7 +36980,7 @@
           {
             "date": "2026-12-15T18:30:00.000Z",
             "key": "2026-12-16",
-            "balance": 422480.58,
+            "balance": 932480.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36940,7 +36988,7 @@
           {
             "date": "2026-12-16T18:30:00.000Z",
             "key": "2026-12-17",
-            "balance": 421487.98,
+            "balance": 931487.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36948,7 +36996,7 @@
           {
             "date": "2026-12-17T18:30:00.000Z",
             "key": "2026-12-18",
-            "balance": 420495.38,
+            "balance": 930495.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36956,7 +37004,7 @@
           {
             "date": "2026-12-18T18:30:00.000Z",
             "key": "2026-12-19",
-            "balance": 419502.78,
+            "balance": 929502.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36964,7 +37012,7 @@
           {
             "date": "2026-12-19T18:30:00.000Z",
             "key": "2026-12-20",
-            "balance": 418510.18,
+            "balance": 928510.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36972,7 +37020,7 @@
           {
             "date": "2026-12-20T18:30:00.000Z",
             "key": "2026-12-21",
-            "balance": 417517.58,
+            "balance": 927517.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36980,7 +37028,7 @@
           {
             "date": "2026-12-21T18:30:00.000Z",
             "key": "2026-12-22",
-            "balance": 416524.98,
+            "balance": 926524.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36988,7 +37036,7 @@
           {
             "date": "2026-12-22T18:30:00.000Z",
             "key": "2026-12-23",
-            "balance": 415532.38,
+            "balance": 925532.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -36996,7 +37044,7 @@
           {
             "date": "2026-12-23T18:30:00.000Z",
             "key": "2026-12-24",
-            "balance": 414539.78,
+            "balance": 924539.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37004,15 +37052,15 @@
           {
             "date": "2026-12-24T18:30:00.000Z",
             "key": "2026-12-25",
-            "balance": 413547.18,
-            "scheduledIn": 0,
+            "balance": 1008547.18,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2026-12-25T18:30:00.000Z",
             "key": "2026-12-26",
-            "balance": 412554.58,
+            "balance": 1007554.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37020,7 +37068,7 @@
           {
             "date": "2026-12-26T18:30:00.000Z",
             "key": "2026-12-27",
-            "balance": 411561.98,
+            "balance": 1006561.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37028,7 +37076,7 @@
           {
             "date": "2026-12-27T18:30:00.000Z",
             "key": "2026-12-28",
-            "balance": 410569.38,
+            "balance": 1005569.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37036,7 +37084,7 @@
           {
             "date": "2026-12-28T18:30:00.000Z",
             "key": "2026-12-29",
-            "balance": 409576.78,
+            "balance": 1004576.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37044,7 +37092,7 @@
           {
             "date": "2026-12-29T18:30:00.000Z",
             "key": "2026-12-30",
-            "balance": 408584.18,
+            "balance": 1003584.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37052,7 +37100,7 @@
           {
             "date": "2026-12-30T18:30:00.000Z",
             "key": "2026-12-31",
-            "balance": 407591.58,
+            "balance": 1002591.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37060,7 +37108,7 @@
           {
             "date": "2026-12-31T18:30:00.000Z",
             "key": "2027-01-01",
-            "balance": 406598.98,
+            "balance": 1001598.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37068,7 +37116,7 @@
           {
             "date": "2027-01-01T18:30:00.000Z",
             "key": "2027-01-02",
-            "balance": 405606.38,
+            "balance": 1000606.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37076,7 +37124,7 @@
           {
             "date": "2027-01-02T18:30:00.000Z",
             "key": "2027-01-03",
-            "balance": 404613.78,
+            "balance": 999613.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37084,7 +37132,7 @@
           {
             "date": "2027-01-03T18:30:00.000Z",
             "key": "2027-01-04",
-            "balance": 403621.18,
+            "balance": 998621.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37092,7 +37140,7 @@
           {
             "date": "2027-01-04T18:30:00.000Z",
             "key": "2027-01-05",
-            "balance": 402628.58,
+            "balance": 997628.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37100,7 +37148,7 @@
           {
             "date": "2027-01-05T18:30:00.000Z",
             "key": "2027-01-06",
-            "balance": 401635.98,
+            "balance": 996635.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37108,7 +37156,7 @@
           {
             "date": "2027-01-06T18:30:00.000Z",
             "key": "2027-01-07",
-            "balance": 400643.38,
+            "balance": 995643.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37116,7 +37164,7 @@
           {
             "date": "2027-01-07T18:30:00.000Z",
             "key": "2027-01-08",
-            "balance": 399650.78,
+            "balance": 994650.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37124,7 +37172,7 @@
           {
             "date": "2027-01-08T18:30:00.000Z",
             "key": "2027-01-09",
-            "balance": 398658.18,
+            "balance": 993658.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37132,7 +37180,7 @@
           {
             "date": "2027-01-09T18:30:00.000Z",
             "key": "2027-01-10",
-            "balance": 392665.58,
+            "balance": 987665.58,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -37140,7 +37188,7 @@
           {
             "date": "2027-01-10T18:30:00.000Z",
             "key": "2027-01-11",
-            "balance": 391672.98,
+            "balance": 986672.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37148,7 +37196,7 @@
           {
             "date": "2027-01-11T18:30:00.000Z",
             "key": "2027-01-12",
-            "balance": 390680.38,
+            "balance": 985680.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37156,7 +37204,7 @@
           {
             "date": "2027-01-12T18:30:00.000Z",
             "key": "2027-01-13",
-            "balance": 389687.78,
+            "balance": 984687.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37164,7 +37212,7 @@
           {
             "date": "2027-01-13T18:30:00.000Z",
             "key": "2027-01-14",
-            "balance": 388695.18,
+            "balance": 983695.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37172,7 +37220,7 @@
           {
             "date": "2027-01-14T18:30:00.000Z",
             "key": "2027-01-15",
-            "balance": 387702.58,
+            "balance": 982702.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37180,7 +37228,7 @@
           {
             "date": "2027-01-15T18:30:00.000Z",
             "key": "2027-01-16",
-            "balance": 386709.98,
+            "balance": 981709.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37188,7 +37236,7 @@
           {
             "date": "2027-01-16T18:30:00.000Z",
             "key": "2027-01-17",
-            "balance": 385717.38,
+            "balance": 980717.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37196,7 +37244,7 @@
           {
             "date": "2027-01-17T18:30:00.000Z",
             "key": "2027-01-18",
-            "balance": 384724.78,
+            "balance": 979724.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37204,7 +37252,7 @@
           {
             "date": "2027-01-18T18:30:00.000Z",
             "key": "2027-01-19",
-            "balance": 383732.18,
+            "balance": 978732.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37212,7 +37260,7 @@
           {
             "date": "2027-01-19T18:30:00.000Z",
             "key": "2027-01-20",
-            "balance": 382739.58,
+            "balance": 977739.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37220,7 +37268,7 @@
           {
             "date": "2027-01-20T18:30:00.000Z",
             "key": "2027-01-21",
-            "balance": 381746.98,
+            "balance": 976746.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37228,7 +37276,7 @@
           {
             "date": "2027-01-21T18:30:00.000Z",
             "key": "2027-01-22",
-            "balance": 380754.38,
+            "balance": 975754.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37236,7 +37284,7 @@
           {
             "date": "2027-01-22T18:30:00.000Z",
             "key": "2027-01-23",
-            "balance": 379761.78,
+            "balance": 974761.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37244,7 +37292,7 @@
           {
             "date": "2027-01-23T18:30:00.000Z",
             "key": "2027-01-24",
-            "balance": 378769.18,
+            "balance": 973769.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37252,15 +37300,15 @@
           {
             "date": "2027-01-24T18:30:00.000Z",
             "key": "2027-01-25",
-            "balance": 377776.58,
-            "scheduledIn": 0,
+            "balance": 1057776.58,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2027-01-25T18:30:00.000Z",
             "key": "2027-01-26",
-            "balance": 376783.98,
+            "balance": 1056783.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37268,7 +37316,7 @@
           {
             "date": "2027-01-26T18:30:00.000Z",
             "key": "2027-01-27",
-            "balance": 375791.38,
+            "balance": 1055791.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37276,7 +37324,7 @@
           {
             "date": "2027-01-27T18:30:00.000Z",
             "key": "2027-01-28",
-            "balance": 374798.78,
+            "balance": 1054798.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37284,7 +37332,7 @@
           {
             "date": "2027-01-28T18:30:00.000Z",
             "key": "2027-01-29",
-            "balance": 373806.18,
+            "balance": 1053806.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37292,7 +37340,7 @@
           {
             "date": "2027-01-29T18:30:00.000Z",
             "key": "2027-01-30",
-            "balance": 372813.58,
+            "balance": 1052813.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37300,7 +37348,7 @@
           {
             "date": "2027-01-30T18:30:00.000Z",
             "key": "2027-01-31",
-            "balance": 371820.98,
+            "balance": 1051820.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37308,7 +37356,7 @@
           {
             "date": "2027-01-31T18:30:00.000Z",
             "key": "2027-02-01",
-            "balance": 370828.38,
+            "balance": 1050828.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37316,7 +37364,7 @@
           {
             "date": "2027-02-01T18:30:00.000Z",
             "key": "2027-02-02",
-            "balance": 369835.78,
+            "balance": 1049835.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37324,7 +37372,7 @@
           {
             "date": "2027-02-02T18:30:00.000Z",
             "key": "2027-02-03",
-            "balance": 368843.18,
+            "balance": 1048843.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37332,7 +37380,7 @@
           {
             "date": "2027-02-03T18:30:00.000Z",
             "key": "2027-02-04",
-            "balance": 367850.58,
+            "balance": 1047850.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37340,7 +37388,7 @@
           {
             "date": "2027-02-04T18:30:00.000Z",
             "key": "2027-02-05",
-            "balance": 366857.98,
+            "balance": 1046857.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37348,7 +37396,7 @@
           {
             "date": "2027-02-05T18:30:00.000Z",
             "key": "2027-02-06",
-            "balance": 365865.38,
+            "balance": 1045865.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37356,7 +37404,7 @@
           {
             "date": "2027-02-06T18:30:00.000Z",
             "key": "2027-02-07",
-            "balance": 364872.78,
+            "balance": 1044872.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37364,7 +37412,7 @@
           {
             "date": "2027-02-07T18:30:00.000Z",
             "key": "2027-02-08",
-            "balance": 363880.18,
+            "balance": 1043880.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37372,7 +37420,7 @@
           {
             "date": "2027-02-08T18:30:00.000Z",
             "key": "2027-02-09",
-            "balance": 362887.58,
+            "balance": 1042887.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37380,7 +37428,7 @@
           {
             "date": "2027-02-09T18:30:00.000Z",
             "key": "2027-02-10",
-            "balance": 356894.98,
+            "balance": 1036894.98,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -37388,7 +37436,7 @@
           {
             "date": "2027-02-10T18:30:00.000Z",
             "key": "2027-02-11",
-            "balance": 355902.38,
+            "balance": 1035902.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37396,7 +37444,7 @@
           {
             "date": "2027-02-11T18:30:00.000Z",
             "key": "2027-02-12",
-            "balance": 354909.78,
+            "balance": 1034909.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37404,7 +37452,7 @@
           {
             "date": "2027-02-12T18:30:00.000Z",
             "key": "2027-02-13",
-            "balance": 353917.18,
+            "balance": 1033917.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37412,7 +37460,7 @@
           {
             "date": "2027-02-13T18:30:00.000Z",
             "key": "2027-02-14",
-            "balance": 352924.58,
+            "balance": 1032924.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37420,7 +37468,7 @@
           {
             "date": "2027-02-14T18:30:00.000Z",
             "key": "2027-02-15",
-            "balance": 351931.98,
+            "balance": 1031931.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37428,7 +37476,7 @@
           {
             "date": "2027-02-15T18:30:00.000Z",
             "key": "2027-02-16",
-            "balance": 350939.38,
+            "balance": 1030939.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37436,7 +37484,7 @@
           {
             "date": "2027-02-16T18:30:00.000Z",
             "key": "2027-02-17",
-            "balance": 349946.78,
+            "balance": 1029946.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37444,7 +37492,7 @@
           {
             "date": "2027-02-17T18:30:00.000Z",
             "key": "2027-02-18",
-            "balance": 348954.18,
+            "balance": 1028954.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37452,7 +37500,7 @@
           {
             "date": "2027-02-18T18:30:00.000Z",
             "key": "2027-02-19",
-            "balance": 347961.58,
+            "balance": 1027961.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37460,7 +37508,7 @@
           {
             "date": "2027-02-19T18:30:00.000Z",
             "key": "2027-02-20",
-            "balance": 346968.98,
+            "balance": 1026968.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37468,7 +37516,7 @@
           {
             "date": "2027-02-20T18:30:00.000Z",
             "key": "2027-02-21",
-            "balance": 345976.38,
+            "balance": 1025976.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37476,7 +37524,7 @@
           {
             "date": "2027-02-21T18:30:00.000Z",
             "key": "2027-02-22",
-            "balance": 344983.78,
+            "balance": 1024983.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37484,7 +37532,7 @@
           {
             "date": "2027-02-22T18:30:00.000Z",
             "key": "2027-02-23",
-            "balance": 343991.18,
+            "balance": 1023991.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37492,7 +37540,7 @@
           {
             "date": "2027-02-23T18:30:00.000Z",
             "key": "2027-02-24",
-            "balance": 342998.58,
+            "balance": 1022998.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37500,15 +37548,15 @@
           {
             "date": "2027-02-24T18:30:00.000Z",
             "key": "2027-02-25",
-            "balance": 342005.98,
-            "scheduledIn": 0,
+            "balance": 1107005.98,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2027-02-25T18:30:00.000Z",
             "key": "2027-02-26",
-            "balance": 341013.38,
+            "balance": 1106013.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37516,7 +37564,7 @@
           {
             "date": "2027-02-26T18:30:00.000Z",
             "key": "2027-02-27",
-            "balance": 340020.78,
+            "balance": 1105020.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37524,7 +37572,7 @@
           {
             "date": "2027-02-27T18:30:00.000Z",
             "key": "2027-02-28",
-            "balance": 339028.18,
+            "balance": 1104028.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37532,7 +37580,7 @@
           {
             "date": "2027-02-28T18:30:00.000Z",
             "key": "2027-03-01",
-            "balance": 338035.58,
+            "balance": 1103035.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37540,7 +37588,7 @@
           {
             "date": "2027-03-01T18:30:00.000Z",
             "key": "2027-03-02",
-            "balance": 337042.98,
+            "balance": 1102042.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37548,7 +37596,7 @@
           {
             "date": "2027-03-02T18:30:00.000Z",
             "key": "2027-03-03",
-            "balance": 336050.38,
+            "balance": 1101050.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37556,7 +37604,7 @@
           {
             "date": "2027-03-03T18:30:00.000Z",
             "key": "2027-03-04",
-            "balance": 335057.78,
+            "balance": 1100057.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37564,7 +37612,7 @@
           {
             "date": "2027-03-04T18:30:00.000Z",
             "key": "2027-03-05",
-            "balance": 334065.18,
+            "balance": 1099065.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37572,7 +37620,7 @@
           {
             "date": "2027-03-05T18:30:00.000Z",
             "key": "2027-03-06",
-            "balance": 333072.58,
+            "balance": 1098072.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37580,7 +37628,7 @@
           {
             "date": "2027-03-06T18:30:00.000Z",
             "key": "2027-03-07",
-            "balance": 332079.98,
+            "balance": 1097079.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37588,7 +37636,7 @@
           {
             "date": "2027-03-07T18:30:00.000Z",
             "key": "2027-03-08",
-            "balance": 331087.38,
+            "balance": 1096087.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37596,7 +37644,7 @@
           {
             "date": "2027-03-08T18:30:00.000Z",
             "key": "2027-03-09",
-            "balance": 330094.78,
+            "balance": 1095094.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37604,7 +37652,7 @@
           {
             "date": "2027-03-09T18:30:00.000Z",
             "key": "2027-03-10",
-            "balance": 324102.18,
+            "balance": 1089102.18,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -37612,7 +37660,7 @@
           {
             "date": "2027-03-10T18:30:00.000Z",
             "key": "2027-03-11",
-            "balance": 323109.58,
+            "balance": 1088109.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37620,7 +37668,7 @@
           {
             "date": "2027-03-11T18:30:00.000Z",
             "key": "2027-03-12",
-            "balance": 322116.98,
+            "balance": 1087116.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37628,7 +37676,7 @@
           {
             "date": "2027-03-12T18:30:00.000Z",
             "key": "2027-03-13",
-            "balance": 321124.38,
+            "balance": 1086124.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37636,7 +37684,7 @@
           {
             "date": "2027-03-13T18:30:00.000Z",
             "key": "2027-03-14",
-            "balance": 320131.78,
+            "balance": 1085131.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37644,7 +37692,7 @@
           {
             "date": "2027-03-14T18:30:00.000Z",
             "key": "2027-03-15",
-            "balance": 319139.18,
+            "balance": 1084139.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37652,7 +37700,7 @@
           {
             "date": "2027-03-15T18:30:00.000Z",
             "key": "2027-03-16",
-            "balance": 318146.58,
+            "balance": 1083146.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37660,7 +37708,7 @@
           {
             "date": "2027-03-16T18:30:00.000Z",
             "key": "2027-03-17",
-            "balance": 317153.98,
+            "balance": 1082153.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37668,7 +37716,7 @@
           {
             "date": "2027-03-17T18:30:00.000Z",
             "key": "2027-03-18",
-            "balance": 316161.38,
+            "balance": 1081161.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37676,7 +37724,7 @@
           {
             "date": "2027-03-18T18:30:00.000Z",
             "key": "2027-03-19",
-            "balance": 315168.78,
+            "balance": 1080168.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37684,7 +37732,7 @@
           {
             "date": "2027-03-19T18:30:00.000Z",
             "key": "2027-03-20",
-            "balance": 314176.18,
+            "balance": 1079176.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37692,7 +37740,7 @@
           {
             "date": "2027-03-20T18:30:00.000Z",
             "key": "2027-03-21",
-            "balance": 313183.58,
+            "balance": 1078183.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37700,7 +37748,7 @@
           {
             "date": "2027-03-21T18:30:00.000Z",
             "key": "2027-03-22",
-            "balance": 312190.98,
+            "balance": 1077190.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37708,7 +37756,7 @@
           {
             "date": "2027-03-22T18:30:00.000Z",
             "key": "2027-03-23",
-            "balance": 311198.38,
+            "balance": 1076198.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37716,7 +37764,7 @@
           {
             "date": "2027-03-23T18:30:00.000Z",
             "key": "2027-03-24",
-            "balance": 310205.78,
+            "balance": 1075205.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37724,15 +37772,15 @@
           {
             "date": "2027-03-24T18:30:00.000Z",
             "key": "2027-03-25",
-            "balance": 309213.18,
-            "scheduledIn": 0,
+            "balance": 1159213.18,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2027-03-25T18:30:00.000Z",
             "key": "2027-03-26",
-            "balance": 308220.58,
+            "balance": 1158220.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37740,7 +37788,7 @@
           {
             "date": "2027-03-26T18:30:00.000Z",
             "key": "2027-03-27",
-            "balance": 307227.98,
+            "balance": 1157227.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37748,7 +37796,7 @@
           {
             "date": "2027-03-27T18:30:00.000Z",
             "key": "2027-03-28",
-            "balance": 306235.38,
+            "balance": 1156235.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37756,7 +37804,7 @@
           {
             "date": "2027-03-28T18:30:00.000Z",
             "key": "2027-03-29",
-            "balance": 305242.78,
+            "balance": 1155242.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37764,7 +37812,7 @@
           {
             "date": "2027-03-29T18:30:00.000Z",
             "key": "2027-03-30",
-            "balance": 304250.18,
+            "balance": 1154250.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37772,7 +37820,7 @@
           {
             "date": "2027-03-30T18:30:00.000Z",
             "key": "2027-03-31",
-            "balance": 303257.58,
+            "balance": 1153257.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37780,7 +37828,7 @@
           {
             "date": "2027-03-31T18:30:00.000Z",
             "key": "2027-04-01",
-            "balance": 302264.98,
+            "balance": 1152264.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37788,7 +37836,7 @@
           {
             "date": "2027-04-01T18:30:00.000Z",
             "key": "2027-04-02",
-            "balance": 301272.38,
+            "balance": 1151272.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37796,7 +37844,7 @@
           {
             "date": "2027-04-02T18:30:00.000Z",
             "key": "2027-04-03",
-            "balance": 300279.78,
+            "balance": 1150279.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37804,7 +37852,7 @@
           {
             "date": "2027-04-03T18:30:00.000Z",
             "key": "2027-04-04",
-            "balance": 299287.18,
+            "balance": 1149287.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37812,7 +37860,7 @@
           {
             "date": "2027-04-04T18:30:00.000Z",
             "key": "2027-04-05",
-            "balance": 298294.58,
+            "balance": 1148294.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37820,7 +37868,7 @@
           {
             "date": "2027-04-05T18:30:00.000Z",
             "key": "2027-04-06",
-            "balance": 297301.98,
+            "balance": 1147301.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37828,7 +37876,7 @@
           {
             "date": "2027-04-06T18:30:00.000Z",
             "key": "2027-04-07",
-            "balance": 296309.38,
+            "balance": 1146309.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37836,7 +37884,7 @@
           {
             "date": "2027-04-07T18:30:00.000Z",
             "key": "2027-04-08",
-            "balance": 295316.78,
+            "balance": 1145316.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37844,7 +37892,7 @@
           {
             "date": "2027-04-08T18:30:00.000Z",
             "key": "2027-04-09",
-            "balance": 294324.18,
+            "balance": 1144324.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37852,7 +37900,7 @@
           {
             "date": "2027-04-09T18:30:00.000Z",
             "key": "2027-04-10",
-            "balance": 288331.58,
+            "balance": 1138331.58,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -37860,7 +37908,7 @@
           {
             "date": "2027-04-10T18:30:00.000Z",
             "key": "2027-04-11",
-            "balance": 287338.98,
+            "balance": 1137338.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37868,7 +37916,7 @@
           {
             "date": "2027-04-11T18:30:00.000Z",
             "key": "2027-04-12",
-            "balance": 286346.38,
+            "balance": 1136346.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37876,7 +37924,7 @@
           {
             "date": "2027-04-12T18:30:00.000Z",
             "key": "2027-04-13",
-            "balance": 285353.78,
+            "balance": 1135353.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37884,7 +37932,7 @@
           {
             "date": "2027-04-13T18:30:00.000Z",
             "key": "2027-04-14",
-            "balance": 284361.18,
+            "balance": 1134361.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37892,7 +37940,7 @@
           {
             "date": "2027-04-14T18:30:00.000Z",
             "key": "2027-04-15",
-            "balance": 283368.58,
+            "balance": 1133368.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37900,7 +37948,7 @@
           {
             "date": "2027-04-15T18:30:00.000Z",
             "key": "2027-04-16",
-            "balance": 282375.98,
+            "balance": 1132375.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37908,7 +37956,7 @@
           {
             "date": "2027-04-16T18:30:00.000Z",
             "key": "2027-04-17",
-            "balance": 281383.38,
+            "balance": 1131383.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37916,7 +37964,7 @@
           {
             "date": "2027-04-17T18:30:00.000Z",
             "key": "2027-04-18",
-            "balance": 280390.78,
+            "balance": 1130390.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37924,7 +37972,7 @@
           {
             "date": "2027-04-18T18:30:00.000Z",
             "key": "2027-04-19",
-            "balance": 279398.18,
+            "balance": 1129398.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37932,7 +37980,7 @@
           {
             "date": "2027-04-19T18:30:00.000Z",
             "key": "2027-04-20",
-            "balance": 278405.58,
+            "balance": 1128405.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37940,7 +37988,7 @@
           {
             "date": "2027-04-20T18:30:00.000Z",
             "key": "2027-04-21",
-            "balance": 277412.98,
+            "balance": 1127412.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37948,7 +37996,7 @@
           {
             "date": "2027-04-21T18:30:00.000Z",
             "key": "2027-04-22",
-            "balance": 276420.38,
+            "balance": 1126420.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37956,7 +38004,7 @@
           {
             "date": "2027-04-22T18:30:00.000Z",
             "key": "2027-04-23",
-            "balance": 275427.78,
+            "balance": 1125427.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37964,7 +38012,7 @@
           {
             "date": "2027-04-23T18:30:00.000Z",
             "key": "2027-04-24",
-            "balance": 274435.18,
+            "balance": 1124435.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37972,15 +38020,15 @@
           {
             "date": "2027-04-24T18:30:00.000Z",
             "key": "2027-04-25",
-            "balance": 273442.58,
-            "scheduledIn": 0,
+            "balance": 1208442.58,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2027-04-25T18:30:00.000Z",
             "key": "2027-04-26",
-            "balance": 272449.98,
+            "balance": 1207449.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37988,7 +38036,7 @@
           {
             "date": "2027-04-26T18:30:00.000Z",
             "key": "2027-04-27",
-            "balance": 271457.38,
+            "balance": 1206457.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -37996,7 +38044,7 @@
           {
             "date": "2027-04-27T18:30:00.000Z",
             "key": "2027-04-28",
-            "balance": 270464.78,
+            "balance": 1205464.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38004,7 +38052,7 @@
           {
             "date": "2027-04-28T18:30:00.000Z",
             "key": "2027-04-29",
-            "balance": 269472.18,
+            "balance": 1204472.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38012,7 +38060,7 @@
           {
             "date": "2027-04-29T18:30:00.000Z",
             "key": "2027-04-30",
-            "balance": 268479.58,
+            "balance": 1203479.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38020,7 +38068,7 @@
           {
             "date": "2027-04-30T18:30:00.000Z",
             "key": "2027-05-01",
-            "balance": 267486.98,
+            "balance": 1202486.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38028,7 +38076,7 @@
           {
             "date": "2027-05-01T18:30:00.000Z",
             "key": "2027-05-02",
-            "balance": 266494.38,
+            "balance": 1201494.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38036,7 +38084,7 @@
           {
             "date": "2027-05-02T18:30:00.000Z",
             "key": "2027-05-03",
-            "balance": 265501.78,
+            "balance": 1200501.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38044,7 +38092,7 @@
           {
             "date": "2027-05-03T18:30:00.000Z",
             "key": "2027-05-04",
-            "balance": 264509.18,
+            "balance": 1199509.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38052,7 +38100,7 @@
           {
             "date": "2027-05-04T18:30:00.000Z",
             "key": "2027-05-05",
-            "balance": 263516.58,
+            "balance": 1198516.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38060,7 +38108,7 @@
           {
             "date": "2027-05-05T18:30:00.000Z",
             "key": "2027-05-06",
-            "balance": 262523.98,
+            "balance": 1197523.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38068,7 +38116,7 @@
           {
             "date": "2027-05-06T18:30:00.000Z",
             "key": "2027-05-07",
-            "balance": 261531.38,
+            "balance": 1196531.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38076,7 +38124,7 @@
           {
             "date": "2027-05-07T18:30:00.000Z",
             "key": "2027-05-08",
-            "balance": 260538.78,
+            "balance": 1195538.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38084,7 +38132,7 @@
           {
             "date": "2027-05-08T18:30:00.000Z",
             "key": "2027-05-09",
-            "balance": 259546.18,
+            "balance": 1194546.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38092,7 +38140,7 @@
           {
             "date": "2027-05-09T18:30:00.000Z",
             "key": "2027-05-10",
-            "balance": 253553.58,
+            "balance": 1188553.58,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -38100,7 +38148,7 @@
           {
             "date": "2027-05-10T18:30:00.000Z",
             "key": "2027-05-11",
-            "balance": 252560.98,
+            "balance": 1187560.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38108,7 +38156,7 @@
           {
             "date": "2027-05-11T18:30:00.000Z",
             "key": "2027-05-12",
-            "balance": 251568.38,
+            "balance": 1186568.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38116,7 +38164,7 @@
           {
             "date": "2027-05-12T18:30:00.000Z",
             "key": "2027-05-13",
-            "balance": 250575.78,
+            "balance": 1185575.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38124,7 +38172,7 @@
           {
             "date": "2027-05-13T18:30:00.000Z",
             "key": "2027-05-14",
-            "balance": 249583.18,
+            "balance": 1184583.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38132,7 +38180,7 @@
           {
             "date": "2027-05-14T18:30:00.000Z",
             "key": "2027-05-15",
-            "balance": 248590.58,
+            "balance": 1183590.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38140,7 +38188,7 @@
           {
             "date": "2027-05-15T18:30:00.000Z",
             "key": "2027-05-16",
-            "balance": 247597.98,
+            "balance": 1182597.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38148,7 +38196,7 @@
           {
             "date": "2027-05-16T18:30:00.000Z",
             "key": "2027-05-17",
-            "balance": 246605.38,
+            "balance": 1181605.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38156,7 +38204,7 @@
           {
             "date": "2027-05-17T18:30:00.000Z",
             "key": "2027-05-18",
-            "balance": 245612.78,
+            "balance": 1180612.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38164,7 +38212,7 @@
           {
             "date": "2027-05-18T18:30:00.000Z",
             "key": "2027-05-19",
-            "balance": 244620.18,
+            "balance": 1179620.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38172,7 +38220,7 @@
           {
             "date": "2027-05-19T18:30:00.000Z",
             "key": "2027-05-20",
-            "balance": 243627.58,
+            "balance": 1178627.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38180,7 +38228,7 @@
           {
             "date": "2027-05-20T18:30:00.000Z",
             "key": "2027-05-21",
-            "balance": 242634.98,
+            "balance": 1177634.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38188,7 +38236,7 @@
           {
             "date": "2027-05-21T18:30:00.000Z",
             "key": "2027-05-22",
-            "balance": 241642.38,
+            "balance": 1176642.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38196,7 +38244,7 @@
           {
             "date": "2027-05-22T18:30:00.000Z",
             "key": "2027-05-23",
-            "balance": 240649.78,
+            "balance": 1175649.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38204,7 +38252,7 @@
           {
             "date": "2027-05-23T18:30:00.000Z",
             "key": "2027-05-24",
-            "balance": 239657.18,
+            "balance": 1174657.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38212,15 +38260,15 @@
           {
             "date": "2027-05-24T18:30:00.000Z",
             "key": "2027-05-25",
-            "balance": 238664.58,
-            "scheduledIn": 0,
+            "balance": 1258664.58,
+            "scheduledIn": 85000,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           },
           {
             "date": "2027-05-25T18:30:00.000Z",
             "key": "2027-05-26",
-            "balance": 237671.98,
+            "balance": 1257671.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38228,7 +38276,7 @@
           {
             "date": "2027-05-26T18:30:00.000Z",
             "key": "2027-05-27",
-            "balance": 236679.38,
+            "balance": 1256679.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38236,7 +38284,7 @@
           {
             "date": "2027-05-27T18:30:00.000Z",
             "key": "2027-05-28",
-            "balance": 235686.78,
+            "balance": 1255686.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38244,7 +38292,7 @@
           {
             "date": "2027-05-28T18:30:00.000Z",
             "key": "2027-05-29",
-            "balance": 234694.18,
+            "balance": 1254694.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38252,7 +38300,7 @@
           {
             "date": "2027-05-29T18:30:00.000Z",
             "key": "2027-05-30",
-            "balance": 233701.58,
+            "balance": 1253701.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38260,7 +38308,7 @@
           {
             "date": "2027-05-30T18:30:00.000Z",
             "key": "2027-05-31",
-            "balance": 232708.98,
+            "balance": 1252708.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38268,7 +38316,7 @@
           {
             "date": "2027-05-31T18:30:00.000Z",
             "key": "2027-06-01",
-            "balance": 231716.38,
+            "balance": 1251716.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38276,7 +38324,7 @@
           {
             "date": "2027-06-01T18:30:00.000Z",
             "key": "2027-06-02",
-            "balance": 230723.78,
+            "balance": 1250723.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38284,7 +38332,7 @@
           {
             "date": "2027-06-02T18:30:00.000Z",
             "key": "2027-06-03",
-            "balance": 229731.18,
+            "balance": 1249731.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38292,7 +38340,7 @@
           {
             "date": "2027-06-03T18:30:00.000Z",
             "key": "2027-06-04",
-            "balance": 228738.58,
+            "balance": 1248738.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38300,7 +38348,7 @@
           {
             "date": "2027-06-04T18:30:00.000Z",
             "key": "2027-06-05",
-            "balance": 227745.98,
+            "balance": 1247745.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38308,7 +38356,7 @@
           {
             "date": "2027-06-05T18:30:00.000Z",
             "key": "2027-06-06",
-            "balance": 226753.38,
+            "balance": 1246753.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38316,7 +38364,7 @@
           {
             "date": "2027-06-06T18:30:00.000Z",
             "key": "2027-06-07",
-            "balance": 225760.78,
+            "balance": 1245760.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38324,7 +38372,7 @@
           {
             "date": "2027-06-07T18:30:00.000Z",
             "key": "2027-06-08",
-            "balance": 224768.18,
+            "balance": 1244768.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38332,7 +38380,7 @@
           {
             "date": "2027-06-08T18:30:00.000Z",
             "key": "2027-06-09",
-            "balance": 223775.58,
+            "balance": 1243775.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38340,7 +38388,7 @@
           {
             "date": "2027-06-09T18:30:00.000Z",
             "key": "2027-06-10",
-            "balance": 217782.98,
+            "balance": 1237782.98,
             "scheduledIn": 0,
             "scheduledOut": 5000,
             "estimatedOut": 992.6
@@ -38348,7 +38396,7 @@
           {
             "date": "2027-06-10T18:30:00.000Z",
             "key": "2027-06-11",
-            "balance": 216790.38,
+            "balance": 1236790.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38356,7 +38404,7 @@
           {
             "date": "2027-06-11T18:30:00.000Z",
             "key": "2027-06-12",
-            "balance": 215797.78,
+            "balance": 1235797.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38364,7 +38412,7 @@
           {
             "date": "2027-06-12T18:30:00.000Z",
             "key": "2027-06-13",
-            "balance": 214805.18,
+            "balance": 1234805.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38372,7 +38420,7 @@
           {
             "date": "2027-06-13T18:30:00.000Z",
             "key": "2027-06-14",
-            "balance": 213812.58,
+            "balance": 1233812.58,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38380,7 +38428,7 @@
           {
             "date": "2027-06-14T18:30:00.000Z",
             "key": "2027-06-15",
-            "balance": 212819.98,
+            "balance": 1232819.98,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38388,7 +38436,7 @@
           {
             "date": "2027-06-15T18:30:00.000Z",
             "key": "2027-06-16",
-            "balance": 211827.38,
+            "balance": 1231827.38,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38396,7 +38444,7 @@
           {
             "date": "2027-06-16T18:30:00.000Z",
             "key": "2027-06-17",
-            "balance": 210834.78,
+            "balance": 1230834.78,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
@@ -38404,13 +38452,22 @@
           {
             "date": "2027-06-17T18:30:00.000Z",
             "key": "2027-06-18",
-            "balance": 209842.18,
+            "balance": 1229842.18,
             "scheduledIn": 0,
             "scheduledOut": 0,
             "estimatedOut": 992.6
           }
         ],
         "scheduled": [
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-06-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
           {
             "ruleId": "rec-rd",
             "note": "RD installment",
@@ -38421,6 +38478,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-07-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38428,6 +38494,15 @@
             "type": "transfer",
             "amount": 5000,
             "delta": -5000
+          },
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-08-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
           },
           {
             "ruleId": "rec-rd",
@@ -38439,6 +38514,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-09-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38446,6 +38530,15 @@
             "type": "transfer",
             "amount": 5000,
             "delta": -5000
+          },
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-10-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
           },
           {
             "ruleId": "rec-rd",
@@ -38457,6 +38550,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-11-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38464,6 +38566,15 @@
             "type": "transfer",
             "amount": 5000,
             "delta": -5000
+          },
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2026-12-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
           },
           {
             "ruleId": "rec-rd",
@@ -38475,6 +38586,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2027-01-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38482,6 +38602,15 @@
             "type": "transfer",
             "amount": 5000,
             "delta": -5000
+          },
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2027-02-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
           },
           {
             "ruleId": "rec-rd",
@@ -38493,6 +38622,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2027-03-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38500,6 +38638,15 @@
             "type": "transfer",
             "amount": 5000,
             "delta": -5000
+          },
+          {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2027-04-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
           },
           {
             "ruleId": "rec-rd",
@@ -38511,6 +38658,15 @@
             "delta": -5000
           },
           {
+            "ruleId": "income:acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "date": "2027-05-25T03:30:00.000Z",
+            "type": "income",
+            "amount": 85000,
+            "delta": 85000
+          },
+          {
             "ruleId": "rec-rd",
             "note": "RD installment",
             "categoryId": "cat-13",
@@ -38520,6 +38676,17 @@
             "delta": -5000
           }
         ],
+        "regularIncome": [
+          {
+            "key": "acc-bank|salary acme corp",
+            "note": "Salary ACME Corp",
+            "categoryId": "cat-9",
+            "accountId": "acc-bank",
+            "amount": 85000,
+            "lastDate": "2026-05-25T03:30:00.000Z"
+          }
+        ],
+        "hasIncome": true,
         "categoryAverages": [
           {
             "categoryId": "cat-28",
@@ -38561,17 +38728,388 @@
         "dailyEstimate": 992.6,
         "lookbackDays": 79,
         "totals": {
-          "scheduledIn": 0,
+          "scheduledIn": 1020000,
           "scheduledOut": 60000,
           "estimatedOut": 362299
         },
         "low": {
-          "date": "2027-06-17T18:30:00.000Z",
-          "balance": 209842.18
+          "date": "2026-06-23T18:30:00.000Z",
+          "balance": 626185.58
         },
         "shortfallDate": null,
         "isEmpty": false
       }
+    },
+    {
+      "fn": "detectRegularIncome",
+      "args": [
+        [
+          {
+            "id": "s1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-04-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 80000,
+            "date": "2026-04-01T04:00:00.000Z"
+          },
+          {
+            "id": "s2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 82000,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "s3",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "f1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Freelance",
+            "labels": [],
+            "createdAt": "2026-05-10T04:00:00.000Z",
+            "type": "income",
+            "amount": 5000,
+            "date": "2026-05-10T04:00:00.000Z"
+          },
+          {
+            "id": "g1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 900,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "g2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 100,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "i1",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-31T04:00:00.000Z",
+            "type": "income",
+            "amount": 40,
+            "date": "2026-05-31T04:00:00.000Z"
+          },
+          {
+            "id": "i2",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 42,
+            "date": "2026-05-01T04:00:00.000Z"
+          }
+        ],
+        [],
+        [
+          {
+            "name": "current",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 10000,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "current"
+          }
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": [
+        {
+          "key": "current|acme salary",
+          "note": "ACME Salary",
+          "categoryId": "cat-9",
+          "accountId": "current",
+          "amount": 81000,
+          "lastDate": "2026-06-01T04:00:00.000Z"
+        },
+        {
+          "key": "current|cat-23",
+          "note": "",
+          "categoryId": "cat-23",
+          "accountId": "current",
+          "amount": 41,
+          "lastDate": "2026-05-31T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "detectRegularIncome",
+      "args": [
+        [
+          {
+            "id": "s1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-04-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 80000,
+            "date": "2026-04-01T04:00:00.000Z"
+          },
+          {
+            "id": "s2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 82000,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "s3",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "f1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Freelance",
+            "labels": [],
+            "createdAt": "2026-05-10T04:00:00.000Z",
+            "type": "income",
+            "amount": 5000,
+            "date": "2026-05-10T04:00:00.000Z"
+          },
+          {
+            "id": "g1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 900,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "g2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 100,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "i1",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-31T04:00:00.000Z",
+            "type": "income",
+            "amount": 40,
+            "date": "2026-05-31T04:00:00.000Z"
+          },
+          {
+            "id": "i2",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 42,
+            "date": "2026-05-01T04:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "type": "income",
+            "accountId": "current",
+            "categoryId": "cat-bills",
+            "note": "acme salary",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2026-06-20T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "rule-salary",
+            "amount": 80000
+          }
+        ],
+        [
+          {
+            "name": "current",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 10000,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "current"
+          }
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": [
+        {
+          "key": "current|cat-23",
+          "note": "",
+          "categoryId": "cat-23",
+          "accountId": "current",
+          "amount": 41,
+          "lastDate": "2026-05-31T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "detectRegularIncome",
+      "args": [
+        [
+          {
+            "id": "s1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-04-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 80000,
+            "date": "2026-04-01T04:00:00.000Z"
+          },
+          {
+            "id": "s2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 82000,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "s3",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "ACME Salary",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "f1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Freelance",
+            "labels": [],
+            "createdAt": "2026-05-10T04:00:00.000Z",
+            "type": "income",
+            "amount": 5000,
+            "date": "2026-05-10T04:00:00.000Z"
+          },
+          {
+            "id": "g1",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 900,
+            "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "id": "g2",
+            "accountId": "current",
+            "categoryId": "cat-9",
+            "note": "Gift",
+            "labels": [],
+            "createdAt": "2026-06-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 100,
+            "date": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "id": "i1",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-31T04:00:00.000Z",
+            "type": "income",
+            "amount": 40,
+            "date": "2026-05-31T04:00:00.000Z"
+          },
+          {
+            "id": "i2",
+            "accountId": "current",
+            "categoryId": "cat-23",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-05-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 42,
+            "date": "2026-05-01T04:00:00.000Z"
+          }
+        ],
+        [],
+        [
+          {
+            "name": "current",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 10000,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "current"
+          }
+        ],
+        "2026-08-19T18:30:00.000Z"
+      ],
+      "out": []
     },
     {
       "fn": "buildCashFlowForecast",
@@ -38871,6 +39409,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -39200,6 +39740,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-food",
@@ -39524,6 +40066,8 @@
             "delta": 50000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -40072,6 +40616,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -40641,6 +41187,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -40945,6 +41493,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [
           {
             "categoryId": "cat-food",
@@ -41712,6 +42262,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -42483,6 +43035,8 @@
           }
         ],
         "scheduled": [],
+        "regularIncome": [],
+        "hasIncome": false,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -43113,6 +43667,8 @@
             "delta": -2000
           }
         ],
+        "regularIncome": [],
+        "hasIncome": true,
         "categoryAverages": [],
         "dailyEstimate": 0,
         "lookbackDays": 1,
@@ -43126,6 +43682,1135 @@
           "balance": 10000
         },
         "shortfallDate": null,
+        "isEmpty": false
+      }
+    },
+    {
+      "fn": "buildCashFlowForecast",
+      "args": [
+        {
+          "accounts": [
+            {
+              "name": "current",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 10000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "id": "current"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "s1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-04-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 80000,
+              "date": "2026-04-01T04:00:00.000Z"
+            },
+            {
+              "id": "s2",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 82000,
+              "date": "2026-05-01T04:00:00.000Z"
+            },
+            {
+              "id": "s3",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-06-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 81000,
+              "date": "2026-06-01T04:00:00.000Z"
+            },
+            {
+              "id": "f1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Freelance",
+              "labels": [],
+              "createdAt": "2026-05-10T04:00:00.000Z",
+              "type": "income",
+              "amount": 5000,
+              "date": "2026-05-10T04:00:00.000Z"
+            },
+            {
+              "id": "g1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Gift",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 900,
+              "date": "2026-05-01T04:00:00.000Z"
+            },
+            {
+              "id": "g2",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Gift",
+              "labels": [],
+              "createdAt": "2026-06-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 100,
+              "date": "2026-06-01T04:00:00.000Z"
+            },
+            {
+              "id": "i1",
+              "accountId": "current",
+              "categoryId": "cat-23",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-05-31T04:00:00.000Z",
+              "type": "income",
+              "amount": 40,
+              "date": "2026-05-31T04:00:00.000Z"
+            },
+            {
+              "id": "i2",
+              "accountId": "current",
+              "categoryId": "cat-23",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 42,
+              "date": "2026-05-01T04:00:00.000Z"
+            }
+          ],
+          "recurring": [],
+          "now": "2026-06-15T12:00:00.000Z",
+          "days": 60
+        }
+      ],
+      "out": {
+        "startBalance": 10000,
+        "endBalance": 172082,
+        "points": [
+          {
+            "date": "2026-06-14T18:30:00.000Z",
+            "key": "2026-06-15",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-15T18:30:00.000Z",
+            "key": "2026-06-16",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-16T18:30:00.000Z",
+            "key": "2026-06-17",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-17T18:30:00.000Z",
+            "key": "2026-06-18",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-18T18:30:00.000Z",
+            "key": "2026-06-19",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-19T18:30:00.000Z",
+            "key": "2026-06-20",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-20T18:30:00.000Z",
+            "key": "2026-06-21",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-21T18:30:00.000Z",
+            "key": "2026-06-22",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-22T18:30:00.000Z",
+            "key": "2026-06-23",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-23T18:30:00.000Z",
+            "key": "2026-06-24",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-24T18:30:00.000Z",
+            "key": "2026-06-25",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-25T18:30:00.000Z",
+            "key": "2026-06-26",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-26T18:30:00.000Z",
+            "key": "2026-06-27",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-27T18:30:00.000Z",
+            "key": "2026-06-28",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-28T18:30:00.000Z",
+            "key": "2026-06-29",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-29T18:30:00.000Z",
+            "key": "2026-06-30",
+            "balance": 10041,
+            "scheduledIn": 41,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-30T18:30:00.000Z",
+            "key": "2026-07-01",
+            "balance": 91041,
+            "scheduledIn": 81000,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-01T18:30:00.000Z",
+            "key": "2026-07-02",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-02T18:30:00.000Z",
+            "key": "2026-07-03",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-03T18:30:00.000Z",
+            "key": "2026-07-04",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-04T18:30:00.000Z",
+            "key": "2026-07-05",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-05T18:30:00.000Z",
+            "key": "2026-07-06",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-06T18:30:00.000Z",
+            "key": "2026-07-07",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-07T18:30:00.000Z",
+            "key": "2026-07-08",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-08T18:30:00.000Z",
+            "key": "2026-07-09",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-09T18:30:00.000Z",
+            "key": "2026-07-10",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-10T18:30:00.000Z",
+            "key": "2026-07-11",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-11T18:30:00.000Z",
+            "key": "2026-07-12",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-12T18:30:00.000Z",
+            "key": "2026-07-13",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-13T18:30:00.000Z",
+            "key": "2026-07-14",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-14T18:30:00.000Z",
+            "key": "2026-07-15",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-15T18:30:00.000Z",
+            "key": "2026-07-16",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-16T18:30:00.000Z",
+            "key": "2026-07-17",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-17T18:30:00.000Z",
+            "key": "2026-07-18",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-18T18:30:00.000Z",
+            "key": "2026-07-19",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-19T18:30:00.000Z",
+            "key": "2026-07-20",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-20T18:30:00.000Z",
+            "key": "2026-07-21",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-21T18:30:00.000Z",
+            "key": "2026-07-22",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-22T18:30:00.000Z",
+            "key": "2026-07-23",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-23T18:30:00.000Z",
+            "key": "2026-07-24",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-24T18:30:00.000Z",
+            "key": "2026-07-25",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-25T18:30:00.000Z",
+            "key": "2026-07-26",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-26T18:30:00.000Z",
+            "key": "2026-07-27",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-27T18:30:00.000Z",
+            "key": "2026-07-28",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-28T18:30:00.000Z",
+            "key": "2026-07-29",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-29T18:30:00.000Z",
+            "key": "2026-07-30",
+            "balance": 91041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-30T18:30:00.000Z",
+            "key": "2026-07-31",
+            "balance": 91082,
+            "scheduledIn": 41,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-31T18:30:00.000Z",
+            "key": "2026-08-01",
+            "balance": 172082,
+            "scheduledIn": 81000,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-01T18:30:00.000Z",
+            "key": "2026-08-02",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-02T18:30:00.000Z",
+            "key": "2026-08-03",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-03T18:30:00.000Z",
+            "key": "2026-08-04",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-04T18:30:00.000Z",
+            "key": "2026-08-05",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-05T18:30:00.000Z",
+            "key": "2026-08-06",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-06T18:30:00.000Z",
+            "key": "2026-08-07",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-07T18:30:00.000Z",
+            "key": "2026-08-08",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-08T18:30:00.000Z",
+            "key": "2026-08-09",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-09T18:30:00.000Z",
+            "key": "2026-08-10",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-10T18:30:00.000Z",
+            "key": "2026-08-11",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-11T18:30:00.000Z",
+            "key": "2026-08-12",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-12T18:30:00.000Z",
+            "key": "2026-08-13",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-08-13T18:30:00.000Z",
+            "key": "2026-08-14",
+            "balance": 172082,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "ruleId": "income:current|cat-23",
+            "note": "",
+            "categoryId": "cat-23",
+            "date": "2026-06-30T04:00:00.000Z",
+            "type": "income",
+            "amount": 41,
+            "delta": 41
+          },
+          {
+            "ruleId": "income:current|acme salary",
+            "note": "ACME Salary",
+            "categoryId": "cat-9",
+            "date": "2026-07-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "delta": 81000
+          },
+          {
+            "ruleId": "income:current|cat-23",
+            "note": "",
+            "categoryId": "cat-23",
+            "date": "2026-07-31T04:00:00.000Z",
+            "type": "income",
+            "amount": 41,
+            "delta": 41
+          },
+          {
+            "ruleId": "income:current|acme salary",
+            "note": "ACME Salary",
+            "categoryId": "cat-9",
+            "date": "2026-08-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "delta": 81000
+          }
+        ],
+        "regularIncome": [
+          {
+            "key": "current|acme salary",
+            "note": "ACME Salary",
+            "categoryId": "cat-9",
+            "accountId": "current",
+            "amount": 81000,
+            "lastDate": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "key": "current|cat-23",
+            "note": "",
+            "categoryId": "cat-23",
+            "accountId": "current",
+            "amount": 41,
+            "lastDate": "2026-05-31T04:00:00.000Z"
+          }
+        ],
+        "hasIncome": true,
+        "categoryAverages": [],
+        "dailyEstimate": 0,
+        "lookbackDays": 1,
+        "totals": {
+          "scheduledIn": 162082,
+          "scheduledOut": 0,
+          "estimatedOut": 0
+        },
+        "low": {
+          "date": "2026-06-15T18:30:00.000Z",
+          "balance": 10000
+        },
+        "shortfallDate": null,
+        "isEmpty": false
+      }
+    },
+    {
+      "fn": "buildCashFlowForecast",
+      "args": [
+        {
+          "accounts": [
+            {
+              "name": "current",
+              "type": "savings",
+              "color": "#000",
+              "icon": "landmark",
+              "balance": 10000,
+              "openingBalance": 0,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "id": "current"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "s1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-04-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 80000,
+              "date": "2026-04-01T04:00:00.000Z"
+            },
+            {
+              "id": "s2",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 82000,
+              "date": "2026-05-01T04:00:00.000Z"
+            },
+            {
+              "id": "s3",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "ACME Salary",
+              "labels": [],
+              "createdAt": "2026-06-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 81000,
+              "date": "2026-06-01T04:00:00.000Z"
+            },
+            {
+              "id": "f1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Freelance",
+              "labels": [],
+              "createdAt": "2026-05-10T04:00:00.000Z",
+              "type": "income",
+              "amount": 5000,
+              "date": "2026-05-10T04:00:00.000Z"
+            },
+            {
+              "id": "g1",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Gift",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 900,
+              "date": "2026-05-01T04:00:00.000Z"
+            },
+            {
+              "id": "g2",
+              "accountId": "current",
+              "categoryId": "cat-9",
+              "note": "Gift",
+              "labels": [],
+              "createdAt": "2026-06-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 100,
+              "date": "2026-06-01T04:00:00.000Z"
+            },
+            {
+              "id": "i1",
+              "accountId": "current",
+              "categoryId": "cat-23",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-05-31T04:00:00.000Z",
+              "type": "income",
+              "amount": 40,
+              "date": "2026-05-31T04:00:00.000Z"
+            },
+            {
+              "id": "i2",
+              "accountId": "current",
+              "categoryId": "cat-23",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-05-01T04:00:00.000Z",
+              "type": "income",
+              "amount": 42,
+              "date": "2026-05-01T04:00:00.000Z"
+            }
+          ],
+          "upcoming": [
+            {
+              "id": "laptop",
+              "accountId": "current",
+              "categoryId": "cat-food",
+              "note": "Laptop",
+              "labels": [],
+              "createdAt": "2026-06-28T04:00:00.000Z",
+              "type": "expense",
+              "amount": 60000,
+              "date": "2026-06-28T04:00:00.000Z"
+            },
+            {
+              "id": "later",
+              "accountId": "current",
+              "categoryId": "cat-food",
+              "note": "Laptop",
+              "labels": [],
+              "createdAt": "2026-06-28T04:00:00.000Z",
+              "type": "expense",
+              "amount": 60000,
+              "date": "2027-06-28T04:00:00.000Z"
+            }
+          ],
+          "recurring": [],
+          "now": "2026-06-15T12:00:00.000Z",
+          "days": 30
+        }
+      ],
+      "out": {
+        "startBalance": 10000,
+        "endBalance": 31041,
+        "points": [
+          {
+            "date": "2026-06-14T18:30:00.000Z",
+            "key": "2026-06-15",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-15T18:30:00.000Z",
+            "key": "2026-06-16",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-16T18:30:00.000Z",
+            "key": "2026-06-17",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-17T18:30:00.000Z",
+            "key": "2026-06-18",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-18T18:30:00.000Z",
+            "key": "2026-06-19",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-19T18:30:00.000Z",
+            "key": "2026-06-20",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-20T18:30:00.000Z",
+            "key": "2026-06-21",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-21T18:30:00.000Z",
+            "key": "2026-06-22",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-22T18:30:00.000Z",
+            "key": "2026-06-23",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-23T18:30:00.000Z",
+            "key": "2026-06-24",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-24T18:30:00.000Z",
+            "key": "2026-06-25",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-25T18:30:00.000Z",
+            "key": "2026-06-26",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-26T18:30:00.000Z",
+            "key": "2026-06-27",
+            "balance": 10000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-27T18:30:00.000Z",
+            "key": "2026-06-28",
+            "balance": -50000,
+            "scheduledIn": 0,
+            "scheduledOut": 60000,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-28T18:30:00.000Z",
+            "key": "2026-06-29",
+            "balance": -50000,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-29T18:30:00.000Z",
+            "key": "2026-06-30",
+            "balance": -49959,
+            "scheduledIn": 41,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-06-30T18:30:00.000Z",
+            "key": "2026-07-01",
+            "balance": 31041,
+            "scheduledIn": 81000,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-01T18:30:00.000Z",
+            "key": "2026-07-02",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-02T18:30:00.000Z",
+            "key": "2026-07-03",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-03T18:30:00.000Z",
+            "key": "2026-07-04",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-04T18:30:00.000Z",
+            "key": "2026-07-05",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-05T18:30:00.000Z",
+            "key": "2026-07-06",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-06T18:30:00.000Z",
+            "key": "2026-07-07",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-07T18:30:00.000Z",
+            "key": "2026-07-08",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-08T18:30:00.000Z",
+            "key": "2026-07-09",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-09T18:30:00.000Z",
+            "key": "2026-07-10",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-10T18:30:00.000Z",
+            "key": "2026-07-11",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-11T18:30:00.000Z",
+            "key": "2026-07-12",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-12T18:30:00.000Z",
+            "key": "2026-07-13",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-13T18:30:00.000Z",
+            "key": "2026-07-14",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          },
+          {
+            "date": "2026-07-14T18:30:00.000Z",
+            "key": "2026-07-15",
+            "balance": 31041,
+            "scheduledIn": 0,
+            "scheduledOut": 0,
+            "estimatedOut": 0
+          }
+        ],
+        "scheduled": [
+          {
+            "ruleId": "tx:laptop",
+            "note": "Laptop",
+            "categoryId": "cat-food",
+            "date": "2026-06-28T04:00:00.000Z",
+            "type": "expense",
+            "amount": 60000,
+            "delta": -60000
+          },
+          {
+            "ruleId": "income:current|cat-23",
+            "note": "",
+            "categoryId": "cat-23",
+            "date": "2026-06-30T04:00:00.000Z",
+            "type": "income",
+            "amount": 41,
+            "delta": 41
+          },
+          {
+            "ruleId": "income:current|acme salary",
+            "note": "ACME Salary",
+            "categoryId": "cat-9",
+            "date": "2026-07-01T04:00:00.000Z",
+            "type": "income",
+            "amount": 81000,
+            "delta": 81000
+          }
+        ],
+        "regularIncome": [
+          {
+            "key": "current|acme salary",
+            "note": "ACME Salary",
+            "categoryId": "cat-9",
+            "accountId": "current",
+            "amount": 81000,
+            "lastDate": "2026-06-01T04:00:00.000Z"
+          },
+          {
+            "key": "current|cat-23",
+            "note": "",
+            "categoryId": "cat-23",
+            "accountId": "current",
+            "amount": 41,
+            "lastDate": "2026-05-31T04:00:00.000Z"
+          }
+        ],
+        "hasIncome": true,
+        "categoryAverages": [],
+        "dailyEstimate": 0,
+        "lookbackDays": 1,
+        "totals": {
+          "scheduledIn": 81041,
+          "scheduledOut": 60000,
+          "estimatedOut": 0
+        },
+        "low": {
+          "date": "2026-06-27T18:30:00.000Z",
+          "balance": -50000
+        },
+        "shortfallDate": "2026-06-27T18:30:00.000Z",
         "isEmpty": false
       }
     }

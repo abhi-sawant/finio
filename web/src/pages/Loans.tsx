@@ -358,7 +358,7 @@ export default function Loans() {
       onDeletePrepayment={(id) => {
         const removed = deleteLoanPrepayment(id);
         if (!removed) return;
-        toast.success('Prepayment entry removed', {
+        toast.success('Prepayment and its transaction removed', {
           action: { label: 'Undo', onClick: () => restoreLoanPrepayment(removed) },
         });
       }}

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowLeft, ChevronDown, ChevronUp, Store } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import {
   summarizeMerchants,
   type MerchantSummary,
@@ -85,7 +86,7 @@ function MerchantRow({
 
 export default function Merchants() {
   const navigate = useNavigate();
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
 
   const [type, setType] = useState<MerchantTransactionType>('expense');

@@ -2887,6 +2887,261 @@
         1781524800000
       ],
       "out": []
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "plain"
+        },
+        1781667000000
+      ],
+      "out": "Bill due"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "plain"
+        },
+        1781807340000
+      ],
+      "out": "Bill due"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "plain"
+        },
+        1781807460000
+      ],
+      "out": "Bill due"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "plain"
+        },
+        1781973000000
+      ],
+      "out": "Bill due"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "plain"
+        },
+        1782012600000
+      ],
+      "out": "Bill due"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "bill",
+          "dueAt": 1781893800000
+        },
+        1781667000000
+      ],
+      "out": "Bill due in 3 days"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "bill",
+          "dueAt": 1781893800000
+        },
+        1781807340000
+      ],
+      "out": "Bill due in 2 days"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "bill",
+          "dueAt": 1781893800000
+        },
+        1781807460000
+      ],
+      "out": "Bill due tomorrow"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "bill",
+          "dueAt": 1781893800000
+        },
+        1781973000000
+      ],
+      "out": "Bill due today"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Bill due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "bill",
+          "dueAt": 1781893800000
+        },
+        1782012600000
+      ],
+      "out": "Bill due today"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Card payment due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "card",
+          "overdueTitle": "Card payment is overdue",
+          "dueAt": 1781893800000
+        },
+        1781667000000
+      ],
+      "out": "Card payment due in 3 days"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Card payment due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "card",
+          "overdueTitle": "Card payment is overdue",
+          "dueAt": 1781893800000
+        },
+        1781807340000
+      ],
+      "out": "Card payment due in 2 days"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Card payment due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "card",
+          "overdueTitle": "Card payment is overdue",
+          "dueAt": 1781893800000
+        },
+        1781807460000
+      ],
+      "out": "Card payment due tomorrow"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Card payment due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "card",
+          "overdueTitle": "Card payment is overdue",
+          "dueAt": 1781893800000
+        },
+        1781973000000
+      ],
+      "out": "Card payment due today"
+    },
+    {
+      "fn": "notificationTitle",
+      "args": [
+        {
+          "kind": "bill",
+          "fireAt": 1781521200000,
+          "expiresAt": 1781528400000,
+          "title": "Card payment due {due}",
+          "body": "₹100",
+          "url": "/recurring",
+          "id": "card",
+          "overdueTitle": "Card payment is overdue",
+          "dueAt": 1781893800000
+        },
+        1782012600000
+      ],
+      "out": "Card payment is overdue"
     }
   ]
 }

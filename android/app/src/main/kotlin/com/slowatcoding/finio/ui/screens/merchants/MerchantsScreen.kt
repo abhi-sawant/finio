@@ -41,6 +41,7 @@ import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
@@ -70,7 +71,7 @@ fun MerchantsScreen(nav: FinioNavigator) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val transactions = state.transactions
+    val transactions = rememberLedger().reportable
     var type by rememberSaveable { mutableStateOf(TransactionType.Expense) }
     var expandedKey by rememberSaveable { mutableStateOf<String?>(null) }
 

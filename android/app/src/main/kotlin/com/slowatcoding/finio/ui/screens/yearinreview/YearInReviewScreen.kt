@@ -48,9 +48,10 @@ import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
-import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.ScreenTitle
@@ -102,14 +103,22 @@ fun YearInReviewScreen(nav: FinioNavigator) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val transactions = state.transactions
-    val accounts = state.accounts
+    val ledger = rememberLedger()
+    val transactions = ledger.reportable
+    val accounts = ledger.accounts
+    val loans = state.loans
+    val loanPrepayments = state.loanPrepayments
     val categories = state.categories
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
     var yearOffset by rememberSaveable { mutableIntStateOf(0) }
 
-    val review = rememberDerived(transactions, accounts, monthStartDay, yearOffset) {
-        buildYearInReview(YearInReviewInput(transactions = transactions, accounts = accounts, monthStartDay = monthStartDay, yearOffset = yearOffset))
+    val review = rememberDerived(ledger, loans, loanPrepayments, monthStartDay, yearOffset) {
+        buildYearInReview(
+            YearInReviewInput(
+                transactions = transactions, allTransactions = ledger.posted, accounts = accounts, loans = loans,
+                loanPrepayments = loanPrepayments, monthStartDay = monthStartDay, yearOffset = yearOffset,
+            ),
+        )
     }
     // How far back the year navigation may go: the financial year holding the oldest transaction.
     val minYearOffset = rememberDerived(transactions, monthStartDay) {

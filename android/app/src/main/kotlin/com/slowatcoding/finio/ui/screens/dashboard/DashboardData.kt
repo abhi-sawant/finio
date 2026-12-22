@@ -6,6 +6,7 @@ import com.slowatcoding.finio.core.calc.BudgetStatus
 import com.slowatcoding.finio.core.calc.CreditCardDueInfo
 import com.slowatcoding.finio.core.calc.DashboardQuickStats
 import com.slowatcoding.finio.core.calc.GoalStatus
+import com.slowatcoding.finio.core.calc.LedgerView
 import com.slowatcoding.finio.core.calc.PersonBalance
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.computeBudgetStatuses
@@ -21,6 +22,7 @@ import com.slowatcoding.finio.core.calc.getTotalDepositValue
 import com.slowatcoding.finio.core.calc.getTotalExpenses
 import com.slowatcoding.finio.core.calc.getTotalIncome
 import com.slowatcoding.finio.core.calc.sortTransactionsDateDesc
+import com.slowatcoding.finio.core.calc.upcomingExpenseTotal
 import com.slowatcoding.finio.core.deposit.accountDisplayValue
 import com.slowatcoding.finio.core.format.shouldCompactGroup
 import com.slowatcoding.finio.core.js.differenceInCalendarDays
@@ -40,6 +42,7 @@ import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.period.toPeriodType
 import com.slowatcoding.finio.core.store.isRulePaused
 import com.slowatcoding.finio.core.store.nextDueDate
+import com.slowatcoding.finio.core.store.upcomingRuleExpenses
 import kotlin.math.floor
 import kotlin.math.max
 
@@ -91,11 +94,11 @@ data class DashboardData(
     val attentionItems: List<AlertItem>,
 )
 
-fun computeDashboardData(s: FinanceState): DashboardData {
+fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
     val now = nowInstant()
     val monthStartDay = normalizeMonthStartDay(s.settings.monthStartDay)
-    val transactions = s.transactions
-    val accounts = s.accounts
+    val transactions = ledger.reportable
+    val accounts = ledger.accounts
 
     val monthTxns = getCurrentMonthTransactions(transactions, monthStartDay)
     val prevMonthTxns = getPreviousMonthTransactions(transactions, monthStartDay)
@@ -105,7 +108,7 @@ fun computeDashboardData(s: FinanceState): DashboardData {
     val depositValue = getTotalDepositValue(accounts)
     val accountValues = openAccounts.associate { it.id to accountDisplayValue(it) }
     val accountsCompact = shouldCompactGroup(openAccounts.map { accountValues.getValue(it.id) })
-    val recentTxns = sortTransactionsDateDesc(transactions).take(5)
+    val recentTxns = sortTransactionsDateDesc(ledger.posted).take(5)
     val stats = getDashboardStats(monthTxns, prevMonthTxns, s.categories, BudgetPeriodOptions(monthStartDay = monthStartDay))
     val allBudgetStatuses = computeBudgetStatuses(s.budgets, transactions, BudgetPeriodOptions(monthStartDay = monthStartDay))
     val overallBudget = allBudgetStatuses.find { it.budget.labelId.isNullOrEmpty() && it.budget.categoryId == "" }
@@ -136,10 +139,10 @@ fun computeDashboardData(s: FinanceState): DashboardData {
         .filter { (_, _, d) -> d in 0..7 }
         .sortedBy { (_, due, _) -> due.toEpochMilli() }
 
-    // Only expense rules that land before the period ends draw down the budget.
-    val upcomingBillsTotal = upcomingRecurring
-        .filter { (rule, _, d) -> rule.type == TransactionType.Expense && d < daysLeftInPeriod }
-        .fold(0.0) { sum, (rule, _, _) -> sum + rule.amount }
+    // Everything already known to leave before the period ends, not just this week's: rent due on the
+    // 28th is as spoken for on the 5th as it is on the 27th.
+    val upcomingBillsTotal = upcomingRuleExpenses(s.recurring, now, range.end) +
+        upcomingExpenseTotal(ledger.upcoming, s.debtEntries, now, range.end)
 
     // Floored, never rounded: a "safe" figure that rounds up could overspend by a rupee.
     val safePerDay = if (overallBudget != null) {
@@ -163,7 +166,7 @@ fun computeDashboardData(s: FinanceState): DashboardData {
     val trackerMode = s.settings.trackingMode == TrackingMode.Transactions
     val creditDues = if (trackerMode) emptyList() else openAccounts
         .filter { it.type == AccountType.Credit }
-        .mapNotNull { account -> getCreditCardDueInfo(account)?.takeIf { it.daysUntilDue <= 7 }?.let { account to it } }
+        .mapNotNull { account -> getCreditCardDueInfo(account, ledger.posted)?.takeIf { it.daysUntilDue <= 7 }?.let { account to it } }
         .sortedBy { it.second.daysUntilDue }
 
     fun budgetLabel(st: BudgetStatus): String {

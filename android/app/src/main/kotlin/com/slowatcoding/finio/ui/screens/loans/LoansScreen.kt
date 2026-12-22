@@ -50,6 +50,7 @@ import com.slowatcoding.finio.core.store.NewLoanPrepayment
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.MoneyFormatter
@@ -86,9 +87,9 @@ import com.slowatcoding.finio.ui.screens.goals.LedgerRow
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import kotlin.math.min
+import kotlinx.coroutines.launch
 
 /** `new Date(`${day}T00:00:00`).toISOString()` — local midnight of a picked day. */
 internal fun LocalDate.isoAtLocalMidnight(): String = localDate(year, monthValue - 1, dayOfMonth).toIso()
@@ -201,7 +202,7 @@ fun LoansScreen(nav: FinioNavigator) {
             onSchedule = { nav.navigate(Routes.LoanSchedule(loan.id)) },
             onDeletePrepayment = { id ->
                 val removed = store.deleteLoanPrepayment(id)
-                if (removed != null) undoToast("Prepayment entry removed") { store.restoreLoanPrepayment(removed) }
+                if (removed != null) undoToast("Prepayment and its transaction removed") { store.restoreLoanPrepayment(removed) }
             },
         )
     }
@@ -330,7 +331,7 @@ private fun LoanCard(
     onDeletePrepayment: (String) -> Unit,
 ) {
     val colors = FinioTheme.colors
-    val status = remember(loan, prepayments) { loanStatus(loan.scheduleInput(prepayments)) }
+    val status = remember(loan, prepayments, rememberToday()) { loanStatus(loan.scheduleInput(prepayments)) }
     val isClosed = !loan.closedAt.isNullOrEmpty()
     val progress = if (status.totalMonths > 0) status.paidInstallments.toFloat() / status.totalMonths else 0f
 

@@ -53,6 +53,7 @@ import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.buildSearchIndex
 import com.slowatcoding.finio.core.calc.groupTransactionsByDate
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.isUpcoming
 import com.slowatcoding.finio.core.calc.miscLast
 import com.slowatcoding.finio.core.calc.transactionMatchesQuery
 import com.slowatcoding.finio.core.calc.transactionsToCsv
@@ -79,6 +80,7 @@ import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
@@ -111,8 +113,8 @@ import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import com.slowatcoding.finio.ui.theme.cssShadow
 import com.slowatcoding.finio.ui.theme.mix
-import kotlinx.coroutines.delay
 import java.time.LocalDate
+import kotlinx.coroutines.delay
 
 private const val ALL = "all"
 
@@ -174,8 +176,10 @@ fun TransactionsScreen(nav: FinioNavigator) {
     var addLabelOpen by remember { mutableStateOf(false) }
     var addLabelId by remember { mutableStateOf("") }
 
+    // Upcoming rows and settled debts are listed, but are not income or spending.
+    val reportable = rememberLedger().reportable
     val ledger = rememberDerived(
-        transactions, debouncedSearch, typeFilter, accountFilter, categoryFilter, labelFilter, searchIndex, fromDate, toDate,
+        transactions, reportable, debouncedSearch, typeFilter, accountFilter, categoryFilter, labelFilter, searchIndex, fromDate, toDate,
     ) {
         val q = debouncedSearch.trim()
         val fromMs = parseDay(fromDate)?.atStartOfDay(finioZone)?.toInstant()?.toEpochMilli()
@@ -200,7 +204,9 @@ fun TransactionsScreen(nav: FinioNavigator) {
         }
         var income = 0.0
         var expense = 0.0
+        val counted = reportable.mapTo(HashSet(reportable.size)) { it.id }
         for (t in filtered) {
+            if (t.id !in counted) continue
             if (t.type == TransactionType.Income) income += t.amount
             else if (t.type == TransactionType.Expense) expense += t.amount
         }
@@ -490,7 +496,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                 else -> items(ledger.groups, key = { it.date }) { group ->
                     Column(column.padding(bottom = 12.dp)) {
                         Text(
-                            formatDate(group.date),
+                            if (isUpcoming(group.transactions.first(), nowInstant())) "Upcoming · ${formatDate(group.date)}" else formatDate(group.date),
                             Modifier.padding(start = 8.dp, bottom = 6.dp).semantics { heading() },
                             style = FinioType.label,
                             color = colors.mutedForeground,

@@ -34,6 +34,7 @@ import com.slowatcoding.finio.ui.charts.ChartDataTable
 import com.slowatcoding.finio.ui.charts.ChartTableRow
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
@@ -52,7 +53,7 @@ fun SpendingHeatmapCard(modifier: Modifier = Modifier) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val transactions = state.transactions
+    val transactions = rememberLedger().reportable
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
     var offset by rememberSaveable { mutableIntStateOf(0) }
 

@@ -45,6 +45,7 @@ import com.slowatcoding.finio.ui.charts.drawBar
 import com.slowatcoding.finio.ui.charts.monotonePath
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioTheme
@@ -64,15 +65,21 @@ fun NetWorthTrendCard(modifier: Modifier = Modifier) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val accounts = state.accounts
-    val transactions = state.transactions
+    val ledger = rememberLedger()
+    val accounts = ledger.accounts
+    val transactions = ledger.posted
+    val loans = state.loans
+    val loanPrepayments = state.loanPrepayments
     val snapshots = state.netWorthSnapshots
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
     var months by rememberSaveable { mutableIntStateOf(12) }
 
-    val series = rememberDerived(accounts, transactions, snapshots, months, monthStartDay) {
+    val series = rememberDerived(accounts, transactions, snapshots, loans, loanPrepayments, months, monthStartDay) {
         buildNetWorthSeries(
-            NetWorthSeriesInput(accounts = accounts, transactions = transactions, snapshots = snapshots, months = months, monthStartDay = monthStartDay),
+            NetWorthSeriesInput(
+                accounts = accounts, transactions = transactions, snapshots = snapshots, loans = loans,
+                loanPrepayments = loanPrepayments, months = months, monthStartDay = monthStartDay,
+            ),
         )
     } ?: return
     if (accounts.isEmpty()) return
@@ -179,7 +186,8 @@ fun NetWorthTrendCard(modifier: Modifier = Modifier) {
                     } else {
                         ""
                     }
-                    ) + "Months without a snapshot are reconstructed from your current history.",
+                    ) + "Months without a snapshot are reconstructed from your current history." +
+                    (if (loans.isNotEmpty()) " What you still owe on loans is taken off using each loan’s repayment schedule." else ""),
                 style = FinioType.caption,
                 color = colors.mutedForeground,
             )

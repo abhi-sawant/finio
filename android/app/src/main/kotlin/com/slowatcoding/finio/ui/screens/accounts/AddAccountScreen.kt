@@ -41,6 +41,7 @@ import com.slowatcoding.finio.core.data.COLOR_PALETTE
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.format.formatInputAmount
 import com.slowatcoding.finio.core.model.AccountType
+import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.store.DepositUpdate
 import com.slowatcoding.finio.core.store.NewAccount
 import com.slowatcoding.finio.core.store.NewDeposit
@@ -50,7 +51,9 @@ import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
@@ -62,7 +65,6 @@ import com.slowatcoding.finio.ui.components.HeaderIconSpacer
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
 import com.slowatcoding.finio.ui.components.NumberPad
-import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
@@ -71,8 +73,8 @@ import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import com.slowatcoding.finio.ui.theme.cssShadow
-import kotlinx.coroutines.launch
 import kotlin.math.max
+import kotlinx.coroutines.launch
 
 private data class AccountTypeOption(val value: AccountType, val label: String, val icon: String, val vector: ImageVector)
 
@@ -99,12 +101,13 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
     val scope = rememberCoroutineScope()
     val colors = FinioTheme.colors
 
-    val accounts = state.accounts
+    // Balances here are as of today; the stored ones also include transactions dated ahead.
+    val accounts = rememberLedger().accounts
     val trackerMode = rememberTrackerMode()
     // Live, so a reconcile adjustment posted from here is reflected; frozen once deleted.
     val existing = accountId?.let { id -> accounts.find { it.id == id } }
     // The account as first opened seeds the form (the web's useState initialisers).
-    val initial = remember { accountId?.let { id -> store.current.accounts.find { it.id == id } } }
+    val initial = remember { accountId?.let { id -> accounts.find { it.id == id } } }
 
     val owedOn = { balance: Double -> jsNumberString(max(-balance, 0.0)) }
     var name by rememberSaveable { mutableStateOf(initial?.name ?: "") }
@@ -248,7 +251,8 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
                 it.copy(
                     name = data.name,
                     type = data.type,
-                    balance = data.balance,
+                    // The store keeps the balance with upcoming transactions in it, so put them back in.
+                    balance = roundMoney(data.balance + (it.balance - existing.balance)),
                     color = data.color,
                     icon = data.icon,
                     creditLimit = data.creditLimit,

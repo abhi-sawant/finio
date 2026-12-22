@@ -2,12 +2,14 @@ import { addDays, addMonths, addWeeks, addYears, format, parseISO } from 'date-f
 import { roundMoney } from '@/store/balance';
 import {
   activeAccounts,
+  budgetMatchedAmount,
   budgetScopeKey,
   computeBudgetStatuses,
   getTotalExpenses,
   getTotalIncome,
   transactionCategoryAmounts,
   transactionsInPeriod,
+  type BudgetStatus,
 } from './calculations';
 import {
   DEFAULT_MONTH_START_DAY,
@@ -275,6 +277,9 @@ function formatSpikeTitle(categoryName: string, change: number, months: number):
  */
 const MIN_PACE_DAYS = 7;
 
+/** A category needs at least this many entries this month before "you're spending less" is news. */
+const MIN_PRAISE_ENTRIES = 2;
+
 const SEVERITY_ORDER: Record<InsightSeverity, number> = { warn: 0, info: 1, good: 2 };
 
 function categorySpend(rows: Transaction[]): Map<string, number> {
@@ -293,6 +298,39 @@ function paceToFullPeriod(amount: number, range: PeriodRange, now: Date): number
   const elapsed = daysElapsedInPeriod(range, now);
   if (elapsed <= 0) return amount;
   return roundMoney((amount / elapsed) * daysInPeriod(range));
+}
+
+/** Expenses grouped by category and note — the closest thing to "the same bill". */
+function billGroups(rows: Transaction[]): Map<string, Transaction[]> {
+  const groups = new Map<string, Transaction[]>();
+  for (const t of rows) {
+    if (t.type !== 'expense') continue;
+    const key = `${t.categoryId}|${normalizeNote(t.note)}`;
+    const group = groups.get(key);
+    if (group) group.push(t);
+    else groups.set(key, [t]);
+  }
+  return groups;
+}
+
+/**
+ * Expenses that happen once a period, so scaling them by the days elapsed would invent money: rent
+ * paid on the 2nd is not on its way to being paid fifteen times. Either a recurring rule posted it,
+ * or it appears once this period and once in an earlier one for about the same amount.
+ */
+function fixedExpenseIds(rows: Transaction[], priorPeriods: Transaction[][]): Set<string> {
+  const priors = priorPeriods.map(billGroups);
+  const fixed = new Set<string>();
+  for (const [key, group] of billGroups(rows)) {
+    for (const t of group) if (t.recurringId) fixed.add(t.id);
+    if (group.length !== 1) continue;
+    const seenBefore = priors.some((prior) => {
+      const earlier = prior.get(key);
+      return earlier?.length === 1 && amountsMatch(earlier[0].amount, group[0].amount);
+    });
+    if (seenBefore) fixed.add(group[0].id);
+  }
+  return fixed;
 }
 
 /**
@@ -350,6 +388,17 @@ export function buildInsights(input: InsightInput, options: InsightOptions): Ins
     }
 
     const current = categorySpend(rows);
+    const fixedIds = fixedExpenseIds(rows, priorMonths);
+    const fixed = categorySpend(rows.filter((t) => fixedIds.has(t.id)));
+    const entryCounts = new Map<string, number>();
+    for (const t of rows) {
+      if (t.type !== 'expense') continue;
+      for (const id of new Set(transactionCategoryAmounts(t).map((s) => s.categoryId))) {
+        entryCounts.set(id, (entryCounts.get(id) ?? 0) + 1);
+      }
+    }
+    // An empty or barely-started category may just not be logged yet, so it is no reason to praise.
+    const canPraise = elapsed * 2 >= daysInPeriod(range);
     const movements: Array<{
       categoryId: string;
       projected: number;
@@ -361,9 +410,14 @@ export function buildInsights(input: InsightInput, options: InsightOptions): Ins
       const baseline = roundMoney(baselineTotal / priorMonths.length);
       if (baseline < MIN_NOTABLE_AMOUNT) continue;
       // Pace-adjusted, or a month that is three days old always reads as a collapse in spending.
-      const projected = paceToFullPeriod(current.get(categoryId) ?? 0, range, now);
+      const fixedAmount = fixed.get(categoryId) ?? 0;
+      const variable = (current.get(categoryId) ?? 0) - fixedAmount;
+      const projected = roundMoney(fixedAmount + paceToFullPeriod(variable, range, now));
       const change = (projected - baseline) / baseline;
       if (Math.abs(change) < NOTABLE_CHANGE) continue;
+      if (change < 0 && (!canPraise || (entryCounts.get(categoryId) ?? 0) < MIN_PRAISE_ENTRIES)) {
+        continue;
+      }
       movements.push({ categoryId, projected, baseline, change });
     }
 
@@ -416,16 +470,29 @@ export function buildInsights(input: InsightInput, options: InsightOptions): Ins
     });
   }
 
+  const projectBudget = (status: BudgetStatus): number => {
+    const periodRows = transactionsInPeriod(input.transactions, status.range);
+    const priors = Array.from({ length: BASELINE_MONTHS }, (_, i) =>
+      transactionsInPeriod(input.transactions, shiftPeriod(status.range, -(i + 1))),
+    );
+    const ids = fixedExpenseIds(periodRows, priors);
+    const fixed = periodRows
+      .filter((t) => ids.has(t.id))
+      .reduce((sum, t) => sum + budgetMatchedAmount(status.budget, t), 0);
+    return roundMoney(fixed + paceToFullPeriod(status.spent - fixed, status.range, now));
+  };
   const onPace = (hasPace ? statuses : [])
-    .filter((s) => !s.isOver && paceToFullPeriod(s.spent, s.range, now) > s.limit && s.limit > 0)
-    .sort((a, b) => b.percent - a.percent);
-  for (const status of onPace.slice(0, 1)) {
+    .filter((s) => !s.isOver && s.limit > 0)
+    .map((status) => ({ status, projected: projectBudget(status) }))
+    .filter(({ status, projected }) => projected > status.limit)
+    .sort((a, b) => b.status.percent - a.status.percent);
+  for (const { status, projected } of onPace.slice(0, 1)) {
     insights.push({
       id: `budget-pace:${budgetScopeKey(status.budget)}:${periodKey}`,
       kind: 'budget-pace',
       severity: 'warn',
       title: `${budgetName(status.budget)} is on pace to go over`,
-      detail: `At this rate you'll spend ${money(paceToFullPeriod(status.spent, status.range, now))} against a ${money(status.limit)} limit.`,
+      detail: `At this rate you'll spend ${money(projected)} against a ${money(status.limit)} limit.`,
       action: { type: 'navigate', to: '/budgets', label: 'Review budgets' },
     });
   }

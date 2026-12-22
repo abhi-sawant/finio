@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Plus, ChevronDown, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { formatCurrency, shouldCompactGroup } from '@/utils/formatters';
 import {
@@ -25,7 +26,7 @@ import { noteFigureClass } from '@/components/ui/note-figure';
 export default function Accounts() {
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const accounts = useFinanceStore((s) => s.accounts);
+  const { accounts, posted } = useLedger();
   const transactions = useFinanceStore((s) => s.transactions);
   const deleteAccount = useFinanceStore((s) => s.deleteAccount);
   const setAccountArchived = useFinanceStore((s) => s.setAccountArchived);
@@ -163,6 +164,7 @@ export default function Accounts() {
                 <AccountCard
                   key={account.id}
                   account={account}
+                  transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/edit-account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
@@ -182,6 +184,7 @@ export default function Accounts() {
                 <AccountCard
                   key={account.id}
                   account={account}
+                  transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/edit-account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
@@ -201,6 +204,7 @@ export default function Accounts() {
                 <AccountCard
                   key={account.id}
                   account={account}
+                  transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/edit-account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
@@ -228,6 +232,7 @@ export default function Accounts() {
                   <AccountCard
                     key={account.id}
                     account={account}
+                    transactions={posted}
                     forceCompact={archivedCompact}
                     transactionCount={txCountByAccount.get(account.id) ?? 0}
                     onClick={() => navigate(`/edit-account/${account.id}`)}

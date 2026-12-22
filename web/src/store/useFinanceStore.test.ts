@@ -2211,3 +2211,111 @@ describe('transactions-only mode', () => {
     expect(accounts.find((a) => a.id === id)?.balance).toBe(0);
   });
 });
+
+describe('linked pairs stay together', () => {
+  const store = () => useFinanceStore.getState();
+  const NOW = new Date(2026, 5, 15, 12);
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(NOW);
+    seed([account('bank', 1_000_000)]);
+  });
+  afterEach(() => void vi.useRealTimers());
+
+  function loan(startDate = new Date(2026, 6, 5)) {
+    return store().addLoan({
+      name: 'Loan',
+      principal: 12000,
+      interestRate: 0,
+      tenureMonths: 12,
+      startDate: startDate.toISOString(),
+      accountId: 'bank',
+      categoryId: 'cat-27',
+    });
+  }
+  const prepay = (loanId: string, amount: number) =>
+    store().addLoanPrepayment({ loanId, amount, date: NOW.toISOString(), note: '' });
+
+  it('stops the EMI rule where a prepayment ends the loan, then closes the loan', () => {
+    const id = loan();
+    prepay(id, 9500);
+    expect(store().recurring[0].maxOccurrences).toBe(3);
+
+    vi.setSystemTime(new Date(2027, 5, 15));
+    const posted = store().processRecurring();
+    expect(posted.map((t) => t.amount)).toEqual([1000, 1000, 500]);
+    expect(store().loans[0].closedAt).toBeDefined();
+    expect(store().processRecurring()).toEqual([]);
+  });
+
+  it('deleting a prepayment gives the money back and reopens the loan; undo reverses both', () => {
+    const id = loan();
+    prepay(id, 12000);
+    expect(store().loans[0].closedAt).toBeDefined();
+    expect(store().accounts[0].balance).toBe(988_000);
+
+    const removed = store().deleteLoanPrepayment(store().loanPrepayments[0].id)!;
+    expect(store().accounts[0].balance).toBe(1_000_000);
+    expect(store().transactions).toEqual([]);
+    expect(store().loans[0].closedAt).toBeUndefined();
+
+    store().restoreLoanPrepayment(removed);
+    expect(store().accounts[0].balance).toBe(988_000);
+    expect(store().loanPrepayments).toHaveLength(1);
+    expect(store().loans[0].closedAt).toBeDefined();
+  });
+
+  it('deleting the transaction of a prepayment removes the prepayment too', () => {
+    const id = loan();
+    prepay(id, 5000);
+    const tx = store().deleteTransaction(store().transactions[0].id)!;
+    expect(store().loanPrepayments).toEqual([]);
+    expect(store().recurring[0].maxOccurrences).toBe(12);
+    store().restoreTransaction(tx);
+    expect(store().loanPrepayments).toHaveLength(1);
+    expect(store().recurring[0].maxOccurrences).toBe(7);
+  });
+
+  it('undoing a goal-funding charge takes its contribution back', () => {
+    const goalId = store().addGoal({ name: 'Trip', icon: 'plane', color: '#000', targetAmount: 9 });
+    store().addRecurring({
+      type: 'expense',
+      amount: 700,
+      accountId: 'bank',
+      categoryId: 'cat-1',
+      note: '',
+      labels: [],
+      frequency: 'monthly',
+      startDate: new Date(2026, 5, 1).toISOString(),
+      goalId,
+    });
+    const ids = store()
+      .processRecurring()
+      .map((t) => t.id);
+    expect(store().goalContributions).toHaveLength(1);
+    const removed = store().bulkDeleteTransactions(ids);
+    expect(store().goalContributions).toEqual([]);
+    store().restoreTransactions(removed);
+    expect(store().goalContributions).toHaveLength(1);
+  });
+
+  it('resuming a rule can skip what was missed', () => {
+    const ruleId = store().addRecurring({
+      type: 'expense',
+      amount: 100,
+      accountId: 'bank',
+      categoryId: 'cat-1',
+      note: '',
+      labels: [],
+      frequency: 'monthly',
+      startDate: new Date(2026, 5, 20).toISOString(),
+    });
+    store().setRecurringPaused(ruleId, true);
+    vi.setSystemTime(new Date(2026, 9, 1));
+    store().setRecurringPaused(ruleId, false, { skipMissed: true });
+    expect(store().processRecurring()).toEqual([]);
+    vi.setSystemTime(new Date(2026, 9, 21));
+    expect(store().processRecurring()).toHaveLength(1);
+  });
+});

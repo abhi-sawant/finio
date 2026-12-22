@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency, formatShortDate } from '@/utils/formatters';
 import { buildInsights, type Insight, type SubscriptionCandidate } from '@/utils/insights';
 import { normalizeMonthStartDay, periodLabel, periodRange } from '@/utils/period';
@@ -36,12 +37,11 @@ const SEVERITY_ICON = {
 
 export function InsightsFeed() {
   const navigate = useNavigate();
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { accounts, reportable: transactions } = useLedger();
   const categories = useFinanceStore((s) => s.categories);
   const labels = useFinanceStore((s) => s.labels);
   const budgets = useFinanceStore((s) => s.budgets);
   const recurring = useFinanceStore((s) => s.recurring);
-  const accounts = useFinanceStore((s) => s.accounts);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const trackerMode = useFinanceStore((s) => s.settings.trackingMode === 'transactions');
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));

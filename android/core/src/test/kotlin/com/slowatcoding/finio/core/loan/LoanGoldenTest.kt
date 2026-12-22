@@ -24,6 +24,14 @@ class LoanGoldenTest {
             "loanStatus" -> Golden.encode(loanStatus(loan(c), c.arg(1).instant))
             "maxPrepayment" -> JsonPrimitive(maxPrepayment(loan(c), c.arg(1).instant))
             "simulatePrepaymentImpact" -> Golden.encode(simulatePrepaymentImpact(loan(c), Golden.decode(c.arg(1))))
+            "loanScheduleInput" -> Golden.encode(loanScheduleInput(Golden.decode(c.arg(0)), Golden.decode(c.arg(1))))
+            "syncLoanRules" -> Golden.encode(syncLoanRules(Golden.decode(c.arg(0)), Golden.decode(c.arg(1)), Golden.decode(c.arg(2))))
+            "loanInstallmentAmount" -> JsonPrimitive(
+                loanInstallmentAmount(Golden.decode(c.arg(0)), Golden.decode(c.arg(1)), c.arg(2).i, c.arg(3).d),
+            )
+            "loansOutstandingAt" -> JsonPrimitive(
+                loansOutstandingAt(Golden.decode(c.arg(0)), Golden.decode(c.arg(1)), c.arg(2).instant),
+            )
             else -> null
         }
     }

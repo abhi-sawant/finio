@@ -46,7 +46,7 @@ npm run dev | build | preview | test | lint | format
 npm run gen:fixtures     # regenerate spec/fixtures from the TS logic
 
 # Android (from android/; JDK = Android Studio's JBR)
-./gradlew :core:test           # pure domain logic + golden fixtures (28 modules, ~10.7k cases)
+./gradlew :core:test           # pure domain logic + golden fixtures (27 modules, ~7.8k cases)
 ./gradlew :app:assembleDebug   # debug APK
 ```
 
@@ -196,7 +196,32 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
 - **INR only:** Multi-currency was removed in persisted-schema v4. `formatCurrency(amount, compact?)` hardcodes INR/`en-IN`; there is no per-account or per-setting currency field. Old persisted state and old backup JSON are stripped of the legacy `currency` key on load and on import.
 - **"This month" is a financial month:** every month window comes from `web/src/utils/period.ts` and starts on `Settings.monthStartDay` (1–28, default 1), so a 25th-of-the-month salary cycle runs 25 Jun–24 Jul. Never call `startOfMonth`/`endOfMonth` directly in feature code — use `periodRange`/`monthPeriodStart` (or `getCurrentMonthTransactions(txns, monthStartDay)`) or the app will disagree with itself. `Year in Review` walks financial _years_ the same way — see `buildYearInReview()` in `analytics.ts`.
 - **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
-- **Recurring processing:** `processRecurring()` (from `useFinanceStore`) generates any overdue recurring transactions. Today it runs **only** once on hydration inside `Layout` (so only when the first route rendered is a `<Layout>` route) and from the Recurring page — **not** on resume from background, and not when the app is opened straight onto a full-screen route such as `/add-transaction` or `/share-target`. Generated rows are announced by an Undo toast. `planRecurring` skips paused rules, stops at `endDate` and `maxOccurrences`, and requires both accounts to exist for a transfer rule. Before saving a rule dated in the past, preview it with `previewBackfill()` — "start from today" is expressed as `lastRunDate = lastOccurrenceOnOrBefore(rule, now)`, which keeps the cadence anchored to `startDate` while skipping the history.
+- **What counts today:** `Account.balance` includes every recorded transaction, whatever its date.
+  Screens show less than that, through [`ledger.ts`](web/src/utils/ledger.ts) (`useLedger` on web,
+  `rememberLedger` on Android): a transaction dated after today is *upcoming* and isn't in any
+  balance or total yet, and the money side of a settled debt is never income or spending, budgets
+  included. Balances must be worked out from the full list, income and spending from
+  `reportableTransactions()`. "Safe to spend" holds back upcoming expenses and every recurring
+  expense due before the budget period ends.
+- **Recurring processing:** `processRecurring()` (from `useFinanceStore`) generates any overdue
+  recurring transactions. It runs from `Layout` on hydration, when the app is returned to and when the
+  day changes (Android: the foreground pass), and from the Recurring page — not when the app is opened
+  straight onto a full-screen route such as `/add-transaction`. On web only the focused window runs it.
+  Generated rows are announced by an Undo toast. Every occurrence is counted from `startDate`
+  (`occurrenceAt`), never from the previous run, or a rule on the 31st drifts to the 28th for good.
+  `planRecurring` skips paused rules, stops at `endDate` and `maxOccurrences`, and requires both
+  accounts to exist for a transfer rule. Before saving a rule dated in the past, preview it with
+  `previewBackfill()` — "start from today" is expressed as `lastRunDate = lastOccurrenceOnOrBefore(rule,
+  now)`. Resuming a paused rule asks before posting what it missed; skipping is
+  `setRecurringPaused(id, false, { skipMissed: true })`.
+- **Linked rows are one event.** A settled `DebtEntry`, the `GoalContribution` a goal-funding rule
+  posts (`transactionId`) and a `LoanPrepayment` each belong to a transaction. Deleting either side of
+  a settlement or prepayment deletes both, deleting a recurring transaction deletes its contribution,
+  Undo restores them, and editing the transaction carries its amount and date over
+  (`removeLinkedRows` / `restoreLinkedRows` / `syncLinkedRows` in the store).
+- **A card's due is its statement, not its balance:** `getCreditCardDueInfo(account, transactions)`
+  works out the balance at the last close and takes off what was paid since. Later purchases belong to
+  the next bill.
 - **Fixed and recurring deposits are accounts (`type: 'fd' | 'rd'`) with `Account.deposit` terms.**
   Their value is derived in [`web/src/utils/deposit.ts`](web/src/utils/deposit.ts) and never stored. An FD
   compounds at its chosen frequency over actual days / 365. An RD compounds quarterly, and each
@@ -222,7 +247,10 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   `addLoan` advances the rule's `occurrenceCount`/`lastRunDate` past them (the RD "fold" pattern),
   so nothing is back-posted. `addLoan(data, { logPastEmis: true })` — the "Log past EMIs as
   transactions" switch on Add Loan — leaves the rule's history empty and the page runs
-  `processRecurring()` to post them immediately, with an Undo toast. A `LoanPrepayment` is
+  `processRecurring()` to post them immediately, with an Undo toast. Prepayments shorten the loan, so
+  `syncLoanRules()` keeps the rule's `maxOccurrences` at the length of the *current* schedule, the last
+  EMI is only what is left, and the loan closes itself once nothing is owed (deleting the prepayment
+  that closed it reopens it). A `LoanPrepayment` is
   real money leaving an account, so it creates a genuine `Transaction` too (`transactionId`), the
   same convention as a settled `DebtEntry`.
 - **Merchants are a view, not an entity.** [`web/src/utils/merchants.ts`](web/src/utils/merchants.ts) groups
@@ -238,17 +266,25 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   [`web/src/utils/netWorth.ts`](web/src/utils/netWorth.ts) prefers a snapshot over reconstruction for any
   closed month. Only _completed_ months are ever captured, the month in progress is always live, and
   `periodKey` — not `id` — is a snapshot's real identity, which is why `importData` dedupes on it.
+  Snapshots hold account balances only: what is still owed on loans is subtracted when the trend is
+  drawn (`netWorthWithLoansAt`), from each loan's schedule.
 - **The forecast models liquid cash only:** [`web/src/utils/forecast.ts`](web/src/utils/forecast.ts) projects
   open, non-credit accounts. Card spending contributes nothing until the payment transfer leaves an
   account, and an internal transfer nets to zero — `liquidDelta()` is the single place that rule
   lives. Anything counted in the recurring projection must stay out of the category-average estimate
   (that is what the `recurringId` filter is for), or every subscription — and every loan EMI, which
-  is just another recurring rule — is billed twice.
+  is just another recurring rule — is billed twice. Income with no rule that arrives monthly is
+  detected (`detectRegularIncome`) and projected; with none, the card says so.
 - **Insight copy never formats money itself:** `buildInsights()` takes a `formatAmount` callback so
   the feed honours `Settings.hideAmounts`. Comparisons against the current month are always
-  pace-adjusted via `paceToFullPeriod`, or a month three days old reads as a spending collapse.
+  pace-adjusted via `paceToFullPeriod`, or a month three days old reads as a spending collapse —
+  except bills that happen once a period (`fixedExpenseIds`), which are counted as they are. A drop is
+  only praised from half-way through the month and with at least two entries.
   A subscription candidate's `nextDate` is guaranteed to be in the future, so accepting the offered
   recurring rule can never backfill charges that are already in the ledger.
+- **A reminder's title is worded when it is shown,** by `notificationTitle()`: the stored title carries
+  `{due}` and `dueAt`, because the schedule may be days old by then. The schedule is rebuilt after
+  every change to the data behind it.
 - **A reminder's id is its dedupe contract:** the schedule is rebuilt from scratch on every app
   open, so `buildNotificationSchedule` must produce byte-identical ids each time or every
   reminder fires again on the next launch. Ids are keyed on the _occurrence_ — the due date, or

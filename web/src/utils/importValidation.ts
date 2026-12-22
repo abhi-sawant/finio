@@ -452,6 +452,8 @@ const parseGoalContribution: RowParser<GoalContribution> = (row) => {
   const date = asIsoDate(row.date);
   if (!date) return `unparseable date "${String(row.date)}"`;
 
+  const transactionId = asId(row.transactionId);
+
   return {
     id,
     goalId,
@@ -459,6 +461,7 @@ const parseGoalContribution: RowParser<GoalContribution> = (row) => {
     date,
     note: asString(row.note, ''),
     createdAt: asIsoDate(row.createdAt) ?? date,
+    ...(transactionId ? { transactionId } : {}),
   };
 };
 

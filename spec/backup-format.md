@@ -26,7 +26,7 @@ A JSON object with these 16 keys, in this order:
 | `recurring`         | `RecurringTransaction[]` | `lastRunDate` is written as `null` when never run         |
 | `templates`         | `TransactionTemplate[]`  |                                                          |
 | `goals`             | `Goal[]`                 |                                                          |
-| `goalContributions` | `GoalContribution[]`     |                                                          |
+| `goalContributions` | `GoalContribution[]`     | optional `transactionId`: the recurring transaction it was posted with |
 | `people`            | `Person[]`               |                                                          |
 | `debtEntries`       | `DebtEntry[]`            |                                                          |
 | `netWorthSnapshots` | `NetWorthSnapshot[]`     | identity is `periodKey`, not `id`                        |

@@ -41,11 +41,16 @@ class NetWorthGoldenTest {
                     .forEach { (k, v) -> put(k, JsonPrimitive(v)) }
             }
             "netWorthAt" -> netWorthAt(ledger.decodeArg(c, 0), ledger.decodeArg(c, 1), c.arg(2).instantArg).json()
+            "netWorthWithLoansAt" -> netWorthWithLoansAt(
+                ledger.decodeArg(c, 0), ledger.decodeArg(c, 1), ledger.decodeArg(c, 2), ledger.decodeArg(c, 3), c.arg(4).instantArg,
+            ).json()
             "buildNetWorthSeries" -> c.arg(0).jsonObject.let { o ->
                 val input = NetWorthSeriesInput(
                     accounts = o.field<List<Account>>("accounts"),
                     transactions = o.field<List<Transaction>>("transactions"),
                     snapshots = o.field<List<NetWorthSnapshot>>("snapshots"),
+                    loans = if ("loans" in o) o.field("loans") else emptyList(),
+                    loanPrepayments = if ("loanPrepayments" in o) o.field("loanPrepayments") else emptyList(),
                     now = o["now"]?.instantArg,
                     monthStartDay = o.intOrNull("monthStartDay"),
                     months = o.intOrNull("months"),

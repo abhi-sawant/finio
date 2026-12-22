@@ -1,4 +1,13 @@
-import { addDays, addMonths, addWeeks, addYears, isAfter, parseISO } from 'date-fns';
+import {
+  addDays,
+  addMonths,
+  addWeeks,
+  addYears,
+  differenceInCalendarDays,
+  isAfter,
+  parseISO,
+} from 'date-fns';
+import { roundMoney } from './balance';
 import type { RecurringTransaction } from '@/types';
 
 /** Safety cap on how many occurrences a single rule may generate in one pass. */
@@ -7,17 +16,48 @@ export const MAX_OCCURRENCES_PER_RULE = 365;
 /** Upper bound on the walk in `lastOccurrenceOnOrBefore` — ~55 years of a daily rule. */
 const MAX_SCAN_STEPS = 20_000;
 
-export function nextOccurrence(date: Date, freq: RecurringTransaction['frequency']): Date {
+type Frequency = RecurringTransaction['frequency'];
+
+/**
+ * Occurrence `index` (0-based) of a schedule. Always counted from the start date, never from the
+ * previous run: stepping from 28 February would leave a rule that starts on the 31st on the 28th
+ * for good.
+ */
+export function occurrenceAt(start: Date, freq: Frequency, index: number): Date {
   switch (freq) {
     case 'daily':
-      return addDays(date, 1);
+      return addDays(start, index);
     case 'weekly':
-      return addWeeks(date, 1);
+      return addWeeks(start, index);
     case 'monthly':
-      return addMonths(date, 1);
+      return addMonths(start, index);
     case 'yearly':
-      return addYears(date, 1);
+      return addYears(start, index);
   }
+}
+
+/**
+ * The index of the period `date` falls in. Compared by calendar month or year rather than by exact
+ * date, so a run recorded on the wrong day (a 28th from before this was anchored) still counts as
+ * that month's run and is never charged twice.
+ */
+function occurrenceIndex(start: Date, freq: Frequency, date: Date): number {
+  switch (freq) {
+    case 'daily':
+      return differenceInCalendarDays(date, start);
+    case 'weekly':
+      return Math.floor(differenceInCalendarDays(date, start) / 7);
+    case 'monthly':
+      return (date.getFullYear() - start.getFullYear()) * 12 + (date.getMonth() - start.getMonth());
+    case 'yearly':
+      return date.getFullYear() - start.getFullYear();
+  }
+}
+
+/** The index of the occurrence due after `last`: 0 when the rule never ran, or ran before `start`. */
+function nextIndex(start: Date, freq: Frequency, last: Date | null): number {
+  if (!last || differenceInCalendarDays(last, start) < 0) return 0;
+  return occurrenceIndex(start, freq, last) + 1;
 }
 
 function parseDate(value: string | null | undefined): Date | null {
@@ -44,9 +84,13 @@ export function remainingOccurrences(rule: RecurringTransaction): number {
 export function nextDueDate(rule: RecurringTransaction): Date | null {
   if (remainingOccurrences(rule) <= 0) return null;
 
-  const last = parseDate(rule.lastRunDate);
-  const next = last ? nextOccurrence(last, rule.frequency) : parseDate(rule.startDate);
-  if (!next) return null;
+  const start = parseDate(rule.startDate);
+  if (!start) return null;
+  const next = occurrenceAt(
+    start,
+    rule.frequency,
+    nextIndex(start, rule.frequency, parseDate(rule.lastRunDate)),
+  );
 
   const end = parseDate(rule.endDate);
   if (end && isAfter(next, end)) return null;
@@ -72,8 +116,8 @@ export function lastOccurrenceOnOrBefore(
   if (!start || isAfter(start, now)) return null;
 
   let last = start;
-  for (let step = 0; step < MAX_SCAN_STEPS; step += 1) {
-    const next = nextOccurrence(last, rule.frequency);
+  for (let step = 1; step <= MAX_SCAN_STEPS; step += 1) {
+    const next = occurrenceAt(start, rule.frequency, step);
     if (isAfter(next, now)) return last;
     last = next;
   }
@@ -99,19 +143,21 @@ export function futureOccurrences(
 ): Date[] {
   if (isRulePaused(rule)) return [];
 
+  const start = parseDate(rule.startDate);
+  if (!start) return [];
   const end = parseDate(rule.endDate);
   const dates: Date[] = [];
   let remaining = remainingOccurrences(rule);
-  let cursor = nextDueDate(rule);
+  const first = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate));
 
   for (let step = 0; step < MAX_SCAN_STEPS; step += 1) {
-    if (!cursor || remaining <= 0 || dates.length >= cap) break;
+    if (remaining <= 0 || dates.length >= cap) break;
+    const cursor = occurrenceAt(start, rule.frequency, first + step);
     if (isAfter(cursor, to)) break;
     if (end && isAfter(cursor, end)) break;
 
     remaining -= 1;
     if (isAfter(cursor, from)) dates.push(cursor);
-    cursor = nextOccurrence(cursor, rule.frequency);
   }
 
   return dates;
@@ -156,9 +202,10 @@ export function planRecurring(
     const allowance = Math.min(remainingOccurrences(rule), MAX_OCCURRENCES_PER_RULE);
     if (allowance <= 0) return rule;
 
-    const last = parseDate(rule.lastRunDate);
-    let next = last ? nextOccurrence(last, rule.frequency) : parseDate(rule.startDate);
-    if (!next) return rule;
+    const start = parseDate(rule.startDate);
+    if (!start) return rule;
+    let index = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate));
+    let next = occurrenceAt(start, rule.frequency, index);
 
     const end = parseDate(rule.endDate);
     let lastRun: Date | null = null;
@@ -169,7 +216,8 @@ export function planRecurring(
       occurrences.push({ rule, date: next });
       ruleGenerated += 1;
       lastRun = next;
-      next = nextOccurrence(next, rule.frequency);
+      index += 1;
+      next = occurrenceAt(start, rule.frequency, index);
     }
 
     if (
@@ -219,4 +267,47 @@ export function previewBackfill(
     lastDate: dates[dates.length - 1] ?? null,
     capped: plan.cappedRuleIds.length > 0,
   };
+}
+
+/** A paused rule with its pause lifted. The key is dropped, so it serializes as if never paused. */
+export function withoutPause(rule: RecurringTransaction): RecurringTransaction {
+  const resumed = { ...rule };
+  delete resumed.pausedAt;
+  return resumed;
+}
+
+/**
+ * The rule as it should be when it starts again without its missed occurrences: parked on the last
+ * one that already passed. `countMissed` also uses them up against `maxOccurrences` — right for a
+ * loan, whose schedule moves on by date whether or not Finio posted the EMI.
+ */
+export function skipMissedOccurrences(
+  rule: RecurringTransaction,
+  now: Date,
+  countMissed = false,
+): RecurringTransaction {
+  const missed = futureOccurrences(withoutPause(rule), new Date(0), now, MAX_SCAN_STEPS);
+  if (missed.length === 0) return rule;
+  return {
+    ...rule,
+    lastRunDate: missed[missed.length - 1].toISOString(),
+    occurrenceCount: rule.occurrenceCount + (countMissed ? missed.length : 0),
+  };
+}
+
+/**
+ * What expense rules will still charge up to `until`, today included — the money a "safe to spend"
+ * figure has to hold back. Counts every occurrence, so a weekly rule is reserved for each week left.
+ */
+export function upcomingRuleExpenses(
+  rules: RecurringTransaction[],
+  now: Date,
+  until: Date,
+): number {
+  let total = 0;
+  for (const rule of rules) {
+    if (rule.type !== 'expense') continue;
+    total += futureOccurrences(rule, now, until).length * rule.amount;
+  }
+  return roundMoney(total);
 }

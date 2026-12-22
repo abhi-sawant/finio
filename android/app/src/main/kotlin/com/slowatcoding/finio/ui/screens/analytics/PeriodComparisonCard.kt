@@ -36,6 +36,7 @@ import com.slowatcoding.finio.ui.charts.CardTitle
 import com.slowatcoding.finio.ui.charts.ChartCard
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.components.CategoryIcon
 import com.slowatcoding.finio.ui.components.parseHexColor
@@ -92,7 +93,7 @@ fun PeriodComparisonCard(modifier: Modifier = Modifier) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val transactions = state.transactions
+    val transactions = rememberLedger().reportable
     val categories = state.categories
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
     var type by rememberSaveable { mutableStateOf(PeriodType.Monthly) }

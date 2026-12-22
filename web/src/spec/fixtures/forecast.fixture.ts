@@ -3,6 +3,7 @@ import {
   DEFAULT_FORECAST_DAYS,
   DEFAULT_LOOKBACK_DAYS,
   buildCashFlowForecast,
+  detectRegularIncome,
   categoryDailyAverages,
   liquidAccountIds,
   liquidBalance,
@@ -446,6 +447,57 @@ export default function cases(): GoldenCase[] {
       days: 60,
     },
   ];
+  // Salary with no rule, a planned purchase, and near misses for the income detector.
+  const pay = (id: string, amount: number, date: string, extra: Partial<Transaction> = {}) =>
+    tx({ id, type: 'income', amount, date, note: 'ACME Salary', categoryId: 'cat-9', ...extra });
+  const salaried = [
+    pay('s1', 80000, '2026-04-01T04:00:00.000Z'),
+    pay('s2', 82000, '2026-05-01T04:00:00.000Z'),
+    pay('s3', 81000, '2026-06-01T04:00:00.000Z'),
+    pay('f1', 5000, '2026-05-10T04:00:00.000Z', { note: 'Freelance' }),
+    pay('g1', 900, '2026-05-01T04:00:00.000Z', { note: 'Gift' }),
+    pay('g2', 100, '2026-06-01T04:00:00.000Z', { note: 'Gift' }),
+    pay('i1', 40, '2026-05-31T04:00:00.000Z', { note: '', categoryId: 'cat-23' }),
+    pay('i2', 42, '2026-05-01T04:00:00.000Z', { note: '', categoryId: 'cat-23' }),
+  ];
+  const planned = tx({
+    id: 'laptop',
+    type: 'expense',
+    amount: 60000,
+    date: '2026-06-28T04:00:00.000Z',
+    note: 'Laptop',
+  });
+  const current = [account({ id: 'current', balance: 10000 })];
+  const salaryRule = rule({
+    id: 'rule-salary',
+    amount: 80000,
+    type: 'income',
+    note: 'acme salary',
+  });
+  for (const [rows, rules, now] of [
+    [salaried, [], T_NOW],
+    [salaried, [salaryRule], T_NOW],
+    [salaried, [], at(2026, 8, 20)],
+  ] as Array<[Transaction[], RecurringTransaction[], Date]>) {
+    out.push(
+      gc(
+        'detectRegularIncome',
+        [rows, rules, current, now],
+        detectRegularIncome(rows, rules, current, now),
+      ),
+    );
+  }
+  testInputs.push(
+    { accounts: current, transactions: salaried, recurring: [], now: T_NOW, days: 60 },
+    {
+      accounts: current,
+      transactions: salaried,
+      upcoming: [planned, { ...planned, id: 'later', date: '2027-06-28T04:00:00.000Z' }],
+      recurring: [],
+      now: T_NOW,
+      days: 30,
+    },
+  );
   for (const input of testInputs) {
     out.push(gc('buildCashFlowForecast', [input], buildCashFlowForecast(input)));
   }

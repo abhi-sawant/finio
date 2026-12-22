@@ -13,6 +13,8 @@ import com.slowatcoding.finio.core.notify.ScheduledNotification
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.withTimeoutOrNull
+import com.slowatcoding.finio.FinioApp
 
 /*
  * The Android side of web/src/services/notifications.ts `refreshNotifications` + the service
@@ -89,14 +91,29 @@ object NotificationScheduler {
     }
 }
 
-/** Both wake-ups: show what's due, then arm the next one-shot. Never touches the finance data. */
+/**
+ * Both wake-ups: rebuild the schedule from the data as it is now, show what's due, arm the next
+ * one-shot. Rebuilding matters when the app hasn't been opened for days; if it can't be done in
+ * time, the stored schedule is used.
+ */
 class NotificationWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val container = (applicationContext as? FinioApp)?.container
+        val rebuilt = container != null && withTimeoutOrNull(REBUILD_TIMEOUT_MS) {
+            container.awaitHydrated()
+            container.refreshReminders()
+        } == true
+        if (rebuilt) return@withContext Result.success()
+
         val now = System.currentTimeMillis()
         runCatching { NotificationRunner.runDue(applicationContext, now) }
         // Don't REPLACE ourselves while running as the one-shot: enqueueing the next one-shot
         // under the same unique name cancels this run — harmless, since runDue already finished.
         runCatching { NotificationScheduler.scheduleNext(applicationContext, now) }
         Result.success()
+    }
+
+    private companion object {
+        const val REBUILD_TIMEOUT_MS = 20_000L
     }
 }

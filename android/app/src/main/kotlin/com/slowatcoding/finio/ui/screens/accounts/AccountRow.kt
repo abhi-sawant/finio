@@ -31,7 +31,9 @@ import com.slowatcoding.finio.core.deposit.depositCaption
 import com.slowatcoding.finio.core.deposit.isDepositAccount
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
+import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.ui.common.MoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
@@ -59,6 +61,8 @@ private fun dueLabel(daysUntilDue: Int): String = when {
 @Composable
 fun AccountRow(
     account: Account,
+    /** Everything `account.balance` counts, for a card's statement due. */
+    transactions: List<Transaction>,
     money: MoneyFormatter,
     onClick: () -> Unit,
     onDelete: (() -> Unit)?,
@@ -74,7 +78,7 @@ fun AccountRow(
     val utilization = getCreditUtilization(account)
     // Card dues and the amount shown come from the balance, which transactions-only mode doesn't
     // keep. An open deposit's accrued value comes from its terms, so it stays.
-    val dueInfo = if (trackerMode) null else getCreditCardDueInfo(account)
+    val dueInfo = if (trackerMode) null else remember(account, transactions, rememberToday()) { getCreditCardDueInfo(account, transactions) }
     val isDeposit = isDepositAccount(account)
     val shownBalance = accountDisplayValue(account)
     val showAmount = !trackerMode || (isDeposit && !isArchived)
@@ -113,7 +117,9 @@ fun AccountRow(
                 )
                 if (dueInfo != null) {
                     Text(
-                        "${dueLabel(dueInfo.daysUntilDue)} · Min ${money(dueInfo.minimumDue, compact = true)}",
+                        "${dueLabel(dueInfo.daysUntilDue)} · " +
+                            if (dueInfo.minimumDue > 0) "Min ${money(dueInfo.minimumDue, compact = true)}"
+                            else "${money(dueInfo.outstanding, compact = true)} left",
                         Modifier.padding(top = 2.dp),
                         style = FinioType.label,
                         color = when {

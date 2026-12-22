@@ -1,10 +1,11 @@
 package com.slowatcoding.finio.core.calc
 
 import com.slowatcoding.finio.core.js.addDays
+import com.slowatcoding.finio.core.js.addMonths
 import com.slowatcoding.finio.core.js.differenceInCalendarDays
 import com.slowatcoding.finio.core.js.endOfWeek
 import com.slowatcoding.finio.core.js.format
-import com.slowatcoding.finio.core.js.isSameDay
+import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.js.startOfDay
@@ -18,13 +19,15 @@ import com.slowatcoding.finio.core.period.PeriodRange
 import com.slowatcoding.finio.core.period.WEEK_STARTS_ON
 import com.slowatcoding.finio.core.store.futureOccurrences
 import java.time.Instant
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
 // Port of web/src/utils/forecast.ts — cash-flow forecast.
 //
-// Projects *liquid* cash — open, non-credit, non-deposit accounts — forward from recurring rules
-// (known amounts on known dates) and the recent per-category spending average (everything else).
+// Projects *liquid* cash — open, non-credit, non-deposit accounts — forward from recurring rules and
+// transactions dated ahead (known amounts on known dates), income that arrives every month without a
+// rule, and the recent per-category spending average (everything else).
 // Card spending only appears when the card payment transfer does, so nothing is double-counted.
 
 /** How far ahead the projection runs by default. */
@@ -69,7 +72,75 @@ fun liquidDelta(rule: RecurringTransaction, liquid: Set<String>): Double =
 fun liquidDelta(t: Transaction, liquid: Set<String>): Double =
     liquidDelta(t.type, t.amount, t.accountId, t.toAccountId, liquid)
 
+/** How far back regular income is looked for: enough for three or four paydays. */
+private const val INCOME_LOOKBACK_DAYS = 125
+
+/** How far one month's pay may sit from the typical one and still be the same income. */
+private const val INCOME_TOLERANCE = 0.25
+
+/** Income that arrives about once a month but has no recurring rule — usually a salary. */
+data class RegularIncome(
+    val key: String,
+    val note: String,
+    val categoryId: String,
+    val accountId: String,
+    /** The median of the payments seen. */
+    val amount: Double,
+    /** ISO date of the latest payment; the next is expected a month later. */
+    val lastDate: String,
+)
+
+/**
+ * Finds monthly income nobody made a rule for. Without it the forecast has spending but no pay, and
+ * always falls. Needs two payments 26–35 days apart, close in amount, with the latest still recent.
+ */
+fun detectRegularIncome(
+    transactions: List<Transaction>,
+    recurring: List<RecurringTransaction>,
+    accounts: List<Account>,
+    now: Instant = nowInstant(),
+): List<RegularIncome> {
+    val liquid = liquidAccountIds(accounts)
+    val from = startOfDay(addDays(now, -INCOME_LOOKBACK_DAYS))
+    val rules = recurring.filter { it.type == TransactionType.Income }
+
+    val groups = LinkedHashMap<String, MutableList<Transaction>>()
+    for (t in transactions) {
+        if (t.type != TransactionType.Income || !t.recurringId.isNullOrEmpty() || t.accountId !in liquid) continue
+        val date = parseIso(t.date) ?: continue
+        if (date.isBefore(from) || date.isAfter(now)) continue
+        val note = normalizeNote(t.note)
+        val covered = rules.any { rule ->
+            (rule.accountId == t.accountId && rule.categoryId == t.categoryId) ||
+                (note.isNotEmpty() && normalizeNote(rule.note) == note)
+        }
+        if (covered) continue
+        groups.getOrPut("${t.accountId}|${note.ifEmpty { t.categoryId }}") { mutableListOf() } += t
+    }
+
+    val found = mutableListOf<RegularIncome>()
+    for ((key, rows) in groups) {
+        if (rows.size < 2) continue
+        val sorted = rows.sortedBy { it.date }
+        val regular = sorted.zipWithNext().all { (a, b) ->
+            differenceInCalendarDays(iso(b.date), iso(a.date)) in 26..35
+        }
+        if (!regular) continue
+
+        val amounts = sorted.map { it.amount }.sorted()
+        val mid = amounts.size / 2
+        val typical = if (amounts.size % 2 == 0) (amounts[mid - 1] + amounts[mid]) / 2 else amounts[mid]
+        if (amounts.any { abs(it - typical) > typical * INCOME_TOLERANCE }) continue
+
+        val latest = sorted.last()
+        if (differenceInCalendarDays(now, iso(latest.date)) > 40) continue
+        found += RegularIncome(key, latest.note, latest.categoryId, latest.accountId, roundMoney(typical), latest.date)
+    }
+    return found.sortedWith { a, b -> forecastOrder(b.amount - a.amount) }
+}
+
 data class ScheduledFlow(
+    /** The rule's id, `income:<key>` for detected income, or `tx:<id>` for a dated transaction. */
     val ruleId: String,
     val note: String,
     val categoryId: String,
@@ -109,8 +180,12 @@ data class CashFlowForecast(
     val endBalance: Double,
     /** One point per day, starting with today at the current balance. */
     val points: List<ForecastPoint>,
-    /** Every projected recurring occurrence in the window, chronologically. */
+    /** Every projected dated flow in the window, chronologically. */
     val scheduled: List<ScheduledFlow>,
+    /** Monthly income that was detected rather than set up as a rule. */
+    val regularIncome: List<RegularIncome>,
+    /** Whether any income at all is in the projection. */
+    val hasIncome: Boolean,
     /** Per-category everyday spend, biggest first. */
     val categoryAverages: List<CategoryAverage>,
     /** Estimated everyday (non-recurring) spend per day. */
@@ -127,9 +202,13 @@ data class CashFlowForecast(
 )
 
 data class ForecastInput(
+    /** Balances as of today (see [currentAccounts]). */
     val accounts: List<Account>,
+    /** What counts as income and spending (see [reportableTransactions]). */
     val transactions: List<Transaction>,
     val recurring: List<RecurringTransaction>,
+    /** Transactions dated after today, which [accounts] leaves out. */
+    val upcoming: List<Transaction> = emptyList(),
     val now: Instant? = null,
     val days: Int? = null,
     val lookbackDays: Int? = null,
@@ -226,6 +305,32 @@ fun buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
     )
     val dailyEstimate = avg.dailyEstimate
 
+    val regularIncome = detectRegularIncome(input.transactions, input.recurring, input.accounts, now)
+    val incomeFlows = regularIncome.flatMap { income ->
+        val last = iso(income.lastDate)
+        generateSequence(1) { it + 1 }
+            .map { addMonths(last, it) }
+            .takeWhile { !it.isAfter(horizon) }
+            .filter { startOfDay(it).isAfter(today) }
+            .map { date ->
+                ScheduledFlow(
+                    ruleId = "income:${income.key}",
+                    note = income.note,
+                    categoryId = income.categoryId,
+                    date = date,
+                    type = TransactionType.Income,
+                    amount = income.amount,
+                    delta = income.amount,
+                )
+            }
+            .toList()
+    }
+    val datedFlows = input.upcoming.mapNotNull { t ->
+        val date = parseIso(t.date) ?: return@mapNotNull null
+        if (!isUpcoming(t, now) || date.isAfter(horizon)) return@mapNotNull null
+        ScheduledFlow("tx:${t.id}", t.note, t.categoryId, date, t.type, t.amount, roundMoney(liquidDelta(t, liquid)))
+    }
+
     val scheduled = input.recurring
         .flatMap { rule ->
             futureOccurrences(rule, now, horizon).map { date ->
@@ -240,6 +345,8 @@ fun buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
                 )
             }
         }
+        .plus(incomeFlows)
+        .plus(datedFlows)
         // A rule with no effect on liquid cash would just be noise.
         .filter { it.delta != 0.0 }
         .sortedWith { a, b -> a.date.toEpochMilli().compareTo(b.date.toEpochMilli()) }
@@ -285,6 +392,8 @@ fun buildCashFlowForecast(input: ForecastInput): CashFlowForecast {
         endBalance = balance,
         points = points,
         scheduled = scheduled,
+        regularIncome = regularIncome,
+        hasIncome = scheduled.any { it.type == TransactionType.Income },
         categoryAverages = avg.averages,
         dailyEstimate = dailyEstimate,
         lookbackDays = avg.lookbackDays,

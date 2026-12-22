@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.zIndex
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +37,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -54,6 +53,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.findTransferCategory
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
 import com.slowatcoding.finio.core.calc.miscLast
@@ -68,6 +69,7 @@ import com.slowatcoding.finio.core.model.TransactionSplit
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.share.SharedTransactionDraft
+import com.slowatcoding.finio.core.share.matchAccountEnding
 import com.slowatcoding.finio.core.store.NewTransaction
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
@@ -78,7 +80,6 @@ import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
-import com.slowatcoding.finio.ui.components.chromeGlass
 import com.slowatcoding.finio.ui.components.CategoryGrid
 import com.slowatcoding.finio.ui.components.CategoryTileData
 import com.slowatcoding.finio.ui.components.FieldLabel
@@ -96,6 +97,7 @@ import com.slowatcoding.finio.ui.components.NumberPad
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.components.SegmentedPills
 import com.slowatcoding.finio.ui.components.SelectOption
+import com.slowatcoding.finio.ui.components.chromeGlass
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
@@ -106,6 +108,7 @@ import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import java.time.LocalDateTime
 import kotlin.math.abs
+import com.slowatcoding.finio.core.format.todayKey
 
 private data class SplitRow(val categoryId: String = "", val amount: String = "")
 
@@ -138,14 +141,18 @@ fun AddTransactionScreen(nav: FinioNavigator, transactionId: String?, draft: Sha
     var type by remember { mutableStateOf(existing?.type ?: shared?.type ?: TransactionType.Expense) }
     var amount by remember { mutableStateOf(existing?.let { jsNumberToString(it.amount) } ?: shared?.amount ?: "") }
     var accountId by remember {
-        mutableStateOf(existing?.accountId ?: store.current.accounts.firstOrNull { it.archivedAt.isNullOrEmpty() && !it.type.isDeposit() }?.id ?: "")
+        mutableStateOf(existing?.accountId
+            ?: matchAccountEnding(shared?.accountEnding, activeAccounts(store.current.accounts))?.id
+            ?: store.current.accounts.firstOrNull { it.archivedAt.isNullOrEmpty() && !it.type.isDeposit() }?.id ?: "")
     }
     var toAccountId by remember { mutableStateOf(existing?.toAccountId ?: "") }
     var categoryId by remember { mutableStateOf(existing?.categoryId ?: "") }
     var date by remember {
         mutableStateOf(
             LocalDateTime.parse(
-                existing?.let { toLocalDateTimeInputValue(it.date) } ?: toLocalDateTimeInputValue(nowInstant()),
+                existing?.let { toLocalDateTimeInputValue(it.date) }
+                    ?: shared?.date?.takeIf { it != todayKey() }?.let { "${it}T12:00" }
+                    ?: toLocalDateTimeInputValue(nowInstant()),
             ),
         )
     }

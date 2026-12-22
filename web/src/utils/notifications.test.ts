@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_NOTIFICATIONS_PER_RUN,
+  notificationTitle,
   selectDueNotifications,
   type ScheduledNotification,
 } from './notifications';
@@ -64,5 +65,22 @@ describe('selectDueNotifications', () => {
       entry({ id: `e${i}`, fireAt: NOW - (10 - i) * HOUR }),
     );
     expect(selectDueNotifications(many, new Set(), NOW)).toHaveLength(MAX_NOTIFICATIONS_PER_RUN);
+  });
+});
+
+describe('notificationTitle', () => {
+  const due = {
+    ...entry({ id: 'card' }),
+    title: 'Card payment due {due}',
+    overdueTitle: 'Card payment is overdue',
+    dueAt: new Date(2026, 5, 20).getTime(),
+  };
+
+  it('words the due day for the moment it is shown, not when it was planned', () => {
+    const on = (day: number) => notificationTitle(due, new Date(2026, 5, day, 9).getTime());
+    expect(on(17)).toBe('Card payment due in 3 days');
+    expect(on(19)).toBe('Card payment due tomorrow');
+    expect(on(20)).toBe('Card payment due today');
+    expect(on(21)).toBe('Card payment is overdue');
   });
 });

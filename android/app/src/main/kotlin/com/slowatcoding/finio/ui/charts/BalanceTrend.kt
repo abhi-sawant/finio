@@ -27,6 +27,7 @@ import com.slowatcoding.finio.core.period.normalizeMonthStartDay
 import com.slowatcoding.finio.core.util.sampleForTable
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import java.time.Instant
@@ -48,8 +49,9 @@ fun BalanceTrend(from: Instant, to: Instant, modifier: Modifier = Modifier) {
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
-    val transactions = state.transactions
-    val accounts = state.accounts
+    val ledger = rememberLedger()
+    val transactions = ledger.posted
+    val accounts = ledger.accounts
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
 
     val data = rememberDerived(transactions, accounts, from, to, monthStartDay) {

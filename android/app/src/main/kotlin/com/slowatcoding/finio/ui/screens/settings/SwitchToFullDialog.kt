@@ -25,6 +25,7 @@ import com.slowatcoding.finio.core.store.balanceTx
 import com.slowatcoding.finio.core.store.sumTransactionDeltas
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -43,13 +44,13 @@ import kotlin.math.abs
 @Composable
 fun SwitchToFullDialog(onDismissRequest: () -> Unit) {
     val store = financeStore()
-    val state by collectFinanceState()
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
 
-    val rows = remember(state.accounts, state.transactions) {
-        val deltas = sumTransactionDeltas(state.transactions.map { it.balanceTx() })
-        activeAccounts(state.accounts)
+    val ledger = rememberLedger()
+    val rows = remember(ledger) {
+        val deltas = sumTransactionDeltas(ledger.posted.map { it.balanceTx() })
+        activeAccounts(ledger.accounts)
             .filter { !isDepositAccount(it) }
             .map { it to (deltas[it.id] ?: 0.0) }
     }

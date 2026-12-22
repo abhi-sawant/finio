@@ -55,6 +55,9 @@ import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import kotlinx.coroutines.launch
+import com.slowatcoding.finio.core.model.Transaction
+import com.slowatcoding.finio.ui.common.rememberToday
+import com.slowatcoding.finio.ui.common.rememberLedger
 
 /**
  * Port of web/src/pages/Accounts.tsx — route `/accounts` (tab; the coin FAB is hidden here, the
@@ -70,14 +73,16 @@ fun AccountsScreen(nav: FinioNavigator) {
     val scope = rememberCoroutineScope()
     val colors = FinioTheme.colors
 
-    val accounts = state.accounts
+    val ledger = rememberLedger()
+    val today = rememberToday()
+    val accounts = ledger.accounts
     val transactions = state.transactions
     val trackerMode = rememberTrackerMode()
     var showArchived by rememberSaveable { mutableStateOf(false) }
 
     val totalBalance = remember(accounts) { getTotalAccountBalance(accounts) }
     val creditDue = remember(accounts) { getTotalCreditOutstanding(accounts) }
-    val depositValue = remember(accounts) { getTotalDepositValue(accounts) }
+    val depositValue = remember(accounts, today) { getTotalDepositValue(accounts) }
     val open = remember(accounts) { activeAccounts(accounts) }
     val regularAccounts = remember(open) { open.filter { it.type != AccountType.Credit && !isDepositAccount(it) } }
     val depositAccounts = remember(open) { open.filter { isDepositAccount(it) } }
@@ -176,6 +181,7 @@ fun AccountsScreen(nav: FinioNavigator) {
         val rowsFor: @Composable (List<Account>, Boolean, Boolean) -> Unit = { list, compact, withCount ->
             AccountList(
                 list,
+                ledger.posted,
                 money,
                 compact,
                 transactionCount = { if (withCount) txCountByAccount[it.id] ?: 0 else 0 },
@@ -255,6 +261,7 @@ private fun SectionTitle(text: String) {
 @Composable
 private fun AccountList(
     accounts: List<Account>,
+    transactions: List<Transaction>,
     money: MoneyFormatter,
     forceCompact: Boolean,
     transactionCount: (Account) -> Int,
@@ -267,6 +274,7 @@ private fun AccountList(
             if (i > 0) FinioDivider()
             AccountRow(
                 account = account,
+                transactions = transactions,
                 money = money,
                 forceCompact = forceCompact,
                 transactionCount = transactionCount(account),

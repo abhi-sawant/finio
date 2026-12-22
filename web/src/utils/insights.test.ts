@@ -140,7 +140,8 @@ describe('buildInsights', () => {
       tx({ type: 'expense', amount: 4000, date: '2026-04-10T00:00:00.000Z' }),
       tx({ type: 'expense', amount: 4000, date: '2026-05-10T00:00:00.000Z' }),
       // Half of June gone with 4000 already spent → on pace for 8000.
-      tx({ type: 'expense', amount: 4000, date: '2026-06-10T00:00:00.000Z' }),
+      tx({ type: 'expense', amount: 2500, date: '2026-06-06T00:00:00.000Z' }),
+      tx({ type: 'expense', amount: 1500, date: '2026-06-10T00:00:00.000Z' }),
     ];
 
     const insights = buildInsights(baseInput(history), { formatAmount: money });
@@ -148,6 +149,26 @@ describe('buildInsights', () => {
 
     expect(spike?.title).toBe('Food is 100% above your 3-month average');
     expect(spike?.severity).toBe('warn');
+  });
+
+  it('does not scale up a bill that comes once a month', () => {
+    const rent = (month: string) =>
+      tx({ type: 'expense', amount: 4000, note: 'Rent', date: `2026-${month}-02T00:00:00.000Z` });
+    const insights = buildInsights(baseInput([rent('03'), rent('04'), rent('05'), rent('06')]), {
+      formatAmount: money,
+    });
+    expect(insights.filter((i) => i.kind === 'category-spike')).toEqual([]);
+  });
+
+  it('does not praise low spending on a single entry', () => {
+    const history = [
+      tx({ type: 'expense', amount: 9000, date: '2026-03-10T00:00:00.000Z' }),
+      tx({ type: 'expense', amount: 9000, date: '2026-04-10T00:00:00.000Z' }),
+      tx({ type: 'expense', amount: 9000, date: '2026-05-10T00:00:00.000Z' }),
+      tx({ type: 'expense', amount: 100, date: '2026-06-03T00:00:00.000Z' }),
+    ];
+    const insights = buildInsights(baseInput(history), { formatAmount: money });
+    expect(insights.filter((i) => i.severity === 'good')).toEqual([]);
   });
 
   it('switches to multiplier phrasing once the swing is too big to read as a percentage', () => {

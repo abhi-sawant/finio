@@ -7,14 +7,24 @@ import {
   getCreditCardDueInfo,
 } from '@/utils/calculations';
 import { formatCurrency } from '@/utils/formatters';
+import { currentAccounts, isUpcoming, reportableTransactions } from '@/utils/ledger';
 import {
   DAILY_LOG_HOUR,
+  DUE_PLACEHOLDER,
   NOTIFICATION_HORIZON_DAYS,
   NOTIFY_HOUR,
   type NotificationPrefs,
   type ScheduledNotification,
 } from '@/utils/notifications';
-import type { Account, Budget, Category, Label, RecurringTransaction, Transaction } from '@/types';
+import type {
+  Account,
+  Budget,
+  Category,
+  DebtEntry,
+  Label,
+  RecurringTransaction,
+  Transaction,
+} from '@/types';
 
 /**
  * Turns the user's data into a flat list of dated reminders.
@@ -30,6 +40,8 @@ export interface NotificationScheduleInput {
   budgets: Budget[];
   transactions: Transaction[];
   accounts: Account[];
+  /** So a settled personal debt is not counted as budget spending. */
+  debtEntries?: DebtEntry[];
   categories: Category[];
   labels: Label[];
   monthStartDay: number;
@@ -55,15 +67,6 @@ function leadFireAt(dueDate: Date, leadDays: number, now: Date): number {
   return Math.max(now.getTime(), target.getTime());
 }
 
-function relativeDueLabel(dueDate: Date, now: Date): string {
-  const days = Math.round(
-    (startOfDay(dueDate).getTime() - startOfDay(now).getTime()) / (24 * 60 * 60 * 1000),
-  );
-  if (days <= 0) return 'today';
-  if (days === 1) return 'tomorrow';
-  return `in ${days} days`;
-}
-
 function buildBillEntries(input: NotificationScheduleInput, now: Date): ScheduledNotification[] {
   const { prefs, recurring, categories } = input;
   if (!prefs.notifyBills) return [];
@@ -87,7 +90,8 @@ function buildBillEntries(input: NotificationScheduleInput, now: Date): Schedule
         kind: 'bill',
         fireAt: leadFireAt(occurrence, prefs.notifyLeadDays, now),
         expiresAt: startOfDay(addDays(occurrence, 1)).getTime(),
-        title: `Bill due ${relativeDueLabel(occurrence, now)}`,
+        title: `Bill due ${DUE_PLACEHOLDER}`,
+        dueAt: occurrence.getTime(),
         body: `${name} · ${formatCurrency(rule.amount, false, prefs.hideAmounts)}`,
         url: '/recurring',
       });
@@ -98,9 +102,10 @@ function buildBillEntries(input: NotificationScheduleInput, now: Date): Schedule
 }
 
 function buildBudgetEntries(input: NotificationScheduleInput, now: Date): ScheduledNotification[] {
-  const { prefs, budgets, transactions, categories, labels, monthStartDay } = input;
+  const { prefs, budgets, categories, labels, monthStartDay } = input;
   if (!prefs.notifyBudgets) return [];
 
+  const transactions = reportableTransactions(input.transactions, input.debtEntries ?? [], now);
   const statuses = computeBudgetStatuses(budgets, transactions, { monthStartDay, now });
   const entries: ScheduledNotification[] = [];
 
@@ -140,14 +145,16 @@ function buildBudgetEntries(input: NotificationScheduleInput, now: Date): Schedu
 }
 
 function buildCreditEntries(input: NotificationScheduleInput, now: Date): ScheduledNotification[] {
-  const { prefs, accounts } = input;
+  const { prefs } = input;
   if (!prefs.notifyCreditDue || input.trackerMode) return [];
 
+  const accounts = currentAccounts(input.accounts, input.transactions, now);
+  const transactions = input.transactions.filter((t) => !isUpcoming(t, now));
   const entries: ScheduledNotification[] = [];
 
   for (const account of activeAccounts(accounts).filter((a) => a.type === 'credit')) {
     // Returns null unless the card has a statement cycle configured and something outstanding.
-    const dueInfo = getCreditCardDueInfo(account, now);
+    const dueInfo = getCreditCardDueInfo(account, transactions, now);
     if (!dueInfo) continue;
 
     entries.push({
@@ -156,9 +163,9 @@ function buildCreditEntries(input: NotificationScheduleInput, now: Date): Schedu
       fireAt: leadFireAt(dueInfo.dueDate, prefs.notifyLeadDays, now),
       // A day longer than a bill: an already-overdue card is still worth surfacing.
       expiresAt: startOfDay(addDays(dueInfo.dueDate, 2)).getTime(),
-      title: dueInfo.isOverdue
-        ? `${account.name} payment is overdue`
-        : `${account.name} payment due ${relativeDueLabel(dueInfo.dueDate, now)}`,
+      title: `${account.name} payment due ${DUE_PLACEHOLDER}`,
+      overdueTitle: `${account.name} payment is overdue`,
+      dueAt: dueInfo.dueDate.getTime(),
       body: `${formatCurrency(dueInfo.outstanding, false, prefs.hideAmounts)} outstanding · min ${formatCurrency(
         dueInfo.minimumDue,
         false,

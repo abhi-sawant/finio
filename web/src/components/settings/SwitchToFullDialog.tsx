@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { sumTransactionDeltas } from '@/store/balance';
 import { activeAccounts } from '@/utils/calculations';
 import { isDepositAccount } from '@/utils/deposit';
@@ -26,8 +27,7 @@ interface SwitchToFullDialogProps {
  * left out — they are funded by transfers, so their balance is already right.
  */
 export function SwitchToFullDialog({ open, onOpenChange }: SwitchToFullDialogProps) {
-  const accounts = useFinanceStore((s) => s.accounts);
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { accounts, posted: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const switchToFullMode = useFinanceStore((s) => s.switchToFullMode);
 

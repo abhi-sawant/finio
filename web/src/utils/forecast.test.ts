@@ -284,3 +284,51 @@ describe('buildCashFlowForecast', () => {
     ).toBe(true);
   });
 });
+
+describe('income without a rule', () => {
+  const pay = (month: string) =>
+    tx({
+      id: `pay-${month}`,
+      type: 'income',
+      amount: 50000,
+      date: `2026-${month}-01T04:00:00.000Z`,
+      note: 'Salary',
+    });
+
+  it('is expected every month once it has arrived twice', () => {
+    const forecast = buildCashFlowForecast({
+      accounts: [account({ id: 'current', balance: 1000 })],
+      transactions: [pay('05'), pay('06')],
+      recurring: [],
+      now: NOW,
+      days: 30,
+    });
+    expect(forecast.regularIncome.map((i) => i.amount)).toEqual([50000]);
+    expect(forecast.scheduled.map((f) => f.delta)).toEqual([50000]);
+    expect(forecast.hasIncome).toBe(true);
+  });
+
+  it('is not assumed from a single payment', () => {
+    const forecast = buildCashFlowForecast({
+      accounts: [account({ id: 'current', balance: 1000 })],
+      transactions: [pay('06')],
+      recurring: [],
+      now: NOW,
+      days: 30,
+    });
+    expect(forecast.hasIncome).toBe(false);
+  });
+
+  it('includes a purchase already entered for a later day', () => {
+    const laptop = tx({ type: 'expense', amount: 800, date: '2026-06-20T04:00:00.000Z' });
+    const forecast = buildCashFlowForecast({
+      accounts: [account({ id: 'current', balance: 1000 })],
+      transactions: [],
+      upcoming: [laptop],
+      recurring: [],
+      now: NOW,
+      days: 30,
+    });
+    expect(forecast.scheduled.map((f) => f.delta)).toEqual([-800]);
+  });
+});

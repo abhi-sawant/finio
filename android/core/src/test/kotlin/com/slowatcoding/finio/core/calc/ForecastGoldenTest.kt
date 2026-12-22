@@ -68,6 +68,15 @@ class ForecastGoldenTest {
         put("estimatedOut", JsonPrimitive(estimatedOut))
     }
 
+    private fun RegularIncome.json() = buildJsonObject {
+        put("key", JsonPrimitive(key))
+        put("note", JsonPrimitive(note))
+        put("categoryId", JsonPrimitive(categoryId))
+        put("accountId", JsonPrimitive(accountId))
+        put("amount", JsonPrimitive(amount))
+        put("lastDate", JsonPrimitive(lastDate))
+    }
+
     private fun CashFlowForecast.json() = buildJsonObject {
         put("startBalance", JsonPrimitive(startBalance))
         put("endBalance", JsonPrimitive(endBalance))
@@ -84,6 +93,8 @@ class ForecastGoldenTest {
         put("low", low?.let { l -> buildJsonObject { put("date", l.date.json()); put("balance", JsonPrimitive(l.balance)) } } ?: JsonNull)
         put("shortfallDate", shortfallDate.json())
         put("isEmpty", JsonPrimitive(isEmpty))
+        put("regularIncome", JsonArray(regularIncome.map { it.json() }))
+        put("hasIncome", JsonPrimitive(hasIncome))
     }
 
     @Test
@@ -118,6 +129,11 @@ class ForecastGoldenTest {
                     recurring = if ("recurring" in o) o.field<List<RecurringTransaction>>("recurring") else null,
                 ).json()
             }
+            "detectRegularIncome" -> JsonArray(
+                detectRegularIncome(
+                    ledger.decodeArg(c, 0), ledger.decodeArg(c, 1), ledger.decodeArg(c, 2), c.arg(3).instantArg,
+                ).map { it.json() },
+            )
             "buildCashFlowForecast" -> {
                 val o = c.arg(0).jsonObject
                 buildCashFlowForecast(
@@ -125,6 +141,7 @@ class ForecastGoldenTest {
                         accounts = o.field("accounts"),
                         transactions = o.field("transactions"),
                         recurring = o.field("recurring"),
+                        upcoming = if ("upcoming" in o) o.field("upcoming") else emptyList(),
                         now = o["now"]?.instantArg,
                         days = o.intOrNull("days"),
                         lookbackDays = o.intOrNull("lookbackDays"),

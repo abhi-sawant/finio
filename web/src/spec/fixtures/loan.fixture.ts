@@ -2,12 +2,17 @@ import {
   buildAmortizationSchedule,
   calculateEmi,
   groupScheduleByYear,
+  loanInstallmentAmount,
+  loanScheduleInput,
   loanStatus,
+  loansOutstandingAt,
   maxPrepayment,
   monthlyRate,
   simulatePrepaymentImpact,
+  syncLoanRules,
   type LoanScheduleInput,
 } from '@/utils/loan';
+import type { Loan, LoanPrepayment, RecurringTransaction } from '@/types';
 import { at, gc, type GoldenCase } from '../golden';
 
 const base: LoanScheduleInput = {
@@ -137,5 +142,93 @@ export default function cases(): GoldenCase[] {
     }
   }
   out.push(gc('groupScheduleByYear', [[]], groupScheduleByYear([]), 'empty'));
+
+  // Stored loans with their rules and prepayments.
+  const stored = (id: string, extra: Partial<Loan> = {}): Loan => ({
+    id,
+    name: id,
+    principal: 100000,
+    interestRate: 12,
+    tenureMonths: 12,
+    startDate: '2026-01-05T00:00:00.000Z',
+    accountId: 'bank',
+    categoryId: 'cat-27',
+    recurringId: `rule-${id}`,
+    createdAt: '2026-01-01T00:00:00.000Z',
+    ...extra,
+  });
+  const storedLoans = [
+    stored('plain'),
+    stored('prepaid'),
+    stored('closed', { closedAt: '2026-05-01T00:00:00.000Z' }),
+    stored('no-rule', { recurringId: undefined }),
+  ];
+  const prepayments: LoanPrepayment[] = [
+    {
+      id: 'p1',
+      loanId: 'prepaid',
+      amount: 40000,
+      date: '2026-04-10T00:00:00.000Z',
+      note: '',
+      createdAt: '2026-04-10T00:00:00.000Z',
+    },
+  ];
+  const ruleFor = (id: string): RecurringTransaction => ({
+    id: `rule-${id}`,
+    type: 'expense',
+    amount: calculateEmi(100000, 12, 12),
+    accountId: 'bank',
+    categoryId: 'cat-27',
+    note: '',
+    labels: [],
+    frequency: 'monthly',
+    startDate: '2026-01-05T00:00:00.000Z',
+    maxOccurrences: 12,
+    occurrenceCount: 0,
+    lastRunDate: null,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  });
+  const rules = ['plain', 'prepaid', 'closed', 'other'].map(ruleFor);
+  for (const loan of storedLoans) {
+    out.push(
+      gc('loanScheduleInput', [loan, prepayments], loanScheduleInput(loan, prepayments), loan.id),
+    );
+    for (const n of [1, 7, 8, 12, 13]) {
+      for (const amount of [rules[0].amount, 5000]) {
+        out.push(
+          gc(
+            'loanInstallmentAmount',
+            [loan, prepayments, n, amount],
+            loanInstallmentAmount(loan, prepayments, n, amount),
+            loan.id,
+          ),
+        );
+      }
+    }
+  }
+  out.push(
+    gc(
+      'syncLoanRules',
+      [rules, storedLoans, prepayments],
+      syncLoanRules(rules, storedLoans, prepayments),
+    ),
+    gc('syncLoanRules', [rules, storedLoans, []], syncLoanRules(rules, storedLoans, [])),
+  );
+  for (const asOf of [
+    at(2025, 12, 1),
+    at(2025, 12, 20),
+    at(2026, 4, 9, 12),
+    at(2026, 4, 11, 12),
+    at(2026, 5, 2),
+    at(2027, 6, 1),
+  ]) {
+    out.push(
+      gc(
+        'loansOutstandingAt',
+        [storedLoans, prepayments, asOf],
+        loansOutstandingAt(storedLoans, prepayments, asOf),
+      ),
+    );
+  }
   return out;
 }

@@ -434,7 +434,15 @@ private fun parseGoalContribution(row: JsonObject): GoalContribution {
     val amount = asFiniteNumber(row["amount"]) ?: reject("amount is not a number")
     if (amount == 0.0) reject("amount cannot be zero")
     val date = asIsoDate(row["date"]) ?: reject("unparseable date \"${jsString(row["date"])}\"")
-    return GoalContribution(id, goalId, amount, date, asString(row["note"], ""), asIsoDate(row["createdAt"]) ?: date)
+    return GoalContribution(
+        id = id,
+        goalId = goalId,
+        amount = amount,
+        date = date,
+        note = asString(row["note"], ""),
+        createdAt = asIsoDate(row["createdAt"]) ?: date,
+        transactionId = asId(row["transactionId"]),
+    )
 }
 
 private fun parsePerson(row: JsonObject, nowIso: String): Person {

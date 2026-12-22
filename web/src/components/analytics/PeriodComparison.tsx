@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency, formatPercentChange } from '@/utils/formatters';
 import { buildPeriodComparison, categoryMovements, type PeriodSummary } from '@/utils/analytics';
 import {
@@ -51,7 +52,7 @@ function ratio(current: number, previous: number): number | null {
 }
 
 export function PeriodComparison() {
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const categories = useFinanceStore((s) => s.categories);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));

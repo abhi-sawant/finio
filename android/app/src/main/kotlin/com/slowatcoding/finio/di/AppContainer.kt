@@ -75,6 +75,20 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import com.slowatcoding.finio.core.js.finioZone
+import java.time.LocalDate
+import androidx.core.content.ContextCompat
+import android.content.IntentFilter
+import android.content.Intent
+import android.content.Context
+import android.content.BroadcastReceiver
+
+/** How long edits must pause before the reminders are rebuilt. */
+private const val REMINDER_SYNC_DELAY_MS = 1_000L
 
 /**
  * Manual DI: the one object that owns every store and platform service for the process. Built
@@ -98,6 +112,9 @@ import kotlinx.coroutines.withContext
  *    from the background, but only once the gates have lifted (hydrated, unlocked, onboarded) —
  *    on the web it lives in `Layout`, which only mounts behind those gates, and running it under
  *    the lock screen would put an amount-bearing toast over it.
+ *    It also runs when the day changes while the app is open.
+ *  - **Reminders** are rebuilt shortly after every change to the data they are made from, so one
+ *    never announces something already done.
  *  - **Launch targets** — a share, shortcut or notification click is parked in
  *    [pendingLaunch] until the app shell (rendered only once the gates lift) consumes it.
  */
@@ -240,6 +257,7 @@ class AppContainer(private val app: Application) {
             }
         }
 
+        watchForReminderChanges()
         AppLifecycleWatcher(onBackground = ::onBackground, onForeground = ::onForeground).install()
         watchGatesForForegroundPass()
     }
@@ -247,6 +265,39 @@ class AppContainer(private val app: Application) {
     /** Suspend until the finance store has hydrated (workers may start before it has). */
     suspend fun awaitHydrated() {
         financeStore.isHydrated.first { it }
+    }
+
+    // ---- The current day (web useToday) -----------------------------------------------------
+
+    private val _today = MutableStateFlow(LocalDate.now(finioZone))
+
+    /** Today's date. Changes at midnight while the app is open, and on return if the day moved on. */
+    val today: StateFlow<LocalDate> = _today.asStateFlow()
+
+    /** Fires every minute, and when the clock or time zone is changed by hand. */
+    private val clockReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (updateToday()) foregroundPassPending.value = true
+        }
+    }
+    private var clockRegistered = false
+
+    private fun updateToday(): Boolean {
+        val now = LocalDate.now(finioZone)
+        if (now == _today.value) return false
+        _today.value = now
+        return true
+    }
+
+    private fun watchClock(on: Boolean) {
+        if (on == clockRegistered) return
+        clockRegistered = on
+        if (!on) return app.unregisterReceiver(clockReceiver)
+        val filter = IntentFilter(Intent.ACTION_TIME_TICK).apply {
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+        ContextCompat.registerReceiver(app, clockReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
     // ---- Lifecycle (web useAutoLock + Layout's visibility listener) -------------------------
@@ -265,9 +316,14 @@ class AppContainer(private val app: Application) {
             if (config.autoLockMinutes <= 0) appLock.lock()
         }
         writers.forEach { it.flushBlocking() }
+        watchClock(false)
+        // Don't leave the last edit's reminders to the delay in [watchForReminderChanges].
+        if (financeStore.isHydrated.value) scope.launch { refreshReminders() }
     }
 
     private fun onForeground() {
+        updateToday()
+        watchClock(true)
         val lockState = appLock.current
         val config = lockState.config
         if (config?.enabled == true && !lockState.isLocked &&
@@ -535,7 +591,7 @@ class AppContainer(private val app: Application) {
      * permission (or with reminders off) it writes an empty schedule, keeping the fired ledger,
      * exactly like the web; use [disableReminders] when the user turns reminders off.
      */
-    suspend fun refreshReminders() {
+    suspend fun refreshReminders(): Boolean = remindersMutex.withLock {
         runCatching {
             val state = financeStore.current
             if (!NotificationPermission.canNotify(app, state.settings.notificationsEnabled)) {
@@ -543,12 +599,34 @@ class AppContainer(private val app: Application) {
                     NotificationStore.forContext(app).writeSchedule(emptyList())
                     NotificationScheduler.scheduleNext(app)
                 }
-                return
+                return@runCatching
             }
             val schedule = withContext(Dispatchers.Default) {
                 buildNotificationSchedule(reminderInput(state), nowInstant())
             }
             NotificationScheduler.publish(app, schedule)
+            Unit
+        }.isSuccess
+    }
+
+    /** One rebuild at a time, so an older one can't finish last and overwrite a newer schedule. */
+    private val remindersMutex = Mutex()
+
+    /** Rebuild once edits settle (web `useReminderSync`). */
+    private fun watchForReminderChanges() {
+        scope.launch {
+            awaitHydrated()
+            financeStore.state
+                .distinctUntilChanged { a, b ->
+                    a.recurring === b.recurring && a.budgets === b.budgets && a.transactions === b.transactions &&
+                        a.accounts === b.accounts && a.categories === b.categories && a.labels === b.labels &&
+                        a.debtEntries === b.debtEntries && a.settings == b.settings
+                }
+                .drop(1)
+                .collectLatest {
+                    delay(REMINDER_SYNC_DELAY_MS)
+                    refreshReminders()
+                }
         }
     }
 
@@ -574,6 +652,7 @@ class AppContainer(private val app: Application) {
             notifyDailyLog = state.settings.notifyDailyLog,
             hideAmounts = state.settings.hideAmounts,
         ),
+        debtEntries = state.debtEntries,
         trackerMode = state.settings.trackingMode == com.slowatcoding.finio.core.model.TrackingMode.Transactions,
     )
 

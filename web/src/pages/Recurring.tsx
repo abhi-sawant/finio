@@ -9,6 +9,7 @@ import {
   nextDueDate,
   previewBackfill,
   type BackfillPreview,
+  withoutPause,
 } from '@/store/recurring';
 import {
   formatCurrency,
@@ -105,6 +106,10 @@ export default function Recurring() {
   const [maxOccurrences, setMaxOccurrences] = useState('');
   const [goalId, setGoalId] = useState('');
   const [pending, setPending] = useState<PendingRule | null>(null);
+  const [resuming, setResuming] = useState<{
+    rule: RecurringTransaction;
+    missed: BackfillPreview;
+  } | null>(null);
 
   const filteredCategories = useMemo(
     () =>
@@ -280,6 +285,34 @@ export default function Recurring() {
       return;
     }
     commit(built, editingId, false);
+  };
+
+  const resume = (rule: RecurringTransaction, skipMissed: boolean) => {
+    setRecurringPaused(rule.id, false, { skipMissed });
+    const generated = processRecurring();
+    toast.success(
+      `Rule resumed${generated.length > 0 ? ` · added ${generated.length} due transaction${generated.length === 1 ? '' : 's'}` : ''}`,
+      generated.length > 0
+        ? {
+            action: {
+              label: 'Undo',
+              onClick: () => bulkDeleteTransactions(generated.map((t) => t.id)),
+            },
+          }
+        : undefined,
+    );
+    setResuming(null);
+  };
+
+  /** A pause usually means those charges never happened, so ask before posting them. */
+  const handleResume = (rule: RecurringTransaction) => {
+    const missed = previewBackfill(
+      withoutPause(rule),
+      allAccounts.map((a) => a.id),
+      new Date(),
+    );
+    if (missed.count > 0) setResuming({ rule, missed });
+    else resume(rule, false);
   };
 
   const accountName = (id: string | undefined) =>
@@ -609,22 +642,10 @@ export default function Recurring() {
                         variant="ghost"
                         size="icon"
                         onClick={() => {
-                          setRecurringPaused(r.id, !paused);
-                          if (!paused) toast.success('Rule paused');
+                          if (paused) handleResume(r);
                           else {
-                            const generated = processRecurring();
-                            toast.success(
-                              `Rule resumed${generated.length > 0 ? ` · added ${generated.length} due transaction${generated.length === 1 ? '' : 's'}` : ''}`,
-                              generated.length > 0
-                                ? {
-                                    action: {
-                                      label: 'Undo',
-                                      onClick: () =>
-                                        bulkDeleteTransactions(generated.map((t) => t.id)),
-                                    },
-                                  }
-                                : undefined,
-                            );
+                            setRecurringPaused(r.id, true);
+                            toast.success('Rule paused');
                           }
                         }}
                         className="h-7 w-7"
@@ -669,6 +690,41 @@ export default function Recurring() {
             })}
           </div>
         )}
+
+        <Dialog open={resuming !== null} onOpenChange={(open) => !open && setResuming(null)}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Add the missed payments?</DialogTitle>
+              <DialogDescription>
+                {resuming && (
+                  <>
+                    While this rule was paused,{' '}
+                    <strong className="text-foreground">
+                      {resuming.missed.count} transaction{resuming.missed.count === 1 ? '' : 's'}
+                    </strong>{' '}
+                    totalling{' '}
+                    <strong className="text-foreground">
+                      {formatCurrency(resuming.missed.total, false, hideAmounts)}
+                    </strong>{' '}
+                    would have been added. Skip them if those payments never happened.
+                  </>
+                )}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex flex-col gap-2">
+              <Button onClick={() => resuming && resume(resuming.rule, true)} className="w-full">
+                Skip missed payments
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => resuming && resume(resuming.rule, false)}
+                className="w-full"
+              >
+                Add them
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* Backfill preview — a past start date injects transactions and moves balances. */}
         <Dialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>

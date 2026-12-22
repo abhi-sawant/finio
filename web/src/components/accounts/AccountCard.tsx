@@ -5,7 +5,7 @@ import { formatCurrency } from '@/utils/formatters';
 import { getCreditCardDueInfo, getCreditUtilization } from '@/utils/calculations';
 import { accountDisplayValue, depositCaption, isDepositAccount } from '@/utils/deposit';
 import { cn } from '@/lib/utils';
-import type { Account } from '@/types';
+import type { Account, Transaction } from '@/types';
 import { Trash2, Archive } from 'lucide-react';
 import { ACCOUNT_TYPE_LABEL, noteStyle } from './note';
 
@@ -20,6 +20,8 @@ function dueLabel(daysUntilDue: number): string {
 
 interface AccountCardProps {
   account: Account;
+  /** Everything `account.balance` counts, for a card's statement due. */
+  transactions: Transaction[];
   onClick?: () => void;
   onDelete?: () => void;
   /** Closes an open account, or reopens an archived one. */
@@ -37,6 +39,7 @@ interface AccountCardProps {
 /** A single hairline row — paired with a sibling row inside a `card-elevated divide-y` list. */
 export const AccountCard = memo(function AccountCard({
   account,
+  transactions,
   onClick,
   onDelete,
   onToggleArchive,
@@ -50,7 +53,7 @@ export const AccountCard = memo(function AccountCard({
   const utilization = getCreditUtilization(account);
   // Card dues and the amount shown are derived from the balance, which transactions-only mode
   // doesn't keep. An open deposit's accrued value comes from its terms, so it stays.
-  const dueInfo = trackerMode ? null : getCreditCardDueInfo(account);
+  const dueInfo = trackerMode ? null : getCreditCardDueInfo(account, transactions);
   const isDeposit = isDepositAccount(account);
   const shownBalance = accountDisplayValue(account);
   const showAmount = !trackerMode || (isDeposit && !isArchived);
@@ -85,7 +88,9 @@ export const AccountCard = memo(function AccountCard({
             >
               {dueLabel(dueInfo.daysUntilDue)} ·{' '}
               <span className="whitespace-nowrap">
-                Min {formatCurrency(dueInfo.minimumDue, true, hideAmounts)}
+                {dueInfo.minimumDue > 0
+                  ? `Min ${formatCurrency(dueInfo.minimumDue, true, hideAmounts)}`
+                  : `${formatCurrency(dueInfo.outstanding, true, hideAmounts)} left`}
               </span>
             </p>
           )}

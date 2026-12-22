@@ -22,15 +22,18 @@ import kotlinx.coroutines.withContext
  * The latest result per call site is also remembered for the process, so coming back to a screen
  * whose inputs haven't changed paints with data on the first frame instead of flashing a loader.
  *
- * [compute] must be pure — read only what is in [keys]. For cheap work use `remember(keys) { … }`.
+ * The current day is always one of the keys, so nothing on screen stays on yesterday when the app is
+ * left open overnight or brought back the next morning.
+ *
+ * [compute] must be pure — read only what is in [keys] and the clock. For cheap work use `remember(keys) { … }`.
  */
 @Composable
 fun <T : Any> rememberDerived(vararg keys: Any?, compute: () -> T): T? {
     val site = compute.javaClass
-    val keyList = keys.asList()
+    val keyList = keys.asList() + rememberToday()
     @Suppress("UNCHECKED_CAST")
     val cached = remember(site, keyList) { DerivedCache.get(site, keyList) as T? }
-    val value by produceState(initialValue = cached, keys = keys) {
+    val value by produceState(initialValue = cached, keys = keyList.toTypedArray()) {
         if (cached != null) return@produceState
         val result = withContext(Dispatchers.Default) { compute() }
         DerivedCache.put(site, keyList, result)

@@ -14,6 +14,7 @@ import {
 import { BudgetHealthBadge, BudgetProgressBar } from '@/components/budgets/BudgetHealthBadge';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency } from '@/utils/formatters';
 import { firstFreeScope } from '@/utils/validation';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
@@ -76,7 +77,7 @@ export default function Budgets() {
   const budgets = useFinanceStore((s) => s.budgets);
   const categories = useFinanceStore((s) => s.categories);
   const labels = useFinanceStore((s) => s.labels);
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const addBudget = useFinanceStore((s) => s.addBudget);
   const updateBudget = useFinanceStore((s) => s.updateBudget);
   const deleteBudget = useFinanceStore((s) => s.deleteBudget);
@@ -380,7 +381,7 @@ function BudgetCard({
   onEdit,
   onDelete,
 }: BudgetCardProps) {
-  const transactions = useFinanceStore((s) => s.transactions);
+  const { reportable: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const { budget } = status;
 

@@ -49,9 +49,10 @@ import com.slowatcoding.finio.ui.charts.SpendingDonut
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
-import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -101,7 +102,7 @@ fun AnalyticsScreen(nav: FinioNavigator) {
     val money = rememberMoneyFormatter()
     val colors = FinioTheme.colors
     val trackerMode = rememberTrackerMode()
-    val transactions = state.transactions
+    val transactions = rememberLedger().reportable
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
 
     var filter by rememberSaveable { mutableStateOf(Filter.Month) }
@@ -230,7 +231,7 @@ fun AnalyticsScreen(nav: FinioNavigator) {
 
                 // These carry their own window, anchored to "now" rather than to the chips above.
                 if (!trackerMode) {
-                    CashFlowForecastCard()
+                    CashFlowForecastCard(nav)
                     NetWorthTrendCard()
                 }
                 PeriodComparisonCard()

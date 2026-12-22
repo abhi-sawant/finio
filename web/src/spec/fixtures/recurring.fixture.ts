@@ -5,7 +5,7 @@ import {
   isRulePaused,
   lastOccurrenceOnOrBefore,
   nextDueDate,
-  nextOccurrence,
+  occurrenceAt,
   planRecurring,
   previewBackfill,
   remainingOccurrences,
@@ -102,7 +102,11 @@ export default function cases(): GoldenCase[] {
     new Date('2026-12-31T23:59:59.999Z'),
   ];
   for (const base of bases) {
-    for (const f of FREQS) out.push(gc('nextOccurrence', [base, f], nextOccurrence(base, f)));
+    for (const f of FREQS) {
+      for (const i of [0, 1, 2, 13]) {
+        out.push(gc('occurrenceAt', [base, f, i], occurrenceAt(base, f, i)));
+      }
+    }
   }
 
   const accounts = ['acc-1', 'acc-2'];

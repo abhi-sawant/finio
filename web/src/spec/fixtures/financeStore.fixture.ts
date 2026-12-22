@@ -589,6 +589,57 @@ export default async function cases(): Promise<GoldenCase[]> {
     run('setLoanClosed', T5, carLoan, true);
     run('deleteLoan', T5, bikeLoan);
 
+    // ---- Linked pairs: a loan its prepayment cleared, the last EMI, a goal rule ---------------
+    const phoneLoan = run('addLoan', T5, {
+      name: 'Phone',
+      principal: 12000,
+      interestRate: 0,
+      tenureMonths: 12,
+      startDate: iso(2026, 9, 5),
+      accountId: bank,
+      categoryId: 'cat-27',
+    });
+    run('addLoanPrepayment', T5, { loanId: phoneLoan, amount: 9500, date: T5, note: 'Part' });
+    run('addLoanPrepayment', T5, { loanId: phoneLoan, amount: 2500, date: T5, note: 'Rest' });
+    const rest = get().loanPrepayments[0].id;
+    const removedRest = run('deleteLoanPrepayment', T5, rest);
+    run('restoreLoanPrepayment', T5, removedRest);
+    const restTx = get().loanPrepayments.find((p) => p.id === rest)!.transactionId!;
+    const removedRestTx = run('deleteTransaction', T5, restTx);
+    run('restoreTransaction', T5, removedRestTx);
+    run('deleteTransaction', T5, restTx);
+    const partTx = get().loanPrepayments[0].transactionId!;
+    run('updateTransaction', T5, partTx, { amount: 9600 });
+    const T5b = iso(2026, 12, 6, 10);
+    run('processRecurring', T5b);
+    run('setLoanClosed', T5b, phoneLoan, false);
+
+    const holiday = run('addGoal', T5b, {
+      name: 'Holiday',
+      icon: 'plane',
+      color: '#f59e0b',
+      targetAmount: 5000,
+    });
+    const holidayRule = run('addRecurring', T5b, {
+      type: 'expense',
+      amount: 700,
+      accountId: bank,
+      categoryId: 'cat-11',
+      note: 'Holiday pot',
+      labels: [],
+      frequency: 'monthly',
+      startDate: iso(2026, 10, 31, 9),
+      goalId: holiday,
+    });
+    const posted: Transaction[] = run('processRecurring', T5b);
+    run('updateTransaction', T5b, posted[0].id, { amount: 750 });
+    const undone = run('bulkDeleteTransactions', T5b, [posted[0].id]);
+    run('restoreTransactions', T5b, undone);
+    run('setRecurringPaused', T5b, holidayRule, true);
+    const T5c = iso(2027, 3, 1, 10);
+    run('setRecurringPaused', T5c, holidayRule, false, { skipMissed: true });
+    run('processRecurring', T5c);
+
     // ---- Net worth, settings, archive, delete ----------------------------------------------
     run('captureNetWorthSnapshots', T5);
     run('captureNetWorthSnapshots', T5);

@@ -10,6 +10,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
 import { buildYearInReview } from '@/utils/analytics';
 import { normalizeMonthStartDay, periodRange, shiftPeriod } from '@/utils/period';
@@ -51,8 +52,9 @@ function ChangeBadge({ value, invert = false }: { value: number | null; invert?:
 
 export default function YearInReview() {
   const navigate = useNavigate();
-  const transactions = useFinanceStore((s) => s.transactions);
-  const accounts = useFinanceStore((s) => s.accounts);
+  const { accounts, reportable: transactions, posted } = useLedger();
+  const loans = useFinanceStore((s) => s.loans);
+  const loanPrepayments = useFinanceStore((s) => s.loanPrepayments);
   const trackerMode = useTrackerMode();
   const categories = useFinanceStore((s) => s.categories);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
@@ -62,8 +64,17 @@ export default function YearInReview() {
   const [yearOffset, setYearOffset] = useState(0);
 
   const review = useMemo(
-    () => buildYearInReview({ transactions, accounts, monthStartDay, yearOffset }),
-    [transactions, accounts, monthStartDay, yearOffset],
+    () =>
+      buildYearInReview({
+        transactions,
+        allTransactions: posted,
+        accounts,
+        loans,
+        loanPrepayments,
+        monthStartDay,
+        yearOffset,
+      }),
+    [transactions, posted, accounts, loans, loanPrepayments, monthStartDay, yearOffset],
   );
 
   const money = (value: number) => formatCurrency(value, true, hideAmounts);

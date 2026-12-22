@@ -1,6 +1,7 @@
 package com.slowatcoding.finio.core.calc
 
 import com.slowatcoding.finio.core.format.localDayKey
+import com.slowatcoding.finio.core.js.endOfDay
 import com.slowatcoding.finio.core.js.addDays
 import com.slowatcoding.finio.core.js.endOfWeek
 import com.slowatcoding.finio.core.js.format
@@ -9,6 +10,8 @@ import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.startOfDay
 import com.slowatcoding.finio.core.js.startOfWeek
 import com.slowatcoding.finio.core.model.Account
+import com.slowatcoding.finio.core.model.Loan
+import com.slowatcoding.finio.core.model.LoanPrepayment
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
@@ -291,8 +294,13 @@ data class YearInReview(
 )
 
 data class YearInReviewInput(
+    /** What counts as income and spending (see [reportableTransactions]). */
     val transactions: List<Transaction>,
     val accounts: List<Account>,
+    /** Every transaction, for net worth. Defaults to [transactions]. */
+    val allTransactions: List<Transaction>? = null,
+    val loans: List<Loan> = emptyList(),
+    val loanPrepayments: List<LoanPrepayment> = emptyList(),
     val now: Instant? = null,
     val monthStartDay: Int? = null,
     /** 0 = the financial year in progress, negative = that many years back. */
@@ -332,9 +340,13 @@ fun buildYearInReview(input: YearInReviewInput): YearInReview {
 
     // Net worth "at the start of the year" is the instant before its first day; a year still in
     // progress reads its end value as of now.
-    val asOfEnd = if (range.end.toEpochMilli() < now.toEpochMilli()) range.end else now
-    val netWorthStart = netWorthAt(input.accounts, input.transactions, range.start.minusMillis(1)).netWorth
-    val netWorthEnd = netWorthAt(input.accounts, input.transactions, asOfEnd).netWorth
+    val asOfEnd = if (range.end.toEpochMilli() < now.toEpochMilli()) range.end else endOfDay(now)
+    // Balances need every transaction, including the settlements that spending leaves out.
+    val ledger = input.allTransactions ?: input.transactions
+    fun netWorthOn(asOf: Instant) =
+        netWorthWithLoansAt(input.accounts, ledger, input.loans, input.loanPrepayments, asOf).netWorth
+    val netWorthStart = netWorthOn(range.start.minusMillis(1))
+    val netWorthEnd = netWorthOn(asOfEnd)
 
     val biggestExpense = transactionsInPeriod(input.transactions, range)
         .filter { it.type == TransactionType.Expense }

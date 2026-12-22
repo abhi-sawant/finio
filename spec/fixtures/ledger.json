@@ -1,0 +1,2435 @@
+{
+  "module": "ledger",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "isUpcoming",
+      "name": "past",
+      "args": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tonight",
+      "args": [
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tomorrow",
+      "args": [
+        {
+          "id": "tomorrow",
+          "type": "expense",
+          "amount": 300.05,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-in",
+      "args": [
+        {
+          "id": "later-in",
+          "type": "income",
+          "amount": 5000,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-25T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-move",
+      "args": [
+        {
+          "id": "later-move",
+          "type": "transfer",
+          "amount": 40,
+          "accountId": "bank",
+          "toAccountId": "cash",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "next-month",
+      "args": [
+        {
+          "id": "next-month",
+          "type": "expense",
+          "amount": 999,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-07-02T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settled",
+      "args": [
+        {
+          "id": "settled",
+          "type": "income",
+          "amount": 500,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settling",
+      "args": [
+        {
+          "id": "settling",
+          "type": "expense",
+          "amount": 60,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-20T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "junk",
+      "args": [
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "currentAccounts",
+      "args": [
+        [
+          {
+            "id": "bank",
+            "name": "bank",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 1000.1,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "cash",
+            "name": "cash",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 50,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "idle",
+            "name": "idle",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 7,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "bank",
+          "name": "bank",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": -2600.85,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "cash",
+          "name": "cash",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 10,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "idle",
+          "name": "idle",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 7,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "reportableTransactions",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T06:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T06:30:00.000Z",
+        "2026-06-30T18:29:59.999Z"
+      ],
+      "out": 300.05
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T06:30:00.000Z",
+        "2026-07-30T18:30:00.000Z"
+      ],
+      "out": 1299.05
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "past",
+      "args": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tonight",
+      "args": [
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tomorrow",
+      "args": [
+        {
+          "id": "tomorrow",
+          "type": "expense",
+          "amount": 300.05,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-in",
+      "args": [
+        {
+          "id": "later-in",
+          "type": "income",
+          "amount": 5000,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-25T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-move",
+      "args": [
+        {
+          "id": "later-move",
+          "type": "transfer",
+          "amount": 40,
+          "accountId": "bank",
+          "toAccountId": "cash",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "next-month",
+      "args": [
+        {
+          "id": "next-month",
+          "type": "expense",
+          "amount": 999,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-07-02T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settled",
+      "args": [
+        {
+          "id": "settled",
+          "type": "income",
+          "amount": 500,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settling",
+      "args": [
+        {
+          "id": "settling",
+          "type": "expense",
+          "amount": 60,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-20T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": true
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "junk",
+      "args": [
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "currentAccounts",
+      "args": [
+        [
+          {
+            "id": "bank",
+            "name": "bank",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 1000.1,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "cash",
+            "name": "cash",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 50,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "idle",
+            "name": "idle",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 7,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "bank",
+          "name": "bank",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": -2900.9,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "cash",
+          "name": "cash",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 10,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "idle",
+          "name": "idle",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 7,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "reportableTransactions",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T18:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "tomorrow",
+          "type": "expense",
+          "amount": 300.05,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T18:30:00.000Z",
+        "2026-06-30T18:29:59.999Z"
+      ],
+      "out": 0
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-06-15T18:30:00.000Z",
+        "2026-07-30T18:30:00.000Z"
+      ],
+      "out": 999
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "past",
+      "args": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tonight",
+      "args": [
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "tomorrow",
+      "args": [
+        {
+          "id": "tomorrow",
+          "type": "expense",
+          "amount": 300.05,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-in",
+      "args": [
+        {
+          "id": "later-in",
+          "type": "income",
+          "amount": 5000,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-25T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "later-move",
+      "args": [
+        {
+          "id": "later-move",
+          "type": "transfer",
+          "amount": 40,
+          "accountId": "bank",
+          "toAccountId": "cash",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "next-month",
+      "args": [
+        {
+          "id": "next-month",
+          "type": "expense",
+          "amount": 999,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-07-02T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settled",
+      "args": [
+        {
+          "id": "settled",
+          "type": "income",
+          "amount": 500,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-09T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "settling",
+      "args": [
+        {
+          "id": "settling",
+          "type": "expense",
+          "amount": 60,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-20T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "isUpcoming",
+      "name": "junk",
+      "args": [
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": false
+    },
+    {
+      "fn": "currentAccounts",
+      "args": [
+        [
+          {
+            "id": "bank",
+            "name": "bank",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 1000.1,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "cash",
+            "name": "cash",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 50,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          {
+            "id": "idle",
+            "name": "idle",
+            "type": "savings",
+            "color": "#000",
+            "icon": "landmark",
+            "balance": 7,
+            "openingBalance": 0,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "bank",
+          "name": "bank",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 1000.1,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "cash",
+          "name": "cash",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 50,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "id": "idle",
+          "name": "idle",
+          "type": "savings",
+          "color": "#000",
+          "icon": "landmark",
+          "balance": 7,
+          "openingBalance": 0,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "reportableTransactions",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-07-29T18:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "past",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-10T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "tonight",
+          "type": "expense",
+          "amount": 20,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:29:59.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "tomorrow",
+          "type": "expense",
+          "amount": 300.05,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-15T18:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "later-in",
+          "type": "income",
+          "amount": 5000,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-06-25T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "later-move",
+          "type": "transfer",
+          "amount": 40,
+          "accountId": "bank",
+          "toAccountId": "cash",
+          "categoryId": "cat-1",
+          "date": "2026-06-28T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "next-month",
+          "type": "expense",
+          "amount": 999,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "2026-07-02T03:30:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        },
+        {
+          "id": "junk",
+          "type": "expense",
+          "amount": 1,
+          "accountId": "bank",
+          "categoryId": "cat-1",
+          "date": "not a date",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-07-29T18:30:00.000Z",
+        "2026-06-30T18:29:59.999Z"
+      ],
+      "out": 0
+    },
+    {
+      "fn": "upcomingExpenseTotal",
+      "args": [
+        [
+          {
+            "id": "past",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tonight",
+            "type": "expense",
+            "amount": 20,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:29:59.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "tomorrow",
+            "type": "expense",
+            "amount": 300.05,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-15T18:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-in",
+            "type": "income",
+            "amount": 5000,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-25T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "later-move",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "bank",
+            "toAccountId": "cash",
+            "categoryId": "cat-1",
+            "date": "2026-06-28T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "next-month",
+            "type": "expense",
+            "amount": 999,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-07-02T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settled",
+            "type": "income",
+            "amount": 500,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-09T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "settling",
+            "type": "expense",
+            "amount": 60,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "2026-06-20T03:30:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          },
+          {
+            "id": "junk",
+            "type": "expense",
+            "amount": 1,
+            "accountId": "bank",
+            "categoryId": "cat-1",
+            "date": "not a date",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T00:00:00.000Z"
+          }
+        ],
+        [
+          {
+            "id": "d1",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settled"
+          },
+          {
+            "id": "d2",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z",
+            "settledTransactionId": "settling"
+          },
+          {
+            "id": "d3",
+            "personId": "p",
+            "amount": -500,
+            "date": "2026-06-08T18:30:00.000Z",
+            "note": "",
+            "createdAt": "2026-06-08T18:30:00.000Z"
+          }
+        ],
+        "2026-07-29T18:30:00.000Z",
+        "2026-07-30T18:30:00.000Z"
+      ],
+      "out": 0
+    }
+  ]
+}

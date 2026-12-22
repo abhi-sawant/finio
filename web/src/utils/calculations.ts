@@ -1,4 +1,5 @@
-import { addDays, addMonths, differenceInCalendarDays, parseISO } from 'date-fns';
+import { addDays, addMonths, differenceInCalendarDays, endOfDay, parseISO } from 'date-fns';
+import { roundMoney, sumTransactionDeltas } from '@/store/balance';
 import {
   DEFAULT_MONTH_START_DAY,
   daysElapsedInPeriod,
@@ -154,7 +155,9 @@ export function getCreditUtilization(account: Account): number {
 const DEFAULT_MINIMUM_DUE_PERCENT = 5;
 
 export interface CreditCardDueInfo {
+  /** Still to pay on the last statement — not the card's whole balance. */
   outstanding: number;
+  /** What is left of the statement's minimum payment; 0 once that much has been paid. */
   minimumDue: number;
   dueDate: Date;
   /** Negative once the due date has passed. */
@@ -164,19 +167,21 @@ export interface CreditCardDueInfo {
 
 /**
  * The bill from a credit account's most recently closed statement: due date, minimum
- * payment, and days remaining. There is no per-statement snapshot in this app, so
- * "outstanding" is always today's balance rather than the balance frozen at close —
- * an approximation that holds as long as the bill hasn't been paid down yet.
+ * payment, and days remaining. The statement balance is worked out by reversing everything
+ * dated after the close, and whatever was paid in since then comes off it — so a purchase made
+ * after the close belongs to the next bill and never makes this one look unpaid.
  *
  * Null when the account isn't credit, has no statement cycle configured
- * (`statementCloseDay`/`paymentDueDays`), or has nothing outstanding to pay.
+ * (`statementCloseDay`/`paymentDueDays`), or has nothing left to pay on that statement.
+ * `account.balance` and `transactions` must describe the same set of transactions.
  */
-export function getCreditCardDueInfo(account: Account, now = new Date()): CreditCardDueInfo | null {
+export function getCreditCardDueInfo(
+  account: Account,
+  transactions: Transaction[],
+  now = new Date(),
+): CreditCardDueInfo | null {
   if (account.type !== 'credit' || account.archivedAt) return null;
   if (!account.statementCloseDay || account.paymentDueDays === undefined) return null;
-
-  const outstanding = Math.abs(Math.min(account.balance, 0));
-  if (outstanding <= 0) return null;
 
   const closeDay = normalizeMonthStartDay(account.statementCloseDay);
   const paymentDueDays = Math.max(0, Math.trunc(account.paymentDueDays));
@@ -185,12 +190,35 @@ export function getCreditCardDueInfo(account: Account, now = new Date()): Credit
   // recently passed — this month's if we're past it, last month's otherwise.
   const recentClose = now.getDate() >= closeDay ? closeThisMonth : addMonths(closeThisMonth, -1);
   const dueDate = addDays(recentClose, paymentDueDays);
+
+  const cutoff = endOfDay(recentClose).getTime();
+  const later = transactions.filter(
+    (t) =>
+      (t.accountId === account.id || t.toAccountId === account.id) &&
+      parseISO(t.date).getTime() > cutoff,
+  );
+  const change = sumTransactionDeltas(later).get(account.id) ?? 0;
+  const statement = Math.max(0, roundMoney(change - account.balance));
+  const today = endOfDay(now).getTime();
+  const paid = later
+    .filter(
+      (t) =>
+        parseISO(t.date).getTime() <= today &&
+        (t.toAccountId === account.id || (t.type === 'income' && t.accountId === account.id)),
+    )
+    .reduce((sum, t) => sum + t.amount, 0);
+  const outstanding = roundMoney(statement - paid);
+  if (outstanding <= 0) return null;
+
   const daysUntilDue = differenceInCalendarDays(dueDate, now);
   const minimumDuePercent = account.minimumDuePercent ?? DEFAULT_MINIMUM_DUE_PERCENT;
 
   return {
     outstanding,
-    minimumDue: (outstanding * minimumDuePercent) / 100,
+    minimumDue: Math.min(
+      outstanding,
+      Math.max(0, roundMoney((statement * minimumDuePercent) / 100 - paid)),
+    ),
     dueDate,
     daysUntilDue,
     isOverdue: daysUntilDue < 0,

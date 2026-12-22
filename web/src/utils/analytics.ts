@@ -1,4 +1,4 @@
-import { addDays, endOfWeek, format, isSameDay, startOfDay, startOfWeek } from 'date-fns';
+import { addDays, endOfDay, endOfWeek, format, isSameDay, startOfDay, startOfWeek } from 'date-fns';
 import { roundMoney } from '@/store/balance';
 import {
   getTotalExpenses,
@@ -7,7 +7,7 @@ import {
   transactionsInPeriod,
 } from './calculations';
 import { localDayKey } from './formatters';
-import { netWorthAt } from './netWorth';
+import { netWorthWithLoansAt } from './netWorth';
 import {
   DEFAULT_MONTH_START_DAY,
   WEEK_STARTS_ON,
@@ -19,7 +19,7 @@ import {
   type PeriodRange,
   type PeriodType,
 } from './period';
-import type { Account, Transaction } from '@/types';
+import type { Account, Loan, LoanPrepayment, Transaction } from '@/types';
 
 /**
  * Period-over-period comparison and the daily spending calendar — the two "look at the same
@@ -301,8 +301,13 @@ export interface YearInReview {
 }
 
 export interface YearInReviewInput {
+  /** What counts as income and spending (see `reportableTransactions`). */
   transactions: Transaction[];
+  /** Every transaction, for net worth. Defaults to `transactions`. */
+  allTransactions?: Transaction[];
   accounts: Account[];
+  loans?: Loan[];
+  loanPrepayments?: LoanPrepayment[];
   now?: Date;
   monthStartDay?: number;
   /** 0 = the financial year in progress, negative = that many years back. */
@@ -347,13 +352,25 @@ export function buildYearInReview(input: YearInReviewInput): YearInReview {
 
   // Net worth "at the start of the year" is the instant before its first day; a year still in
   // progress reads its end value as of now rather than a period end that hasn't arrived yet.
-  const asOfEnd = range.end.getTime() < now.getTime() ? range.end : now;
-  const netWorthStart = netWorthAt(
+  const asOfEnd = range.end.getTime() < now.getTime() ? range.end : endOfDay(now);
+  // Balances need every transaction, including the settlements that spending leaves out.
+  const ledger = input.allTransactions ?? input.transactions;
+  const loans = input.loans ?? [];
+  const prepayments = input.loanPrepayments ?? [];
+  const netWorthStart = netWorthWithLoansAt(
     input.accounts,
-    input.transactions,
+    ledger,
+    loans,
+    prepayments,
     new Date(range.start.getTime() - 1),
   ).netWorth;
-  const netWorthEnd = netWorthAt(input.accounts, input.transactions, asOfEnd).netWorth;
+  const netWorthEnd = netWorthWithLoansAt(
+    input.accounts,
+    ledger,
+    loans,
+    prepayments,
+    asOfEnd,
+  ).netWorth;
 
   const biggestExpense =
     transactionsInPeriod(input.transactions, range)
