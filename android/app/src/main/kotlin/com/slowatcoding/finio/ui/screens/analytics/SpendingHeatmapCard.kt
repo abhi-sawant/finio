@@ -26,6 +26,7 @@ import com.slowatcoding.finio.core.js.format
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.period.shiftPeriod
 import com.slowatcoding.finio.ui.charts.CardTitle
@@ -44,8 +45,8 @@ import com.slowatcoding.finio.ui.theme.mix
 private const val LIGHT_TEXT_INTENSITY = 0.55
 
 /**
- * Port of SpendingHeatmap.tsx — daily expense totals of one financial month as a Monday-first
- * grid, each day primary mixed by its intensity; steps back through history. Tap a day for its
+ * Port of SpendingHeatmap.tsx — daily expense totals of one financial month as a week
+ * grid (`Settings.weekStartsOn`), each day primary mixed by its intensity; steps back through history. Tap a day for its
  * total.
  */
 @Composable
@@ -55,11 +56,12 @@ fun SpendingHeatmapCard(modifier: Modifier = Modifier) {
     val colors = FinioTheme.colors
     val transactions = rememberLedger().reportable
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
     var offset by rememberSaveable { mutableIntStateOf(0) }
 
-    val calendar = rememberDerived(transactions, offset, monthStartDay) {
+    val calendar = rememberDerived(transactions, offset, monthStartDay, weekStartsOn) {
         val current = periodRange(PeriodType.Monthly, nowInstant(), monthStartDay)
-        buildSpendingCalendar(transactions, if (offset == 0) current else shiftPeriod(current, offset))
+        buildSpendingCalendar(transactions, if (offset == 0) current else shiftPeriod(current, offset), weekStartsOn = weekStartsOn)
     } ?: return
     val compact: (Double) -> String = { money(it, compact = true) }
     val spendingDays = remember(calendar) { calendar.weeks.flatten().filter { it.inRange && it.total > 0 } }
@@ -73,7 +75,7 @@ fun SpendingHeatmapCard(modifier: Modifier = Modifier) {
             CardTitle("Spending calendar")
             MonthStepper(
                 label = calendar.label,
-                minLabelWidth = 112.dp,
+                minLabelWidth = 84.dp,
                 canPrev = true,
                 canNext = offset < 0,
                 onPrev = { offset -= 1 },
@@ -81,7 +83,7 @@ fun SpendingHeatmapCard(modifier: Modifier = Modifier) {
             )
         }
 
-        WeekGrid(calendar.weeks, key = { it.key }) { day ->
+        WeekGrid(calendar.weeks, weekStartsOn, key = { it.key }) { day ->
             if (!day.inRange) return@WeekGrid
             val date = format(day.date, "d MMM")
             val title = date +

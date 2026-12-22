@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,11 +19,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.GoalStatus
@@ -47,7 +42,9 @@ import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.isPastDay
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.CardMenu
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
@@ -60,6 +57,7 @@ import com.slowatcoding.finio.ui.components.FinioDialog
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.GoalIconNames
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
@@ -72,7 +70,6 @@ import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.ThreadProgressBar
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
-import com.slowatcoding.finio.ui.screens.budgets.CardIconAction
 import com.slowatcoding.finio.ui.screens.budgets.ColorSwatches
 import com.slowatcoding.finio.ui.screens.budgets.DisclosurePanel
 import com.slowatcoding.finio.ui.screens.budgets.DisclosureToggle
@@ -85,7 +82,6 @@ import com.slowatcoding.finio.ui.screens.budgets.PositiveTintButton
 import com.slowatcoding.finio.ui.screens.budgets.Tiny
 import com.slowatcoding.finio.ui.screens.budgets.TintButton
 import com.slowatcoding.finio.ui.screens.budgets.jsNumberString
-import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import kotlinx.coroutines.launch
@@ -283,7 +279,7 @@ fun GoalsScreen(nav: FinioNavigator) {
         contributionGoal = null
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Savings goals")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -461,8 +457,14 @@ private fun GoalCard(
                     style = Micro, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            CardIconAction(LucideIcons.Pencil, "Edit ${goal.name}", colors.mutedForeground, onEdit)
-            CardIconAction(LucideIcons.Trash2, "Delete ${goal.name}", colors.destructive, onDelete)
+            CardMenu(
+                "More actions for ${goal.name}",
+                listOf(
+                    MenuAction("Edit", LucideIcons.Pencil, onClick = onEdit),
+                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+                ),
+                Modifier.offset(x = 12.dp),
+            )
         }
 
         val tone = if (status.isComplete) colors.positive else colors.mutedForeground
@@ -501,12 +503,12 @@ private fun GoalCard(
                             date = formatShortDate(c.date),
                             dateWidth = 72.dp,
                             onEdit = { onEditContribution(c) },
-                            editLabel = if (c.transactionId.isNullOrEmpty()) "Edit contribution" else "Edit the transaction behind this",
+                            editLabel = if (c.transactionId.isNullOrEmpty()) "Edit" else "Edit transaction",
                             label = c.note.ifEmpty { if (c.amount < 0) "Withdrawal" else "Contribution" },
                             amount = (if (c.amount < 0) "-" else "+") + money(abs(c.amount), compact = true),
                             negative = c.amount < 0,
                             onDelete = { onDeleteContribution(c.id) },
-                            deleteLabel = "Delete contribution",
+                            what = "contribution",
                         )
                     }
                 }
@@ -515,7 +517,7 @@ private fun GoalCard(
     }
 }
 
-/** A history row (`text-[11px]`): date, note, signed amount, trailing icon actions. */
+/** A history row (`text-[11px]`): date, note, signed amount, and its menu. */
 @Composable
 fun LedgerRow(
     date: String,
@@ -523,10 +525,10 @@ fun LedgerRow(
     amount: String,
     negative: Boolean,
     onDelete: () -> Unit,
-    deleteLabel: String,
+    what: String,
     dateWidth: androidx.compose.ui.unit.Dp = 56.dp,
     onEdit: (() -> Unit)? = null,
-    editLabel: String = "Edit entry",
+    editLabel: String = "Edit",
     amountPositiveColor: androidx.compose.ui.graphics.Color? = null,
 ) {
     val colors = FinioTheme.colors
@@ -538,23 +540,13 @@ fun LedgerRow(
             style = Micro.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
             color = if (negative) colors.destructive else (amountPositiveColor ?: colors.positive),
         )
-        if (onEdit != null) SmallRowIcon(LucideIcons.Pencil, editLabel, onEdit)
-        SmallRowIcon(LucideIcons.Trash2, deleteLabel, onDelete)
+        CardMenu(
+            "More actions for this $what",
+            listOfNotNull(
+                onEdit?.let { MenuAction(editLabel, LucideIcons.Pencil, onClick = it) },
+                MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+            ),
+            Modifier.offset(x = 12.dp),
+        )
     }
 }
-
-@Composable
-private fun SmallRowIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
-    val colors = FinioTheme.colors
-    androidx.compose.foundation.layout.Box(
-        Modifier
-            .size(24.dp)
-            .clip(FinioShapes.full)
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icon, null, Modifier.size(12.dp), tint = colors.mutedForeground)
-    }
-}
-

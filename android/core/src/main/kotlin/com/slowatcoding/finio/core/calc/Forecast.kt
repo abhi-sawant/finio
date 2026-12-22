@@ -16,7 +16,6 @@ import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.PeriodRange
-import com.slowatcoding.finio.core.period.WEEK_STARTS_ON
 import com.slowatcoding.finio.core.store.futureOccurrences
 import java.time.Instant
 import kotlin.math.abs

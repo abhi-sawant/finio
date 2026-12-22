@@ -16,9 +16,11 @@ import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.DEFAULT_MONTH_START_DAY
+import com.slowatcoding.finio.core.period.isWithinPeriod
+import com.slowatcoding.finio.core.js.parseIso
+import com.slowatcoding.finio.core.period.DEFAULT_WEEK_STARTS_ON
 import com.slowatcoding.finio.core.period.PeriodRange
 import com.slowatcoding.finio.core.period.PeriodType
-import com.slowatcoding.finio.core.period.WEEK_STARTS_ON
 import com.slowatcoding.finio.core.period.daysElapsedInPeriod
 import com.slowatcoding.finio.core.period.daysInPeriod
 import com.slowatcoding.finio.core.period.periodLabel
@@ -59,10 +61,18 @@ fun summarizePeriod(
     label: String? = null,
     now: Instant? = null,
     monthStartDay: Int? = null,
+): PeriodSummary = summarizeRows(transactionsInPeriod(transactions, range), range, label, now, monthStartDay)
+
+/** [summarizePeriod] for rows already known to fall inside [range]. */
+private fun summarizeRows(
+    rows: List<Transaction>,
+    range: PeriodRange,
+    label: String? = null,
+    now: Instant? = null,
+    monthStartDay: Int? = null,
 ): PeriodSummary {
     val at = now ?: nowInstant()
     val msd = monthStartDay ?: DEFAULT_MONTH_START_DAY
-    val rows = transactionsInPeriod(transactions, range)
 
     val income = roundMoney(getTotalIncome(rows))
     val expenses = roundMoney(getTotalExpenses(rows))
@@ -115,11 +125,12 @@ fun buildPeriodComparison(
     type: PeriodType? = null,
     now: Instant? = null,
     monthStartDay: Int? = null,
+    weekStartsOn: Int? = null,
 ): PeriodComparison {
     val t = type ?: PeriodType.Monthly
     val at = now ?: nowInstant()
     val msd = monthStartDay ?: DEFAULT_MONTH_START_DAY
-    val current = periodRange(t, at, msd)
+    val current = periodRange(t, at, msd, weekStartsOn ?: DEFAULT_WEEK_STARTS_ON)
     fun summarize(range: PeriodRange) = summarizePeriod(transactions, range, now = at, monthStartDay = msd)
 
     val yearOffset = periodsPerYear(t)
@@ -185,7 +196,7 @@ data class CalendarDay(
 data class SpendingCalendar(
     val range: PeriodRange,
     val label: String,
-    /** Week rows, each exactly 7 days, Monday first — matching `WEEK_STARTS_ON`. */
+    /** Week rows, each exactly 7 days, from the week's first day (`weekStartsOn`). */
     val weeks: List<List<CalendarDay>>,
     val total: Double,
     /** The heaviest single day, which is what `intensity` is scaled against. */
@@ -203,7 +214,12 @@ private class DayEntry(var total: Double, var count: Int)
  * `inRange: false`) so every row is a full week. Note: the label uses the default month start
  * day, exactly as the web does.
  */
-fun buildSpendingCalendar(transactions: List<Transaction>, range: PeriodRange, now: Instant = nowInstant()): SpendingCalendar {
+fun buildSpendingCalendar(
+    transactions: List<Transaction>,
+    range: PeriodRange,
+    now: Instant = nowInstant(),
+    weekStartsOn: Int = DEFAULT_WEEK_STARTS_ON,
+): SpendingCalendar {
     val byDay = LinkedHashMap<String, DayEntry>()
     for (t in transactionsInPeriod(transactions, range)) {
         if (t.type != TransactionType.Expense) continue
@@ -215,8 +231,8 @@ fun buildSpendingCalendar(transactions: List<Transaction>, range: PeriodRange, n
 
     val maxTotal = byDay.values.fold(0.0) { m, e -> max(m, e.total) }
     val today = startOfDay(now)
-    val gridStart = startOfWeek(range.start, WEEK_STARTS_ON)
-    val gridEnd = endOfWeek(range.end, WEEK_STARTS_ON)
+    val gridStart = startOfWeek(range.start, weekStartsOn)
+    val gridEnd = endOfWeek(range.end, weekStartsOn)
 
     val weeks = mutableListOf<List<CalendarDay>>()
     var week = mutableListOf<CalendarDay>()
@@ -317,14 +333,29 @@ fun buildYearInReview(input: YearInReviewInput): YearInReview {
     val range = if (yearOffset == 0) thisYear else shiftPeriod(thisYear, yearOffset)
     val previousRange = shiftPeriod(range, -1)
 
-    val current = summarizePeriod(input.transactions, range, now = now, monthStartDay = monthStartDay)
-    val previous = summarizePeriod(input.transactions, previousRange, now = now, monthStartDay = monthStartDay)
+    // Every date is read once and its row dropped into the windows it belongs to, rather than asking
+    // each of the fourteen windows to search the whole ledger.
+    val firstMonth = periodRange(PeriodType.Monthly, range.start, monthStartDay)
+    val monthRanges = (0 until 12).map { shiftPeriod(firstMonth, it) }
+    val monthRows = List(12) { mutableListOf<Transaction>() }
+    val currentRows = mutableListOf<Transaction>()
+    val previousRows = mutableListOf<Transaction>()
+    for (t in input.transactions) {
+        val date = parseIso(t.date) ?: continue
+        if (isWithinPeriod(date, range)) {
+            currentRows += t
+            monthRanges.indexOfFirst { !date.isAfter(it.end) }.takeIf { it >= 0 }?.let { monthRows[it] += t }
+        } else if (isWithinPeriod(date, previousRange)) {
+            previousRows += t
+        }
+    }
+
+    val current = summarizeRows(currentRows, range, now = now, monthStartDay = monthStartDay)
+    val previous = summarizeRows(previousRows, previousRange, now = now, monthStartDay = monthStartDay)
     val movers = categoryMovements(current, previous, 5)
 
-    val firstMonth = periodRange(PeriodType.Monthly, range.start, monthStartDay)
-    val monthlyBreakdown = (0 until 12).map { i ->
-        val monthRange = shiftPeriod(firstMonth, i)
-        val summary = summarizePeriod(input.transactions, monthRange, now = now, monthStartDay = monthStartDay)
+    val monthlyBreakdown = monthRanges.mapIndexed { i, monthRange ->
+        val summary = summarizeRows(monthRows[i], monthRange, now = now, monthStartDay = monthStartDay)
         MonthTotal(
             key = format(monthRange.start, "yyyy-MM"),
             label = format(monthRange.start, "MMM"),
@@ -348,7 +379,7 @@ fun buildYearInReview(input: YearInReviewInput): YearInReview {
     val netWorthStart = netWorthOn(range.start.minusMillis(1))
     val netWorthEnd = netWorthOn(asOfEnd)
 
-    val biggestExpense = transactionsInPeriod(input.transactions, range)
+    val biggestExpense = currentRows
         .filter { it.type == TransactionType.Expense }
         .sortedWith { a, b -> diffOrder(b.amount - a.amount) }
         .firstOrNull()

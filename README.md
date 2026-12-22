@@ -102,12 +102,12 @@ Credit cards get a full lifecycle: a credit limit with a utilization reading, pl
 statement cycle (close day, days until payment is due, minimum-due percentage). Set it once and
 Finio tracks the due date and warns you before it arrives.
 
-Tap an account to see everything that moved it, with the balance after each transaction. The pencil
-there opens its settings.
+Tap an account to see everything that moved it, with the balance after each transaction. The menu
+there edits, archives or deletes it.
 
 Balance drifted from your real bank or card statement? Edit the account and tap **Reconcile
-Balance** — enter the statement figure and Finio posts a single adjustment transaction to close
-the gap, with a note you can edit. (There's also a global, non-destructive **Reconcile Balances**
+balance** — enter the statement figure and Finio posts a single adjustment transaction to close
+the gap, with a note you can edit. (There's also a global, non-destructive **Reconcile balances**
 in Settings that just recomputes every cached balance from history — see below.)
 
 Closed an account? **Archive** it rather than deleting. Archived accounts keep every transaction
@@ -130,12 +130,13 @@ The full ledger, grouped by date and virtualized so it stays fast with tens of t
 - **Templates and duplicates** — save any transaction's shape and re-add it in a tap, or edit and
   delete your templates under **Tools → Templates**.
 - **CSV export** of whatever the current filter shows.
+- **Keyboard shortcuts** on the web: **N** adds a transaction, **/** jumps to search.
 - Deleting a transaction doesn't nag you with a dialog; it shows an **Undo** toast instead.
 
 ### Budgets
 
 Budgets can be **overall** (all spending), **per category**, or **per label**, and each one runs on
-its own **weekly, monthly, or yearly** cycle.
+its own **weekly, monthly, or yearly** cycle. Weeks start on Monday or Sunday, as set in Settings.
 
 Turn on **rollover** and unspent money carries into the next period, envelope-style — and an
 overspend carries forward as a debt, which is the honest version. Every budget card shows a
@@ -268,7 +269,7 @@ your financial month starts (1–28, so a 25th-of-the-month salary cycle really 
 Jul), reminders, app lock, cloud account and password, encryption, backups, category /
 label management, and quick links out to Loans, Merchants, and Year in Review.
 
-There's also a global **Reconcile Balances**, which rebuilds every account balance from its
+There's also a global **Reconcile balances**, which rebuilds every account balance from its
 opening balance and its transactions and reports what it corrected — a safety net you'll probably
 never need day-to-day (see Accounts, above, for reconciling a single account against a real
 statement instead).
@@ -378,7 +379,7 @@ npm run format:check # Check formatting without writing
 
 ### Tests
 
-637 tests across 29 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
+708 tests across 38 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
 logic — balance deltas and reconciliation, the recurring planner, budget status and rollover,
 period math, backup validation, forecasting, net worth,
 insights, loan amortization, merchant grouping, the notification schedule, PIN and backup crypto —
@@ -405,7 +406,7 @@ Read [CLAUDE.md](CLAUDE.md) for the full set. The short version:
 - **Merchants are a computed view, not a schema entity.** `web/src/utils/merchants.ts` groups
   transactions by merchant, or by note when there is none; there's no `Merchant` id anywhere.
 - **"This month" is a financial month.** Never call `startOfMonth`/`endOfMonth` in feature code —
-  go through `web/src/utils/period.ts`, which honours `Settings.monthStartDay`.
+  go through `web/src/utils/period.ts`, which honours `Settings.monthStartDay` and `Settings.weekStartsOn`.
 - **The PWA doesn't run under `vite dev`.** Use `npm run build && npm run preview`.
 - **The service worker is hand-written.** `runtimeCaching`, `navigateFallback`,
   `cleanupOutdatedCaches`, and `clientsClaim` are `generateSW`-only options that `injectManifest`

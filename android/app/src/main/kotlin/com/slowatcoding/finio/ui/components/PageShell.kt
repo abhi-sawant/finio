@@ -57,9 +57,22 @@ import com.slowatcoding.finio.ui.theme.FinioType
 /** Tailwind `max-w-5xl` — the one centred content column. */
 val ContentMaxWidth = 1024.dp
 
-/** True from Tailwind's `lg` breakpoint (1024dp), where Mudra switches to its desktop metrics. */
+/** Forms and planning pages (web `rail:max-w-xl`): a field any wider is only harder to scan. */
+val FormMaxWidth = 576.dp
+
+/** Pages that are mostly read (web `rail:max-w-2xl`). */
+val ReadingMaxWidth = 672.dp
+
+/**
+ * True from the web's `rail` breakpoint (700dp: tablets, unfolded foldables, phones on their side),
+ * where the bottom tab bar becomes a side rail and pages get wider margins.
+ */
 @Composable
-fun isWideLayout(): Boolean = LocalConfiguration.current.screenWidthDp >= 1024
+fun isWideLayout(): Boolean = LocalConfiguration.current.screenWidthDp >= 700
+
+/** True from the web's `md` breakpoint, where Home and Analytics lay their cards out in two columns. */
+@Composable
+fun isTwoColumnLayout(): Boolean = LocalConfiguration.current.screenWidthDp >= 768
 
 /** The header frosts over once content has scrolled more than 4px beneath it. */
 @Composable
@@ -81,7 +94,7 @@ fun LazyListState.headerScrolled(): Boolean {
 /**
  * The page header (header.tsx): transparent on the paper at rest, glass-chrome with a white
  * hairline once [scrolled]. Draws under the status bar (edge to edge) and pads its row clear of it;
- * the row is centred at [ContentMaxWidth], 12dp/32dp sides, 12dp tall padding, space-between.
+ * the row is centred at [maxWidth], 12dp/24dp sides, 12dp tall padding, space-between.
  *
  * Android has no backdrop blur behind arbitrary content, so the scrolled header is translucency
  * only (`--glass-strong`).
@@ -90,6 +103,7 @@ fun LazyListState.headerScrolled(): Boolean {
 fun FinioHeader(
     scrolled: Boolean,
     modifier: Modifier = Modifier,
+    maxWidth: Dp = ContentMaxWidth,
     content: @Composable RowScope.() -> Unit,
 ) {
     val colors = FinioTheme.colors
@@ -110,9 +124,9 @@ fun FinioHeader(
         CompositionLocalProvider(LocalContentColor provides colors.foreground) {
             Row(
                 Modifier
-                    .widthIn(max = ContentMaxWidth)
+                    .widthIn(max = maxWidth)
                     .fillMaxWidth()
-                    .padding(horizontal = if (wide) 32.dp else 12.dp, vertical = 12.dp),
+                    .padding(horizontal = if (wide) 24.dp else 12.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
                 content = content,
@@ -132,21 +146,22 @@ fun PageTitle(text: String, modifier: Modifier = Modifier, style: TextStyle = Fi
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) = PageTitle(text, modifier, FinioType.screenTitle)
 
 /**
- * The page body (main.tsx): centred at [ContentMaxWidth], 12dp sides (32dp wide), 8dp top,
- * 160dp bottom on mobile so content clears the tab bar and coin (32dp wide), children stacked
+ * The page body (main.tsx): centred at [ContentMaxWidth], 12dp sides (24dp wide), 8dp top,
+ * 160dp bottom on phones so content clears the tab bar and coin (96dp wide, where only the coin floats), children stacked
  * 16dp apart (24dp wide).
  */
 @Composable
 fun FinioMain(
     modifier: Modifier = Modifier,
     bottomPadding: Dp? = null,
+    maxWidth: Dp = ContentMaxWidth,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val wide = isWideLayout()
     Box(modifier.fillMaxWidth().windowInsetsPadding(sideEdges()), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
-                .widthIn(max = ContentMaxWidth)
+                .widthIn(max = maxWidth)
                 .fillMaxWidth()
                 .padding(mainPadding(wide, bottomPadding)),
             verticalArrangement = Arrangement.spacedBy(if (wide) 24.dp else 16.dp),
@@ -157,10 +172,10 @@ fun FinioMain(
 
 /** [FinioMain]'s padding, for a LazyColumn's `contentPadding`. */
 fun mainPadding(wide: Boolean, bottom: Dp? = null) = PaddingValues(
-    start = if (wide) 32.dp else 12.dp,
-    end = if (wide) 32.dp else 12.dp,
+    start = if (wide) 24.dp else 12.dp,
+    end = if (wide) 24.dp else 12.dp,
     top = 8.dp,
-    bottom = bottom ?: if (wide) 32.dp else 160.dp,
+    bottom = bottom ?: if (wide) 96.dp else 160.dp,
 )
 
 /**
@@ -195,6 +210,7 @@ fun FinioScreen(
     scrollState: ScrollState = rememberScrollState(),
     bottomPadding: Dp? = null,
     bottomObscured: Dp = 0.dp,
+    maxWidth: Dp = ContentMaxWidth,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var headerHeight by remember { mutableIntStateOf(0) }
@@ -214,9 +230,10 @@ fun FinioScreen(
     Layout(
         modifier = Modifier.fillMaxSize(),
         content = {
-            ScreenBody(headerSpec, innerSpec, scrollState, bottomPadding, content) { headerHeight }
+            ScreenBody(headerSpec, innerSpec, scrollState, bottomPadding, maxWidth, content) { headerHeight }
             FinioHeader(
                 scrolled = scrollState.headerScrolled(),
+                maxWidth = maxWidth,
                 content = header,
             )
         },
@@ -240,6 +257,7 @@ private fun ScreenBody(
     innerSpec: BringIntoViewSpec,
     scrollState: ScrollState,
     bottomPadding: Dp?,
+    maxWidth: Dp,
     content: @Composable ColumnScope.() -> Unit,
     headerHeight: () -> Int,
 ) {
@@ -258,7 +276,7 @@ private fun ScreenBody(
                             layout(placeable.width, placeable.height) {}
                         },
                     )
-                    FinioMain(bottomPadding = bottomPadding, content = content)
+                    FinioMain(bottomPadding = bottomPadding, maxWidth = maxWidth, content = content)
                 }
             }
         }

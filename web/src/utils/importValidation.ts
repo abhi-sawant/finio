@@ -1,6 +1,6 @@
 import { defaultSettings } from '@/data/defaultData';
 import { MAX_NOTIFY_LEAD_DAYS } from './notifications';
-import { normalizeMonthStartDay } from './period';
+import { normalizeMonthStartDay, normalizeWeekStartsOn } from './period';
 import { ruleInterval } from '@/store/recurring';
 import type {
   Budget,
@@ -638,6 +638,7 @@ function parseSettings(value: unknown): Settings | undefined {
         ? value.autoLocalBackup
         : defaultSettings.autoLocalBackup,
     monthStartDay: normalizeMonthStartDay(value.monthStartDay),
+    weekStartsOn: normalizeWeekStartsOn(value.weekStartsOn),
     hideAmounts:
       typeof value.hideAmounts === 'boolean' ? value.hideAmounts : defaultSettings.hideAmounts,
     // A backup from a device that had reminders on is harmless to carry: nothing fires unless

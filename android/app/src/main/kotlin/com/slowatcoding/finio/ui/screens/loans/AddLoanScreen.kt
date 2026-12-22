@@ -19,8 +19,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
@@ -67,6 +65,7 @@ import com.slowatcoding.finio.ui.components.FinioIconButton
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconSpacer
 import com.slowatcoding.finio.ui.components.HeaderIconTone
@@ -312,7 +311,7 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
         }
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav, onBack = requestLeave)
         ScreenTitle(if (existing != null) "Edit loan" else "Add loan")
         if (existing != null) {
@@ -484,14 +483,16 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
                         FinioTextField(
                             row.rate,
                             { rateRows[i] = rateRows[i].copy(rate = decimalOnly(it)) },
-                            Modifier.weight(1f).semantics { contentDescription = "New rate (% p.a.)" },
+                            Modifier.weight(1f),
+                            label = "New rate (% p.a.)",
                             placeholder = "New rate %",
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         )
                         FinioTextField(
                             row.emi,
                             { rateRows[i] = rateRows[i].copy(emi = decimalOnly(it)) },
-                            Modifier.weight(1f).semantics { contentDescription = "New EMI (optional)" },
+                            Modifier.weight(1f),
+                            label = "New EMI (optional)",
                             placeholder = "Same EMI",
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         )

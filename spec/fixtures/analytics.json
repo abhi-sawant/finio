@@ -32152,6 +32152,198 @@
     {
       "fn": "buildPeriodComparison",
       "args": [
+        "@ledger.transactions",
+        {
+          "type": "weekly",
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": {
+        "current": {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "label": "14 Jun – 20 Jun",
+          "income": 0,
+          "expenses": 4853.5,
+          "net": -4853.5,
+          "transactionCount": 5,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-25",
+              "amount": 2000.25
+            },
+            {
+              "categoryId": "cat-1",
+              "amount": 1136
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 1000.25
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 418
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 299
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 6794.9
+        },
+        "previous": {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "label": "7 Jun – 13 Jun",
+          "income": 33999.5,
+          "expenses": 10222.25,
+          "net": 23777.25,
+          "transactionCount": 9,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-1",
+              "amount": 7522.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 1411
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 649
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 340.75
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 299
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 10222.25
+        },
+        "lastYear": {
+          "range": {
+            "type": "weekly",
+            "start": "2025-06-14T18:30:00.000Z",
+            "end": "2025-06-21T18:29:59.999Z"
+          },
+          "label": "15 Jun – 21 Jun",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        }
+      }
+    },
+    {
+      "fn": "buildPeriodComparison",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "weekly",
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": {
+        "current": {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "label": "15 Jun – 21 Jun",
+          "income": 0,
+          "expenses": 3717.5,
+          "net": -3717.5,
+          "transactionCount": 4,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-25",
+              "amount": 2000.25
+            },
+            {
+              "categoryId": "cat-32",
+              "amount": 1000.25
+            },
+            {
+              "categoryId": "cat-18",
+              "amount": 418
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 299
+            }
+          ],
+          "isPartial": true,
+          "projectedExpenses": 6505.63
+        },
+        "previous": {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "label": "8 Jun – 14 Jun",
+          "income": 33999.5,
+          "expenses": 10709.25,
+          "net": 23290.25,
+          "transactionCount": 9,
+          "categoryTotals": [
+            {
+              "categoryId": "cat-1",
+              "amount": 8658.5
+            },
+            {
+              "categoryId": "cat-5",
+              "amount": 1411
+            },
+            {
+              "categoryId": "cat-2",
+              "amount": 340.75
+            },
+            {
+              "categoryId": "cat-29",
+              "amount": 299
+            }
+          ],
+          "isPartial": false,
+          "projectedExpenses": 10709.25
+        },
+        "lastYear": {
+          "range": {
+            "type": "weekly",
+            "start": "2025-06-15T18:30:00.000Z",
+            "end": "2025-06-22T18:29:59.999Z"
+          },
+          "label": "16 Jun – 22 Jun",
+          "income": 0,
+          "expenses": 0,
+          "net": 0,
+          "transactionCount": 0,
+          "categoryTotals": [],
+          "isPartial": false,
+          "projectedExpenses": 0
+        }
+      }
+    },
+    {
+      "fn": "buildPeriodComparison",
+      "args": [
         [
           {
             "id": "expense-1000-2026-06-05T00:00:00.000Z",
@@ -41272,6 +41464,1991 @@
           "date": "2026-06-16T18:30:00.000Z",
           "key": "2026-06-17",
           "total": 3000.5,
+          "transactionCount": 1,
+          "intensity": 1,
+          "inRange": true,
+          "isFuture": false,
+          "isToday": false
+        }
+      }
+    },
+    {
+      "fn": "buildSpendingCalendar",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "monthly",
+          "start": "2026-05-31T18:30:00.000Z",
+          "end": "2026-06-30T18:29:59.999Z"
+        },
+        "2026-06-18T10:00:00.000Z",
+        0
+      ],
+      "out": {
+        "range": {
+          "type": "monthly",
+          "start": "2026-05-31T18:30:00.000Z",
+          "end": "2026-06-30T18:29:59.999Z"
+        },
+        "label": "June 2026",
+        "weeks": [
+          [
+            {
+              "date": "2026-05-30T18:30:00.000Z",
+              "key": "2026-05-31",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-31T18:30:00.000Z",
+              "key": "2026-06-01",
+              "total": 22479,
+              "transactionCount": 3,
+              "intensity": 1,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-01T18:30:00.000Z",
+              "key": "2026-06-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-02T18:30:00.000Z",
+              "key": "2026-06-03",
+              "total": 909,
+              "transactionCount": 1,
+              "intensity": 0.36087310157747654,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-03T18:30:00.000Z",
+              "key": "2026-06-04",
+              "total": 0.3,
+              "transactionCount": 1,
+              "intensity": 0.20292255114894567,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-04T18:30:00.000Z",
+              "key": "2026-06-05",
+              "total": 450,
+              "transactionCount": 1,
+              "intensity": 0.31318991928305934,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-05T18:30:00.000Z",
+              "key": "2026-06-06",
+              "total": 800,
+              "transactionCount": 1,
+              "intensity": 0.35091989237741245,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-06T18:30:00.000Z",
+              "key": "2026-06-07",
+              "total": 649,
+              "transactionCount": 1,
+              "intensity": 0.3359326682174447,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-07T18:30:00.000Z",
+              "key": "2026-06-08",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.2922650215455979,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-08T18:30:00.000Z",
+              "key": "2026-06-09",
+              "total": 1022.5,
+              "transactionCount": 1,
+              "intensity": 0.37062126270010276,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-09T18:30:00.000Z",
+              "key": "2026-06-10",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-10T18:30:00.000Z",
+              "key": "2026-06-11",
+              "total": 340.75,
+              "transactionCount": 1,
+              "intensity": 0.29849618864204674,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-11T18:30:00.000Z",
+              "key": "2026-06-12",
+              "total": 1411,
+              "transactionCount": 1,
+              "intensity": 0.40043104934852586,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-12T18:30:00.000Z",
+              "key": "2026-06-13",
+              "total": 6500,
+              "transactionCount": 1,
+              "intensity": 0.630187881118331,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-13T18:30:00.000Z",
+              "key": "2026-06-14",
+              "total": 1136,
+              "transactionCount": 1,
+              "intensity": 0.3798418075965593,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-14T18:30:00.000Z",
+              "key": "2026-06-15",
+              "total": 418,
+              "transactionCount": 2,
+              "intensity": 0.3090911787024831,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-15T18:30:00.000Z",
+              "key": "2026-06-16",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.2922650215455979,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-16T18:30:00.000Z",
+              "key": "2026-06-17",
+              "total": 3000.5,
+              "transactionCount": 1,
+              "intensity": 0.49227946847278475,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-17T18:30:00.000Z",
+              "key": "2026-06-18",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": true
+            },
+            {
+              "date": "2026-06-18T18:30:00.000Z",
+              "key": "2026-06-19",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-19T18:30:00.000Z",
+              "key": "2026-06-20",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-20T18:30:00.000Z",
+              "key": "2026-06-21",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-21T18:30:00.000Z",
+              "key": "2026-06-22",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-22T18:30:00.000Z",
+              "key": "2026-06-23",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-23T18:30:00.000Z",
+              "key": "2026-06-24",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-24T18:30:00.000Z",
+              "key": "2026-06-25",
+              "total": 22000,
+              "transactionCount": 1,
+              "intensity": 0.9914305924515858,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-25T18:30:00.000Z",
+              "key": "2026-06-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-26T18:30:00.000Z",
+              "key": "2026-06-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-27T18:30:00.000Z",
+              "key": "2026-06-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-28T18:30:00.000Z",
+              "key": "2026-06-29",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-29T18:30:00.000Z",
+              "key": "2026-06-30",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-30T18:30:00.000Z",
+              "key": "2026-07-01",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-07-01T18:30:00.000Z",
+              "key": "2026-07-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-07-02T18:30:00.000Z",
+              "key": "2026-07-03",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-07-03T18:30:00.000Z",
+              "key": "2026-07-04",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            }
+          ]
+        ],
+        "total": 61714.05,
+        "max": 22479,
+        "daysWithSpend": 16,
+        "averagePerActiveDay": 3857.13,
+        "busiest": {
+          "date": "2026-05-31T18:30:00.000Z",
+          "key": "2026-06-01",
+          "total": 22479,
+          "transactionCount": 3,
+          "intensity": 1,
+          "inRange": true,
+          "isFuture": false,
+          "isToday": false
+        }
+      }
+    },
+    {
+      "fn": "buildSpendingCalendar",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "monthly",
+          "start": "2026-05-24T18:30:00.000Z",
+          "end": "2026-06-24T18:29:59.999Z"
+        },
+        "2026-06-18T10:00:00.000Z",
+        0
+      ],
+      "out": {
+        "range": {
+          "type": "monthly",
+          "start": "2026-05-24T18:30:00.000Z",
+          "end": "2026-06-24T18:29:59.999Z"
+        },
+        "label": "May 2026",
+        "weeks": [
+          [
+            {
+              "date": "2026-05-23T18:30:00.000Z",
+              "key": "2026-05-24",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-24T18:30:00.000Z",
+              "key": "2026-05-25",
+              "total": 374,
+              "transactionCount": 2,
+              "intensity": 0.3031899244372267,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-25T18:30:00.000Z",
+              "key": "2026-05-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-26T18:30:00.000Z",
+              "key": "2026-05-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-27T18:30:00.000Z",
+              "key": "2026-05-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-28T18:30:00.000Z",
+              "key": "2026-05-29",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-29T18:30:00.000Z",
+              "key": "2026-05-30",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-30T18:30:00.000Z",
+              "key": "2026-05-31",
+              "total": 319,
+              "transactionCount": 2,
+              "intensity": 0.29530086331555394,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-31T18:30:00.000Z",
+              "key": "2026-06-01",
+              "total": 22479,
+              "transactionCount": 3,
+              "intensity": 1,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-01T18:30:00.000Z",
+              "key": "2026-06-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-02T18:30:00.000Z",
+              "key": "2026-06-03",
+              "total": 909,
+              "transactionCount": 1,
+              "intensity": 0.36087310157747654,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-03T18:30:00.000Z",
+              "key": "2026-06-04",
+              "total": 0.3,
+              "transactionCount": 1,
+              "intensity": 0.20292255114894567,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-04T18:30:00.000Z",
+              "key": "2026-06-05",
+              "total": 450,
+              "transactionCount": 1,
+              "intensity": 0.31318991928305934,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-05T18:30:00.000Z",
+              "key": "2026-06-06",
+              "total": 800,
+              "transactionCount": 1,
+              "intensity": 0.35091989237741245,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-06T18:30:00.000Z",
+              "key": "2026-06-07",
+              "total": 649,
+              "transactionCount": 1,
+              "intensity": 0.3359326682174447,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-07T18:30:00.000Z",
+              "key": "2026-06-08",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.2922650215455979,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-08T18:30:00.000Z",
+              "key": "2026-06-09",
+              "total": 1022.5,
+              "transactionCount": 1,
+              "intensity": 0.37062126270010276,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-09T18:30:00.000Z",
+              "key": "2026-06-10",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-10T18:30:00.000Z",
+              "key": "2026-06-11",
+              "total": 340.75,
+              "transactionCount": 1,
+              "intensity": 0.29849618864204674,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-11T18:30:00.000Z",
+              "key": "2026-06-12",
+              "total": 1411,
+              "transactionCount": 1,
+              "intensity": 0.40043104934852586,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-12T18:30:00.000Z",
+              "key": "2026-06-13",
+              "total": 6500,
+              "transactionCount": 1,
+              "intensity": 0.630187881118331,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-13T18:30:00.000Z",
+              "key": "2026-06-14",
+              "total": 1136,
+              "transactionCount": 1,
+              "intensity": 0.3798418075965593,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-14T18:30:00.000Z",
+              "key": "2026-06-15",
+              "total": 418,
+              "transactionCount": 2,
+              "intensity": 0.3090911787024831,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-15T18:30:00.000Z",
+              "key": "2026-06-16",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.2922650215455979,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-16T18:30:00.000Z",
+              "key": "2026-06-17",
+              "total": 3000.5,
+              "transactionCount": 1,
+              "intensity": 0.49227946847278475,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-17T18:30:00.000Z",
+              "key": "2026-06-18",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": true
+            },
+            {
+              "date": "2026-06-18T18:30:00.000Z",
+              "key": "2026-06-19",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-19T18:30:00.000Z",
+              "key": "2026-06-20",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-06-20T18:30:00.000Z",
+              "key": "2026-06-21",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-21T18:30:00.000Z",
+              "key": "2026-06-22",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-22T18:30:00.000Z",
+              "key": "2026-06-23",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-23T18:30:00.000Z",
+              "key": "2026-06-24",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-24T18:30:00.000Z",
+              "key": "2026-06-25",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-25T18:30:00.000Z",
+              "key": "2026-06-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-26T18:30:00.000Z",
+              "key": "2026-06-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": true,
+              "isToday": false
+            }
+          ]
+        ],
+        "total": 40407.05,
+        "max": 22479,
+        "daysWithSpend": 17,
+        "averagePerActiveDay": 2376.89,
+        "busiest": {
+          "date": "2026-05-31T18:30:00.000Z",
+          "key": "2026-06-01",
+          "total": 22479,
+          "transactionCount": 3,
+          "intensity": 1,
+          "inRange": true,
+          "isFuture": false,
+          "isToday": false
+        }
+      }
+    },
+    {
+      "fn": "buildSpendingCalendar",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "monthly",
+          "start": "2026-04-30T18:30:00.000Z",
+          "end": "2026-05-31T18:29:59.999Z"
+        },
+        "2026-06-18T10:00:00.000Z",
+        0
+      ],
+      "out": {
+        "range": {
+          "type": "monthly",
+          "start": "2026-04-30T18:30:00.000Z",
+          "end": "2026-05-31T18:29:59.999Z"
+        },
+        "label": "May 2026",
+        "weeks": [
+          [
+            {
+              "date": "2026-04-25T18:30:00.000Z",
+              "key": "2026-04-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-26T18:30:00.000Z",
+              "key": "2026-04-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-27T18:30:00.000Z",
+              "key": "2026-04-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-28T18:30:00.000Z",
+              "key": "2026-04-29",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-29T18:30:00.000Z",
+              "key": "2026-04-30",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-30T18:30:00.000Z",
+              "key": "2026-05-01",
+              "total": 22000,
+              "transactionCount": 1,
+              "intensity": 1,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-01T18:30:00.000Z",
+              "key": "2026-05-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-02T18:30:00.000Z",
+              "key": "2026-05-03",
+              "total": 872,
+              "transactionCount": 1,
+              "intensity": 0.35927106682405546,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-03T18:30:00.000Z",
+              "key": "2026-05-04",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.29326404354402513,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-04T18:30:00.000Z",
+              "key": "2026-05-05",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-05T18:30:00.000Z",
+              "key": "2026-05-06",
+              "total": 350,
+              "transactionCount": 1,
+              "intensity": 0.3009049958219026,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-06T18:30:00.000Z",
+              "key": "2026-05-07",
+              "total": 649,
+              "transactionCount": 1,
+              "intensity": 0.33740451229854135,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-07T18:30:00.000Z",
+              "key": "2026-05-08",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-08T18:30:00.000Z",
+              "key": "2026-05-09",
+              "total": 985.5,
+              "transactionCount": 1,
+              "intensity": 0.3693194935885733,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-09T18:30:00.000Z",
+              "key": "2026-05-10",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-10T18:30:00.000Z",
+              "key": "2026-05-11",
+              "total": 639.75,
+              "transactionCount": 2,
+              "intensity": 0.33642180577499003,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-11T18:30:00.000Z",
+              "key": "2026-05-12",
+              "total": 1238,
+              "transactionCount": 1,
+              "intensity": 0.3897749863774082,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-12T18:30:00.000Z",
+              "key": "2026-05-13",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-13T18:30:00.000Z",
+              "key": "2026-05-14",
+              "total": 1099,
+              "transactionCount": 1,
+              "intensity": 0.3788041081488597,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-14T18:30:00.000Z",
+              "key": "2026-05-15",
+              "total": 119,
+              "transactionCount": 1,
+              "intensity": 0.25883721765870804,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-15T18:30:00.000Z",
+              "key": "2026-05-16",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.29326404354402513,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-16T18:30:00.000Z",
+              "key": "2026-05-17",
+              "total": 3000.5,
+              "transactionCount": 1,
+              "intensity": 0.49544419562291747,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-17T18:30:00.000Z",
+              "key": "2026-05-18",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.29326404354402513,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-18T18:30:00.000Z",
+              "key": "2026-05-19",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-19T18:30:00.000Z",
+              "key": "2026-05-20",
+              "total": 1212.5,
+              "transactionCount": 1,
+              "intensity": 0.38781034921624336,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-20T18:30:00.000Z",
+              "key": "2026-05-21",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-21T18:30:00.000Z",
+              "key": "2026-05-22",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-22T18:30:00.000Z",
+              "key": "2026-05-23",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-23T18:30:00.000Z",
+              "key": "2026-05-24",
+              "total": 60,
+              "transactionCount": 1,
+              "intensity": 0.2417786374293675,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-24T18:30:00.000Z",
+              "key": "2026-05-25",
+              "total": 374,
+              "transactionCount": 2,
+              "intensity": 0.3043072384832424,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-25T18:30:00.000Z",
+              "key": "2026-05-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-26T18:30:00.000Z",
+              "key": "2026-05-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-27T18:30:00.000Z",
+              "key": "2026-05-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-28T18:30:00.000Z",
+              "key": "2026-05-29",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-29T18:30:00.000Z",
+              "key": "2026-05-30",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-05-30T18:30:00.000Z",
+              "key": "2026-05-31",
+              "total": 319,
+              "transactionCount": 2,
+              "intensity": 0.29633275663033837,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-05-31T18:30:00.000Z",
+              "key": "2026-06-01",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-01T18:30:00.000Z",
+              "key": "2026-06-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-02T18:30:00.000Z",
+              "key": "2026-06-03",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-03T18:30:00.000Z",
+              "key": "2026-06-04",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-04T18:30:00.000Z",
+              "key": "2026-06-05",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-06-05T18:30:00.000Z",
+              "key": "2026-06-06",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            }
+          ]
+        ],
+        "total": 33815.25,
+        "max": 22000,
+        "daysWithSpend": 17,
+        "averagePerActiveDay": 1989.13,
+        "busiest": {
+          "date": "2026-04-30T18:30:00.000Z",
+          "key": "2026-05-01",
+          "total": 22000,
+          "transactionCount": 1,
+          "intensity": 1,
+          "inRange": true,
+          "isFuture": false,
+          "isToday": false
+        }
+      }
+    },
+    {
+      "fn": "buildSpendingCalendar",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "monthly",
+          "start": "2026-01-31T18:30:00.000Z",
+          "end": "2026-02-28T18:29:59.999Z"
+        },
+        "2026-06-18T10:00:00.000Z",
+        0
+      ],
+      "out": {
+        "range": {
+          "type": "monthly",
+          "start": "2026-01-31T18:30:00.000Z",
+          "end": "2026-02-28T18:29:59.999Z"
+        },
+        "label": "February 2026",
+        "weeks": [
+          [
+            {
+              "date": "2026-01-31T18:30:00.000Z",
+              "key": "2026-02-01",
+              "total": 22000,
+              "transactionCount": 1,
+              "intensity": 1,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-01T18:30:00.000Z",
+              "key": "2026-02-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-02T18:30:00.000Z",
+              "key": "2026-02-03",
+              "total": 761,
+              "transactionCount": 1,
+              "intensity": 0.3487890514056119,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-03T18:30:00.000Z",
+              "key": "2026-02-04",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-04T18:30:00.000Z",
+              "key": "2026-02-05",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-05T18:30:00.000Z",
+              "key": "2026-02-06",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-06T18:30:00.000Z",
+              "key": "2026-02-07",
+              "total": 649,
+              "transactionCount": 1,
+              "intensity": 0.33740451229854135,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-02-07T18:30:00.000Z",
+              "key": "2026-02-08",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-08T18:30:00.000Z",
+              "key": "2026-02-09",
+              "total": 874.5,
+              "transactionCount": 1,
+              "intensity": 0.3594992162990151,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-09T18:30:00.000Z",
+              "key": "2026-02-10",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-10T18:30:00.000Z",
+              "key": "2026-02-11",
+              "total": 340.75,
+              "transactionCount": 1,
+              "intensity": 0.2995626801202503,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-11T18:30:00.000Z",
+              "key": "2026-02-12",
+              "total": 1619,
+              "transactionCount": 1,
+              "intensity": 0.41702115523188477,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-12T18:30:00.000Z",
+              "key": "2026-02-13",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-13T18:30:00.000Z",
+              "key": "2026-02-14",
+              "total": 988,
+              "transactionCount": 1,
+              "intensity": 0.3695341209957989,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-02-14T18:30:00.000Z",
+              "key": "2026-02-15",
+              "total": 119,
+              "transactionCount": 1,
+              "intensity": 0.25883721765870804,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-15T18:30:00.000Z",
+              "key": "2026-02-16",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.29326404354402513,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-16T18:30:00.000Z",
+              "key": "2026-02-17",
+              "total": 3000.5,
+              "transactionCount": 1,
+              "intensity": 0.49544419562291747,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-17T18:30:00.000Z",
+              "key": "2026-02-18",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-18T18:30:00.000Z",
+              "key": "2026-02-19",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-19T18:30:00.000Z",
+              "key": "2026-02-20",
+              "total": 1101.5,
+              "transactionCount": 1,
+              "intensity": 0.3790073639927597,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-20T18:30:00.000Z",
+              "key": "2026-02-21",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-02-21T18:30:00.000Z",
+              "key": "2026-02-22",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-22T18:30:00.000Z",
+              "key": "2026-02-23",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-23T18:30:00.000Z",
+              "key": "2026-02-24",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-24T18:30:00.000Z",
+              "key": "2026-02-25",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-25T18:30:00.000Z",
+              "key": "2026-02-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-26T18:30:00.000Z",
+              "key": "2026-02-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-02-27T18:30:00.000Z",
+              "key": "2026-02-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ]
+        ],
+        "total": 31752.25,
+        "max": 22000,
+        "daysWithSpend": 11,
+        "averagePerActiveDay": 2886.57,
+        "busiest": {
+          "date": "2026-01-31T18:30:00.000Z",
+          "key": "2026-02-01",
+          "total": 22000,
+          "transactionCount": 1,
+          "intensity": 1,
+          "inRange": true,
+          "isFuture": false,
+          "isToday": false
+        }
+      }
+    },
+    {
+      "fn": "buildSpendingCalendar",
+      "args": [
+        "@ledger.transactions",
+        {
+          "type": "monthly",
+          "start": "2026-02-28T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "2026-06-18T10:00:00.000Z",
+        0
+      ],
+      "out": {
+        "range": {
+          "type": "monthly",
+          "start": "2026-02-28T18:30:00.000Z",
+          "end": "2026-03-31T18:29:59.999Z"
+        },
+        "label": "March 2026",
+        "weeks": [
+          [
+            {
+              "date": "2026-02-28T18:30:00.000Z",
+              "key": "2026-03-01",
+              "total": 22000,
+              "transactionCount": 1,
+              "intensity": 1,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-01T18:30:00.000Z",
+              "key": "2026-03-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-02T18:30:00.000Z",
+              "key": "2026-03-03",
+              "total": 798,
+              "transactionCount": 1,
+              "intensity": 0.3523632024294103,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-03T18:30:00.000Z",
+              "key": "2026-03-04",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-04T18:30:00.000Z",
+              "key": "2026-03-05",
+              "total": 18000,
+              "transactionCount": 1,
+              "intensity": 0.9236272269866328,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-05T18:30:00.000Z",
+              "key": "2026-03-06",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-06T18:30:00.000Z",
+              "key": "2026-03-07",
+              "total": 649,
+              "transactionCount": 1,
+              "intensity": 0.33740451229854135,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-03-07T18:30:00.000Z",
+              "key": "2026-03-08",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-08T18:30:00.000Z",
+              "key": "2026-03-09",
+              "total": 911.5,
+              "transactionCount": 1,
+              "intensity": 0.3628384587140386,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-09T18:30:00.000Z",
+              "key": "2026-03-10",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-10T18:30:00.000Z",
+              "key": "2026-03-11",
+              "total": 340.75,
+              "transactionCount": 1,
+              "intensity": 0.2995626801202503,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-11T18:30:00.000Z",
+              "key": "2026-03-12",
+              "total": 1792,
+              "transactionCount": 1,
+              "intensity": 0.42832194176405625,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-12T18:30:00.000Z",
+              "key": "2026-03-13",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-13T18:30:00.000Z",
+              "key": "2026-03-14",
+              "total": 1025,
+              "transactionCount": 1,
+              "intensity": 0.3726794192084912,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-03-14T18:30:00.000Z",
+              "key": "2026-03-15",
+              "total": 119,
+              "transactionCount": 1,
+              "intensity": 0.25883721765870804,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-15T18:30:00.000Z",
+              "key": "2026-03-16",
+              "total": 299,
+              "transactionCount": 1,
+              "intensity": 0.29326404354402513,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-16T18:30:00.000Z",
+              "key": "2026-03-17",
+              "total": 3000.5,
+              "transactionCount": 1,
+              "intensity": 0.49544419562291747,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-17T18:30:00.000Z",
+              "key": "2026-03-18",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-18T18:30:00.000Z",
+              "key": "2026-03-19",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-19T18:30:00.000Z",
+              "key": "2026-03-20",
+              "total": 1138.5,
+              "transactionCount": 1,
+              "intensity": 0.3819890106572372,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-20T18:30:00.000Z",
+              "key": "2026-03-21",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-03-21T18:30:00.000Z",
+              "key": "2026-03-22",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-22T18:30:00.000Z",
+              "key": "2026-03-23",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-23T18:30:00.000Z",
+              "key": "2026-03-24",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-24T18:30:00.000Z",
+              "key": "2026-03-25",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-25T18:30:00.000Z",
+              "key": "2026-03-26",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-26T18:30:00.000Z",
+              "key": "2026-03-27",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-27T18:30:00.000Z",
+              "key": "2026-03-28",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            }
+          ],
+          [
+            {
+              "date": "2026-03-28T18:30:00.000Z",
+              "key": "2026-03-29",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-29T18:30:00.000Z",
+              "key": "2026-03-30",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-30T18:30:00.000Z",
+              "key": "2026-03-31",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": true,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-03-31T18:30:00.000Z",
+              "key": "2026-04-01",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-01T18:30:00.000Z",
+              "key": "2026-04-02",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-02T18:30:00.000Z",
+              "key": "2026-04-03",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            },
+            {
+              "date": "2026-04-03T18:30:00.000Z",
+              "key": "2026-04-04",
+              "total": 0,
+              "transactionCount": 0,
+              "intensity": 0,
+              "inRange": false,
+              "isFuture": false,
+              "isToday": false
+            }
+          ]
+        ],
+        "total": 50073.25,
+        "max": 22000,
+        "daysWithSpend": 12,
+        "averagePerActiveDay": 4172.77,
+        "busiest": {
+          "date": "2026-02-28T18:30:00.000Z",
+          "key": "2026-03-01",
+          "total": 22000,
           "transactionCount": 1,
           "intensity": 1,
           "inRange": true,

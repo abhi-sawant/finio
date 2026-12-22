@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,9 +40,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
@@ -84,10 +87,13 @@ private fun fieldBorder(colors: FinioColors, focused: Boolean, isError: Boolean)
     else -> colors.input
 }
 
+/** The caption printed above the control, for a screen reader: [FormField] provides it. */
+val LocalFieldLabel = compositionLocalOf<String?> { null }
+
 /**
  * The text input (input.tsx; textarea.tsx when [minLines] > 1): opaque card fill, 13.2dp radius,
  * 40dp tall, 12dp × 4dp padding, 16sp text (the web's mobile size), muted placeholder, lavender
- * caret.
+ * caret. [label] is what a screen reader calls it; give it the text printed above the field.
  */
 @Composable
 fun FinioTextField(
@@ -107,8 +113,11 @@ fun FinioTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
+    label: String? = null,
 ) {
     val colors = FinioTheme.colors
+    // Without one, a filled field would be read as its value alone; its placeholder names it then.
+    val spokenLabel = label ?: LocalFieldLabel.current ?: placeholder?.takeIf { value.isNotEmpty() && !it.startsWith("e.g") }
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     val multiline = !singleLine || minLines > 1
@@ -146,6 +155,7 @@ fun FinioTextField(
             ) {
                 leading?.invoke()
                 Box(Modifier.weight(1f), contentAlignment = if (multiline) Alignment.TopStart else Alignment.CenterStart) {
+                    if (spokenLabel != null) Box(Modifier.semantics { text = AnnotatedString(spokenLabel) })
                     if (value.isEmpty() && placeholder != null) {
                         Text(placeholder, style = FinioType.input, color = colors.mutedForeground, maxLines = if (multiline) Int.MAX_VALUE else 1)
                     }
@@ -174,8 +184,10 @@ internal fun FieldTrigger(
     showChevron: Boolean = true,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingText: String? = null,
+    label: String? = null,
 ) {
     val colors = FinioTheme.colors
+    val spokenLabel = label ?: LocalFieldLabel.current
     // A trigger opens a popup/sheet/dialog; drop text-field focus first, or the window hands it
     // back to the last field when the popup closes and the keyboard pops up unasked.
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
@@ -188,6 +200,7 @@ internal fun FieldTrigger(
                 focusManager.clearFocus(force = true)
                 onClick()
             }
+            .semantics { if (spokenLabel != null) contentDescription = listOfNotNull(spokenLabel, text, trailingText).joinToString(", ") }
             .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),

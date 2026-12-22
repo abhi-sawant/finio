@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,7 +48,9 @@ import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.CardMenu
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
@@ -60,6 +63,7 @@ import com.slowatcoding.finio.ui.components.FinioDialog
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
@@ -71,7 +75,6 @@ import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.screens.budgets.AccentTintButton
-import com.slowatcoding.finio.ui.screens.budgets.CardIconAction
 import com.slowatcoding.finio.ui.screens.budgets.ColorSwatches
 import com.slowatcoding.finio.ui.screens.budgets.DisclosurePanel
 import com.slowatcoding.finio.ui.screens.budgets.DisclosureToggle
@@ -297,7 +300,7 @@ fun DebtsScreen(nav: FinioNavigator) {
         settlePerson = null
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Debts & lending")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -528,8 +531,14 @@ private fun PersonCard(
                     style = Micro, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            CardIconAction(LucideIcons.Pencil, "Edit ${person.name}", colors.mutedForeground, onEdit)
-            CardIconAction(LucideIcons.Trash2, "Delete ${person.name}", colors.destructive, onDelete)
+            CardMenu(
+                "More actions for ${person.name}",
+                listOf(
+                    MenuAction("Edit", LucideIcons.Pencil, onClick = onEdit),
+                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+                ),
+                Modifier.offset(x = 12.dp),
+            )
         }
         Text(
             when {
@@ -573,9 +582,8 @@ private fun PersonCard(
                             amount = (if (e.amount < 0) "-" else "+") + money(abs(e.amount), compact = true),
                             negative = e.amount < 0,
                             onEdit = { onEditEntry(e) },
-                            editLabel = "Edit entry",
                             onDelete = { onDeleteEntry(e.id) },
-                            deleteLabel = "Delete entry",
+                            what = "entry",
                         )
                     }
                 }

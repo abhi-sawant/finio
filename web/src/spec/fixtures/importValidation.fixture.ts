@@ -549,6 +549,7 @@ const fullFile = {
     userName: 'Asha',
     autoLocalBackup: true,
     monthStartDay: 25,
+    weekStartsOn: 0,
     onboardedAt: T0,
     hideAmounts: true,
     notificationsEnabled: true,
@@ -611,6 +612,9 @@ const files: Array<[string, unknown]> = [
       },
     },
   ],
+  ['weekStartsOn Monday', { settings: { weekStartsOn: 1 } }],
+  ['weekStartsOn unusable', { settings: { weekStartsOn: 6 } }],
+  ['weekStartsOn text', { settings: { weekStartsOn: '0' } }],
   ['monthStartDay 0', { settings: { monthStartDay: 0, notifyLeadDays: 9 } }],
   ['monthStartDay 31', { settings: { monthStartDay: 31, notifyLeadDays: -3 } }],
   [

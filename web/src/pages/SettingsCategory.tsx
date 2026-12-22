@@ -35,13 +35,13 @@ export default function SettingsCategory() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl justify-start gap-2">
+      <Header innerClassName="rail:max-w-2xl justify-start gap-2">
         <HeaderIconButton onClick={() => navigate('/settings')} aria-label="Back to settings">
           <ArrowLeft />
         </HeaderIconButton>
         <h1 className="text-base font-semibold">{entry.title}</h1>
       </Header>
-      <Main className="lg:max-w-2xl">{entry.body}</Main>
+      <Main className="rail:max-w-2xl">{entry.body}</Main>
     </>
   );
 }

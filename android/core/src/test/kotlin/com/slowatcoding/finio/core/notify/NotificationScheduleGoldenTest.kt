@@ -28,6 +28,7 @@ class NotificationScheduleGoldenTest {
                     categories = o.field("categories"),
                     labels = o.field("labels"),
                     monthStartDay = o.getValue("monthStartDay").i,
+                    weekStartsOn = o["weekStartsOn"]?.i,
                     prefs = o.field("prefs"),
                 )
                 JsonArray(buildNotificationSchedule(input, c.arg(1).instantArg).map { Golden.encode(it) })

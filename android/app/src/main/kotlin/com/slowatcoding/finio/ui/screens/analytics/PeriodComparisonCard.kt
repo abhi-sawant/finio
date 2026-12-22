@@ -32,6 +32,7 @@ import com.slowatcoding.finio.core.period.PERIOD_LABELS
 import com.slowatcoding.finio.core.period.PERIOD_TYPES
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.ui.charts.CardTitle
 import com.slowatcoding.finio.ui.charts.ChartCard
 import com.slowatcoding.finio.ui.common.collectFinanceState
@@ -96,10 +97,11 @@ fun PeriodComparisonCard(modifier: Modifier = Modifier) {
     val transactions = rememberLedger().reportable
     val categories = state.categories
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
     var type by rememberSaveable { mutableStateOf(PeriodType.Monthly) }
 
-    val result = rememberDerived(transactions, type, monthStartDay) {
-        val c = buildPeriodComparison(transactions, type = type, monthStartDay = monthStartDay)
+    val result = rememberDerived(transactions, type, monthStartDay, weekStartsOn) {
+        val c = buildPeriodComparison(transactions, type = type, monthStartDay = monthStartDay, weekStartsOn = weekStartsOn)
         c to categoryMovements(c.current, c.previous, 5)
     } ?: return
     val (comparison, movers) = result

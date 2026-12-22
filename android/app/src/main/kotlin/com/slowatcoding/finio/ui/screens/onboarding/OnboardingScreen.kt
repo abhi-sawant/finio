@@ -107,7 +107,7 @@ private data class AccountTypeOption(val value: AccountType, val label: String, 
 private val ACCOUNT_TYPES = listOf(
     AccountTypeOption(AccountType.Savings, "Savings", "piggy-bank", LucideIcons.PiggyBank),
     AccountTypeOption(AccountType.Cash, "Cash", "banknote", LucideIcons.Banknote),
-    AccountTypeOption(AccountType.Credit, "Credit Card", "credit-card", LucideIcons.CreditCard),
+    AccountTypeOption(AccountType.Credit, "Credit card", "credit-card", LucideIcons.CreditCard),
 )
 
 private enum class Step { Name, Mode, Account, Balance, Restore }

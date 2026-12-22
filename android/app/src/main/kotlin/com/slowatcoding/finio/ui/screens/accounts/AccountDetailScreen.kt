@@ -1,5 +1,6 @@
 package com.slowatcoding.finio.ui.screens.accounts
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,7 +9,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -25,9 +28,12 @@ import com.slowatcoding.finio.core.format.formatDate
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.localDayKey
 import com.slowatcoding.finio.core.js.nowInstant
+import com.slowatcoding.finio.ui.common.ActionMenu
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
+import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
@@ -37,7 +43,9 @@ import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
+import com.slowatcoding.finio.ui.components.LocalConfirm
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.label
@@ -48,13 +56,14 @@ import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.screens.transactions.TransactionItem
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
+import kotlinx.coroutines.launch
 
 /** Smaller than the web's page: this list isn't lazy. */
 private const val PAGE_SIZE = 50
 
 /**
  * Port of web/src/pages/AccountDetail.tsx — route `/account/:id`: what one account holds, and
- * everything that moved it with the balance after each. Editing is the header's pencil.
+ * everything that moved it with the balance after each. Edit, archive and delete are in the header's menu.
  */
 @Composable
 fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
@@ -62,6 +71,10 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
     val money = rememberMoneyFormatter()
     val trackerMode = rememberTrackerMode()
     val accounts = rememberLedger().accounts
+    val store = financeStore()
+    val confirm = LocalConfirm.current
+    val scope = rememberCoroutineScope()
+    var menuOpen by remember { mutableStateOf(false) }
     var shown by rememberSaveable { mutableIntStateOf(PAGE_SIZE) }
 
     val account = accounts.find { it.id == accountId } ?: return
@@ -79,10 +92,27 @@ fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
     val deposit = isDepositAccount(account)
     val value = accountDisplayValue(account)
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle(account.name, Modifier.weight(1f, fill = false).padding(horizontal = 8.dp))
-        HeaderIconButton(LucideIcons.Pencil, "Edit account", onClick = { nav.navigate(Routes.EditAccount(accountId)) })
+        Box {
+            HeaderIconButton(LucideIcons.MoreVertical, "More actions for ${account.name}", onClick = { menuOpen = true })
+            if (menuOpen) {
+                ActionMenu(
+                    onDismissRequest = { menuOpen = false },
+                    actions = listOf(
+                        MenuAction("Edit account", LucideIcons.Pencil) { nav.navigate(Routes.EditAccount(accountId)) },
+                        MenuAction(
+                            if (isArchived) "Reopen account" else "Archive account",
+                            if (isArchived) LucideIcons.ArchiveRestore else LucideIcons.Archive,
+                        ) { scope.launch { toggleAccountArchived(store, confirm, account) } },
+                        MenuAction("Delete account", LucideIcons.Trash2, destructive = true, separatorBefore = true) {
+                            scope.launch { if (confirmAndDeleteAccount(store, confirm, account)) nav.back() }
+                        },
+                    ),
+                )
+            }
+        }
     }) {
         NoteCard(Modifier.fillMaxWidth()) {
             val colors = FinioTheme.colors // inside the card, so a theme's ink override applies

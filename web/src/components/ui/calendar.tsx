@@ -4,6 +4,8 @@ import * as React from 'react';
 import { DayPicker, getDefaultClassNames, type DayButton, type Locale } from 'react-day-picker';
 
 import { cn } from '@/lib/utils';
+import { useFinanceStore } from '@/store/useFinanceStore';
+import { normalizeWeekStartsOn } from '@/utils/period';
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from 'lucide-react';
@@ -22,6 +24,7 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>['variant'];
 }) {
   const defaultClassNames = getDefaultClassNames();
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
   // The dropdown layout needs an explicit range — react-day-picker's default ends this year,
   // which would make future dates (goal targets, deposit maturity) unreachable.
   const thisYear = new Date().getFullYear();
@@ -30,6 +33,7 @@ function Calendar({
 
   return (
     <DayPicker
+      weekStartsOn={weekStartsOn}
       showOutsideDays={showOutsideDays}
       className={cn(
         'group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',

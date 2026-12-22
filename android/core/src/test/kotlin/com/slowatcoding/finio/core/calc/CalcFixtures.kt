@@ -73,6 +73,7 @@ fun JsonElement.optionsArg(): BudgetPeriodOptions = (this as? JsonObject)?.let {
     BudgetPeriodOptions(
         monthStartDay = (o["monthStartDay"] as? JsonPrimitive)?.content?.toDouble()?.toInt(),
         now = (o["now"] as? JsonPrimitive)?.let { iso(it.content) },
+        weekStartsOn = (o["weekStartsOn"] as? JsonPrimitive)?.content?.toDouble()?.toInt(),
     )
 } ?: BudgetPeriodOptions()
 

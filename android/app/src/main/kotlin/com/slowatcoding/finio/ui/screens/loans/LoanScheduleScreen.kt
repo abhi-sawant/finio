@@ -68,6 +68,7 @@ import com.slowatcoding.finio.ui.components.FinioDatePicker
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.NoteCard
@@ -115,7 +116,7 @@ fun LoanScheduleScreen(nav: FinioNavigator, loanId: String) {
         openYears = next
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Repayment schedule")
         HideAmountsToggle()

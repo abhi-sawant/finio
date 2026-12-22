@@ -127,6 +127,18 @@ export function formatInputAmount(raw: string): string {
   return decPart !== undefined ? `${formatted}.${decPart}` : formatted;
 }
 
+/**
+ * What an amount field holds after an edit: up to 10 digits and 2 decimals, as the number pad
+ * allows. Anything that is not an amount (a second dot, an 11th digit) leaves `previous` as it was.
+ */
+export function cleanAmountInput(raw: string, previous: string): string {
+  const match = /^(\d*)(?:\.(\d*))?$/.exec(raw.replace(/[^\d.]/g, ''));
+  if (!match) return previous;
+  const whole = match[1].replace(/^0+(?=\d)/, '');
+  if (whole.length > 10) return previous;
+  return match[2] === undefined ? whole : `${whole || '0'}.${match[2].slice(0, 2)}`;
+}
+
 /** 1 → "1st", 22 → "22nd". Used for month start days. */
 export function formatOrdinal(value: number): string {
   const teens = value % 100;

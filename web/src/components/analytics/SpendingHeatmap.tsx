@@ -5,11 +5,15 @@ import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency } from '@/utils/formatters';
 import { buildSpendingCalendar, type CalendarDay } from '@/utils/analytics';
-import { normalizeMonthStartDay, periodRange, shiftPeriod } from '@/utils/period';
+import {
+  normalizeMonthStartDay,
+  normalizeWeekStartsOn,
+  periodRange,
+  shiftPeriod,
+} from '@/utils/period';
 import { ChartDataTable } from '@/components/charts/ChartDataTable';
 
-/** Monday-first, matching `WEEK_STARTS_ON`. */
-const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 /** Past a bit over half strength the fill is dark enough that white reads better than ink. */
 const LIGHT_TEXT_INTENSITY = 0.55;
@@ -25,6 +29,7 @@ export function SpendingHeatmap() {
   const { reportable: transactions } = useLedger();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
 
   // 0 is the financial month in progress; negative steps walk backwards through history.
   const [offset, setOffset] = useState(0);
@@ -34,8 +39,10 @@ export function SpendingHeatmap() {
     return buildSpendingCalendar(
       transactions,
       offset === 0 ? current : shiftPeriod(current, offset),
+      new Date(),
+      weekStartsOn,
     );
-  }, [transactions, offset, monthStartDay]);
+  }, [transactions, offset, monthStartDay, weekStartsOn]);
 
   const money = (value: number) => formatCurrency(value, true, hideAmounts);
 
@@ -49,19 +56,19 @@ export function SpendingHeatmap() {
     <section className="card-elevated rounded-md p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">Spending calendar</h3>
-        <div className="flex items-center gap-1">
+        <div className="-mr-2 flex items-center">
           <button
             onClick={() => setOffset((o) => o - 1)}
-            className="hover:bg-muted text-muted-foreground flex h-7 w-7 items-center justify-center rounded-full transition-colors"
+            className="hover:bg-muted text-muted-foreground -my-2 flex size-11 items-center justify-center rounded-full transition-colors"
             aria-label="Previous month"
           >
             <ChevronLeft size={15} />
           </button>
-          <span className="min-w-28 text-center text-xs font-medium">{calendar.label}</span>
+          <span className="min-w-22 text-center text-xs font-medium">{calendar.label}</span>
           <button
             onClick={() => setOffset((o) => Math.min(0, o + 1))}
             disabled={offset >= 0}
-            className="hover:bg-muted text-muted-foreground flex h-7 w-7 items-center justify-center rounded-full transition-colors disabled:opacity-30"
+            className="hover:bg-muted text-muted-foreground -my-2 flex size-11 items-center justify-center rounded-full transition-colors disabled:opacity-30"
             aria-label="Next month"
           >
             <ChevronRight size={15} />
@@ -72,13 +79,13 @@ export function SpendingHeatmap() {
       {/* Capped on desktop: stretched across a wide card the squares become absurdly large. */}
       <div className="mx-auto w-full max-w-md">
         <div className="mb-1 grid grid-cols-7 gap-1">
-          {WEEKDAYS.map((label, index) => (
+          {WEEKDAYS.map((_, index) => (
             <span
               key={index}
               className="text-muted-foreground text-center text-xs font-medium"
               aria-hidden
             >
-              {label}
+              {WEEKDAYS[(index + weekStartsOn) % 7]}
             </span>
           ))}
         </div>

@@ -33,6 +33,7 @@ import com.slowatcoding.finio.core.model.TrackingMode
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.period.periodLabel
 import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.store.NewRecurring
@@ -75,11 +76,12 @@ fun InsightsFeed(nav: FinioNavigator, modifier: Modifier = Modifier) {
     val colors = FinioTheme.colors
     val hideAmounts = state.settings.hideAmounts
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
     var dismissed by rememberSaveable { mutableStateOf(listOf<String>()) }
 
     val ledger = rememberLedger()
     val insights = rememberDerived(
-        ledger, state.categories, state.labels, state.budgets, state.recurring, state.settings.trackingMode, monthStartDay, hideAmounts,
+        ledger, state.categories, state.labels, state.budgets, state.recurring, state.settings.trackingMode, monthStartDay, weekStartsOn, hideAmounts,
     ) {
         buildInsights(
             InsightInput(
@@ -91,6 +93,7 @@ fun InsightsFeed(nav: FinioNavigator, modifier: Modifier = Modifier) {
                 // Account balances aren't kept in transactions-only mode, so there is nothing to flag.
                 accounts = if (state.settings.trackingMode == TrackingMode.Transactions) null else ledger.accounts,
                 monthStartDay = monthStartDay,
+                weekStartsOn = weekStartsOn,
             ),
         ) { value -> formatCurrency(value, compact = true, hidden = hideAmounts, precise = false) }
     } ?: return

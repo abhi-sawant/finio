@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,8 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -66,7 +65,9 @@ import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.CardMenu
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
@@ -81,6 +82,7 @@ import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
@@ -90,7 +92,6 @@ import com.slowatcoding.finio.ui.components.SelectOption
 import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
-import com.slowatcoding.finio.ui.screens.budgets.CardIconAction
 import com.slowatcoding.finio.ui.screens.budgets.FormActions
 import com.slowatcoding.finio.ui.screens.budgets.FormField
 import com.slowatcoding.finio.ui.screens.budgets.FormPills
@@ -356,7 +357,7 @@ fun RecurringScreen(nav: FinioNavigator) {
 
     fun accountName(id: String?) = allAccounts.find { it.id == id }?.name ?: "Unknown"
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Recurring")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -474,7 +475,8 @@ fun RecurringScreen(nav: FinioNavigator) {
                                 FinioTextField(
                                     interval,
                                     { v -> interval = v.filter { it.isDigit() }.take(2) },
-                                    Modifier.weight(1f).semantics { contentDescription = "Repeat every" },
+                                    Modifier.weight(1f),
+                                    label = "Repeat every",
                                     placeholder = "2",
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 )
@@ -684,14 +686,15 @@ private fun RuleRow(
                 Modifier.weight(1f),
                 style = Micro, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            CardIconAction(
-                if (paused) LucideIcons.Play else LucideIcons.Pause,
-                if (paused) "Resume rule" else "Pause rule",
-                if (paused) colors.primary else colors.mutedForeground,
-                onTogglePause,
+            CardMenu(
+                "More actions for $title",
+                listOf(
+                    MenuAction(if (paused) "Resume" else "Pause", if (paused) LucideIcons.Play else LucideIcons.Pause, onClick = onTogglePause),
+                    MenuAction("Edit", LucideIcons.Pencil, onClick = onEdit),
+                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+                ),
+                Modifier.offset(x = 12.dp),
             )
-            CardIconAction(LucideIcons.Pencil, "Edit rule", colors.mutedForeground, onEdit)
-            CardIconAction(LucideIcons.Trash2, "Delete rule", colors.destructive, onDelete)
         }
     }
 }

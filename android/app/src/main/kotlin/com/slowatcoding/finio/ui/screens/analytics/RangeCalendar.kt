@@ -40,9 +40,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
+import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.FinioIconButton
 import com.slowatcoding.finio.ui.components.formatShortDate
+import com.slowatcoding.finio.ui.components.weekdayShortNames
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioRadius
 import com.slowatcoding.finio.ui.theme.FinioShapes
@@ -69,7 +72,7 @@ private fun addToRange(day: LocalDate, range: DayRange?): DayRange = when {
 
 /**
  * The range calendar (calendar.tsx `mode="range"`): the month/year dropdown caption between
- * ghost prev/next buttons, Sunday-first initials; the range ends on a primary disc-square with
+ * ghost prev/next buttons, weekday initials from `Settings.weekStartsOn`; the range ends on a primary disc-square with
  * primary-foreground text, the days between on a muted band, today on a muted disc.
  */
 @Composable
@@ -83,6 +86,8 @@ fun RangeCalendar(
     val colors = FinioTheme.colors
     val startMonth = YearMonth.of(today.year - 30, 1)
     val endMonth = YearMonth.of(today.year + 40, 12)
+    val state by collectFinanceState()
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
     var month by remember { mutableStateOf(YearMonth.from(selected?.from ?: today)) }
 
     Column(modifier.padding(8.dp).width(cellSize * 7)) {
@@ -116,12 +121,12 @@ fun RangeCalendar(
         }
         Spacer(Modifier.height(16.dp))
         Row {
-            listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach {
+            weekdayShortNames(weekStartsOn).forEach {
                 Text(it, Modifier.weight(1f), style = FinioType.caption.copy(fontSize = 12.8.sp), color = colors.mutedForeground, textAlign = TextAlign.Center)
             }
         }
         val first = month.atDay(1)
-        var weekStart = first.minusDays((first.dayOfWeek.value % 7).toLong())
+        var weekStart = first.minusDays(((first.dayOfWeek.value - weekStartsOn + 7) % 7).toLong())
         val last = month.atEndOfMonth()
         val from = selected?.from
         val to = selected?.to ?: selected?.from

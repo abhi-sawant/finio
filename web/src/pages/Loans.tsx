@@ -29,6 +29,7 @@ import { DatePicker } from '@/components/ui/date-picker';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useConfirm } from '@/components/ui/use-confirm';
 import type { Loan, LoanPrepayment } from '@/types';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -70,7 +71,7 @@ function LoanCard({
       <div className="mb-2 flex items-center justify-between">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{loan.name}</p>
-          <p className="text-muted-foreground truncate text-[11px]">
+          <p className="text-muted-foreground truncate text-xs">
             {isClosed
               ? 'Paid off'
               : status.isPaidOff
@@ -80,26 +81,14 @@ function LoanCard({
                   }`}
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onEdit}
-            className="h-7 w-7"
-            aria-label={`Edit ${loan.name}`}
-          >
-            <Pencil size={13} className="text-muted-foreground" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onDelete}
-            className="h-7 w-7"
-            aria-label={`Delete ${loan.name}`}
-          >
-            <Trash2 size={13} className="text-destructive" />
-          </Button>
-        </div>
+        <CardMenu
+          label={`More actions for ${loan.name}`}
+          className="-my-2 -mr-3"
+          items={[
+            { label: 'Edit', icon: Pencil, onSelect: onEdit },
+            { label: 'Delete', icon: Trash2, onSelect: onDelete, destructive: true },
+          ]}
+        />
       </div>
 
       <div className="mb-2">
@@ -109,7 +98,7 @@ function LoanCard({
             style={{ width: `${Math.min(progress * 100, 100)}%` }}
           />
         </div>
-        <p className="text-muted-foreground mt-1 text-[11px]">
+        <p className="text-muted-foreground mt-1 text-xs">
           {status.paidInstallments} of {status.totalMonths} installments ·{' '}
           {formatCurrency(status.outstandingBalance, true, hideAmounts)} outstanding
         </p>
@@ -131,7 +120,7 @@ function LoanCard({
 
       <button
         onClick={onToggle}
-        className="text-muted-foreground mt-2 flex items-center gap-1 text-[11px] font-medium"
+        className="text-muted-foreground mt-2 flex items-center gap-1 text-xs font-medium"
         aria-expanded={expanded}
       >
         Details
@@ -142,7 +131,7 @@ function LoanCard({
       </button>
 
       {expanded && (
-        <div className="border-border mt-2 space-y-2 border-t pt-2 text-[11px]">
+        <div className="border-border mt-2 space-y-2 border-t pt-2 text-xs">
           <div className="grid grid-cols-2 gap-2">
             <div>
               <p className="text-muted-foreground">Total interest (life of loan)</p>
@@ -343,7 +332,7 @@ export default function Loans() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -360,7 +349,7 @@ export default function Loans() {
         </div>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {activeLoans.length > 0 && (
           <div className="card-elevated rounded-md p-4">
             <p className="text-muted-foreground text-xs font-medium">

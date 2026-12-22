@@ -96,7 +96,7 @@ export default function ManageCategories() {
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -113,7 +113,7 @@ export default function ManageCategories() {
         </HeaderIconButton>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {/* Filter */}
         <div className="flex gap-2">
           {(['all', 'expense', 'income', 'both'] as const).map((f) => (

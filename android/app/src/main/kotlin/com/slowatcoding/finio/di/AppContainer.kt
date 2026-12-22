@@ -20,6 +20,7 @@ import com.slowatcoding.finio.core.notify.NotificationPrefs
 import com.slowatcoding.finio.core.notify.NotificationScheduleInput
 import com.slowatcoding.finio.core.notify.buildNotificationSchedule
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.store.AppLockState
 import com.slowatcoding.finio.core.store.AuthState
 import com.slowatcoding.finio.core.store.BackupCryptoState
@@ -574,6 +575,9 @@ class AppContainer(private val app: Application) {
     /** The visual theme (device-local, outside the backup contract). */
     val visualTheme = com.slowatcoding.finio.platform.storage.VisualThemeStore(app)
 
+    /** "Hide in recent apps" (device-local too). */
+    val recentsPrivacy = com.slowatcoding.finio.platform.storage.RecentsPrivacyStore(app)
+
     private val _availableUpdate = MutableStateFlow<ReleaseInfo?>(null)
 
     /** A newer, not-skipped release to offer; the dialog shows while this is non-null. */
@@ -662,6 +666,7 @@ class AppContainer(private val app: Application) {
         categories = state.categories,
         labels = state.labels,
         monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay),
+        weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn),
         prefs = NotificationPrefs(
             notificationsEnabled = state.settings.notificationsEnabled,
             notifyBills = state.settings.notifyBills,

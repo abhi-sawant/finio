@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.di.appContainer
@@ -24,6 +23,7 @@ import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.PageTitle
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
@@ -69,7 +69,7 @@ fun SettingsScreen(nav: FinioNavigator) {
         ),
     )
 
-    FinioScreen(header = { PageTitle("Settings") }) {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = { PageTitle("Settings") }) {
         FinioCard(contentPadding = PaddingValues(0.dp)) {
             categories.forEachIndexed { i, c ->
                 if (i > 0) FinioDivider()
@@ -91,7 +91,7 @@ fun SettingsScreen(nav: FinioNavigator) {
 @Composable
 private fun LegalFooter(nav: FinioNavigator) {
     val colors = FinioTheme.colors
-    val small = FinioType.caption.copy(fontSize = 11.sp, lineHeight = 16.sp)
+    val small = FinioType.caption
     Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             FooterLink("Privacy Policy", small) { nav.navigate(Routes.Privacy) }

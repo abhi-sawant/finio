@@ -43,10 +43,13 @@ import {
   PERIOD_LABELS,
   PERIOD_TYPES,
   normalizeMonthStartDay,
+  normalizeWeekStartsOn,
+  type WeekStartsOn,
   periodLabel,
   periodShortLabel,
 } from '@/utils/period';
 import type { Budget, BudgetPeriod } from '@/types';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -83,6 +86,7 @@ export default function Budgets() {
   const updateBudget = useFinanceStore((s) => s.updateBudget);
   const deleteBudget = useFinanceStore((s) => s.deleteBudget);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
 
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -110,8 +114,8 @@ export default function Budgets() {
   const allScopesTaken = firstFreeScope(scopeCandidates, takenScopes) === null;
 
   const statuses = useMemo(
-    () => computeBudgetStatuses(budgets, transactions, { monthStartDay }),
-    [budgets, transactions, monthStartDay],
+    () => computeBudgetStatuses(budgets, transactions, { monthStartDay, weekStartsOn }),
+    [budgets, transactions, monthStartDay, weekStartsOn],
   );
 
   // Overall first, then whatever is closest to its limit.
@@ -210,7 +214,7 @@ export default function Budgets() {
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -228,7 +232,7 @@ export default function Budgets() {
         </div>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {showForm && (
           <div className="card-elevated space-y-3 rounded-md p-4">
             <div>
@@ -327,6 +331,7 @@ export default function Budgets() {
                 key={s.budget.id}
                 status={s}
                 monthStartDay={monthStartDay}
+                weekStartsOn={weekStartsOn}
                 scopeName={describe(s.budget).name}
                 scopeColor={describe(s.budget).color}
                 expanded={expandedId === s.budget.id}
@@ -367,6 +372,7 @@ function budgetFill(budget: Pick<Budget, 'categoryId' | 'labelId'>, color: strin
 interface BudgetCardProps {
   status: BudgetStatus;
   monthStartDay: number;
+  weekStartsOn: WeekStartsOn;
   scopeName: string;
   scopeColor: string;
   expanded: boolean;
@@ -378,6 +384,7 @@ interface BudgetCardProps {
 function BudgetCard({
   status,
   monthStartDay,
+  weekStartsOn,
   scopeName,
   scopeColor,
   expanded,
@@ -390,8 +397,11 @@ function BudgetCard({
   const { budget } = status;
 
   const history = useMemo(
-    () => (expanded ? computeBudgetHistory(budget, transactions, { monthStartDay }, 6) : []),
-    [expanded, budget, transactions, monthStartDay],
+    () =>
+      expanded
+        ? computeBudgetHistory(budget, transactions, { monthStartDay, weekStartsOn }, 6)
+        : [],
+    [expanded, budget, transactions, monthStartDay, weekStartsOn],
   );
 
   return (
@@ -399,30 +409,18 @@ function BudgetCard({
       <div className="mb-2 flex items-center justify-between">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{scopeName}</p>
-          <p className="text-muted-foreground truncate text-[11px]">
+          <p className="text-muted-foreground truncate text-xs">
             {PERIOD_LABELS[budget.period]} · {periodLabel(status.range, monthStartDay)}
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onEdit}
-            className="h-7 w-7"
-            aria-label={`Edit budget for ${scopeName}`}
-          >
-            <Pencil size={13} className="text-muted-foreground" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onDelete}
-            className="h-7 w-7"
-            aria-label={`Delete budget for ${scopeName}`}
-          >
-            <Trash2 size={13} className="text-destructive" />
-          </Button>
-        </div>
+        <CardMenu
+          label={`More actions for ${scopeName}`}
+          className="-my-2 -mr-3"
+          items={[
+            { label: 'Edit', icon: Pencil, onSelect: onEdit },
+            { label: 'Delete', icon: Trash2, onSelect: onDelete, destructive: true },
+          ]}
+        />
       </div>
 
       <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
@@ -448,13 +446,13 @@ function BudgetCard({
           hideAmounts,
         )} spent`}
       />
-      <p className="text-muted-foreground mt-1.5 text-[11px]">
+      <p className="text-muted-foreground mt-1.5 text-xs">
         {status.isOver
           ? `Over by ${formatCurrency(-status.remaining, false, hideAmounts)}`
           : `${formatCurrency(status.remaining, false, hideAmounts)} left ${PERIOD_NOUN[budget.period]}`}
       </p>
       {budget.rollover && status.carryover !== 0 && (
-        <p className="text-warning text-[11px]">
+        <p className="text-warning text-xs">
           {status.carryover > 0
             ? `Includes ${formatCurrency(status.carryover, false, hideAmounts)} rolled over`
             : `Includes ${formatCurrency(-status.carryover, false, hideAmounts)} overspend carried in`}
@@ -463,7 +461,7 @@ function BudgetCard({
 
       <button
         onClick={onToggleHistory}
-        className="text-muted-foreground mt-2 flex items-center gap-1 text-[11px] font-medium"
+        className="text-muted-foreground mt-2 flex items-center gap-1 text-xs font-medium"
         aria-expanded={expanded}
       >
         <History size={12} />
@@ -477,16 +475,13 @@ function BudgetCard({
       {expanded && (
         <div className="border-border mt-2 space-y-1.5 border-t pt-2">
           {history.length === 0 ? (
-            <p className="text-muted-foreground text-[11px]">
+            <p className="text-muted-foreground text-xs">
               No completed periods yet — this budget started{' '}
               {periodLabel(status.range, monthStartDay)}.
             </p>
           ) : (
             history.map((h) => (
-              <div
-                key={h.range.start.toISOString()}
-                className="flex items-center gap-2 text-[11px]"
-              >
+              <div key={h.range.start.toISOString()} className="flex items-center gap-2 text-xs">
                 <span className="text-muted-foreground w-14 shrink-0">
                   {periodShortLabel(h.range)}
                 </span>

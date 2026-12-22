@@ -349,7 +349,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
     val density = LocalDensity.current
     var headerHeight by remember { mutableIntStateOf(0) }
     val listState = rememberLazyListState()
-    val side = if (wide) 32.dp else 12.dp
+    val side = if (wide) 24.dp else 12.dp
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -359,7 +359,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                 start = side,
                 end = side,
                 top = with(density) { headerHeight.toDp() } + 8.dp,
-                bottom = if (wide) 32.dp else 160.dp,
+                bottom = if (wide) 96.dp else 160.dp,
             ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -416,6 +416,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                             Column {
                                 FieldLabel("Account")
                                 FinioSelect(
+                                    label = "Account",
                                     value = accountFilter,
                                     options = listOf(SelectOption(ALL, "All accounts")) + filterableAccounts.map { SelectOption(it.id, it.filterLabel()) },
                                     onValueChange = { accountFilter = it },
@@ -425,6 +426,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                 Column(Modifier.weight(1f)) {
                                     FieldLabel("Category")
                                     FinioSelect(
+                                        label = "Category",
                                         value = categoryFilter,
                                         options = listOf(SelectOption(ALL, "All categories")) + miscLast(categories).map { SelectOption(it.id, it.name) },
                                         onValueChange = { categoryFilter = it },
@@ -433,6 +435,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                 Column(Modifier.weight(1f)) {
                                     FieldLabel("Label")
                                     FinioSelect(
+                                        label = "Label",
                                         value = labelFilter,
                                         options = listOf(SelectOption(ALL, "All labels")) + labels.map { SelectOption(it.id, it.name) },
                                         onValueChange = { labelFilter = it },
@@ -456,6 +459,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                 Column(Modifier.weight(1f)) {
                                     FieldLabel("From")
                                     FinioDatePicker(
+                                        label = "From",
                                         value = parseDay(fromDate),
                                         onValueChange = { fromDate = it.toString() },
                                         placeholder = "Start date",
@@ -465,6 +469,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                 Column(Modifier.weight(1f)) {
                                     FieldLabel("To")
                                     FinioDatePicker(
+                                        label = "To",
                                         value = parseDay(toDate),
                                         onValueChange = { toDate = it.toString() },
                                         placeholder = "End date",
@@ -495,6 +500,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                             Column {
                                 FieldLabel("Sort")
                                 FinioSelect(
+                                    label = "Sort",
                                     value = sort,
                                     options = TransactionSort.entries.map { SelectOption(it, it.label) },
                                     onValueChange = { sort = it },
@@ -757,6 +763,7 @@ private fun AmountFilter(label: String, value: String, modifier: Modifier, onCha
     Column(modifier) {
         FieldLabel(label)
         FinioTextField(
+            label = label,
             value = value,
             onValueChange = { v -> if (v.all { it.isDigit() || it == '.' } && v.count { it == '.' } <= 1) onChange(v) },
             placeholder = "Any",
@@ -780,10 +787,12 @@ private fun SelectionToolbar(
 ) {
     val colors = FinioTheme.colors
     val shape = FinioShapes.full
+    val wide = isWideLayout()
     Row(
         modifier
             .windowInsetsPadding(bottomEdge())
-            .padding(start = 12.dp, end = 84.dp, bottom = 88.dp)
+            .padding(start = 12.dp, end = if (wide) 12.dp else 84.dp, bottom = if (wide) 16.dp else 88.dp)
+            .widthIn(max = 480.dp)
             .fillMaxWidth()
             .height(56.dp)
             .cssShadow(shape, FinioTheme.shadows.float)

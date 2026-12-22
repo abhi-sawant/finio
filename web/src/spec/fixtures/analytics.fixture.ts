@@ -156,6 +156,16 @@ export default function cases(): GoldenCase[] {
       }
     }
   }
+  for (const weekStartsOn of [0, 1] as const) {
+    const options = { type: 'weekly' as PeriodType, now: NOW, weekStartsOn };
+    out.push(
+      gc(
+        'buildPeriodComparison',
+        [L('transactions'), options],
+        buildPeriodComparison(txns, options),
+      ),
+    );
+  }
   const cmpRows = [
     tx({ type: 'expense', amount: 1000, date: '2026-06-05T00:00:00.000Z' }),
     tx({ type: 'expense', amount: 800, date: '2026-05-05T00:00:00.000Z' }),
@@ -224,6 +234,15 @@ export default function cases(): GoldenCase[] {
         ),
       );
     }
+  }
+  for (const range of calendarRanges.slice(0, 5)) {
+    out.push(
+      gc(
+        'buildSpendingCalendar',
+        [L('transactions'), range, NOW, 0],
+        buildSpendingCalendar(txns, range, NOW, 0),
+      ),
+    );
   }
   const calRows = [
     tx({ type: 'expense', amount: 100, date: '2026-06-02T09:00:00.000Z' }),

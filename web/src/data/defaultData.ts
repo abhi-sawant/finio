@@ -1,4 +1,4 @@
-import { DEFAULT_MONTH_START_DAY } from '@/utils/period';
+import { DEFAULT_MONTH_START_DAY, DEFAULT_WEEK_STARTS_ON } from '@/utils/period';
 import type { Category, Label, Settings } from '@/types';
 
 /** Catch-all category that orphaned rows fall back to when their category is deleted. */
@@ -37,12 +37,7 @@ export const defaultCategories: Category[] = [
 
 /** Ids added after the original v1 category set — appended to existing installs by migration
  * rather than shipped only to fresh ones. */
-export const NEW_DEFAULT_CATEGORY_IDS = [
-  'cat-26',
-  'cat-27',
-  'cat-29',
-  'cat-33',
-];
+export const NEW_DEFAULT_CATEGORY_IDS = ['cat-26', 'cat-27', 'cat-29', 'cat-33'];
 
 export const defaultLabels: Label[] = [
   { id: 'lbl-1', name: 'Essential', color: '#22c55e' },
@@ -70,6 +65,7 @@ export const defaultSettings: Settings = {
   userName: '',
   autoLocalBackup: false,
   monthStartDay: DEFAULT_MONTH_START_DAY,
+  weekStartsOn: DEFAULT_WEEK_STARTS_ON,
   hideAmounts: false,
   // Master off, sub-toggles on: nobody is opted into notifications without a tap, but the one
   // tap that turns them on immediately does something useful.

@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,19 +33,15 @@ import com.slowatcoding.finio.core.model.AccountType
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.collectFinanceState
-import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
-import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
-import com.slowatcoding.finio.ui.components.LocalConfirm
 import com.slowatcoding.finio.ui.components.PageTitle
-import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.NoteCard
 import com.slowatcoding.finio.ui.mudra.noteFigureStyle
@@ -54,23 +49,19 @@ import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
-import kotlinx.coroutines.launch
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.rememberLedger
 
 /**
  * Port of web/src/pages/Accounts.tsx — route `/accounts` (tab; the coin FAB is hidden here, the
- * page has its own add button). Net-balance NoteCard, then Accounts / Deposits / Credit cards
+ * page has its own add button). Total-balance NoteCard, then Accounts / Deposits / Credit cards
  * lists and a collapsed Archived section.
  */
 @Composable
 fun AccountsScreen(nav: FinioNavigator) {
-    val store = financeStore()
     val state by collectFinanceState()
     val money = rememberMoneyFormatter()
-    val confirm = LocalConfirm.current
-    val scope = rememberCoroutineScope()
     val colors = FinioTheme.colors
 
     val ledger = rememberLedger()
@@ -101,30 +92,6 @@ fun AccountsScreen(nav: FinioNavigator) {
         counts
     }
 
-    val handleDelete: (Account) -> Unit = { account ->
-        scope.launch { confirmAndDeleteAccount(store, confirm, account) }
-    }
-
-    val handleToggleArchive: (Account) -> Unit = { account ->
-        if (!account.archivedAt.isNullOrEmpty()) {
-            store.setAccountArchived(account.id, false)
-            toast.success("\"${account.name}\" reopened")
-        } else {
-            scope.launch {
-                val confirmed = confirm.confirm(
-                    title = "Archive \"${account.name}\"?",
-                    description = "Its transactions stay in your history, but the account drops out of pickers and running totals. You can reopen it any time.",
-                    confirmLabel = "Archive",
-                    destructive = false,
-                )
-                if (confirmed) {
-                    store.setAccountArchived(account.id, true)
-                    undoToast("\"${account.name}\" archived") { store.setAccountArchived(account.id, false) }
-                }
-            }
-        }
-    }
-
     FinioScreen(header = {
         PageTitle("Accounts")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -140,7 +107,7 @@ fun AccountsScreen(nav: FinioNavigator) {
         // A balance total, so there is none in transactions-only mode.
         if (!trackerMode) NoteCard(Modifier.fillMaxWidth()) {
             val colors = FinioTheme.colors // inside the card, so a theme's ink override applies
-            Text("Net balance", style = FinioType.bodyMedium, color = colors.mutedForeground)
+            Text("Total balance", style = FinioType.bodyMedium, color = colors.mutedForeground)
             val total = money(totalBalance)
             Text(total, Modifier.padding(top = 4.dp), style = noteFigureStyle(total), color = colors.foreground, maxLines = 1, softWrap = false)
             if (creditAccounts.isNotEmpty()) {
@@ -171,8 +138,6 @@ fun AccountsScreen(nav: FinioNavigator) {
                 compact,
                 transactionCount = { if (withCount) txCountByAccount[it.id] ?: 0 else 0 },
                 onClick = { nav.navigate(Routes.Account(it.id)) },
-                onDelete = handleDelete,
-                onToggleArchive = handleToggleArchive,
             )
         }
 
@@ -224,7 +189,7 @@ fun AccountsScreen(nav: FinioNavigator) {
             ) {
                 Text("No accounts yet", style = FinioType.input, color = colors.mutedForeground)
                 FinioButton(
-                    "Add Account",
+                    "Add account",
                     onClick = { nav.navigate(Routes.AddAccount) },
                     modifier = Modifier.padding(top = 16.dp),
                 )
@@ -251,8 +216,6 @@ private fun AccountList(
     forceCompact: Boolean,
     transactionCount: (Account) -> Int,
     onClick: (Account) -> Unit,
-    onDelete: (Account) -> Unit,
-    onToggleArchive: (Account) -> Unit,
 ) {
     FinioCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp)) {
         accounts.forEachIndexed { i, account ->
@@ -264,8 +227,6 @@ private fun AccountList(
                 forceCompact = forceCompact,
                 transactionCount = transactionCount(account),
                 onClick = { onClick(account) },
-                onDelete = { onDelete(account) },
-                onToggleArchive = { onToggleArchive(account) },
             )
         }
     }

@@ -61,6 +61,7 @@ import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconSpacer
 import com.slowatcoding.finio.ui.components.HeaderIconTone
@@ -284,9 +285,9 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
         }
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav, onBack = requestLeave)
-        ScreenTitle(if (initial != null) "Edit Account" else "Add Account")
+        ScreenTitle(if (initial != null) "Edit account" else "Add account")
         if (initial != null) {
             HeaderIconButton(LucideIcons.Trash2, "Delete", onClick = handleDelete, tone = HeaderIconTone.Destructive)
         } else {
@@ -297,6 +298,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
         Column {
             FieldLabel("Account name")
             FinioTextField(
+                label = "Account name",
                 value = name,
                 onValueChange = {
                     name = stripLeading(it).take(MAX_NAME_LENGTH)
@@ -382,7 +384,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
         }
 
         FinioButton(
-            if (initial != null) "Update Account" else "Add Account",
+            if (initial != null) "Update account" else "Add account",
             onClick = handleSubmit,
             modifier = Modifier.fillMaxWidth(),
             size = ButtonSize.Lg,
@@ -390,7 +392,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
 
         if (existing != null && !isDepositAccount(existing) && !trackerMode) {
             FinioButton(
-                "Reconcile Balance",
+                "Reconcile balance",
                 onClick = { showReconcile = true },
                 modifier = Modifier.fillMaxWidth(),
                 variant = ButtonVariant.Outline,
@@ -475,6 +477,7 @@ private fun CycleField(
         FinioTextField(
             value,
             onValueChange,
+            label = label,
             placeholder = placeholder,
             keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         )

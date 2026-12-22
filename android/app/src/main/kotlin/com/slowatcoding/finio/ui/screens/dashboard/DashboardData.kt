@@ -38,6 +38,7 @@ import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.period.toPeriodType
 import com.slowatcoding.finio.core.store.isRulePaused
@@ -97,6 +98,7 @@ data class DashboardData(
 fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
     val now = nowInstant()
     val monthStartDay = normalizeMonthStartDay(s.settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(s.settings.weekStartsOn)
     val transactions = ledger.reportable
     val accounts = ledger.accounts
 
@@ -110,12 +112,12 @@ fun computeDashboardData(s: FinanceState, ledger: LedgerView): DashboardData {
     val accountsCompact = shouldCompactGroup(openAccounts.map { accountValues.getValue(it.id) })
     val recentTxns = sortTransactionsDateDesc(ledger.posted).take(5)
     val stats = getDashboardStats(monthTxns, prevMonthTxns, s.categories, BudgetPeriodOptions(monthStartDay = monthStartDay))
-    val allBudgetStatuses = computeBudgetStatuses(s.budgets, transactions, BudgetPeriodOptions(monthStartDay = monthStartDay))
+    val allBudgetStatuses = computeBudgetStatuses(s.budgets, transactions, BudgetPeriodOptions(monthStartDay = monthStartDay, weekStartsOn = weekStartsOn))
     val overallBudget = allBudgetStatuses.find { it.budget.labelId.isNullOrEmpty() && it.budget.categoryId == "" }
 
     // Days left in the overall budget's *own* period.
     val budgetPeriod = overallBudget?.budget?.period ?: BudgetPeriod.Monthly
-    val range = periodRange(budgetPeriod.toPeriodType(), now, monthStartDay)
+    val range = periodRange(budgetPeriod.toPeriodType(), now, monthStartDay, weekStartsOn)
     val daysLeftInPeriod = max(1, differenceInCalendarDays(range.end, now) + 1)
     val periodSpan = (range.end.toEpochMilli() - range.start.toEpochMilli()).toFloat()
     val periodTotalDays = max(1, differenceInCalendarDays(range.end, range.start) + 1)

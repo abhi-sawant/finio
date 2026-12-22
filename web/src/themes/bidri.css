@@ -405,7 +405,7 @@ html[data-visual-theme='bidri'] .bidri-today em {
   top: -1px;
   left: -15px;
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   color: var(--muted-foreground);
   white-space: nowrap;

@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl">
+      <Header innerClassName="rail:max-w-2xl">
         <HeaderIconButton onClick={goBack} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
         <HeaderIconSpacer />
       </Header>
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         <div className="card-elevated space-y-6 rounded-md p-5">
           <p className="text-muted-foreground text-xs">
             Last updated: 13 August 2026. This policy covers the hosted Finio app and the optional

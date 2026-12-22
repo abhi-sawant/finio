@@ -35,6 +35,7 @@ import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioIconButton
 import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.ScreenTitle
@@ -64,7 +65,7 @@ fun TemplatesScreen(nav: FinioNavigator) {
         return listOfNotNull(category, accountName(t.accountId)).joinToString(" · ")
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Templates")
         HeaderIconButton(LucideIcons.Plus, "Add template", onClick = { nav.navigate(Routes.AddTemplate()) }, tone = HeaderIconTone.Primary)

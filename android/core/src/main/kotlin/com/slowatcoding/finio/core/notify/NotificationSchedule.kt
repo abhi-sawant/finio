@@ -45,6 +45,7 @@ data class NotificationScheduleInput(
     val categories: List<Category>,
     val labels: List<Label>,
     val monthStartDay: Int,
+    val weekStartsOn: Int? = null,
     val prefs: NotificationPrefs,
     /** Expense-tracker mode: no balances, so no card dues, and no balance talk in the nudge. */
     val trackerMode: Boolean = false,
@@ -104,7 +105,7 @@ private fun buildBudgetEntries(input: NotificationScheduleInput, now: Instant): 
     val statuses = computeBudgetStatuses(
         input.budgets,
         reportableTransactions(input.transactions, input.debtEntries, now),
-        BudgetPeriodOptions(monthStartDay = input.monthStartDay, now = now),
+        BudgetPeriodOptions(monthStartDay = input.monthStartDay, now = now, weekStartsOn = input.weekStartsOn),
     )
     val entries = mutableListOf<ScheduledNotification>()
 

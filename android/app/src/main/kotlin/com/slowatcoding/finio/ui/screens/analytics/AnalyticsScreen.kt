@@ -62,6 +62,7 @@ import com.slowatcoding.finio.ui.components.FinioPopover
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.PageTitle
 import com.slowatcoding.finio.ui.components.formatShortDate
+import com.slowatcoding.finio.ui.components.isTwoColumnLayout
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
@@ -221,21 +222,35 @@ fun AnalyticsScreen(nav: FinioNavigator) {
                             }
                         }
                     }
-                } else {
-                    SpendingDonut(view.filtered)
-                    IncomeExpenseBar(view.filtered)
-                    if (!trackerMode) BalanceTrend(view.from, view.to)
-                    LabelSpendingBar(view.filtered)
-                    TopMerchants(view.filtered, nav)
                 }
 
-                // These carry their own window, anchored to "now" rather than to the chips above.
-                if (!trackerMode) {
-                    CashFlowForecastCard(nav)
-                    NetWorthTrendCard()
+                val cards = buildList<@Composable () -> Unit> {
+                    if (view.filtered.isNotEmpty()) {
+                        add { SpendingDonut(view.filtered) }
+                        add { IncomeExpenseBar(view.filtered) }
+                        if (!trackerMode) add { BalanceTrend(view.from, view.to) }
+                        add { LabelSpendingBar(view.filtered) }
+                        add { TopMerchants(view.filtered, nav) }
+                    }
+                    // These carry their own window, anchored to "now" rather than to the chips above.
+                    if (!trackerMode) {
+                        add { CashFlowForecastCard(nav) }
+                        add { NetWorthTrendCard() }
+                    }
+                    add { PeriodComparisonCard() }
+                    add { SpendingHeatmapCard() }
                 }
-                PeriodComparisonCard()
-                SpendingHeatmapCard()
+                if (isTwoColumnLayout()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        for (side in 0..1) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                cards.forEachIndexed { i, card -> if (i % 2 == side) card() }
+                            }
+                        }
+                    }
+                } else {
+                    cards.forEach { it() }
+                }
             }
         }
 

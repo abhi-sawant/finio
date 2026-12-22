@@ -5,6 +5,7 @@ import {
   isWithinPeriod,
   monthPeriodStart,
   normalizeMonthStartDay,
+  normalizeWeekStartsOn,
   periodLabel,
   periodRange,
   periodShortLabel,
@@ -67,12 +68,17 @@ export default function cases(): GoldenCase[] {
     {},
   ]) {
     out.push(gc('normalizeMonthStartDay', [v], normalizeMonthStartDay(v)));
+    out.push(gc('normalizeWeekStartsOn', [v], normalizeWeekStartsOn(v)));
   }
 
   for (const d of dates) {
     for (const day of startDays) {
       out.push(gc('monthPeriodStart', [d, day], monthPeriodStart(d, day)));
       out.push(gc('yearPeriodStart', [d, day], yearPeriodStart(d, day)));
+    }
+    for (const week of [0, 1] as const) {
+      out.push(gc('periodStart', ['weekly', d, 1, week], periodStart('weekly', d, 1, week)));
+      out.push(gc('periodRange', ['weekly', d, 1, week], periodRange('weekly', d, 1, week)));
     }
     for (const type of PERIOD_TYPES) {
       out.push(gc('periodStart', [type, d, 25], periodStart(type, d, 25)));

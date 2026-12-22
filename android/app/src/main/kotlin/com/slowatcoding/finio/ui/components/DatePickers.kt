@@ -43,6 +43,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
+import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioRadius
 import com.slowatcoding.finio.ui.theme.FinioShapes
@@ -62,9 +64,15 @@ private val InputTime = DateTimeFormatter.ofPattern("hh:mm a", Locale.US)
 /** formatters.ts `formatShortDate` — "5 Oct 2026", the canonical date everywhere a year shows. */
 fun formatShortDate(date: LocalDate): String = date.format(ShortDate)
 
+private val WeekdayShortNames = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
+
+/** The calendar's column heads, from the day the user's week starts on (0 = Sunday, 1 = Monday). */
+internal fun weekdayShortNames(weekStartsOn: Int): List<String> =
+    WeekdayShortNames.drop(weekStartsOn) + WeekdayShortNames.take(weekStartsOn)
+
 /**
  * The month calendar (calendar.tsx over react-day-picker): month/year dropdown captions between
- * ghost prev/next buttons, Sunday-first muted weekday initials, outside days shown muted, today
+ * ghost prev/next buttons, muted weekday initials from `Settings.weekStartsOn`, outside days shown muted, today
  * on a muted disc, the selected day on a lavender-gradient disc with white text, and days outside
  * [minDate]..[maxDate] at 50% and inert. The year dropdown spans this year −30…+40, as on the web
  * (future goal and maturity dates must stay reachable).
@@ -84,6 +92,8 @@ fun FinioCalendar(
     val colors = FinioTheme.colors
     val startMonth = YearMonth.of(today.year - 30, 1)
     val endMonth = YearMonth.of(today.year + 40, 12)
+    val state by collectFinanceState()
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
     var month by remember { mutableStateOf(YearMonth.from(selected ?: today)) }
 
     Column(modifier.padding(8.dp).width(cellSize * 7)) {
@@ -125,7 +135,7 @@ fun FinioCalendar(
         }
         Spacer(Modifier.height(16.dp))
         Row {
-            listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach {
+            weekdayShortNames(weekStartsOn).forEach {
                 Text(
                     it,
                     Modifier.weight(1f),
@@ -136,7 +146,7 @@ fun FinioCalendar(
             }
         }
         val first = month.atDay(1)
-        val gridStart = first.minusDays((first.dayOfWeek.value % 7).toLong())
+        val gridStart = first.minusDays(((first.dayOfWeek.value - weekStartsOn + 7) % 7).toLong())
         val last = month.atEndOfMonth()
         var weekStart = gridStart
         while (!weekStart.isAfter(last)) {
@@ -284,11 +294,13 @@ fun FinioDatePicker(
     enabled: Boolean = true,
     minDate: LocalDate? = null,
     maxDate: LocalDate? = null,
+    label: String? = null,
 ) {
     var open by remember { mutableStateOf(false) }
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     Box(modifier) {
         FieldTrigger(
+            label = label,
             text = value?.let(::formatShortDate) ?: placeholder,
             isPlaceholder = value == null,
             onClick = { open = true },
@@ -329,6 +341,7 @@ fun FinioDateTimePicker(
     modifier: Modifier = Modifier,
     placeholder: String = "Pick a date",
     enabled: Boolean = true,
+    label: String? = null,
 ) {
     val colors = FinioTheme.colors
     var timeOpen by remember { mutableStateOf(false) }
@@ -344,6 +357,7 @@ fun FinioDateTimePicker(
             enabled = enabled,
         )
         FieldTrigger(
+            label = label,
             text = value?.format(InputTime)?.lowercase(Locale.US) ?: "--:-- --",
             isPlaceholder = value == null,
             onClick = { timeOpen = true },

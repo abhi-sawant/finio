@@ -10,8 +10,16 @@ import { addMonths, addWeeks, addYears, format, getDate, startOfDay, startOfWeek
 
 export type PeriodType = 'weekly' | 'monthly' | 'yearly';
 
-/** Weeks run Monday–Sunday; a Sunday-start week splits the weekend across two budgets. */
-export const WEEK_STARTS_ON = 1;
+/** 0 = Sunday, 1 = Monday, as date-fns and `Date.getDay()` count. */
+export type WeekStartsOn = 0 | 1;
+
+/** Monday, so a weekend stays inside one weekly budget. */
+export const DEFAULT_WEEK_STARTS_ON: WeekStartsOn = 1;
+
+/** Coerce anything persisted or imported into a usable first day of the week. */
+export function normalizeWeekStartsOn(value: unknown): WeekStartsOn {
+  return value === 0 ? 0 : DEFAULT_WEEK_STARTS_ON;
+}
 
 export const MIN_MONTH_START_DAY = 1;
 /** 29–31 don't exist in every month, so a cycle can never be anchored past the 28th. */
@@ -61,10 +69,11 @@ export function periodStart(
   type: PeriodType,
   date: Date,
   monthStartDay = DEFAULT_MONTH_START_DAY,
+  weekStartsOn: WeekStartsOn = DEFAULT_WEEK_STARTS_ON,
 ): Date {
   switch (type) {
     case 'weekly':
-      return startOfWeek(date, { weekStartsOn: WEEK_STARTS_ON });
+      return startOfWeek(date, { weekStartsOn });
     case 'monthly':
       return monthPeriodStart(date, monthStartDay);
     case 'yearly':
@@ -93,8 +102,9 @@ export function periodRange(
   type: PeriodType,
   date: Date,
   monthStartDay = DEFAULT_MONTH_START_DAY,
+  weekStartsOn: WeekStartsOn = DEFAULT_WEEK_STARTS_ON,
 ): PeriodRange {
-  return rangeFromStart(type, periodStart(type, date, monthStartDay));
+  return rangeFromStart(type, periodStart(type, date, monthStartDay, weekStartsOn));
 }
 
 /** The period `delta` whole periods away from `range` (negative = earlier). */

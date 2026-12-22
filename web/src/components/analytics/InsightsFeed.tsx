@@ -14,7 +14,12 @@ import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { formatCurrency, formatShortDate } from '@/utils/formatters';
 import { buildInsights, type Insight, type SubscriptionCandidate } from '@/utils/insights';
-import { normalizeMonthStartDay, periodLabel, periodRange } from '@/utils/period';
+import {
+  normalizeMonthStartDay,
+  normalizeWeekStartsOn,
+  periodLabel,
+  periodRange,
+} from '@/utils/period';
 import { Button } from '@/components/ui/button';
 
 const KIND_ICON = {
@@ -45,6 +50,7 @@ export function InsightsFeed() {
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const trackerMode = useFinanceStore((s) => s.settings.trackingMode === 'transactions');
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
   const addRecurring = useFinanceStore((s) => s.addRecurring);
   const deleteRecurring = useFinanceStore((s) => s.deleteRecurring);
 
@@ -65,6 +71,7 @@ export function InsightsFeed() {
           // Account balances aren't kept in transactions-only mode, so there is nothing to flag.
           accounts: trackerMode ? undefined : accounts,
           monthStartDay,
+          weekStartsOn,
         },
         { formatAmount: (value) => formatCurrency(value, true, hideAmounts, { precise: false }) },
       ),
@@ -77,6 +84,7 @@ export function InsightsFeed() {
       accounts,
       trackerMode,
       monthStartDay,
+      weekStartsOn,
       hideAmounts,
     ],
   );

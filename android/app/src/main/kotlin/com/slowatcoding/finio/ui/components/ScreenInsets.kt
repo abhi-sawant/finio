@@ -25,6 +25,14 @@ fun topEdge(): WindowInsets = screenEdges(WindowInsetsSides.Top + WindowInsetsSi
 @Composable
 fun bottomEdge(): WindowInsets = screenEdges(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
 
+/** For the side rail: everything but the far edge. */
+@Composable
+fun railEdge(): WindowInsets = screenEdges(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
+
+/** What the rail already keeps clear of, so the page beside it doesn't pad for it again. */
+@Composable
+fun startEdge(): WindowInsets = screenEdges(WindowInsetsSides.Start)
+
 /** For scrolling content, which runs under the bars above and below it. */
 @Composable
 fun sideEdges(): WindowInsets = screenEdges(WindowInsetsSides.Horizontal)

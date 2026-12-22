@@ -54,6 +54,7 @@ import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.common.rememberTrackerMode
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
@@ -138,7 +139,7 @@ fun YearInReviewScreen(nav: FinioNavigator) {
     } ?: 0
     val categoryFor = remember(categories) { categories.associateBy { it.id } }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Year in review")
         HideAmountsToggle()
@@ -155,7 +156,7 @@ fun YearInReviewScreen(nav: FinioNavigator) {
                 canNext = yearOffset < 0,
                 onPrev = { yearOffset = max(minYearOffset, yearOffset - 1) },
                 onNext = { yearOffset = minOf(0, yearOffset + 1) },
-                buttonSize = 32.dp,
+                buttonSize = 44.dp,
                 iconSize = 16.dp,
                 labelStyle = FinioType.title.copy(fontSize = 18.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
                 prevDescription = "Previous year",

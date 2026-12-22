@@ -29,6 +29,7 @@ import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.PageTitle
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.MoreNavItem
@@ -48,7 +49,7 @@ import com.slowatcoding.finio.ui.theme.mix
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ToolsScreen(nav: FinioNavigator) {
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         PageTitle(
             "Tools",
             Modifier.then(

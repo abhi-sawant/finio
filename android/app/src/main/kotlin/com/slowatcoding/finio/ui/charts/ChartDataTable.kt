@@ -38,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioShapes
@@ -68,7 +67,7 @@ fun ChartDataTable(
     val colors = FinioTheme.colors
     var open by rememberSaveable(caption) { mutableStateOf(false) }
     val rotation by animateFloatAsState(if (open) 180f else 0f, label = "chevron")
-    val small = FinioType.label.copy(fontSize = 11.sp, lineHeight = 16.sp)
+    val small = FinioType.label
 
     Column(modifier.fillMaxWidth().padding(top = 12.dp)) {
         Row(
@@ -95,8 +94,8 @@ private fun DataTable(columns: List<String>, rows: List<ChartTableRow>, modifier
     val colors = FinioTheme.colors
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val header = FinioType.label.copy(fontSize = 11.sp, lineHeight = 16.sp)
-    val rowHead = FinioType.caption.copy(fontSize = 11.sp, lineHeight = 16.sp)
+    val header = FinioType.label
+    val rowHead = FinioType.caption
     val value = header
     val cellPad = 8.dp
 

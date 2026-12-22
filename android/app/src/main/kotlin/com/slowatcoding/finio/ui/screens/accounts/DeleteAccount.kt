@@ -10,6 +10,7 @@ import com.slowatcoding.finio.ui.components.ConfirmState
 import com.slowatcoding.finio.ui.components.ToastAction
 import com.slowatcoding.finio.ui.components.ToastType
 import com.slowatcoding.finio.ui.components.toast
+import com.slowatcoding.finio.ui.common.undoToast
 
 /**
  * Port of components/accounts/useDeleteAccount.ts — say exactly what goes with the account, delete
@@ -37,4 +38,22 @@ suspend fun confirmAndDeleteAccount(store: FinanceStore, confirm: ConfirmState, 
     val undo = store.withUndo { deleteAccount(account.id) } ?: return false
     toast.show(ToastType.Success, "\"${account.name}\" deleted", action = ToastAction("Undo", undo), durationMillis = 10_000)
     return true
+}
+
+/** Port of useToggleArchive.ts — archive an open account (asking first, with Undo) or reopen a closed one. */
+suspend fun toggleAccountArchived(store: FinanceStore, confirm: ConfirmState, account: Account) {
+    if (!account.archivedAt.isNullOrEmpty()) {
+        store.setAccountArchived(account.id, false)
+        toast.success("\"${account.name}\" reopened")
+        return
+    }
+    val confirmed = confirm.confirm(
+        title = "Archive \"${account.name}\"?",
+        description = "Its transactions stay in your history, but the account drops out of pickers and running totals. You can reopen it any time.",
+        confirmLabel = "Archive",
+        destructive = false,
+    )
+    if (!confirmed) return
+    store.setAccountArchived(account.id, true)
+    undoToast("\"${account.name}\" archived") { store.setAccountArchived(account.id, false) }
 }

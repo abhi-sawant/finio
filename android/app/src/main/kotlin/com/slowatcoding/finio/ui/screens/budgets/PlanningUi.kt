@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -42,13 +43,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.slowatcoding.finio.core.data.COLOR_PALETTE
 import com.slowatcoding.finio.ui.components.CategoryIcon
 import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioDivider
+import com.slowatcoding.finio.ui.components.LocalFieldLabel
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioShapes
@@ -59,17 +59,17 @@ import com.slowatcoding.finio.ui.theme.mix
 
 /*
  * Small pieces the planning pages (Budgets, Recurring, Goals, Debts, Loans) share on the web by
- * copy-paste: the 11px meta line, the 28dp ghost icon actions on a card, the "History" disclosure,
+ * copy-paste: the small meta line, the "History" disclosure,
  * the tinted secondary buttons, the icon / colour pickers and the centred empty block.
  */
 
-/** `text-[11px]` — the card meta lines. */
+/** The card meta lines. */
 val Micro: TextStyle
-    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = FinioType.caption.copy(fontSize = 11.sp, lineHeight = 16.sp)
+    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = FinioType.caption
 
-/** `text-[10px]`. */
+/** A picker tile's caption. */
 val Tiny: TextStyle
-    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = FinioType.caption.copy(fontSize = 10.sp, lineHeight = 14.sp)
+    @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = FinioType.caption
 
 /**
  * The radio pill row inside the inline forms (`bg-muted grid grid-cols-N gap-1 rounded-full p-1`,
@@ -117,33 +117,7 @@ fun <T> FormPills(
 fun FormField(label: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier.fillMaxWidth()) {
         Text(label, Modifier.padding(bottom = 6.dp), style = FinioType.label, color = FinioTheme.colors.mutedForeground)
-        content()
-    }
-}
-
-/** The 28dp ghost icon buttons in a card's top-right (`h-7 w-7`, 13px glyph). */
-@Composable
-fun CardIconAction(
-    icon: ImageVector,
-    contentDescription: String,
-    tint: Color,
-    onClick: () -> Unit,
-    size: Dp = 28.dp,
-    iconSize: Dp = 13.dp,
-) {
-    val colors = FinioTheme.colors
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    Box(
-        Modifier
-            .size(size)
-            .clip(FinioShapes.full)
-            .background(if (pressed) colors.muted else Color.Transparent)
-            .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { this.contentDescription = contentDescription },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icon, null, Modifier.size(iconSize), tint = tint)
+        CompositionLocalProvider(LocalFieldLabel provides label) { content() }
     }
 }
 

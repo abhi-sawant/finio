@@ -55,6 +55,7 @@ import {
   miscLast,
 } from '@/utils/calculations';
 import type { RecurrenceFrequency, RecurringTransaction, TransactionType } from '@/types';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -351,10 +352,23 @@ export default function Recurring() {
   const accountName = (id: string | undefined) =>
     allAccounts.find((a) => a.id === id)?.name ?? 'Unknown';
 
+  const handleDelete = async (rule: RecurringTransaction) => {
+    const confirmed = await confirm({
+      title: 'Delete this recurring rule?',
+      description: 'Transactions it has already generated are kept — only future occurrences stop.',
+      confirmLabel: 'Delete rule',
+    });
+    if (!confirmed) return;
+    const undo = withUndo(() => deleteRecurring(rule.id));
+    if (undo) {
+      toast.success('Recurring rule deleted', { action: { label: 'Undo', onClick: undo } });
+    }
+  };
+
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -372,7 +386,7 @@ export default function Recurring() {
         </div>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {accounts.length === 0 && (
           <p className="text-muted-foreground py-8 text-center text-sm">
             Add an account first to create recurring rules.
@@ -667,7 +681,7 @@ export default function Recurring() {
                     ))}
                   </SelectContent>
                 </Select>
-                <p className="text-muted-foreground mt-1 text-[11px]">
+                <p className="text-muted-foreground mt-1 text-xs">
                   Each occurrence also logs a contribution to this goal, automatically.
                 </p>
               </div>
@@ -741,69 +755,41 @@ export default function Recurring() {
                   </div>
 
                   {fundedGoal && (
-                    <p className="text-muted-foreground mt-1.5 flex items-center gap-1 text-[11px]">
+                    <p className="text-muted-foreground mt-1.5 flex items-center gap-1 text-xs">
                       <PiggyBank size={11} />
                       Funds &ldquo;{fundedGoal.name}&rdquo;
                     </p>
                   )}
 
                   <div className="mt-1 flex items-center justify-between gap-2">
-                    <p className="text-muted-foreground min-w-0 truncate text-[11px]">
+                    <p className="text-muted-foreground min-w-0 truncate text-xs">
                       {schedule}
                       {limit ? ` · ${limit}` : ''}
                     </p>
-                    <div className="flex shrink-0 items-center">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => {
-                          if (paused) handleResume(r);
-                          else {
-                            setRecurringPaused(r.id, true);
-                            toast.success('Rule paused');
-                          }
-                        }}
-                        className="h-7 w-7"
-                        aria-label={paused ? 'Resume rule' : 'Pause rule'}
-                      >
-                        {paused ? (
-                          <Play size={13} className="text-primary" />
-                        ) : (
-                          <Pause size={13} className="text-muted-foreground" />
-                        )}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => startEdit(r)}
-                        className="h-7 w-7"
-                        aria-label="Edit rule"
-                      >
-                        <Pencil size={13} className="text-muted-foreground" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={async () => {
-                          const confirmed = await confirm({
-                            title: 'Delete this recurring rule?',
-                            description:
-                              'Transactions it has already generated are kept — only future occurrences stop.',
-                            confirmLabel: 'Delete rule',
-                          });
-                          if (!confirmed) return;
-                          const undo = withUndo(() => deleteRecurring(r.id));
-                          if (undo)
-                            toast.success('Recurring rule deleted', {
-                              action: { label: 'Undo', onClick: undo },
-                            });
-                        }}
-                        className="h-7 w-7"
-                        aria-label="Delete rule"
-                      >
-                        <Trash2 size={13} className="text-destructive" />
-                      </Button>
-                    </div>
+                    <CardMenu
+                      label="More actions for this rule"
+                      className="-my-2 -mr-3"
+                      items={[
+                        {
+                          label: paused ? 'Resume' : 'Pause',
+                          icon: paused ? Play : Pause,
+                          onSelect: () => {
+                            if (paused) handleResume(r);
+                            else {
+                              setRecurringPaused(r.id, true);
+                              toast.success('Rule paused');
+                            }
+                          },
+                        },
+                        { label: 'Edit', icon: Pencil, onSelect: () => startEdit(r) },
+                        {
+                          label: 'Delete',
+                          icon: Trash2,
+                          onSelect: () => handleDelete(r),
+                          destructive: true,
+                        },
+                      ]}
+                    />
                   </div>
                 </div>
               );

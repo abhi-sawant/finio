@@ -114,6 +114,7 @@ import com.slowatcoding.finio.ui.components.FinioPopover
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconSpacer
 import com.slowatcoding.finio.ui.components.HeaderIconTone
@@ -517,6 +518,7 @@ fun AddTransactionScreen(
     Box(Modifier.fillMaxSize().imePadding()) {
         FinioScreen(
             scrollState = scrollState,
+            maxWidth = FormMaxWidth,
             bottomObscured = with(LocalDensity.current) { footerHeight.toDp() },
             header = {
                 BackButton(nav, onBack = requestLeave)
@@ -539,6 +541,7 @@ fun AddTransactionScreen(
                 Column {
                     FieldLabel("Template name")
                     FinioTextField(
+                        label = "Template name",
                         value = name,
                         onValueChange = { name = stripLeading(it).take(MAX_NAME_LENGTH) },
                         placeholder = "e.g. Morning coffee",
@@ -585,6 +588,7 @@ fun AddTransactionScreen(
             Column {
                 FieldLabel(if (type == TransactionType.Transfer) "From account" else "Account")
                 FinioSelect(
+                    label = if (type == TransactionType.Transfer) "From account" else "Account",
                     value = accountId.ifEmpty { null },
                     options = accountOptions(selectableAccounts),
                     onValueChange = {
@@ -620,6 +624,7 @@ fun AddTransactionScreen(
                 Column {
                     FieldLabel("To account")
                     FinioSelect(
+                        label = "To account",
                         value = toAccountId.ifEmpty { null },
                         options = accountOptions(selectableAccounts.filter { it.id != accountId }),
                         onValueChange = { toAccountId = it },
@@ -706,7 +711,7 @@ fun AddTransactionScreen(
             if (!asTemplate) {
                 Column {
                     FieldLabel("Date & time")
-                    FinioDateTimePicker(value = date, onValueChange = { date = it })
+                    FinioDateTimePicker(value = date, onValueChange = { date = it }, label = "Date & time")
                 }
             }
 
@@ -725,6 +730,7 @@ fun AddTransactionScreen(
                 }
                 WithSuggestionsAbove(matches, onPick = handleNoteChange) {
                     FinioTextField(
+                        label = "Note",
                         value = note,
                         onValueChange = { v -> if (withinLength(v, MAX_NOTE_LENGTH)) handleNoteChange(v) },
                         placeholder = "Add a note...",
@@ -847,6 +853,7 @@ private fun SuggestingField(
         }
         WithSuggestionsAbove(matches, onPick = onChange) {
             FinioTextField(
+                label = label,
                 value = value,
                 onValueChange = { v -> if (withinLength(v, MAX_NAME_LENGTH)) onChange(v) },
                 placeholder = placeholder,

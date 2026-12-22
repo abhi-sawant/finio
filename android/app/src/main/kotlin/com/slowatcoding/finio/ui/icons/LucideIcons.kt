@@ -41,6 +41,8 @@ object LucideIcons {
         "building-2" to arrayOf("M10 12h4", "M10 8h4", "M14 21v-3a2 2 0 0 0-4 0v3", "M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2", "M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"),
         "bus" to arrayOf("M8 6v6", "M15 6v6", "M2 12h19.6", "M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3", "M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M9 18h5", "M14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"),
         "cake" to arrayOf("M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8", "M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1", "M2 21h20", "M7 8v3", "M12 8v3", "M17 8v3", "M7 4h.01", "M12 4h.01", "M17 4h.01"),
+        "archive-restore" to arrayOf("M3 3h18a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-18a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1Z", "M4 8v11a2 2 0 0 0 2 2h2", "M20 8v11a2 2 0 0 1-2 2h-2", "m9 15 3-3 3 3", "M12 12v9"),
+        "calendar-days" to arrayOf("M8 2v4", "M16 2v4", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z", "M3 10h18", "M8 14h.01", "M12 14h.01", "M16 14h.01", "M8 18h.01", "M12 18h.01", "M16 18h.01"),
         "calendar" to arrayOf("M8 2v4", "M16 2v4", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z", "M3 10h18"),
         "calendar-clock" to arrayOf("M16 14v2.2l1.6 1", "M16 2v4", "M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5", "M3 10h5", "M8 2v4", "M10 16a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"),
         "calendar-range" to arrayOf("M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z", "M16 2v4", "M3 10h18", "M8 2v4", "M17 14h-6", "M13 18H7", "M7 14h.01", "M17 18h.01"),
@@ -219,6 +221,7 @@ object LucideIcons {
 
     val AlertTriangle: ImageVector get() = icon("triangle-alert")
     val Archive: ImageVector get() = icon("archive")
+    val ArchiveRestore: ImageVector get() = icon("archive-restore")
     val ArrowDown: ImageVector get() = icon("arrow-down")
     val ArrowLeft: ImageVector get() = icon("arrow-left")
     val ArrowLeftRight: ImageVector get() = icon("arrow-left-right")
@@ -238,6 +241,7 @@ object LucideIcons {
     val Cake: ImageVector get() = icon("cake")
     val Calendar: ImageVector get() = icon("calendar")
     val CalendarClock: ImageVector get() = icon("calendar-clock")
+    val CalendarDays: ImageVector get() = icon("calendar-days")
     val CalendarRange: ImageVector get() = icon("calendar-range")
     val CalendarX: ImageVector get() = icon("calendar-x")
     val Camera: ImageVector get() = icon("camera")

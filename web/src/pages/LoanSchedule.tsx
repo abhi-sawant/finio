@@ -61,7 +61,7 @@ export default function LoanSchedule() {
   };
 
   const header = (
-    <Header innerClassName="lg:max-w-2xl">
+    <Header innerClassName="rail:max-w-2xl">
       <HeaderIconButton onClick={goBack} aria-label="Back">
         <ArrowLeft />
       </HeaderIconButton>
@@ -112,7 +112,7 @@ export default function LoanSchedule() {
     <>
       {header}
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         <NoteCard>
           <p className="text-muted-foreground truncate text-sm font-medium">{loan.name}</p>
           {isPaidOff ? (

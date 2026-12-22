@@ -74,7 +74,7 @@ export default function ManageLabels() {
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -91,7 +91,7 @@ export default function ManageLabels() {
         </HeaderIconButton>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {/* Form Dialog */}
         <Dialog
           open={open}

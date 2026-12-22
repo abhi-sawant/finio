@@ -8,7 +8,7 @@ import { formatCurrency } from '@/utils/formatters';
  */
 
 /** Axis tick text — spread into `tick` on an XAxis/YAxis. */
-export const AXIS_TICK = { fill: 'var(--muted-foreground)', fontSize: 10 } as const;
+export const AXIS_TICK = { fill: 'var(--muted-foreground)', fontSize: 12 } as const;
 
 /** Common XAxis/YAxis props: token ticks, no tick marks, no axis line. */
 export const AXIS_PROPS = {

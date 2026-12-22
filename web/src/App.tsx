@@ -223,6 +223,8 @@ function AppRoutes() {
   );
 }
 
+const TOAST_OFFSET = 'calc(env(safe-area-inset-bottom, 0px) + var(--toast-bottom))';
+
 /** Everything that needs the router. It outlives every route change. */
 function AppShell() {
   // Sonner renders its own light/dark palette; follow the app's setting (incl. "system").
@@ -237,11 +239,12 @@ function AppShell() {
       <CloudConflictDialog />
       <StorageFullDialog />
       <Toaster
-        position="top-center"
+        // Above the bottom bar and the + (or a form's save bar), never over a page's title.
+        position="bottom-center"
         theme={theme}
         closeButton
-        offset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
-        mobileOffset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
+        offset={{ bottom: TOAST_OFFSET }}
+        mobileOffset={{ bottom: TOAST_OFFSET }}
       />
     </ConfirmProvider>
   );

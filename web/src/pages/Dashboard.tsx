@@ -45,7 +45,7 @@ import { Guilloche } from '@/components/ui/guilloche';
 import { ACCOUNT_TYPE_LABEL, noteStyle } from '@/components/accounts/note';
 import { GoalIcon } from '@/components/goals/GoalIcon';
 import { PersonIcon } from '@/components/people/PersonIcon';
-import { normalizeMonthStartDay, periodRange } from '@/utils/period';
+import { normalizeMonthStartDay, normalizeWeekStartsOn, periodRange } from '@/utils/period';
 import { isRulePaused, nextDueDate, upcomingRuleExpenses } from '@/store/recurring';
 
 import { TransactionItem } from '@/components/transactions/TransactionItem';
@@ -87,6 +87,7 @@ export default function Dashboard() {
   const [howOpen, setHowOpen] = useState(false);
 
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
 
   const monthTxns = useMemo(
     () => getCurrentMonthTransactions(reportable, monthStartDay),
@@ -113,8 +114,8 @@ export default function Dashboard() {
     [monthTxns, prevMonthTxns, categories, monthStartDay],
   );
   const allBudgetStatuses = useMemo(
-    () => computeBudgetStatuses(budgets, reportable, { monthStartDay }),
-    [budgets, reportable, monthStartDay],
+    () => computeBudgetStatuses(budgets, reportable, { monthStartDay, weekStartsOn }),
+    [budgets, reportable, monthStartDay, weekStartsOn],
   );
   const overallBudget = useMemo(
     () => allBudgetStatuses.find((s) => !s.budget.labelId && s.budget.categoryId === '') ?? null,
@@ -124,9 +125,9 @@ export default function Dashboard() {
   // divided by the days left in the financial month.
   const budgetPeriod = overallBudget?.budget.period ?? 'monthly';
   const daysLeftInPeriod = useMemo(() => {
-    const range = periodRange(budgetPeriod, new Date(today), monthStartDay);
+    const range = periodRange(budgetPeriod, new Date(today), monthStartDay, weekStartsOn);
     return Math.max(1, differenceInCalendarDays(range.end, new Date(today)) + 1);
-  }, [budgetPeriod, monthStartDay, today]);
+  }, [budgetPeriod, monthStartDay, weekStartsOn, today]);
   const periodNoun = BUDGET_PERIOD_NOUN[budgetPeriod];
   // The overall budget always gets its own hero card below, so it's excluded from the
   // collapsed alert list — otherwise a near-limit overall budget would state the same fact twice.
@@ -155,13 +156,13 @@ export default function Dashboard() {
   // Everything already known to leave before the period ends, not just this week's: rent due on the
   // 28th is as spoken for on the 5th as it is on the 27th.
   const upcomingBillsTotal = useMemo(() => {
-    const until = periodRange(budgetPeriod, new Date(today), monthStartDay).end;
+    const until = periodRange(budgetPeriod, new Date(today), monthStartDay, weekStartsOn).end;
     const now = new Date();
     return (
       upcomingRuleExpenses(recurring, now, until) +
       upcomingExpenseTotal(transactions, debtEntries, now, until)
     );
-  }, [recurring, transactions, debtEntries, budgetPeriod, monthStartDay, today]);
+  }, [recurring, transactions, debtEntries, budgetPeriod, monthStartDay, weekStartsOn, today]);
   // Floored, never rounded: a "safe" figure that rounds up could overspend by a rupee.
   const safePerDay = overallBudget
     ? Math.floor(Math.max(overallBudget.remaining - upcomingBillsTotal, 0) / daysLeftInPeriod)
@@ -172,14 +173,20 @@ export default function Dashboard() {
       overallBudget?.budget.period ?? 'monthly',
       new Date(today),
       monthStartDay,
+      weekStartsOn,
     );
     const span = range.end.getTime() - range.start.getTime();
     return span > 0 ? Math.min(Math.max((Date.now() - range.start.getTime()) / span, 0), 1) : 0;
-  }, [overallBudget?.budget.period, monthStartDay, today]);
+  }, [overallBudget?.budget.period, monthStartDay, weekStartsOn, today]);
   // What the themes' hero pieces draw from (ui/extras/hero-info.ts).
   const heroInfo = useMemo(() => {
     if (!overallBudget) return null;
-    const range = periodRange(overallBudget.budget.period, new Date(today), monthStartDay);
+    const range = periodRange(
+      overallBudget.budget.period,
+      new Date(today),
+      monthStartDay,
+      weekStartsOn,
+    );
     const totalDays = differenceInCalendarDays(range.end, range.start) + 1;
     const money = (n: number) => formatCurrency(n, true, hideAmounts);
     return {
@@ -198,6 +205,7 @@ export default function Dashboard() {
   }, [
     overallBudget,
     monthStartDay,
+    weekStartsOn,
     periodElapsed,
     daysLeftInPeriod,
     safePerDay,
@@ -331,10 +339,10 @@ export default function Dashboard() {
         </div>
       </Header>
 
-      <Main className="flex flex-col gap-4 space-y-0 lg:grid lg:grid-cols-2 lg:items-start lg:space-y-0 lg:gap-x-8 lg:gap-y-6">
+      <Main className="flex flex-col gap-4 space-y-0 md:grid md:grid-cols-2 md:items-start md:space-y-0 md:gap-x-8 md:gap-y-6">
         {/* Hero */}
         <NoteCard
-          className="lg:col-span-2 lg:row-start-1"
+          className="md:col-span-2 md:row-start-1"
           scene={
             overallBudget && heroInfo ? <HeroThemeExtras slot="scene" info={heroInfo} /> : undefined
           }
@@ -437,7 +445,7 @@ export default function Dashboard() {
         {topAttention && (
           <button
             onClick={() => setAlertsOpen(true)}
-            className="bg-warning-band w-full rounded-lg border border-[var(--glass-border)] p-4 text-left shadow-[var(--shadow-card)] lg:col-span-2 lg:row-start-2"
+            className="bg-warning-band w-full rounded-lg border border-[var(--glass-border)] p-4 text-left shadow-[var(--shadow-card)] md:col-span-2 md:row-start-2"
           >
             <div className="flex items-center gap-3">
               <AlertTriangle size={18} className="text-warning-band-accent shrink-0" />
@@ -524,8 +532,8 @@ export default function Dashboard() {
         {/* Where it sits */}
         {/* Source order is the mobile reading order (and so focus/screen-reader order); desktop
             places the same sections in two columns with explicit grid spans, no visual reordering. */}
-        <div className="flex flex-col gap-4 lg:col-span-2 lg:row-start-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-6">
-          <section className="lg:col-start-1 lg:row-start-1">
+        <div className="flex flex-col gap-4 md:col-span-2 md:row-start-3 md:grid md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-6">
+          <section className="md:col-start-1 md:row-start-1">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-base font-semibold">Where it sits</h2>
               <button
@@ -567,14 +575,14 @@ export default function Dashboard() {
                 </span>
               </button>
             ) : (
-              <div className="scrollbar-hide -mx-3 flex snap-x scroll-px-3 gap-3 overflow-x-auto px-3 pt-1 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-x-visible lg:px-0">
+              <div className="scrollbar-hide -mx-3 flex snap-x scroll-px-3 gap-3 overflow-x-auto px-3 pt-1 pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-x-visible md:px-0 lg:grid-cols-3">
                 {openAccounts.map((account) => {
                   const value = accountDisplayValue(account);
                   return (
                     <button
                       key={account.id}
                       onClick={() => navigate(`/account/${account.id}`)}
-                      className="note-tile w-40 shrink-0 snap-start lg:w-auto"
+                      className="note-tile w-40 shrink-0 snap-start md:w-auto"
                       style={noteStyle(account.type)}
                     >
                       <Guilloche className="note-tile-rosette" petals={14} rings={5} />
@@ -599,7 +607,7 @@ export default function Dashboard() {
               </div>
             )}
           </section>
-          <section className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <section className="md:col-start-2 md:row-span-2 md:row-start-1">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-base font-semibold">Latest</h2>
               {recentTxns.length > 0 && (
@@ -641,7 +649,7 @@ export default function Dashboard() {
           </section>
 
           {/* This month — IN/OUT/DAILY AVG/SAVED/TOP in one plain card, no tinted tiles */}
-          <section className="lg:col-start-2 lg:row-start-3">
+          <section className="md:col-start-2 md:row-start-3">
             <div className="mb-3 flex items-baseline justify-between gap-3">
               <h2 className="text-base font-semibold">This month</h2>
               <span className="text-muted-foreground text-xs">{periodLabel}</span>
@@ -705,7 +713,7 @@ export default function Dashboard() {
             </div>
           </section>
           {(topGoals.length > 0 || topDebts.length > 0) && (
-            <section className="lg:col-start-1 lg:row-span-2 lg:row-start-2">
+            <section className="md:col-start-1 md:row-span-2 md:row-start-2">
               <h2 className="mb-3 text-base font-semibold">Also tracking</h2>
               <div className="card-elevated divide-border divide-y rounded-md">
                 {topGoals.length > 0 && (

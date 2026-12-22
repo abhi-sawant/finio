@@ -10,6 +10,7 @@ import {
   periodStart,
   shiftPeriod,
   type PeriodRange,
+  type WeekStartsOn,
 } from './period';
 import { MISC_CATEGORY_ID } from '@/data/defaultData';
 import { localDayKey } from './formatters';
@@ -343,6 +344,7 @@ export const MAX_ROLLOVER_LOOKBACK = 12;
 
 export interface BudgetPeriodOptions {
   monthStartDay?: number;
+  weekStartsOn?: WeekStartsOn;
   /** Overridable for tests and for previewing a period other than the live one. */
   now?: Date;
 }
@@ -395,12 +397,13 @@ function priorPeriods(
   transactions: Transaction[],
   currentRange: PeriodRange,
   monthStartDay: number,
+  weekStartsOn: WeekStartsOn | undefined,
   lookback: number,
 ): BudgetPeriodResult[] {
   const created = parseISO(budget.createdAt);
   const createdStart = Number.isNaN(created.getTime())
     ? currentRange.start
-    : periodStart(budget.period, created, monthStartDay);
+    : periodStart(budget.period, created, monthStartDay, weekStartsOn);
 
   const ranges: PeriodRange[] = [];
   let cursor = shiftPeriod(currentRange, -1);
@@ -437,7 +440,7 @@ export function computeBudgetStatuses(
   const monthStartDay = options.monthStartDay ?? DEFAULT_MONTH_START_DAY;
 
   return budgets.map((budget) => {
-    const range = periodRange(budget.period, now, monthStartDay);
+    const range = periodRange(budget.period, now, monthStartDay, options.weekStartsOn);
     const spent = sumBudgetMatched(budget, transactionsInPeriod(transactions, range));
 
     let carryover = 0;
@@ -447,6 +450,7 @@ export function computeBudgetStatuses(
         transactions,
         range,
         monthStartDay,
+        options.weekStartsOn,
         MAX_ROLLOVER_LOOKBACK,
       );
       const previous = priors[priors.length - 1];
@@ -499,10 +503,17 @@ export function computeBudgetHistory(
 ): BudgetPeriodResult[] {
   const now = options.now ?? new Date();
   const monthStartDay = options.monthStartDay ?? DEFAULT_MONTH_START_DAY;
-  const range = periodRange(budget.period, now, monthStartDay);
+  const range = periodRange(budget.period, now, monthStartDay, options.weekStartsOn);
   // Walk the full rollover window so carried-over limits are right, then show the tail.
   const lookback = Math.max(count, budget.rollover ? MAX_ROLLOVER_LOOKBACK : count);
-  const priors = priorPeriods(budget, transactions, range, monthStartDay, lookback);
+  const priors = priorPeriods(
+    budget,
+    transactions,
+    range,
+    monthStartDay,
+    options.weekStartsOn,
+    lookback,
+  );
   return priors.slice(-count).reverse();
 }
 

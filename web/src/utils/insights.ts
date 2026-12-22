@@ -18,6 +18,7 @@ import {
   periodRange,
   shiftPeriod,
   type PeriodRange,
+  type WeekStartsOn,
 } from './period';
 import type {
   Account,
@@ -234,6 +235,7 @@ export interface InsightInput {
   accounts?: Account[];
   now?: Date;
   monthStartDay?: number;
+  weekStartsOn?: WeekStartsOn;
   /** Maximum insights returned. */
   limit?: number;
 }
@@ -455,6 +457,7 @@ export function buildInsights(input: InsightInput, options: InsightOptions): Ins
 
   const statuses = computeBudgetStatuses(input.budgets, input.transactions, {
     monthStartDay,
+    weekStartsOn: input.weekStartsOn,
     now,
   });
 

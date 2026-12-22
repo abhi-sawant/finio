@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/select';
 import { computePersonBalance, activeAccounts, type PersonBalance } from '@/utils/calculations';
 import type { DebtEntry, Person } from '@/types';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -271,7 +272,7 @@ export default function Debts() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -288,7 +289,7 @@ export default function Debts() {
         </div>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {showForm && (
           <div className="card-elevated space-y-3 rounded-md p-4">
             <div>
@@ -591,30 +592,18 @@ function PersonCard({
       <div className="mb-2 flex items-center justify-between">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{person.name}</p>
-          <p className="text-muted-foreground truncate text-[11px]">
+          <p className="text-muted-foreground truncate text-xs">
             {lastActivity ? `Last activity ${formatShortDate(lastActivity)}` : 'No activity yet'}
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onEdit}
-            className="h-7 w-7"
-            aria-label={`Edit ${person.name}`}
-          >
-            <Pencil size={13} className="text-muted-foreground" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onDelete}
-            className="h-7 w-7"
-            aria-label={`Delete ${person.name}`}
-          >
-            <Trash2 size={13} className="text-destructive" />
-          </Button>
-        </div>
+        <CardMenu
+          label={`More actions for ${person.name}`}
+          className="-my-2 -mr-3"
+          items={[
+            { label: 'Edit', icon: Pencil, onSelect: onEdit },
+            { label: 'Delete', icon: Trash2, onSelect: onDelete, destructive: true },
+          ]}
+        />
       </div>
 
       <p
@@ -653,7 +642,7 @@ function PersonCard({
 
       <button
         onClick={onToggleHistory}
-        className="text-muted-foreground mt-2 flex items-center gap-1 text-[11px] font-medium"
+        className="text-muted-foreground mt-2 flex items-center gap-1 text-xs font-medium"
         aria-expanded={expanded}
       >
         <History size={12} />
@@ -667,10 +656,10 @@ function PersonCard({
       {expanded && (
         <div className="border-border mt-2 space-y-1.5 border-t pt-2">
           {entries.length === 0 ? (
-            <p className="text-muted-foreground text-[11px]">No entries logged yet.</p>
+            <p className="text-muted-foreground text-xs">No entries logged yet.</p>
           ) : (
             entries.map((e) => (
-              <div key={e.id} className="flex items-center gap-2 text-[11px]">
+              <div key={e.id} className="flex items-center gap-2 text-xs">
                 <span className="text-muted-foreground w-14 shrink-0">
                   {formatDayMonth(e.date)}
                 </span>
@@ -688,20 +677,19 @@ function PersonCard({
                   {e.amount < 0 ? '-' : '+'}
                   {formatCurrency(Math.abs(e.amount), true, hideAmounts)}
                 </span>
-                <button
-                  onClick={() => onEditEntry(e)}
-                  aria-label="Edit entry"
-                  className="text-muted-foreground hover:bg-muted -my-1 shrink-0 rounded-full p-1"
-                >
-                  <Pencil size={12} />
-                </button>
-                <button
-                  onClick={() => onDeleteEntry(e.id)}
-                  aria-label="Delete entry"
-                  className="text-muted-foreground hover:bg-muted -my-1 shrink-0 rounded-full p-1"
-                >
-                  <Trash2 size={12} />
-                </button>
+                <CardMenu
+                  label="More actions for this entry"
+                  className="-my-2 -mr-3"
+                  items={[
+                    { label: 'Edit', icon: Pencil, onSelect: () => onEditEntry(e) },
+                    {
+                      label: 'Delete',
+                      icon: Trash2,
+                      onSelect: () => onDeleteEntry(e.id),
+                      destructive: true,
+                    },
+                  ]}
+                />
               </div>
             ))
           )}

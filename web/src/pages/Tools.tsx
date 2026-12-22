@@ -1,24 +1,22 @@
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { ChevronRight } from 'lucide-react';
 import { moreNavItems } from '@/components/layout/navItems';
 import Header from '@/components/ui/header';
 import Main from '@/components/ui/main';
 
 export default function Tools() {
-  const navigate = useNavigate();
-
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl">
+      <Header innerClassName="rail:max-w-2xl">
         <h1 className="text-2xl font-bold tracking-tight">Tools</h1>
       </Header>
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         <div className="card-elevated divide-border divide-y rounded-md">
           {moreNavItems.map(({ path, icon: Icon, label, description }) => (
-            <button
+            <Link
               key={path}
-              onClick={() => navigate(path)}
+              to={path}
               className="hover:bg-muted/50 flex w-full items-center justify-between gap-3 p-4 text-left transition-colors"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -29,7 +27,7 @@ export default function Tools() {
                 </div>
               </div>
               <ChevronRight size={16} className="text-muted-foreground shrink-0" />
-            </button>
+            </Link>
           ))}
         </div>
       </Main>

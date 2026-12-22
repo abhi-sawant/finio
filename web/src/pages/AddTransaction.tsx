@@ -475,7 +475,7 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={goBack} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -497,7 +497,7 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         )}
       </Header>
 
-      <Main className="lg:max-w-xl lg:pb-28">
+      <Main className="rail:max-w-xl rail:pb-28">
         {asTemplate && (
           <div>
             <Label
@@ -795,7 +795,7 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         {/* Submit */}
         {/* Glass bar spans the content column (after the desktop sidebar); the button keeps
             to the form's own width. */}
-        <div className="glass-chrome fixed right-0 bottom-0 left-0 z-50 border-t border-[var(--glass-border)] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] lg:left-60">
+        <div className="glass-chrome rail:left-20 fixed right-0 bottom-0 left-0 z-50 border-t border-[var(--glass-border)] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] lg:left-60">
           <div className="mx-auto flex w-full max-w-lg gap-2">
             {!asTemplate && !existing && (
               <Button

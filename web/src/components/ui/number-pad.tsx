@@ -1,6 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Delete } from 'lucide-react';
-import { formatInputAmount } from '@/utils/formatters';
+import { cn } from '@/lib/utils';
+import { Input } from '@/components/ui/input';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { cleanAmountInput, formatInputAmount } from '@/utils/formatters';
 
 interface NumberPadProps {
   value: string;
@@ -14,6 +17,10 @@ const BUTTONS = [
   ['.', '0', '⌫'],
 ] as const;
 
+/** A screen with a real keyboard and a mouse: typing beats tapping keys. */
+const DESKTOP = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+
+/** An amount: number keys on touch screens, a plain field on desktop. */
 export function NumberPad({ value, onChange }: NumberPadProps) {
   const handlePress = (key: string) => {
     if (key === '⌫') {
@@ -61,6 +68,36 @@ export function NumberPad({ value, onChange }: NumberPadProps) {
   }, []);
 
   const display = formatInputAmount(value);
+  const isDesktop = useMediaQuery(DESKTOP);
+  const [focused, setFocused] = useState(false);
+
+  if (isDesktop) {
+    const shown = focused ? value : value === '0' ? '' : value && display;
+    return (
+      <div className="relative">
+        <span
+          className={cn(
+            'font-money pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-2xl',
+            !shown && 'text-muted-foreground',
+          )}
+          aria-hidden
+        >
+          ₹
+        </span>
+        <Input
+          inputMode="decimal"
+          autoComplete="off"
+          aria-label="Amount in rupees"
+          placeholder="0"
+          value={shown}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => onChange(cleanAmountInput(e.target.value, value))}
+          className="font-money h-14 pl-10 text-2xl md:text-2xl"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-2">

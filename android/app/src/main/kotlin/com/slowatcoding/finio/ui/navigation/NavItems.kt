@@ -48,6 +48,18 @@ fun NavDestination.hidesFab(): Boolean =
     hasRoute(Routes.Accounts::class) || hasRoute(Routes.Tools::class) ||
         hasRoute(Routes.Settings::class) || hasRoute(Routes.SettingsCategory::class)
 
+/** Settings and its sections, which the side rail lists beside the tabs. */
+fun NavDestination.isSettings(): Boolean = hasRoute(Routes.Settings::class) || hasRoute(Routes.SettingsCategory::class)
+
+/** The cloud-account screens stand alone: no bar and no rail (web: outside `DesktopShell`). */
+fun NavDestination.hidesRail(): Boolean =
+    hasRoute(Routes.Login::class) || hasRoute(Routes.Register::class) || hasRoute(Routes.VerifyOtp::class) ||
+        hasRoute(Routes.ForgotPassword::class) || hasRoute(Routes.ResetPassword::class)
+
+/** The rail stays beside the full-screen pages too: those reached from Tools highlight Tools. */
+fun NavDestination.railTab(): FinioTab? =
+    activeTab() ?: FinioTab.Tools.takeIf { MoreNavItems.any { item -> hasRoute(item.route::class) } }
+
 /** The tab a destination highlights (web `isTabActive`): Home only on `/`; Settings highlights none. */
 fun NavDestination.activeTab(): FinioTab? = when {
     hasRoute(Routes.Dashboard::class) -> FinioTab.Home

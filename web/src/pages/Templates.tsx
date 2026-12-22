@@ -37,7 +37,7 @@ export default function Templates() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -51,7 +51,7 @@ export default function Templates() {
         </HeaderIconButton>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {templates.length > 0 ? (
           <div className="card-elevated divide-border divide-y rounded-md px-4">
             {templates.map((t) => (

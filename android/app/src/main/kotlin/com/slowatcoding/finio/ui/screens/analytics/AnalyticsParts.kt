@@ -66,14 +66,14 @@ internal fun MonthStepper(
     canNext: Boolean,
     onPrev: () -> Unit,
     onNext: () -> Unit,
-    buttonSize: Dp = 28.dp,
+    buttonSize: Dp = 44.dp,
     iconSize: Dp = 15.dp,
     labelStyle: androidx.compose.ui.text.TextStyle = FinioType.label,
     prevDescription: String = "Previous month",
     nextDescription: String = "Next month",
 ) {
     val colors = FinioTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(0.dp)) {
         StepButton(LucideIcons.ChevronLeft, prevDescription, canPrev, onPrev, buttonSize, iconSize)
         Text(label, Modifier.widthIn(min = minLabelWidth), style = labelStyle, color = colors.foreground, textAlign = TextAlign.Center)
         StepButton(LucideIcons.ChevronRight, nextDescription, canNext, onNext, buttonSize, iconSize)
@@ -104,19 +104,20 @@ private fun StepButton(
 }
 
 /** Monday-first weekday initials (`WEEKDAYS`). */
-internal val WeekdayInitials = listOf("M", "T", "W", "T", "F", "S", "S")
+private fun weekdayInitials(weekStartsOn: Int) =
+    if (weekStartsOn == 0) listOf("S", "M", "T", "W", "T", "F", "S") else listOf("M", "T", "W", "T", "F", "S", "S")
 
 /**
  * The 7-column day grid both calendar cards use (`mx-auto max-w-md`, `grid-cols-7 gap-1`): a row
  * of weekday initials, then one row per week. [cell] draws a day into its square box.
  */
 @Composable
-internal fun <T> WeekGrid(weeks: List<List<T>>, key: (T) -> String, cell: @Composable BoxScope.(T) -> Unit) {
+internal fun <T> WeekGrid(weeks: List<List<T>>, weekStartsOn: Int, key: (T) -> String, cell: @Composable BoxScope.(T) -> Unit) {
     val colors = FinioTheme.colors
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 448.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                WeekdayInitials.forEach {
+                weekdayInitials(weekStartsOn).forEach {
                     Text(it, Modifier.weight(1f), style = FinioType.label, color = colors.mutedForeground, textAlign = TextAlign.Center)
                 }
             }

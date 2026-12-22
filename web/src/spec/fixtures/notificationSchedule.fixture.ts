@@ -274,6 +274,17 @@ export default function cases(): GoldenCase[] {
       }),
     );
   }
+  for (const weekStartsOn of [0, 1] as const) {
+    add(
+      `budget-week-${weekStartsOn}`,
+      input({
+        budgets: [budget({ id: 'b1', amount: 1000, period: 'weekly' })],
+        transactions: [tx({ amount: 1010, date: at(2026, 7, 12, 10).toISOString() })],
+        weekStartsOn,
+      }),
+      at(2026, 7, 12, 12), // a Sunday: day one of the week, or its last
+    );
+  }
   add(
     'budget-scopes',
     input({

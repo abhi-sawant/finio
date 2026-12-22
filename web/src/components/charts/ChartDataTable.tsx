@@ -32,13 +32,13 @@ export function ChartDataTable({ caption, columns, rows, note, className }: Char
 
   return (
     <details className={cn('group mt-3', className)}>
-      <summary className="text-muted-foreground focus-visible:ring-ring/50 inline-flex cursor-pointer list-none items-center gap-1 rounded text-[11px] font-medium outline-none focus-visible:ring-3 [&::-webkit-details-marker]:hidden">
+      <summary className="text-muted-foreground focus-visible:ring-ring/50 inline-flex cursor-pointer list-none items-center gap-1 rounded text-xs font-medium outline-none focus-visible:ring-3 [&::-webkit-details-marker]:hidden">
         <Table2 size={12} aria-hidden />
         View data table
         <ChevronDown size={12} aria-hidden className="transition-transform group-open:rotate-180" />
       </summary>
       <div className="mt-2 max-h-56 overflow-auto">
-        <table className="w-full border-collapse text-[11px]">
+        <table className="w-full border-collapse text-xs">
           <caption className="sr-only">{note ? `${caption} — ${note}` : caption}</caption>
           <thead>
             <tr className="text-muted-foreground">

@@ -100,6 +100,7 @@ class AnalyticsGoldenTest {
                 val r = buildPeriodComparison(
                     ledger.decodeArg<List<Transaction>>(c, 0),
                     type = o["type"]?.let { Golden.decode<PeriodType>(it) },
+                    weekStartsOn = o.intOrNull("weekStartsOn"),
                     now = o["now"]?.instantArg,
                     monthStartDay = o.intOrNull("monthStartDay"),
                 )
@@ -113,7 +114,7 @@ class AnalyticsGoldenTest {
                 categoryMovements(decodeSummary(c.arg(0)), decodeSummary(c.arg(1)), c.arg(2).i).map { it.json() },
             )
             "buildSpendingCalendar" -> {
-                val r = buildSpendingCalendar(ledger.decodeArg(c, 0), c.arg(1).rangeArg(), c.arg(2).instantArg)
+                val r = buildSpendingCalendar(ledger.decodeArg(c, 0), c.arg(1).rangeArg(), c.arg(2).instantArg, c.args.getOrNull(3)?.i ?: 1)
                 buildJsonObject {
                     put("range", r.range.json())
                     put("label", JsonPrimitive(r.label))

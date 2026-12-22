@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.HeaderIconButton
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
@@ -32,7 +33,7 @@ fun SettingsCategoryScreen(nav: FinioNavigator, category: String) {
         LaunchedEffect(Unit) { nav.replace(Routes.Settings) }
         return
     }
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         // `justify-start gap-2`: back and title sit together on the left.
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             // web: navigate('/settings') — replace lands on Settings even after a deep link.

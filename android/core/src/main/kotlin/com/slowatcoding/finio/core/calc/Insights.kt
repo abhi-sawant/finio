@@ -229,6 +229,7 @@ data class InsightInput(
     val accounts: List<Account>? = null,
     val now: Instant? = null,
     val monthStartDay: Int? = null,
+    val weekStartsOn: Int? = null,
     /** Maximum insights returned. */
     val limit: Int? = null,
 )
@@ -425,7 +426,7 @@ fun buildInsights(input: InsightInput, formatAmount: (Double) -> String): List<I
         return if (budget.categoryId == "") "Overall spending" else categoryName(budget.categoryId)
     }
 
-    val statuses = computeBudgetStatuses(input.budgets, input.transactions, BudgetPeriodOptions(monthStartDay, now))
+    val statuses = computeBudgetStatuses(input.budgets, input.transactions, BudgetPeriodOptions(monthStartDay, now, input.weekStartsOn))
 
     val overBudget = statuses.filter { it.isOver }.sortedWith { a, b -> jsCompare(b.percent - a.percent) }
     for (status in overBudget.take(2)) {

@@ -101,7 +101,7 @@ export default function Merchants() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl">
+      <Header innerClassName="rail:max-w-2xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -109,7 +109,7 @@ export default function Merchants() {
         <HideAmountsToggle />
       </Header>
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         <div className="flex gap-2">
           {TYPE_CHIPS.map((chip) => (
             <button

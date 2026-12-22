@@ -54,6 +54,7 @@ fun FinioRoot(container: AppContainer) {
     val finance by container.financeStore.state.collectAsStateWithLifecycle()
     val hydrated by container.financeStore.isHydrated.collectAsStateWithLifecycle()
     val lock by container.appLock.state.collectAsStateWithLifecycle()
+    val hideInRecents by container.recentsPrivacy.hidden.collectAsStateWithLifecycle()
     val visualTheme by container.visualTheme.theme.collectAsStateWithLifecycle()
 
     val navController = rememberNavController()
@@ -71,7 +72,7 @@ fun FinioRoot(container: AppContainer) {
     ) {
         FinioTheme(finance.settings.theme, amoled = finance.settings.amoledDark, visual = visualTheme) {
             SystemBarsEffect(dark = finance.settings.theme.isDark())
-            SecureWindowEffect(enabled = lock.config?.enabled == true)
+            SecureWindowEffect(locked = lock.config?.enabled == true, hideInRecents = hideInRecents)
             ConfirmHost {
                 PaperBackground {
                     when {

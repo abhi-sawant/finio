@@ -245,6 +245,7 @@ describe('validateBackup', () => {
       userName: 'Abhishek',
       autoLocalBackup: true,
       monthStartDay: 1,
+      weekStartsOn: 1,
       hideAmounts: false,
       notificationsEnabled: false,
       notifyBills: true,

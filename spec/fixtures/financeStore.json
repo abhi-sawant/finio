@@ -15,6 +15,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -504,6 +505,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -33357,6 +33359,7 @@
             "userName": "Asha",
             "autoLocalBackup": false,
             "monthStartDay": 25,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -35084,6 +35087,7 @@
             "userName": "From backup",
             "autoLocalBackup": false,
             "monthStartDay": 5,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -36499,6 +36503,7 @@
           "userName": "Old",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -36823,6 +36828,7 @@
           "userName": "Four",
           "autoLocalBackup": true,
           "monthStartDay": 28,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -37110,6 +37116,7 @@
           "userName": "Alex",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -37388,6 +37395,7 @@
           "userName": "Alex",
           "autoLocalBackup": false,
           "monthStartDay": 25,
+          "weekStartsOn": 1,
           "hideAmounts": true,
           "notificationsEnabled": false,
           "notifyBills": false,
@@ -37404,7 +37412,7 @@
       "fn": "decodePersisted",
       "name": "v15",
       "args": [
-        "{\"version\":15,\"state\":{\"accounts\":[],\"transactions\":[],\"categories\":[{\"id\":\"cat-1\",\"name\":\"Food\",\"icon\":\"utensils\",\"color\":\"#ef4444\",\"type\":\"expense\"},{\"id\":\"cat-2\",\"name\":\"Transport\",\"icon\":\"car\",\"color\":\"#f97316\",\"type\":\"expense\"},{\"id\":\"cat-3\",\"name\":\"Shopping\",\"icon\":\"shopping-bag\",\"color\":\"#8b5cf6\",\"type\":\"expense\"},{\"id\":\"cat-4\",\"name\":\"Entertainment\",\"icon\":\"film\",\"color\":\"#ec4899\",\"type\":\"expense\"},{\"id\":\"cat-5\",\"name\":\"Utilities\",\"icon\":\"zap\",\"color\":\"#06b6d4\",\"type\":\"expense\"},{\"id\":\"cat-6\",\"name\":\"Healthcare\",\"icon\":\"heart-pulse\",\"color\":\"#10b981\",\"type\":\"expense\"},{\"id\":\"cat-8\",\"name\":\"Housing\",\"icon\":\"home\",\"color\":\"#64748b\",\"type\":\"expense\"},{\"id\":\"cat-15\",\"name\":\"Travel\",\"icon\":\"plane\",\"color\":\"#ef4444\",\"type\":\"expense\"},{\"id\":\"cat-16\",\"name\":\"Gifts\",\"icon\":\"gift\",\"color\":\"#f97316\",\"type\":\"expense\"},{\"id\":\"cat-17\",\"name\":\"Personal Care\",\"icon\":\"scissors\",\"color\":\"#8b5cf6\",\"type\":\"expense\"},{\"id\":\"cat-18\",\"name\":\"Subscriptions\",\"icon\":\"repeat\",\"color\":\"#ec4899\",\"type\":\"expense\"},{\"id\":\"cat-19\",\"name\":\"Vehicles\",\"icon\":\"truck\",\"color\":\"#06b6d4\",\"type\":\"expense\"},{\"id\":\"cat-20\",\"name\":\"Financial\",\"icon\":\"dollar-sign\",\"color\":\"#10b981\",\"type\":\"expense\"},{\"id\":\"cat-9\",\"name\":\"Salary\",\"icon\":\"briefcase\",\"color\":\"#22c55e\",\"type\":\"income\"},{\"id\":\"cat-10\",\"name\":\"Side income\",\"icon\":\"laptop\",\"color\":\"#146b54\",\"type\":\"income\"},{\"id\":\"cat-23\",\"name\":\"Interest\",\"icon\":\"dollar-sign\",\"color\":\"#10b981\",\"type\":\"income\"},{\"id\":\"cat-13\",\"name\":\"Transfer\",\"icon\":\"repeat\",\"color\":\"#3b82f6\",\"type\":\"both\"},{\"id\":\"cat-24\",\"name\":\"Miscellaneous\",\"icon\":\"circle-ellipsis\",\"color\":\"#94a3b8\",\"type\":\"both\"},{\"id\":\"cat-26\",\"name\":\"Insurance\",\"icon\":\"umbrella\",\"color\":\"#0ea5e9\",\"type\":\"expense\"},{\"id\":\"cat-27\",\"name\":\"Loan / EMI\",\"icon\":\"banknote\",\"color\":\"#f43f5e\",\"type\":\"expense\"},{\"id\":\"cat-29\",\"name\":\"Fitness & Wellness\",\"icon\":\"dumbbell\",\"color\":\"#14b8a6\",\"type\":\"expense\"},{\"id\":\"cat-33\",\"name\":\"Bonus\",\"icon\":\"sparkles\",\"color\":\"#fbbf24\",\"type\":\"income\"}],\"loans\":[],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"amoledDark\":false,\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
+        "{\"version\":15,\"state\":{\"accounts\":[],\"transactions\":[],\"categories\":[{\"id\":\"cat-1\",\"name\":\"Food\",\"icon\":\"utensils\",\"color\":\"#ef4444\",\"type\":\"expense\"},{\"id\":\"cat-2\",\"name\":\"Transport\",\"icon\":\"car\",\"color\":\"#f97316\",\"type\":\"expense\"},{\"id\":\"cat-3\",\"name\":\"Shopping\",\"icon\":\"shopping-bag\",\"color\":\"#8b5cf6\",\"type\":\"expense\"},{\"id\":\"cat-4\",\"name\":\"Entertainment\",\"icon\":\"film\",\"color\":\"#ec4899\",\"type\":\"expense\"},{\"id\":\"cat-5\",\"name\":\"Utilities\",\"icon\":\"zap\",\"color\":\"#06b6d4\",\"type\":\"expense\"},{\"id\":\"cat-6\",\"name\":\"Healthcare\",\"icon\":\"heart-pulse\",\"color\":\"#10b981\",\"type\":\"expense\"},{\"id\":\"cat-8\",\"name\":\"Housing\",\"icon\":\"home\",\"color\":\"#64748b\",\"type\":\"expense\"},{\"id\":\"cat-15\",\"name\":\"Travel\",\"icon\":\"plane\",\"color\":\"#ef4444\",\"type\":\"expense\"},{\"id\":\"cat-16\",\"name\":\"Gifts\",\"icon\":\"gift\",\"color\":\"#f97316\",\"type\":\"expense\"},{\"id\":\"cat-17\",\"name\":\"Personal Care\",\"icon\":\"scissors\",\"color\":\"#8b5cf6\",\"type\":\"expense\"},{\"id\":\"cat-18\",\"name\":\"Subscriptions\",\"icon\":\"repeat\",\"color\":\"#ec4899\",\"type\":\"expense\"},{\"id\":\"cat-19\",\"name\":\"Vehicles\",\"icon\":\"truck\",\"color\":\"#06b6d4\",\"type\":\"expense\"},{\"id\":\"cat-20\",\"name\":\"Financial\",\"icon\":\"dollar-sign\",\"color\":\"#10b981\",\"type\":\"expense\"},{\"id\":\"cat-9\",\"name\":\"Salary\",\"icon\":\"briefcase\",\"color\":\"#22c55e\",\"type\":\"income\"},{\"id\":\"cat-10\",\"name\":\"Side income\",\"icon\":\"laptop\",\"color\":\"#146b54\",\"type\":\"income\"},{\"id\":\"cat-23\",\"name\":\"Interest\",\"icon\":\"dollar-sign\",\"color\":\"#10b981\",\"type\":\"income\"},{\"id\":\"cat-13\",\"name\":\"Transfer\",\"icon\":\"repeat\",\"color\":\"#3b82f6\",\"type\":\"both\"},{\"id\":\"cat-24\",\"name\":\"Miscellaneous\",\"icon\":\"circle-ellipsis\",\"color\":\"#94a3b8\",\"type\":\"both\"},{\"id\":\"cat-26\",\"name\":\"Insurance\",\"icon\":\"umbrella\",\"color\":\"#0ea5e9\",\"type\":\"expense\"},{\"id\":\"cat-27\",\"name\":\"Loan / EMI\",\"icon\":\"banknote\",\"color\":\"#f43f5e\",\"type\":\"expense\"},{\"id\":\"cat-29\",\"name\":\"Fitness & Wellness\",\"icon\":\"dumbbell\",\"color\":\"#14b8a6\",\"type\":\"expense\"},{\"id\":\"cat-33\",\"name\":\"Bonus\",\"icon\":\"sparkles\",\"color\":\"#fbbf24\",\"type\":\"income\"}],\"loans\":[],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"amoledDark\":false,\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"weekStartsOn\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
         "2026-06-15T12:00:00.000Z"
       ],
       "out": {
@@ -37655,6 +37663,7 @@
           "userName": "",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -37671,7 +37680,7 @@
       "fn": "decodePersisted",
       "name": "v16",
       "args": [
-        "{\"version\":16,\"state\":{\"accounts\":[],\"transactions\":[],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
+        "{\"version\":16,\"state\":{\"accounts\":[],\"transactions\":[],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"weekStartsOn\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
         "2026-06-15T12:00:00.000Z"
       ],
       "out": {
@@ -37922,6 +37931,7 @@
           "userName": "",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -37938,7 +37948,7 @@
       "fn": "decodePersisted",
       "name": "v17",
       "args": [
-        "{\"version\":17,\"state\":{\"accounts\":[],\"transactions\":[],\"settings\":{\"theme\":\"system\",\"amoledDark\":false,\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
+        "{\"version\":17,\"state\":{\"accounts\":[],\"transactions\":[],\"settings\":{\"theme\":\"system\",\"amoledDark\":false,\"userName\":\"\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"weekStartsOn\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true,\"onboardedAt\":\"2025-01-01T00:00:00.000Z\"}}}",
         "2026-06-15T12:00:00.000Z"
       ],
       "out": {
@@ -38189,6 +38199,7 @@
           "userName": "",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,
@@ -38205,7 +38216,7 @@
       "fn": "decodePersisted",
       "name": "current",
       "args": [
-        "{\"version\":18,\"state\":{\"accounts\":[{\"id\":\"a\",\"name\":\"a\",\"type\":\"savings\",\"color\":\"#000\",\"icon\":\"landmark\",\"balance\":100,\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"openingBalance\":100}],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"amoledDark\":false,\"userName\":\"Now\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true}}}",
+        "{\"version\":18,\"state\":{\"accounts\":[{\"id\":\"a\",\"name\":\"a\",\"type\":\"savings\",\"color\":\"#000\",\"icon\":\"landmark\",\"balance\":100,\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"openingBalance\":100}],\"settings\":{\"theme\":\"system\",\"trackingMode\":\"full\",\"amoledDark\":false,\"userName\":\"Now\",\"autoLocalBackup\":false,\"monthStartDay\":1,\"weekStartsOn\":1,\"hideAmounts\":false,\"notificationsEnabled\":false,\"notifyBills\":true,\"notifyBudgets\":true,\"notifyCreditDue\":true,\"notifyLeadDays\":2,\"notifyDailyLog\":true}}}",
         "2026-06-15T12:00:00.000Z"
       ],
       "out": {
@@ -38467,6 +38478,7 @@
           "userName": "Now",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,6 +46,7 @@ import com.slowatcoding.finio.core.model.BudgetPeriod
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.period.PERIOD_LABELS
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.period.periodLabel
 import com.slowatcoding.finio.core.period.periodShortLabel
 import com.slowatcoding.finio.core.period.toPeriodType
@@ -52,7 +54,9 @@ import com.slowatcoding.finio.core.store.NewBudget
 import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.util.firstFreeScope
 import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.CardMenu
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.MoneyFormatter
 import com.slowatcoding.finio.ui.common.SectionLoader
 import com.slowatcoding.finio.ui.common.collectFinanceState
@@ -65,6 +69,7 @@ import com.slowatcoding.finio.ui.components.BudgetHealthBadge
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioSelect
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
@@ -135,6 +140,7 @@ fun BudgetsScreen(nav: FinioNavigator) {
     val categories = state.categories
     val labels = state.labels
     val monthStartDay = normalizeMonthStartDay(state.settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(state.settings.weekStartsOn)
 
     var showForm by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -155,8 +161,8 @@ fun BudgetsScreen(nav: FinioNavigator) {
     val allScopesTaken = firstFreeScope(scopeCandidates, takenScopes) == null
 
     val transactions = rememberLedger().reportable
-    val statuses = rememberDerived(budgets, transactions, monthStartDay) {
-        computeBudgetStatuses(budgets, transactions, BudgetPeriodOptions(monthStartDay))
+    val statuses = rememberDerived(budgets, transactions, monthStartDay, weekStartsOn) {
+        computeBudgetStatuses(budgets, transactions, BudgetPeriodOptions(monthStartDay, weekStartsOn = weekStartsOn))
             // Overall first, then whatever is closest to its limit.
             .sortedWith { a, b ->
                 val aOverall = a.budget.labelId.isNullOrEmpty() && a.budget.categoryId == ""
@@ -235,7 +241,7 @@ fun BudgetsScreen(nav: FinioNavigator) {
         resetForm()
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Budgets")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -299,6 +305,7 @@ fun BudgetsScreen(nav: FinioNavigator) {
                     BudgetCard(
                         status = s,
                         monthStartDay = monthStartDay,
+                        weekStartsOn = weekStartsOn,
                         look = look,
                         money = money,
                         expanded = expandedId == s.budget.id,
@@ -330,6 +337,7 @@ internal fun jsNumberString(n: Double): String = com.slowatcoding.finio.core.js.
 private fun BudgetCard(
     status: BudgetStatus,
     monthStartDay: Int,
+    weekStartsOn: Int,
     look: ScopeLook,
     money: MoneyFormatter,
     expanded: Boolean,
@@ -340,8 +348,8 @@ private fun BudgetCard(
     val colors = FinioTheme.colors
     val transactions = rememberLedger().reportable
     val budget = status.budget
-    val history = rememberDerived(expanded, budget, transactions, monthStartDay) {
-        if (expanded) computeBudgetHistory(budget, transactions, BudgetPeriodOptions(monthStartDay), 6) else emptyList()
+    val history = rememberDerived(expanded, budget, transactions, monthStartDay, weekStartsOn) {
+        if (expanded) computeBudgetHistory(budget, transactions, BudgetPeriodOptions(monthStartDay, weekStartsOn = weekStartsOn), 6) else emptyList()
     }
     val density = LocalDensity.current.density
     // The overall budget wears the register hatch (as on the Dashboard); a scoped one its own colour.
@@ -358,8 +366,14 @@ private fun BudgetCard(
                     style = Micro, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            CardIconAction(LucideIcons.Pencil, "Edit budget for ${look.name}", colors.mutedForeground, onEdit)
-            CardIconAction(LucideIcons.Trash2, "Delete budget for ${look.name}", colors.destructive, onDelete)
+            CardMenu(
+                "More actions for ${look.name}",
+                listOf(
+                    MenuAction("Edit", LucideIcons.Pencil, onClick = onEdit),
+                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+                ),
+                Modifier.offset(x = 12.dp),
+            )
         }
 
         Row(

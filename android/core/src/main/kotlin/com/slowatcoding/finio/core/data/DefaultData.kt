@@ -7,6 +7,7 @@ import com.slowatcoding.finio.core.model.Settings
 import com.slowatcoding.finio.core.model.TrackingMode
 import com.slowatcoding.finio.core.model.Theme
 import com.slowatcoding.finio.core.period.DEFAULT_MONTH_START_DAY
+import com.slowatcoding.finio.core.period.DEFAULT_WEEK_STARTS_ON
 
 // Port of web/src/data/defaultData.ts. Ids, order and colours are part of the backup contract:
 // a fresh install on either client must seed byte-identical defaults.
@@ -76,6 +77,7 @@ val defaultSettings: Settings = Settings(
     userName = "",
     autoLocalBackup = false,
     monthStartDay = DEFAULT_MONTH_START_DAY,
+    weekStartsOn = DEFAULT_WEEK_STARTS_ON,
     hideAmounts = false,
     // Master off, sub-toggles on: nobody is opted in without a tap.
     notificationsEnabled = false,

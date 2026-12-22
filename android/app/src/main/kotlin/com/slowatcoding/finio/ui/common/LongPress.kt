@@ -6,10 +6,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,7 +19,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -26,10 +31,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioPopover
+import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
@@ -63,6 +71,29 @@ fun Modifier.longPressable(
         },
         onClick = onClick,
     )
+}
+
+/**
+ * The one "more" button a card or history row carries (web card-menu.tsx): a 44dp target opening
+ * [actions]. [label] says whose menu it is, for a screen reader.
+ */
+@Composable
+fun CardMenu(label: String, actions: List<MenuAction>, modifier: Modifier = Modifier) {
+    val colors = FinioTheme.colors
+    var open by remember { mutableStateOf(false) }
+    Box(modifier) {
+        Box(
+            Modifier
+                .size(44.dp)
+                .clip(FinioShapes.full)
+                .clickable(role = Role.Button) { open = true }
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(LucideIcons.MoreVertical, null, Modifier.size(18.dp), tint = colors.mutedForeground)
+        }
+        if (open) ActionMenu(onDismissRequest = { open = false }, actions = actions)
+    }
 }
 
 /** One entry of an [ActionMenu]. [separatorBefore] draws the `DropdownMenuSeparator` above it. */
@@ -110,8 +141,9 @@ fun ActionMenu(
                             action.onClick()
                         }
                         .background(androidx.compose.ui.graphics.Color.Transparent)
-                        .padding(horizontal = 6.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        .heightIn(min = 44.dp)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (action.icon != null) Icon(action.icon, null, Modifier.size(16.dp), tint = if (action.enabled) tint else tint.mix(0.5f))

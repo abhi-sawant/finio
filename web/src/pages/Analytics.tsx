@@ -127,7 +127,7 @@ export default function Analytics() {
           </p>
         ) : (
           <>
-            <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto py-2 lg:flex-wrap lg:overflow-x-visible">
+            <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto py-2 md:flex-wrap md:overflow-x-visible">
               {FILTER_CHIPS.map((chip) => (
                 <Button
                   key={chip.value}
@@ -226,7 +226,7 @@ export default function Analytics() {
             ) : (
               // Each card hides itself when it has nothing to draw, so an odd card can be left
               // last — it then spans both columns rather than leaving an empty cell beside it.
-              <div className="space-y-4 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 lg:[&>*:last-child:nth-child(odd)]:col-span-2">
+              <div className="space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 md:[&>*:last-child:nth-child(odd)]:col-span-2">
                 <SpendingDonut transactions={filteredTransactions} />
                 <IncomeExpenseBar transactions={filteredTransactions} />
                 {!trackerMode && <BalanceTrend from={dateRange.from} to={dateRange.to} />}

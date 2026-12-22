@@ -12165,6 +12165,164 @@
     },
     {
       "fn": "buildNotificationSchedule",
+      "name": "budget-week-0",
+      "args": [
+        {
+          "recurring": [],
+          "budgets": [
+            {
+              "categoryId": "cat-food",
+              "amount": 1000,
+              "period": "weekly",
+              "rollover": false,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "id": "b1"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "tx-2026-07-12T04:30:00.000Z-1010",
+              "type": "expense",
+              "accountId": "acc-1",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-07-12T04:30:00.000Z",
+              "amount": 1010,
+              "date": "2026-07-12T04:30:00.000Z"
+            }
+          ],
+          "accounts": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food",
+              "icon": "utensils",
+              "color": "#f00",
+              "type": "expense"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Utilities",
+              "icon": "zap",
+              "color": "#0f0",
+              "type": "expense"
+            }
+          ],
+          "labels": [
+            {
+              "id": "lbl-1",
+              "name": "Essential",
+              "color": "#00f"
+            }
+          ],
+          "monthStartDay": 1,
+          "prefs": {
+            "notificationsEnabled": true,
+            "notifyBills": true,
+            "notifyBudgets": true,
+            "notifyCreditDue": true,
+            "notifyLeadDays": 2,
+            "notifyDailyLog": true,
+            "hideAmounts": false
+          },
+          "weekStartsOn": 0
+        },
+        "2026-07-12T06:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "budget:b1:2026-07-11T18:30:00.000Z:over",
+          "kind": "budget",
+          "fireAt": 1783837800000,
+          "expiresAt": 1784399400000,
+          "title": "Food is over budget",
+          "body": "₹1,010 of ₹1,000 spent",
+          "url": "/budgets"
+        }
+      ]
+    },
+    {
+      "fn": "buildNotificationSchedule",
+      "name": "budget-week-1",
+      "args": [
+        {
+          "recurring": [],
+          "budgets": [
+            {
+              "categoryId": "cat-food",
+              "amount": 1000,
+              "period": "weekly",
+              "rollover": false,
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "id": "b1"
+            }
+          ],
+          "transactions": [
+            {
+              "id": "tx-2026-07-12T04:30:00.000Z-1010",
+              "type": "expense",
+              "accountId": "acc-1",
+              "categoryId": "cat-food",
+              "note": "",
+              "labels": [],
+              "createdAt": "2026-07-12T04:30:00.000Z",
+              "amount": 1010,
+              "date": "2026-07-12T04:30:00.000Z"
+            }
+          ],
+          "accounts": [],
+          "categories": [
+            {
+              "id": "cat-food",
+              "name": "Food",
+              "icon": "utensils",
+              "color": "#f00",
+              "type": "expense"
+            },
+            {
+              "id": "cat-bills",
+              "name": "Utilities",
+              "icon": "zap",
+              "color": "#0f0",
+              "type": "expense"
+            }
+          ],
+          "labels": [
+            {
+              "id": "lbl-1",
+              "name": "Essential",
+              "color": "#00f"
+            }
+          ],
+          "monthStartDay": 1,
+          "prefs": {
+            "notificationsEnabled": true,
+            "notifyBills": true,
+            "notifyBudgets": true,
+            "notifyCreditDue": true,
+            "notifyLeadDays": 2,
+            "notifyDailyLog": true,
+            "hideAmounts": false
+          },
+          "weekStartsOn": 1
+        },
+        "2026-07-12T06:30:00.000Z"
+      ],
+      "out": [
+        {
+          "id": "budget:b1:2026-07-05T18:30:00.000Z:over",
+          "kind": "budget",
+          "fireAt": 1783837800000,
+          "expiresAt": 1783881000000,
+          "title": "Food is over budget",
+          "body": "₹1,010 of ₹1,000 spent",
+          "url": "/budgets"
+        }
+      ]
+    },
+    {
+      "fn": "buildNotificationSchedule",
       "name": "budget-scopes",
       "args": [
         {

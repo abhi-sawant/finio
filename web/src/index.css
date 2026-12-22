@@ -30,6 +30,8 @@
 /* Stock Tailwind shadows, re-tinted lavender (Mudra's Lavender-Shadow rule) and dark-aware via
    --shadow-tint, so every `shadow` / `shadow-md` / `shadow-lg` call site follows the world. */
 @theme {
+  /* From here the side rail replaces the bottom bar and forms stop stretching. */
+  --breakpoint-rail: 43.75rem;
   --shadow-2xs: 0 1px 0 rgb(var(--shadow-tint) / 0.05);
   --shadow-xs: 0 1px 2px 0 rgb(var(--shadow-tint) / 0.08);
   --shadow-sm:
@@ -569,6 +571,17 @@
   pointer-events: none;
 }
 
+/* How far toasts sit from the bottom: over the tab bar and the + on phones, over a form's save bar
+   on wider screens. */
+:root {
+  --toast-bottom: 9.5rem;
+}
+@media (min-width: 43.75rem) {
+  :root {
+    --toast-bottom: 5.5rem;
+  }
+}
+
 /* On a wide note the rosette becomes the watermark window on the right half. */
 @media (min-width: 1024px) {
   .note-card {
@@ -658,8 +671,9 @@
   filter: drop-shadow(0 0 2px currentColor);
 }
 
-/* ───────────── Toasts (Sonner): frosted note-paper glass, semantic icon colours ───────────── */
-[data-sonner-toaster] {
+/* ───────────── Toasts (Sonner): frosted note-paper glass, semantic icon colours. Sonner adds its
+   own styles after this file, so each rule has to be more specific than Sonner's. ───────────── */
+[data-sonner-toaster][data-sonner-theme][data-sonner-theme] {
   --normal-bg: var(--glass-strong);
   --normal-border: var(--glass-border);
   --normal-text: var(--foreground);
@@ -667,7 +681,7 @@
   font-family: var(--font-sans);
 }
 
-[data-sonner-toaster] [data-sonner-toast] {
+[data-sonner-toaster] [data-sonner-toast][data-styled] {
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow:
@@ -696,7 +710,7 @@
 }
 
 /* Undo and other toast actions: the ₹100 lavender pill. */
-[data-sonner-toast] [data-button][data-action] {
+[data-sonner-toaster] [data-sonner-toast] [data-button][data-action] {
   height: 28px;
   padding: 0 12px;
   border-radius: 9999px;
@@ -705,7 +719,7 @@
   font-weight: 600;
 }
 
-[data-sonner-toast] [data-close-button] {
+[data-sonner-toaster] [data-sonner-toast][data-styled] [data-close-button] {
   background: var(--popover);
   border-color: var(--border);
   color: var(--muted-foreground);

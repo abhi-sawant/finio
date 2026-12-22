@@ -38,6 +38,7 @@ import com.slowatcoding.finio.core.period.MAX_MONTH_START_DAY
 import com.slowatcoding.finio.core.period.MIN_MONTH_START_DAY
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.period.periodLabel
 import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
@@ -66,11 +67,13 @@ private val themes = listOf(
     SelectOption(Theme.Dark, "Dark"),
 )
 
+private fun weekStartName(day: Int) = if (day == 0) "Sunday" else "Monday"
+
 private val monthStartDays = (MIN_MONTH_START_DAY..MAX_MONTH_START_DAY).toList()
 
 /**
  * Port of web/src/components/settings/ProfileSection.tsx — the tap-to-edit name (synced to the
- * cloud profile when signed in), theme, and the financial month's start day.
+ * cloud profile when signed in), theme, the financial month's start day and the first day of the week.
  */
 @Composable
 fun ProfileSection() {
@@ -87,6 +90,8 @@ fun ProfileSection() {
     var showSwitchToFull by remember { mutableStateOf(false) }
 
     val monthStartDay = normalizeMonthStartDay(settings.monthStartDay)
+    val weekStartsOn = normalizeWeekStartsOn(settings.weekStartsOn)
+    var showWeekStartPicker by remember { mutableStateOf(false) }
     val currentCycleLabel = remember(monthStartDay) {
         periodLabel(periodRange(PeriodType.Monthly, nowInstant(), monthStartDay), monthStartDay)
     }
@@ -202,9 +207,34 @@ fun ProfileSection() {
                 contentDescription = "Change the day the month starts",
             )
         }
+        FinioDivider()
+        SettingsValueRow(LucideIcons.CalendarDays, "Week starts on", subtitle = "Used by calendars and weekly budgets") {
+            PillButton(
+                weekStartName(weekStartsOn),
+                onClick = { showWeekStartPicker = true },
+                contentDescription = "Change the day the week starts",
+            )
+        }
     }
 
     if (showSwitchToFull) SwitchToFullDialog(onDismissRequest = { showSwitchToFull = false })
+
+    if (showWeekStartPicker) {
+        FinioDialog(onDismissRequest = { showWeekStartPicker = false }, title = "Week starts on") {
+            ChoiceGrid(listOf(1, 0), columns = 2, gap = 8.dp) { day, mod ->
+                ChoicePill(
+                    weekStartName(day),
+                    selected = day == weekStartsOn,
+                    onClick = {
+                        store.updateSettings { it.copy(weekStartsOn = day) }
+                        showWeekStartPicker = false
+                    },
+                    modifier = mod,
+                    verticalPadding = 12.dp,
+                )
+            }
+        }
+    }
 
     if (showMonthStartPicker) {
         FinioDialog(

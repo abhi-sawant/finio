@@ -1,4 +1,13 @@
-import { addDays, endOfDay, endOfWeek, format, isSameDay, startOfDay, startOfWeek } from 'date-fns';
+import {
+  addDays,
+  endOfDay,
+  endOfWeek,
+  format,
+  isSameDay,
+  parseISO,
+  startOfDay,
+  startOfWeek,
+} from 'date-fns';
 import { roundMoney } from '@/store/balance';
 import {
   getTotalExpenses,
@@ -10,7 +19,7 @@ import { localDayKey } from './formatters';
 import { netWorthWithLoansAt } from './netWorth';
 import {
   DEFAULT_MONTH_START_DAY,
-  WEEK_STARTS_ON,
+  DEFAULT_WEEK_STARTS_ON,
   daysElapsedInPeriod,
   daysInPeriod,
   periodLabel,
@@ -18,6 +27,7 @@ import {
   shiftPeriod,
   type PeriodRange,
   type PeriodType,
+  type WeekStartsOn,
 } from './period';
 import type { Account, Loan, LoanPrepayment, Transaction } from '@/types';
 
@@ -50,15 +60,29 @@ export interface PeriodSummary {
   projectedExpenses: number;
 }
 
+interface SummaryOptions {
+  label?: string;
+  now?: Date;
+  monthStartDay?: number;
+}
+
 /** Totals for one window. `now` decides whether the window counts as still running. */
 export function summarizePeriod(
   transactions: Transaction[],
   range: PeriodRange,
-  options: { label?: string; now?: Date; monthStartDay?: number } = {},
+  options: SummaryOptions = {},
+): PeriodSummary {
+  return summarizeRows(transactionsInPeriod(transactions, range), range, options);
+}
+
+/** `summarizePeriod` for rows already known to fall inside `range`. */
+function summarizeRows(
+  rows: Transaction[],
+  range: PeriodRange,
+  options: SummaryOptions,
 ): PeriodSummary {
   const now = options.now ?? new Date();
   const monthStartDay = options.monthStartDay ?? DEFAULT_MONTH_START_DAY;
-  const rows = transactionsInPeriod(transactions, range);
 
   const income = roundMoney(getTotalIncome(rows));
   const expenses = roundMoney(getTotalExpenses(rows));
@@ -113,12 +137,17 @@ const PERIODS_PER_YEAR: Record<PeriodType, number | null> = {
 /** This period vs the last one vs the same one a year ago. */
 export function buildPeriodComparison(
   transactions: Transaction[],
-  options: { type?: PeriodType; now?: Date; monthStartDay?: number } = {},
+  options: {
+    type?: PeriodType;
+    now?: Date;
+    monthStartDay?: number;
+    weekStartsOn?: WeekStartsOn;
+  } = {},
 ): PeriodComparison {
   const type = options.type ?? 'monthly';
   const now = options.now ?? new Date();
   const monthStartDay = options.monthStartDay ?? DEFAULT_MONTH_START_DAY;
-  const current = periodRange(type, now, monthStartDay);
+  const current = periodRange(type, now, monthStartDay, options.weekStartsOn);
   const summarize = (range: PeriodRange) =>
     summarizePeriod(transactions, range, { now, monthStartDay });
 
@@ -191,7 +220,7 @@ export interface CalendarDay {
 export interface SpendingCalendar {
   range: PeriodRange;
   label: string;
-  /** Week rows, each exactly 7 days, Monday first — matching `WEEK_STARTS_ON`. */
+  /** Week rows, each exactly 7 days, from the week's first day (`weekStartsOn`). */
   weeks: CalendarDay[][];
   total: number;
   /** The heaviest single day, which is what `intensity` is scaled against. */
@@ -210,6 +239,7 @@ export function buildSpendingCalendar(
   transactions: Transaction[],
   range: PeriodRange,
   now = new Date(),
+  weekStartsOn: WeekStartsOn = DEFAULT_WEEK_STARTS_ON,
 ): SpendingCalendar {
   const byDay = new Map<string, { total: number; count: number }>();
   for (const t of transactionsInPeriod(transactions, range)) {
@@ -223,8 +253,8 @@ export function buildSpendingCalendar(
 
   const max = Array.from(byDay.values()).reduce((m, e) => Math.max(m, e.total), 0);
   const today = startOfDay(now);
-  const gridStart = startOfWeek(range.start, { weekStartsOn: WEEK_STARTS_ON });
-  const gridEnd = endOfWeek(range.end, { weekStartsOn: WEEK_STARTS_ON });
+  const gridStart = startOfWeek(range.start, { weekStartsOn });
+  const gridEnd = endOfWeek(range.end, { weekStartsOn });
 
   const weeks: CalendarDay[][] = [];
   let week: CalendarDay[] = [];
@@ -327,14 +357,30 @@ export function buildYearInReview(input: YearInReviewInput): YearInReview {
   const range = yearOffset === 0 ? thisYear : shiftPeriod(thisYear, yearOffset);
   const previousRange = shiftPeriod(range, -1);
 
-  const current = summarizePeriod(input.transactions, range, { now, monthStartDay });
-  const previous = summarizePeriod(input.transactions, previousRange, { now, monthStartDay });
+  // Every date is read once and its row dropped into the windows it belongs to; asking each of the
+  // fourteen windows to search the whole ledger made this page slow on a long history.
+  const firstMonth = periodRange('monthly', range.start, monthStartDay);
+  const monthRanges = Array.from({ length: 12 }, (_, i) => shiftPeriod(firstMonth, i));
+  const monthEnds = monthRanges.map((r) => r.end.getTime());
+  const monthRows: Transaction[][] = monthRanges.map(() => []);
+  const currentRows: Transaction[] = [];
+  const previousRows: Transaction[] = [];
+  for (const t of input.transactions) {
+    const time = parseISO(t.date).getTime();
+    if (time >= range.start.getTime() && time <= range.end.getTime()) {
+      currentRows.push(t);
+      monthRows[monthEnds.findIndex((end) => time <= end)]?.push(t);
+    } else if (time >= previousRange.start.getTime() && time <= previousRange.end.getTime()) {
+      previousRows.push(t);
+    }
+  }
+
+  const current = summarizeRows(currentRows, range, { now, monthStartDay });
+  const previous = summarizeRows(previousRows, previousRange, { now, monthStartDay });
   const movers = categoryMovements(current, previous, 5);
 
-  const firstMonth = periodRange('monthly', range.start, monthStartDay);
-  const monthlyBreakdown: MonthTotal[] = Array.from({ length: 12 }, (_, i) => {
-    const monthRange = shiftPeriod(firstMonth, i);
-    const summary = summarizePeriod(input.transactions, monthRange, { now, monthStartDay });
+  const monthlyBreakdown: MonthTotal[] = monthRanges.map((monthRange, i) => {
+    const summary = summarizeRows(monthRows[i], monthRange, { now, monthStartDay });
     return {
       key: format(monthRange.start, 'yyyy-MM'),
       label: format(monthRange.start, 'MMM'),
@@ -373,9 +419,7 @@ export function buildYearInReview(input: YearInReviewInput): YearInReview {
   ).netWorth;
 
   const biggestExpense =
-    transactionsInPeriod(input.transactions, range)
-      .filter((t) => t.type === 'expense')
-      .sort((a, b) => b.amount - a.amount)[0] ?? null;
+    currentRows.filter((t) => t.type === 'expense').sort((a, b) => b.amount - a.amount)[0] ?? null;
 
   return {
     range,

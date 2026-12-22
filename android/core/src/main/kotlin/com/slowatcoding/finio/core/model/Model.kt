@@ -212,6 +212,8 @@ data class Settings(
     val userName: String = "",
     val autoLocalBackup: Boolean = false,
     val monthStartDay: Int = 1,
+    /** First day of the week in weekly budgets and every calendar: 0 = Sunday, 1 = Monday. */
+    val weekStartsOn: Int = 1,
     val onboardedAt: String? = null,
     val hideAmounts: Boolean = false,
     val notificationsEnabled: Boolean = false,

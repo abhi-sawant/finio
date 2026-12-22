@@ -20,11 +20,12 @@ class PeriodGoldenTest {
         when (c.fn) {
             "PERIOD_TYPES" -> JsonArray(PERIOD_TYPES.map { Golden.encode(it) })
             "PERIOD_LABELS" -> buildJsonObject { PERIOD_LABELS.forEach { (k, v) -> put(Golden.encode(k).let { (it as JsonPrimitive).content }, JsonPrimitive(v)) } }
+            "normalizeWeekStartsOn" -> JsonPrimitive(normalizeWeekStartsOn(c.arg(0)))
             "normalizeMonthStartDay" -> JsonPrimitive(normalizeMonthStartDay(c.arg(0)))
             "monthPeriodStart" -> monthPeriodStart(c.arg(0).instant, c.arg(1).i).json()
             "yearPeriodStart" -> yearPeriodStart(c.arg(0).instant, c.arg(1).i).json()
-            "periodStart" -> periodStart(type(c.arg(0)), c.arg(1).instant, c.arg(2).i).json()
-            "periodRange" -> periodRange(type(c.arg(0)), c.arg(1).instant, c.arg(2).i).json()
+            "periodStart" -> periodStart(type(c.arg(0)), c.arg(1).instant, c.arg(2).i, c.args.getOrNull(3)?.i ?: DEFAULT_WEEK_STARTS_ON).json()
+            "periodRange" -> periodRange(type(c.arg(0)), c.arg(1).instant, c.arg(2).i, c.args.getOrNull(3)?.i ?: DEFAULT_WEEK_STARTS_ON).json()
             "addPeriods" -> addPeriods(type(c.arg(0)), c.arg(1).instant, c.arg(2).i).json()
             "shiftPeriod" -> shiftPeriod(range(c.arg(0)), c.arg(1).i).json()
             "daysInPeriod" -> JsonPrimitive(daysInPeriod(range(c.arg(0))))

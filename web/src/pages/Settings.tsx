@@ -67,11 +67,11 @@ export default function Settings() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl">
+      <Header innerClassName="rail:max-w-2xl">
         <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
       </Header>
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         <div className="card-elevated divide-border divide-y rounded-md">
           {categories.map(({ to, icon: Icon, title, status }) => (
             <button
@@ -91,7 +91,7 @@ export default function Settings() {
           ))}
         </div>
 
-        <p className="text-muted-foreground pt-2 text-center text-[11px]">
+        <p className="text-muted-foreground pt-2 text-center text-xs">
           <Link to="/privacy" className="hover:text-foreground hover:underline">
             Privacy Policy
           </Link>
@@ -100,7 +100,7 @@ export default function Settings() {
             Terms of Service
           </Link>
         </p>
-        <p className="text-muted-foreground text-center text-[11px]">
+        <p className="text-muted-foreground text-center text-xs">
           Finio · Personal Finance · v{__APP_VERSION__}
         </p>
       </Main>

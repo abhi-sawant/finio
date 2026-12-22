@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -86,6 +87,7 @@ import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.RowLabel
 import com.slowatcoding.finio.ui.components.SectionHeader
 import com.slowatcoding.finio.ui.components.TransactionRow
+import com.slowatcoding.finio.ui.components.isTwoColumnLayout
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.HeroFigure
@@ -122,7 +124,7 @@ fun DashboardScreen(nav: FinioNavigator) {
     val ledger = rememberLedger()
     val data = rememberDerived(
         ledger, state.categories, state.budgets, state.labels, state.recurring,
-        state.goals, state.goalContributions, state.people, state.debtEntries, state.settings.monthStartDay, state.settings.trackingMode,
+        state.goals, state.goalContributions, state.people, state.debtEntries, state.settings.monthStartDay, state.settings.weekStartsOn, state.settings.trackingMode,
     ) { computeDashboardData(state, ledger) }
 
     // The granted folder is asked of the system, so off the main thread; "granted" until it answers.
@@ -218,10 +220,26 @@ fun DashboardScreen(nav: FinioNavigator) {
             }
         }
 
-        WhereItSits(data, money, hasAccounts, nav)
-        Latest(data.recentTxns, state.categories, state.accounts, state.labels, money, hasAccounts, nav)
-        ThisMonth(data, money)
-        AlsoTracking(data, money, nav)
+        val latest: @Composable () -> Unit = {
+            Latest(data.recentTxns, state.categories, state.accounts, state.labels, money, hasAccounts, nav)
+        }
+        if (isTwoColumnLayout()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                    WhereItSits(data, money, hasAccounts, nav)
+                    AlsoTracking(data, money, nav)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                    latest()
+                    ThisMonth(data, money)
+                }
+            }
+        } else {
+            WhereItSits(data, money, hasAccounts, nav)
+            latest()
+            ThisMonth(data, money)
+            AlsoTracking(data, money, nav)
+        }
 
         if (alertsOpen) {
             FinioDialog(onDismissRequest = { alertsOpen = false }, title = "Needs attention") {
@@ -445,7 +463,10 @@ private fun Hero(data: DashboardData, money: MoneyFormatter, hasAccounts: Boolea
                     color = colors.mutedForeground,
                 )
                 // A theme kit's own piece under the bar.
-                kit?.HeroFooter(data.periodElapsed, overall.percent.toFloat(), overall.isOver, data.daysLeftInPeriod)
+                // These draw to their width, so a tablet-wide card would blow them up.
+                Column(Modifier.widthIn(max = 448.dp)) {
+                    kit?.HeroFooter(data.periodElapsed, overall.percent.toFloat(), overall.isOver, data.daysLeftInPeriod)
+                }
             }
         } else {
             Text(if (data.trackerMode) "Spent this month" else "Total balance", style = FinioType.bodyMedium, color = colors.mutedForeground)

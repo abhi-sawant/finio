@@ -9,7 +9,7 @@ const Main = forwardRef<HTMLElement, React.ComponentPropsWithoutRef<'main'>>(fun
     <main
       ref={ref}
       className={cn(
-        'mx-auto w-full max-w-5xl space-y-4 px-3 pt-2 pb-40 lg:space-y-6 lg:px-8 lg:pb-8',
+        'rail:px-6 rail:pb-8 mx-auto w-full max-w-5xl space-y-4 px-3 pt-2 pb-40 lg:space-y-6 lg:px-8',
         className,
       )}
       {...props}

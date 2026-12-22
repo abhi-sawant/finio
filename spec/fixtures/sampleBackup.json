@@ -1552,6 +1552,7 @@
           "userName": "",
           "autoLocalBackup": false,
           "monthStartDay": 1,
+          "weekStartsOn": 1,
           "hideAmounts": false,
           "notificationsEnabled": false,
           "notifyBills": true,

@@ -822,6 +822,30 @@ export default function cases(): GoldenCase[] {
       );
     }
   }
+  // A weekly budget that carries over: the first day of the week moves every one of its periods.
+  const weekly = budgets.map((b) => ({ ...b, period: 'weekly' as const }));
+  for (const weekStartsOn of [0, 1] as const) {
+    for (const now of statusNows) {
+      const options = { now, weekStartsOn };
+      out.push(
+        gc(
+          'computeBudgetStatuses',
+          [weekly, L('transactions'), options],
+          computeBudgetStatuses(weekly, txns, options).map(statusOut),
+        ),
+      );
+    }
+    for (const b of weekly) {
+      const options = { now: NOW, weekStartsOn };
+      out.push(
+        gc(
+          'computeBudgetHistory',
+          [b, L('transactions'), options, 6],
+          computeBudgetHistory(b, txns, options, 6),
+        ),
+      );
+    }
+  }
   out.push(
     gc(
       'computeBudgetStatuses',

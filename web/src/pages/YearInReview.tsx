@@ -111,7 +111,7 @@ export default function YearInReview() {
       <button
         onClick={() => setYearOffset((o) => Math.max(minYearOffset, o - 1))}
         disabled={yearOffset <= minYearOffset}
-        className="hover:bg-muted text-muted-foreground flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:opacity-30"
+        className="hover:bg-muted text-muted-foreground flex size-11 items-center justify-center rounded-full transition-colors disabled:opacity-30"
         aria-label="Previous year"
       >
         <ChevronLeft size={16} />
@@ -120,7 +120,7 @@ export default function YearInReview() {
       <button
         onClick={() => setYearOffset((o) => Math.min(0, o + 1))}
         disabled={yearOffset >= 0}
-        className="hover:bg-muted text-muted-foreground flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:opacity-30"
+        className="hover:bg-muted text-muted-foreground flex size-11 items-center justify-center rounded-full transition-colors disabled:opacity-30"
         aria-label="Next year"
       >
         <ChevronRight size={16} />
@@ -130,7 +130,7 @@ export default function YearInReview() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-2xl">
+      <Header innerClassName="rail:max-w-2xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -138,7 +138,7 @@ export default function YearInReview() {
         <HideAmountsToggle />
       </Header>
 
-      <Main className="lg:max-w-2xl">
+      <Main className="rail:max-w-2xl">
         {yearNav}
 
         {isEmpty ? (

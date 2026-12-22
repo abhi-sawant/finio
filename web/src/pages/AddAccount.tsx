@@ -271,11 +271,11 @@ export default function AddAccount() {
   return (
     <>
       {/* Header */}
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
-        <h1 className="text-base font-semibold">{existing ? 'Edit Account' : 'Add Account'}</h1>
+        <h1 className="text-base font-semibold">{existing ? 'Edit account' : 'Add account'}</h1>
         {existing ? (
           <HeaderIconButton onClick={handleDelete} aria-label="Delete" tone="destructive">
             <Trash2 />
@@ -285,7 +285,7 @@ export default function AddAccount() {
         )}
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {/* Name */}
         <div>
           <Label
@@ -480,7 +480,7 @@ export default function AddAccount() {
 
         {/* Submit */}
         <Button onClick={handleSubmit} size="lg" className="w-full">
-          {existing ? 'Update Account' : 'Add Account'}
+          {existing ? 'Update account' : 'Add account'}
         </Button>
 
         {existing && !isDepositAccount(existing) && !trackerMode && (
@@ -491,7 +491,7 @@ export default function AddAccount() {
             className="w-full gap-2"
           >
             <Scale size={16} />
-            Reconcile Balance
+            Reconcile balance
           </Button>
         )}
       </Main>

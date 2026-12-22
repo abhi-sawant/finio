@@ -84,10 +84,12 @@ fun <T> FinioSelect(
     title: String? = null,
     enabled: Boolean = true,
     isError: Boolean = false,
+    label: String? = null,
 ) {
     var open by remember { mutableStateOf(false) }
     val selected = options.firstOrNull { it.value == value }
     FieldTrigger(
+        label = label ?: title,
         text = selected?.let { it.selectedLabel ?: it.label } ?: placeholder,
         isPlaceholder = selected == null,
         trailingText = selected?.selectedTrailing,

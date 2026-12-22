@@ -32,7 +32,7 @@ function Header({ children, className, innerClassName, ...props }: HeaderProps) 
     >
       <div
         className={cn(
-          'mx-auto flex w-full max-w-5xl items-center justify-between px-3 py-3 lg:px-8',
+          'rail:px-6 mx-auto flex w-full max-w-5xl items-center justify-between px-3 py-3 lg:px-8',
           innerClassName,
         )}
       >

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -52,6 +53,8 @@ import com.slowatcoding.finio.core.store.NewLoanPrepayment
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
+import com.slowatcoding.finio.ui.common.CardMenu
+import com.slowatcoding.finio.ui.common.MenuAction
 import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.HideAmountsToggle
@@ -68,6 +71,7 @@ import com.slowatcoding.finio.ui.components.FinioDatePicker
 import com.slowatcoding.finio.ui.components.FinioDialog
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.FinioTextField
+import com.slowatcoding.finio.ui.components.FormMaxWidth
 import com.slowatcoding.finio.ui.components.HeaderIconButton
 import com.slowatcoding.finio.ui.components.HeaderIconTone
 import com.slowatcoding.finio.ui.components.LocalConfirm
@@ -78,7 +82,6 @@ import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.screens.budgets.AccentTintButton
-import com.slowatcoding.finio.ui.screens.budgets.CardIconAction
 import com.slowatcoding.finio.ui.screens.budgets.DisclosurePanel
 import com.slowatcoding.finio.ui.screens.budgets.DisclosureToggle
 import com.slowatcoding.finio.ui.screens.budgets.FormActions
@@ -210,7 +213,7 @@ fun LoansScreen(nav: FinioNavigator) {
         )
     }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Loans")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -351,8 +354,14 @@ private fun LoanCard(
                     style = Micro, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            CardIconAction(LucideIcons.Pencil, "Edit ${loan.name}", colors.mutedForeground, onEdit)
-            CardIconAction(LucideIcons.Trash2, "Delete ${loan.name}", colors.destructive, onDelete)
+            CardMenu(
+                "More actions for ${loan.name}",
+                listOf(
+                    MenuAction("Edit", LucideIcons.Pencil, onClick = onEdit),
+                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, onClick = onDelete),
+                ),
+                Modifier.offset(x = 12.dp),
+            )
         }
 
         Column(Modifier.padding(bottom = 8.dp)) {
@@ -423,7 +432,7 @@ private fun LoanCard(
                             negative = false,
                             dateWidth = 64.dp,
                             onDelete = { onDeletePrepayment(p.id) },
-                            deleteLabel = "Delete prepayment",
+                            what = "prepayment",
                         )
                     }
                 }

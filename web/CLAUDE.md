@@ -24,7 +24,7 @@ npm test             # Vitest (unit suite, run once)
 npm run test:watch   # Vitest watch mode
 ```
 
-Tests live next to their subject as `*.test.ts` — 706 of them across 38 files — and cover the
+Tests live next to their subject as `*.test.ts` — 708 of them across 38 files — and cover the
 pure money logic (`src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
 `src/utils/period.ts`, `src/utils/importValidation.ts`,
 `src/utils/analytics.ts`, `src/utils/forecast.ts`,
@@ -79,7 +79,7 @@ src/
 │   ├── onboarding/             # First-run wizard (name → account → opening balance → sample data)
 │   ├── accounts/ budgets/ categories/ goals/ people/ transactions/   # Per-domain cards & icons
 │   │   └── accounts/ReconcileAccountDialog.tsx  # Per-account statement reconciliation (see gotchas)
-│   ├── layout/                # Layout.tsx (bottom tabs + FAB), Sidebar.tsx, navItems.ts
+│   ├── layout/                # Layout.tsx (bottom tabs + FAB), Sidebar.tsx (rail/full), navItems.ts
 │   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, CloudAccount, Backup, SecretDialogShell
 │   ├── ErrorBoundary.tsx      # Top-level crash boundary, above BrowserRouter
 │   ├── HideAmountsToggle.tsx  # Eye/eye-off button in every data-bearing page header
@@ -92,6 +92,9 @@ src/
 │   ├── useUnsavedGuard.ts    # Asks before leaving a form with something typed in it
 │   ├── useAutoLock.ts        # visibilitychange/pagehide → re-lock after the grace window
 │   ├── useAutoHide.ts        # hide amounts on page hide / cold start when the unhide PIN opts in
+│   ├── useScrollingDown.ts   # Hides the FAB while the page scrolls down
+│   ├── useShortcuts.ts       # N = new transaction, / = search (off while typing or in a dialog)
+│   ├── useMediaQuery.ts      # A media query as state
 │   └── useLongPress.ts       # Pointer-based long-press (transaction rows, template FAB)
 ├── store/
 │   ├── useFinanceStore.ts    # All finance data + actions (Zustand + localStorage)
@@ -118,7 +121,7 @@ src/
 │   ├── entryDefaults.ts      # Last-used accounts, frequent categories/labels, shortList, duplicateOf
 │   ├── transactionFilters.ts # Sorting, amount range, quick date ranges, the period's label
 │   ├── accountHistory.ts     # One account's rows with the balance after each
-│   ├── period.ts             # Weekly/monthly/yearly period math (honours monthStartDay)
+│   ├── period.ts             # Weekly/monthly/yearly period math (honours monthStartDay, weekStartsOn)
 │   ├── importValidation.ts   # Backup shape validation + dry-run report
 │   ├── analytics.ts          # Period-over-period comparison, spending calendar grid, Year in Review
 │   ├── forecast.ts           # Liquid cash-flow projection (recurring + category averages)
@@ -189,7 +192,8 @@ before onboarding, because "I have a backup" may need a sign-in first.
 - `*` → redirects to `/`
 
 Routes under the `<Layout>` element (Dashboard, Accounts, Transactions, Analytics, Settings) get
-the bottom tab bar + FAB on mobile and the `Sidebar` on desktop; everything else is a full-screen
+the bottom tab bar + FAB below 700px and the `Sidebar` above it: a slim 80px rail from the custom
+`rail:` breakpoint (700px, `index.css`), the full 240px one from `lg`. Everything else is a full-screen
 page.
 
 
@@ -211,7 +215,7 @@ page.
     `backdrop-filter`); a homogeneous list is **one** `card-elevated divide-y` container of plain
     rows. Sticky chrome (header once scrolled, tab bar, sidebar) is `glass-chrome`.
   - The hero figure on a page is a [`NoteCard`](src/components/ui/note-card.tsx) (Dashboard "safe to
-    spend", Accounts "net balance"): guilloche, pointer-driven thread hue shift, microprint privacy
+    spend", Accounts "total balance"): guilloche, pointer-driven thread hue shift, microprint privacy
     band, UV fibres in dark. Don't nest cards inside it.
   - An account's tint is its **type's** rupee denomination ([`note.ts`](src/components/accounts/note.ts):
     bank ₹100 lavender, savings ₹500 stone, card ₹2000 magenta, FD/RD ₹200 yellow…), never its
@@ -225,11 +229,18 @@ page.
   - Never give `#root` (or any wrapper around the `<Toaster>`) a z-index/stacking context — toasts
     must render above portalled dialogs. The background rosette is `body::before` at `z-index: -1`.
   - Full-screen routes (forms, Tools pages) sit inside `DesktopShell` in `App.tsx`, which keeps the
-    fixed desktop Sidebar; a `fixed left-0 w-full` bar on those pages needs `lg:left-60`.
+    fixed Sidebar; a `fixed left-0 w-full` bar on those pages needs `rail:left-20 lg:left-60`.
   - Every page is `<Header>` + `<Main>` from `src/components/ui/` (shared `max-w-5xl` width, and
     `Main`'s large mobile bottom padding keeps content clear of the tab bar/FAB). `Header` is
     transparent at rest and frosts on scroll; the desktop `Sidebar` is `fixed`, and the content
-    column carries `lg:pl-60`.
+    column carries `rail:pl-20 lg:pl-60`.
+  - Nothing people read is below 12px (`text-xs`), chart axes included, and a tap target is 44px.
+  - A card's edit, delete and similar actions sit behind one [`CardMenu`](src/components/ui/card-menu.tsx),
+    not a row of small icons. An account's are in the menu on its own page; account rows only open it.
+  - Toasts show at the bottom, above the tab bar (`--toast-bottom` in `index.css`), so they never cover
+    a title or the back button.
+  - The amount field is a plain ₹ input on a desktop with a mouse and the number pad elsewhere
+    (`number-pad.tsx` decides; pages just use it).
   - Every colour picker offers `COLOR_PALETTE` from [`src/data/colorPalette.ts`](src/data/colorPalette.ts).
     Changing it only changes what pickers offer, never colours already saved on entities.
   - Fonts: Instrument Sans for everything people read or type; **Familjen Grotesk** (the banknote

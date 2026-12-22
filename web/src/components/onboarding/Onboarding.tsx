@@ -24,7 +24,7 @@ import { MAX_NAME_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 const ACCOUNT_TYPES: { value: AccountType; label: string; icon: string; Icon: LucideIcon }[] = [
   { value: 'savings', label: 'Savings', icon: 'piggy-bank', Icon: PiggyBank },
   { value: 'cash', label: 'Cash', icon: 'banknote', Icon: Banknote },
-  { value: 'credit', label: 'Credit Card', icon: 'credit-card', Icon: CreditCard },
+  { value: 'credit', label: 'Credit card', icon: 'credit-card', Icon: CreditCard },
 ];
 
 const MODES: { value: TrackingMode; title: string; description: string }[] = [

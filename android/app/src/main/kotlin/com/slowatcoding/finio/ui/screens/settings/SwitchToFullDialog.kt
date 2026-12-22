@@ -85,6 +85,7 @@ fun SwitchToFullDialog(onDismissRequest: () -> Unit) {
                         color = colors.foreground,
                     )
                     FinioTextField(
+                        label = "Balance of ${account.name}",
                         value = values[account.id] ?: "",
                         onValueChange = { input ->
                             values = values + (account.id to input.filter { it.isDigit() || it == '.' || it == '-' })

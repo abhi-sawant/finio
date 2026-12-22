@@ -25,6 +25,7 @@ import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioScreen
 import com.slowatcoding.finio.ui.components.HeaderIconSpacer
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.theme.FinioTheme
@@ -42,7 +43,7 @@ private val LegalBody: androidx.compose.ui.text.TextStyle
  */
 @Composable
 fun LegalPage(nav: FinioNavigator, title: String, intro: AnnotatedString, content: @Composable ColumnScope.() -> Unit) {
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         BackButton(nav)
         ScreenTitle(title)
         HeaderIconSpacer()

@@ -1,6 +1,7 @@
 package com.slowatcoding.finio.platform.lock
 
 import android.app.Activity
+import android.os.Build
 import android.view.WindowManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -18,12 +19,20 @@ fun Activity.setSecureWindow(enabled: Boolean) {
     else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
 }
 
-/** Compose: keep FLAG_SECURE in sync with [enabled] for the hosting activity. */
+/** Can the recents picture be hidden without also blocking screenshots? */
+val hidesRecentsAlone: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+/**
+ * Compose: keep the hosting activity's privacy in sync. [locked] (the app lock is on) blocks the
+ * recents picture and screenshots; [hideInRecents] only wants the first, and gets just that from
+ * Android 13. Older versions have a single switch for both.
+ */
 @Composable
-fun SecureWindowEffect(enabled: Boolean) {
+fun SecureWindowEffect(locked: Boolean, hideInRecents: Boolean) {
     val activity = LocalContext.current.findActivity() ?: return
-    DisposableEffect(activity, enabled) {
-        activity.setSecureWindow(enabled)
+    DisposableEffect(activity, locked, hideInRecents) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(!hideInRecents)
+        activity.setSecureWindow(locked || (hideInRecents && !hidesRecentsAlone))
         onDispose { }
     }
 }

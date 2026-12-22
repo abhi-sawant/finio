@@ -50,7 +50,7 @@ export function CategoryPicker({
             >
               <CategoryIcon icon={cat.icon} size={16} color="white" />
             </div>
-            <span className="line-clamp-2 text-[10px] leading-tight">{cat.name}</span>
+            <span className="line-clamp-2 text-xs leading-tight">{cat.name}</span>
           </button>
         );
       })}
@@ -64,7 +64,7 @@ export function CategoryPicker({
           <div className="bg-muted text-muted-foreground flex h-8 w-8 items-center justify-center rounded-full">
             <MoreHorizontal size={16} aria-hidden />
           </div>
-          <span className="text-[10px] leading-tight">{expanded ? 'Less' : `${hidden} more`}</span>
+          <span className="text-xs leading-tight">{expanded ? 'Less' : `${hidden} more`}</span>
         </button>
       )}
     </div>

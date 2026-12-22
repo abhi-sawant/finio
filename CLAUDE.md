@@ -168,7 +168,7 @@ Defined in [src/types/index.ts](web/src/types/index.ts):
 | `Loan`                  | id, name, principal, interestRate, tenureMonths, startDate, emi? (the bank's own), rateChanges? (`{date, interestRate, emi?}[]`), accountId, categoryId, recurringId? (auto-generated EMI rule), closedAt? — see loan gotcha                        |
 | `LoanPrepayment`        | id, loanId, amount, date, note, transactionId? (the real expense it created)                                                                                                  |
 | `NetWorthSnapshot`      | id, periodKey (`yyyy-MM`), date, assets, liabilities                                                                                                                          |
-| `Settings`              | theme, amoledDark, userName, autoLocalBackup, monthStartDay, onboardedAt?, hideAmounts, notificationsEnabled, notifyBills, notifyBudgets, notifyCreditDue, notifyLeadDays, notifyDailyLog |
+| `Settings`              | theme, amoledDark, userName, autoLocalBackup, monthStartDay, weekStartsOn, onboardedAt?, hideAmounts, notificationsEnabled, notifyBills, notifyBudgets, notifyCreditDue, notifyLeadDays, notifyDailyLog |
 | `AppLockConfig`         | enabled, salt, hash, iterations, pinLength, autoLockMinutes, webauthnCredentialId — **not** in `Settings`, see gotchas                                                        |
 | `BackupCryptoConfig`    | enabled, salt, iterations, verifierIv, verifierCiphertext — **not** in `Settings`, same reason                                                                                |
 | `ScheduledNotification` | id (`kind:subject:occurrence`), kind, fireAt, expiresAt, title, body, url                                                                                                     |
@@ -183,9 +183,9 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
 - **Transfers are special:** `TransactionType.transfer` uses both `accountId` (source) and `toAccountId` (destination). Balance calculations must handle this pair atomically.
 - **Balances are derived, not authoritative:** `Account.openingBalance` is the source of truth and `Account.balance` is a cache of `openingBalance + Σ(transaction deltas)`, kept up to date incrementally by `applyBalanceDelta`. Anything that mutates transactions in bulk must either apply deltas or call `recomputeAccountBalances()`. Setting `balance` via `updateAccount` shifts `openingBalance` by the same amount so the invariant survives a reconcile — pass `openingBalance` explicitly to override that. **Known violation:** a self-transfer (`accountId === toAccountId`) is treated differently by `applyBalanceDelta` and `sumTransactionDeltas`, so the incremental cache and a full recompute disagree on it (unfixed).
 - **There are two unrelated things called "reconcile," and they don't do the same job.** Settings →
-  **Reconcile Balances** calls `useFinanceStore().recomputeBalances()` — a global, non-destructive
+  **Reconcile balances** calls `useFinanceStore().recomputeBalances()` — a global, non-destructive
   recompute of every account's cached `balance` from its `openingBalance` and transactions, for
-  when the cache has silently drifted. The Edit Account screen's **Reconcile Balance** button opens
+  when the cache has silently drifted. The Edit Account screen's **Reconcile balance** button opens
   [`ReconcileAccountDialog`](web/src/components/accounts/ReconcileAccountDialog.tsx), which is
   per-account and destructive-by-design: the user enters a real bank/card statement figure and the
   dialog posts an actual adjustment `Transaction` for the gap. Don't reach for one when the other
@@ -195,6 +195,11 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
 - **`formatCurrency` pads to 2 decimals whenever the amount has paise** (₹450.50, never ₹450.5); whole rupees stay bare. Canonical date is `formatShortDate` (`5 Oct 2026`); use it rather than ad-hoc `format()` patterns. "Transfer" (`TRANSFER_CATEGORY_ID`) is excluded from expense/income category pickers by `isCategoryValidForType`.
 - **INR only:** Multi-currency was removed in persisted-schema v4. `formatCurrency(amount, compact?)` hardcodes INR/`en-IN`; there is no per-account or per-setting currency field. Old persisted state and old backup JSON are stripped of the legacy `currency` key on load and on import.
 - **"This month" is a financial month:** every month window comes from `web/src/utils/period.ts` and starts on `Settings.monthStartDay` (1–28, default 1), so a 25th-of-the-month salary cycle runs 25 Jun–24 Jul. Never call `startOfMonth`/`endOfMonth` directly in feature code — use `periodRange`/`monthPeriodStart` (or `getCurrentMonthTransactions(txns, monthStartDay)`) or the app will disagree with itself. `Year in Review` walks financial _years_ the same way — see `buildYearInReview()` in `analytics.ts`.
+- **Weeks start on `Settings.weekStartsOn`** (0 Sunday, 1 Monday, default 1), everywhere: weekly
+  budgets and their reminders, "this week" comparisons, the spending calendar and every date picker.
+  Pass it along with `monthStartDay`; never let a date library or a picker use its own default.
+- **One name per thing, in sentence case.** Total balance, Add transaction, Reconcile balance; the web
+  and Android strings match.
 - **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
 - **What counts today:** `Account.balance` includes every recorded transaction, whatever its date.
   Screens show less than that, through [`ledger.ts`](web/src/utils/ledger.ts) (`useLedger` on web,

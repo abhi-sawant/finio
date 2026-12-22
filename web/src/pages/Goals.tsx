@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/select';
 import { computeGoalStatus, activeAccounts, type GoalStatus } from '@/utils/calculations';
 import type { Goal, GoalContribution } from '@/types';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -257,7 +258,7 @@ export default function Goals() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -274,7 +275,7 @@ export default function Goals() {
         </div>
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {showForm && (
           <div className="card-elevated space-y-3 rounded-md p-4">
             <div>
@@ -381,7 +382,7 @@ export default function Goals() {
                     ))}
                   </SelectContent>
                 </Select>
-                <p className="text-muted-foreground mt-1.5 text-[10px]">
+                <p className="text-muted-foreground mt-1.5 text-xs">
                   Just a label — this account's balance and transactions aren't affected.
                 </p>
               </div>
@@ -546,31 +547,19 @@ function GoalCard({
       <div className="mb-2 flex items-center justify-between">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{goal.name}</p>
-          <p className="text-muted-foreground truncate text-[11px]">
+          <p className="text-muted-foreground truncate text-xs">
             {linkedAccountName ? `Linked · ${linkedAccountName}` : 'No linked account'}
             {goal.targetDate ? ` · by ${formatShortDate(goal.targetDate)}` : ''}
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onEdit}
-            className="h-7 w-7"
-            aria-label={`Edit ${goal.name}`}
-          >
-            <Pencil size={13} className="text-muted-foreground" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onDelete}
-            className="h-7 w-7"
-            aria-label={`Delete ${goal.name}`}
-          >
-            <Trash2 size={13} className="text-destructive" />
-          </Button>
-        </div>
+        <CardMenu
+          label={`More actions for ${goal.name}`}
+          className="-my-2 -mr-3"
+          items={[
+            { label: 'Edit', icon: Pencil, onSelect: onEdit },
+            { label: 'Delete', icon: Trash2, onSelect: onDelete, destructive: true },
+          ]}
+        />
       </div>
 
       <div className="mb-1.5 flex justify-between text-xs">
@@ -590,7 +579,7 @@ function GoalCard({
           style={{ width: `${Math.min(Math.max(status.percent, 0), 100)}%` }}
         />
       </div>
-      <p className="text-muted-foreground mt-1.5 text-[11px]">
+      <p className="text-muted-foreground mt-1.5 text-xs">
         {status.isComplete
           ? 'Goal reached'
           : `${formatCurrency(status.remaining, false, hideAmounts)} to go`}
@@ -614,7 +603,7 @@ function GoalCard({
 
       <button
         onClick={onToggleHistory}
-        className="text-muted-foreground mt-2 flex items-center gap-1 text-[11px] font-medium"
+        className="text-muted-foreground mt-2 flex items-center gap-1 text-xs font-medium"
         aria-expanded={expanded}
       >
         <History size={12} />
@@ -628,10 +617,10 @@ function GoalCard({
       {expanded && (
         <div className="border-border mt-2 space-y-1.5 border-t pt-2">
           {contributions.length === 0 ? (
-            <p className="text-muted-foreground text-[11px]">No contributions logged yet.</p>
+            <p className="text-muted-foreground text-xs">No contributions logged yet.</p>
           ) : (
             contributions.map((c) => (
-              <div key={c.id} className="flex items-center gap-2 text-[11px]">
+              <div key={c.id} className="flex items-center gap-2 text-xs">
                 <span className="text-muted-foreground w-20 shrink-0">
                   {formatShortDate(c.date)}
                 </span>
@@ -644,22 +633,23 @@ function GoalCard({
                   {c.amount < 0 ? '-' : '+'}
                   {formatCurrency(Math.abs(c.amount), true, hideAmounts)}
                 </span>
-                <button
-                  onClick={() => onEditContribution(c)}
-                  aria-label={
-                    c.transactionId ? 'Edit the transaction behind this' : 'Edit contribution'
-                  }
-                  className="text-muted-foreground shrink-0 p-1"
-                >
-                  <Pencil size={12} />
-                </button>
-                <button
-                  onClick={() => onDeleteContribution(c.id)}
-                  aria-label="Delete contribution"
-                  className="text-muted-foreground shrink-0 p-1"
-                >
-                  <Trash2 size={12} />
-                </button>
+                <CardMenu
+                  label="More actions for this contribution"
+                  className="-my-2 -mr-3"
+                  items={[
+                    {
+                      label: c.transactionId ? 'Edit transaction' : 'Edit',
+                      icon: Pencil,
+                      onSelect: () => onEditContribution(c),
+                    },
+                    {
+                      label: 'Delete',
+                      icon: Trash2,
+                      onSelect: () => onDeleteContribution(c.id),
+                      destructive: true,
+                    },
+                  ]}
+                />
               </div>
             ))
           )}

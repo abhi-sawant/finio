@@ -422,7 +422,7 @@ html[data-visual-theme='dabba'] .dabba-code {
 }
 html[data-visual-theme='dabba'] .dabba-code i {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0.85;
 }
 html.dark[data-visual-theme='dabba'] .dabba-code {

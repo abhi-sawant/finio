@@ -49,6 +49,7 @@ import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
 import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.ReadingMaxWidth
 import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.components.TransactionRow
 import com.slowatcoding.finio.ui.icons.LucideIcons
@@ -77,7 +78,7 @@ fun MerchantsScreen(nav: FinioNavigator) {
 
     val merchants = rememberDerived(transactions, type) { summarizeMerchants(transactions, type) }
 
-    FinioScreen(header = {
+    FinioScreen(maxWidth = ReadingMaxWidth, header = {
         BackButton(nav)
         ScreenTitle("Merchants")
         HideAmountsToggle()

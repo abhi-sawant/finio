@@ -99,7 +99,7 @@ export default function Transactions() {
   // list as it was, while the Transactions tab starts fresh. A value the ledger no longer knows
   // (a deleted account, a hand-edited link) reads as "all".
   const [params, setParams] = useSearchParams();
-  const { key: locationKey } = useLocation();
+  const { key: locationKey, state: locationState } = useLocation();
   const navigationType = useNavigationType();
   const known = (name: string, rows: { id: string }[]) => {
     const value = params.get(name);
@@ -478,7 +478,7 @@ export default function Transactions() {
         </div>
       </Header>
       {/* While selecting, leave room for the bulk toolbar so it never covers the last row. */}
-      <Main className={cn(selectionMode && 'lg:pb-24')}>
+      <Main className={cn(selectionMode && 'rail:pb-24')}>
         {/* Search */}
         <div className="relative">
           <Search
@@ -486,8 +486,10 @@ export default function Transactions() {
             className="text-muted-foreground absolute top-1/2 left-3 z-10 -translate-y-1/2"
           />
           <Input
+            id="transaction-search"
             type="text"
             placeholder="Search transactions"
+            autoFocus={!!locationState?.focusSearch}
             aria-label="Search notes, categories, accounts, labels and amounts"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -778,7 +780,7 @@ export default function Transactions() {
         <div
           role="toolbar"
           aria-label="Selected transactions"
-          className="glass-chrome fixed right-[5.25rem] bottom-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] left-3 z-40 flex h-14 items-center gap-2 rounded-full border border-[var(--glass-border)] pr-1.5 pl-4 shadow-[var(--shadow-float)] lg:right-0 lg:bottom-0 lg:left-60 lg:h-auto lg:rounded-none lg:border-x-0 lg:border-b-0 lg:py-2.5 lg:pr-4 lg:shadow-[0_-12px_30px_-22px_rgb(40_26_110/0.45)]"
+          className="glass-chrome rail:right-0 rail:bottom-0 rail:left-20 rail:h-auto rail:rounded-none rail:border-x-0 rail:border-b-0 rail:py-2.5 rail:pr-4 rail:shadow-[0_-12px_30px_-22px_rgb(40_26_110/0.45)] fixed right-[5.25rem] bottom-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] left-3 z-40 flex h-14 items-center gap-2 rounded-full border border-[var(--glass-border)] pr-1.5 pl-4 shadow-[var(--shadow-float)] lg:left-60"
         >
           <span className="shrink-0 text-sm font-medium">{selectedIds.size} selected</span>
           <div className="ml-auto flex items-center gap-0.5">

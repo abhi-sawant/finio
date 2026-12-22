@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { ArrowLeft, Pencil } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Pencil, Trash2 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { useToday } from '@/hooks/useToday';
@@ -10,8 +10,11 @@ import { accountDisplayValue, depositCaption, isDepositAccount } from '@/utils/d
 import { formatCurrency, formatDate, formatShortDate, localDayKey } from '@/utils/formatters';
 import { isUpcoming } from '@/utils/ledger';
 import { ACCOUNT_TYPE_LABEL } from '@/components/accounts/note';
+import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
+import { useToggleArchive } from '@/components/accounts/useToggleArchive';
 import { TransactionItem } from '@/components/transactions/TransactionItem';
 import { Button } from '@/components/ui/button';
+import { CardMenu } from '@/components/ui/card-menu';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -32,6 +35,9 @@ export default function AccountDetail() {
   const labels = useFinanceStore((s) => s.labels);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const account = accounts.find((a) => a.id === id);
+
+  const deleteAccount = useDeleteAccount();
+  const toggleArchive = useToggleArchive();
 
   const [shown, setShown] = useState(PAGE_SIZE);
   const history = useMemo(
@@ -56,20 +62,38 @@ export default function AccountDetail() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
         <h1 className="min-w-0 truncate px-2 text-base font-semibold">{account.name}</h1>
-        <HeaderIconButton
-          onClick={() => navigate(`/edit-account/${account.id}`)}
-          aria-label="Edit account"
-        >
-          <Pencil />
-        </HeaderIconButton>
+        <CardMenu
+          label={`More actions for ${account.name}`}
+          className="border-border bg-card size-10 border"
+          items={[
+            {
+              label: 'Edit account',
+              icon: Pencil,
+              onSelect: () => navigate(`/edit-account/${account.id}`),
+            },
+            {
+              label: account.archivedAt ? 'Reopen account' : 'Archive account',
+              icon: account.archivedAt ? ArchiveRestore : Archive,
+              onSelect: () => void toggleArchive(account),
+            },
+            {
+              label: 'Delete account',
+              icon: Trash2,
+              onSelect: async () => {
+                if (await deleteAccount(account)) navigate(-1);
+              },
+              destructive: true,
+            },
+          ]}
+        />
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         <NoteCard>
           <p className="text-muted-foreground text-sm font-medium">
             {account.archivedAt

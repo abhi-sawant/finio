@@ -30,6 +30,7 @@ describe('golden fixtures', () => {
       expect(readFileSync(file, 'utf8'), `${name}.json is stale — run npm run gen:fixtures`).toBe(
         json,
       );
-    });
+      // The analytics fixture takes a few seconds, and longer when the machine is busy.
+    }, 30_000);
   }
 });

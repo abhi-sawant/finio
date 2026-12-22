@@ -16,6 +16,7 @@ import {
   type NotificationPrefs,
   type ScheduledNotification,
 } from '@/utils/notifications';
+import type { WeekStartsOn } from './period';
 import type {
   Account,
   Budget,
@@ -45,6 +46,7 @@ export interface NotificationScheduleInput {
   categories: Category[];
   labels: Label[];
   monthStartDay: number;
+  weekStartsOn?: WeekStartsOn;
   prefs: NotificationPrefs;
   /** Transactions-only mode: no balances, so no card dues, and no balance talk in the nudge. */
   trackerMode?: boolean;
@@ -102,11 +104,15 @@ function buildBillEntries(input: NotificationScheduleInput, now: Date): Schedule
 }
 
 function buildBudgetEntries(input: NotificationScheduleInput, now: Date): ScheduledNotification[] {
-  const { prefs, budgets, categories, labels, monthStartDay } = input;
+  const { prefs, budgets, categories, labels, monthStartDay, weekStartsOn } = input;
   if (!prefs.notifyBudgets) return [];
 
   const transactions = reportableTransactions(input.transactions, input.debtEntries ?? [], now);
-  const statuses = computeBudgetStatuses(budgets, transactions, { monthStartDay, now });
+  const statuses = computeBudgetStatuses(budgets, transactions, {
+    monthStartDay,
+    weekStartsOn,
+    now,
+  });
   const entries: ScheduledNotification[] = [];
 
   for (const status of statuses) {

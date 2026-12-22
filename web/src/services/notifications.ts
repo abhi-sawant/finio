@@ -3,7 +3,7 @@ import { clearNotificationData, pruneFired, writeSchedule } from '@/services/not
 import { fireDueNotifications } from '@/services/notificationRunner';
 import { buildNotificationSchedule } from '@/utils/notificationSchedule';
 import { NOTIFICATION_SYNC_TAG, type NotificationPrefs } from '@/utils/notifications';
-import { normalizeMonthStartDay } from '@/utils/period';
+import { normalizeMonthStartDay, normalizeWeekStartsOn } from '@/utils/period';
 
 /**
  * The DOM-side half of local reminders: capability probes, the permission request, and the
@@ -169,6 +169,7 @@ export async function refreshNotificationSchedule(now = new Date()): Promise<voi
         categories: state.categories,
         labels: state.labels,
         monthStartDay: normalizeMonthStartDay(state.settings.monthStartDay),
+        weekStartsOn: normalizeWeekStartsOn(state.settings.weekStartsOn),
         prefs: currentPrefs(),
         trackerMode: state.settings.trackingMode === 'transactions',
       },

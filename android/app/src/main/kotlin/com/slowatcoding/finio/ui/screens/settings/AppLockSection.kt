@@ -45,6 +45,7 @@ import com.slowatcoding.finio.core.model.AppLockConfig
 import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.platform.lock.BiometricUnlock
 import com.slowatcoding.finio.platform.lock.findActivity
+import com.slowatcoding.finio.platform.lock.hidesRecentsAlone
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioCard
@@ -75,6 +76,7 @@ fun AppLockSection() {
     val container = appContainer()
     val appLock = container.appLock
     val lockState by appLock.state.collectAsStateWithLifecycle()
+    val hideInRecents by container.recentsPrivacy.hidden.collectAsStateWithLifecycle()
     val auth by container.auth.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
@@ -246,6 +248,18 @@ fun AppLockSection() {
                 }
                 FinioDivider()
                 SettingsRow(LucideIcons.LockKeyhole, "Lock now", onClick = { appLock.lock() })
+            } else {
+                // With the lock on, the picture is always hidden.
+                FinioDivider()
+                SwitchField(
+                    title = "Hide in recent apps",
+                    description = "Show a blank card instead of your balances when you switch apps." +
+                        if (hidesRecentsAlone) "" else " This also blocks screenshots.",
+                    checked = hideInRecents,
+                    onCheckedChange = container.recentsPrivacy::set,
+                    icon = { Icon(LucideIcons.EyeOff, null, Modifier.size(18.dp), tint = colors.mutedForeground) },
+                    modifier = Modifier.padding(16.dp),
+                )
             }
         }
     }

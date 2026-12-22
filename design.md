@@ -265,7 +265,7 @@ title. Instrument Sans does all the reading. Tabular figures are on for the whol
 
 ### Hierarchy
 - **Display money** (600, 2.75rem, line-height 1.05, -0.02em, Familjen Grotesk): the hero figure on the
-  banknote — "Safe to spend today", net balance on Accounts.
+  banknote — "Safe to spend today", total balance on Accounts.
 - **Headline** (600–700, 1.5rem, -0.02em, Familjen Grotesk): every `h1` page title, set globally.
 - **Money** (600, -0.02em, Familjen Grotesk via `font-money`): headline figures below the hero — note
   tiles (1.125rem), total balance (1.25rem), month stats (1rem), number-pad display (1.875rem, 1.5rem
@@ -287,15 +287,17 @@ label (see Components).
 ## Layout
 
 One centred content column, `max-w-5xl` (64rem), padded 12px on mobile and 32px from `lg`
-(1024px). Every page is `<Header>` + `<Main>`; `Main` stacks at 16px (24px on desktop) and carries
+(1024px). Forms and planning pages stop at 576px, reading pages at 672px. Every page is `<Header>` + `<Main>`; `Main` stacks at 16px (24px on desktop) and carries
 160px bottom padding on mobile so content clears the tab bar and coin.
 
 - **Mobile:** a glass bottom tab bar (5 tabs including Tools), with the 56px lavender coin fixed
   bottom-right, 5.5rem above the safe-area inset. The coin is hidden on Accounts, Tools and
-  Settings, which have their own primary action.
+  Settings, which have their own primary action, and while the page scrolls down.
+- **Tablet and landscape (700px+):** an 80px glass rail on the left replaces the tab bar: icon over
+  a 12px label, the active item tinted. From 768px Dashboard and Analytics use two columns.
 - **Desktop (`lg`+):** a fixed 240px glass sidebar on the left (coin "F" mark, full-width gradient
-  "Add Transaction", primary nav, "Tools" group); the content column is offset by it.
-- **Dashboard grid:** at `lg` a two-column grid (32px column gap, 24px row gap). The hero note
+  "Add transaction", primary nav, "Tools" group); the content column is offset by it.
+- **Dashboard grid:** from 768px a two-column grid (32px column gap, 24px row gap). The hero note
   spans both columns; the alert band spans both; below, sections take explicit column and row
   placement. Source order equals reading order on mobile — desktop placement is done with grid
   lines, never by reordering the DOM.
@@ -385,7 +387,7 @@ mobile FAB, 36px as the sidebar's "F" mark. Same in both modes. Long-press opens
 The entry display is a `grad-surface` panel (light `#fefdff` → `#efe9ff` → `#e2f3ec`; dark
 `#2c2468` → `#1e1a4c` → `#12302a`) at `md` radius, with the figure in the money face. Keys are
 56px strong-glass tiles at `sm` radius with a white hairline and inset highlight, 20px 600 digits,
-scaling to 95% on press. PIN dots differ by shape (solid disc vs 2px ring), not only colour; a
+scaling to 95% on press. On a desktop with a mouse the pad gives way to a plain ₹ field. PIN dots differ by shape (solid disc vs 2px ring), not only colour; a
 wrong PIN shakes for 320ms (none under reduced motion).
 
 ### Dialogs and popovers
@@ -396,7 +398,7 @@ sentence case. Opaque on purpose: forms are read, not admired. Dialog buttons ar
 never override the 22px radius.
 
 ### Toasts
-Sonner, top-centre, following the app theme (`theme` = the Settings value, incl. system). Each toast
+Sonner, bottom-centre and above the tab bar, following the app theme (`theme` = the Settings value, incl. system). Each toast
 is strong glass with a white hairline, the Float shadow and a 24px blur; text is ink, descriptions
 muted. Type is carried by the icon colour only — success `positive`, error `destructive`, warning
 `warning`, info lavender — never Sonner's built-in rich colours. The Undo/action button is a 28px
@@ -428,7 +430,7 @@ near its right edge in the note's ink at 40%. Leads every account row; archived 
 greyscale at 50%.
 
 ### NoteCard (signature hero)
-The one banknote per money screen (Dashboard "Safe to spend today", Accounts net balance).
+The one banknote per money screen (Dashboard "Safe to spend today", Accounts total balance).
 - `grad-surface` fill, glass hairline, inset highlight, Float shadow, 25.3px radius; padding
   22/22/34px on mobile, 28/32/40px from `lg`.
 - A guilloche rosette top-right in lavender at 26% (250px; at `lg` it becomes a 380px watermark

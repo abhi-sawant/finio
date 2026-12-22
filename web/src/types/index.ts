@@ -204,6 +204,8 @@ export interface Settings {
    * "this month" total and monthly budget to a salary-cycle window.
    */
   monthStartDay: number;
+  /** First day of the week in weekly budgets and every calendar: 0 = Sunday, 1 = Monday. */
+  weekStartsOn: 0 | 1;
   /**
    * ISO timestamp of when the first-run wizard was completed or skipped. Absent means this
    * is a fresh install and the wizard should run before anything else.

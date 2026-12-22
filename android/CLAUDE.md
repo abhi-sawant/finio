@@ -46,7 +46,7 @@ android/
 │       │               migrations), Balance, Recurring, AppLockState, UnhidePinState, AuthState, BackupCryptoState
 │       ├── calc/       Calculations, Analytics, Forecast, Insights, Merchants, NetWorth,
 │       │               EntryDefaults, TransactionFilters, AccountHistory
-│       ├── period/     Period (financial months, monthStartDay), DateExtras
+│       ├── period/     Period (financial months, monthStartDay, weekStartsOn), DateExtras
 │       ├── loan/ deposit/ rules/ (JsRegex) importing/ (ImportValidation)
 │       ├── notify/     Notifications (selection), NotificationSchedule (pure builder)
 │       ├── backup/     BackupPayload (collectBackupPayload), BackupMeta
@@ -71,7 +71,7 @@ android/
         │   └── share/     LaunchTarget, DeepLinks, IncomingIntent
         └── ui/
             ├── theme/ mudra/ components/ icons/   The Mudra design system (see below)
-            ├── shell/       FinioRoot (gates), AppShell (NavHost + chrome), FinioTabBar, TemplatesFab, ShellState
+            ├── shell/       FinioRoot (gates), AppShell (NavHost + chrome), FinioTabBar, SideRail, TemplatesFab, ShellState
             ├── navigation/  Routes, FinioNavigator, FinioNavGraph, NavItems (tabs + Tools list)
             ├── common/      Screen helpers (store access, money, header parts, guards, loaders, menus)
             └── screens/<feature>/<Name>Screen.kt   One file per web page
@@ -96,7 +96,9 @@ android/
 - **Auto-lock** (`AppContainer.onBackground/onForeground`, the port of `useAutoLock`): background →
   stamp `BackgroundedAtStore` (clear it when locked or the lock is off), lock immediately when
   `autoLockMinutes == 0`; foreground → `shouldLockOnResume`. `AppLockState.lock()` dismisses all
-  toasts and clears the stamp. `FLAG_SECURE` is on whenever the lock is enabled. A system file or
+  toasts and clears the stamp. `FLAG_SECURE` is on whenever the lock is enabled. Without a
+  lock, "Hide in recent apps" (`RecentsPrivacyStore`, a per-device preference, never in `Settings`)
+  blanks only the recents card on Android 13+ and uses `FLAG_SECURE` below that. A system file or
   folder picker is another app in front, so open one with `launcher.launchPicker(…)` and call
   `PickerPause.shared.end()` in its callback: the lock then waits for it, for five minutes at most and
   only until the screen goes off. Without that, "Lock immediately" interrupts imports and exports.
@@ -130,8 +132,10 @@ android/
 - **Chrome** (`AppShell`): on layout routes (Dashboard, Accounts, Transactions, Analytics, Tools,
   Settings, SettingsCategory) the glass `FinioTabBar` floats at the bottom; the `TemplatesFab` coin
   floats 88dp above the nav-bar inset except on Accounts, Tools and Settings*, and while a screen
-  calls `SuppressFab(true)`. Both step aside while the keyboard is up. Full-screen routes get
-  neither. Page transitions are instant, like the web.
+  calls `SuppressFab(true)`. The coin also hides while the page scrolls down (`ScrollDirection`). Both
+  step aside while the keyboard is up. Full-screen routes get neither. From 700dp wide
+  (`isWideLayout()`) the 80dp `SideRail` replaces the tab bar on every route but the sign-in ones; it
+  leaves through `leaveTo`, so a form with unsaved input still asks first. Page transitions are instant, like the web.
 
 ### Reminders
 
@@ -178,7 +182,9 @@ Headline figures use `FinioType.money`/`displayMoney` (Familjen Grotesk); row am
 Tab pages: `PageTitle("Accounts")` + trailing actions. Sub-pages: `BackButton(nav)`,
 `ScreenTitle("Budgets")`, then a trailing action or `HeaderIconSpacer()` to keep the title centred.
 Data-bearing pages put `HideAmountsToggle()` in the header; it calls `AppContainer.requestToggleHideAmounts()` (hiding free, revealing needs the unhide PIN — `UnhidePinState`, `finio-unhide-pin.json`, dialogs hosted once in `FinioRoot`; `FinanceStore.keepAmountsHidden` stops an import from revealing). Header buttons are `HeaderIconButton`.
-`FinioMain` already pads 160dp at the bottom so content clears the tab bar and coin.
+`FinioMain` already pads 160dp at the bottom so content clears the tab bar and coin (96dp beside the rail).
+Forms and planning pages pass `maxWidth = FormMaxWidth`, reading pages `ReadingMaxWidth`; Home and Analytics
+go to two columns at `isTwoColumnLayout()` (768dp).
 `FinioScreen` ends its scroller at the keyboard (imePadding) and treats the floating header as
 off-screen when bringing a focused field into view; a screen that floats its own sticky footer
 passes its height as `bottomObscured`. Field triggers (select/date/time) clear text focus before
@@ -199,6 +205,10 @@ entry) — a screen that deletes its own entity just calls `nav.back()`.
 **Confirm.** `val confirm = LocalConfirm.current; scope.launch { if (confirm.confirm("Delete budget?", "…", confirmLabel = "Delete")) … }`
 — never a hand-rolled AlertDialog. Long-press row menus: `Modifier.longPressable(onClick, onLongClick)`
 + `ActionMenu(onDismissRequest, listOf(MenuAction(…)))` from `ui/common/LongPress.kt`.
+A card's actions sit behind one `CardMenu(label, actions)` (44dp) from the same file.
+
+**Spoken labels.** `FormField` hands its label to the control inside it (`LocalFieldLabel`). A text field,
+select or date picker without a `FormField` needs its own `label`.
 
 A form with something to lose uses `rememberUnsavedGuard(dirty, leave)` (`ui/common/UnsavedGuard.kt`):
 it catches the system back, and its result goes to `BackButton(nav, onBack = …)`.
@@ -222,7 +232,7 @@ used first with the rest behind "More"; pass them core `frequentCategoryIds` / `
 | localStorage keys (`finio-storage`, `finio-lock`…) | One atomic JSON file each in `filesDir` (`JsonFileStore`, `StoreFiles`), `.bak` fallback       |
 | Zustand `persist` + `migrate`                    | `encodePersisted`/`decodePersisted` (same `{state, version}` envelope, v19) + debounced writer |
 | `useAutoLock` (visibilitychange/pagehide)        | `AppLifecycleWatcher` (ProcessLifecycleOwner) → `AppContainer.onBackground/onForeground`     |
-| Task-switcher snapshot of the lock screen        | `FLAG_SECURE` while the lock is enabled (`SecureWindowEffect`)                               |
+| Task-switcher snapshot of the lock screen        | `FLAG_SECURE` while the lock is enabled, or "Hide in recent apps" (`SecureWindowEffect`)      |
 | WebAuthn platform authenticator                  | `BiometricPrompt` BIOMETRIC_STRONG (`BiometricUnlock`); flag stored in `webauthnCredentialId` |
 | Web Share Target `/share-target`                 | `ACTION_SEND text/plain` → `LaunchTarget.AddTransaction` → `Routes.AddTransaction(draft)`    |
 | Manifest shortcuts                               | `res/xml/shortcuts.xml` → `finio://open?path=/add-transaction%3Ftype%3Dexpense` etc.         |
@@ -292,7 +302,7 @@ ported from `web/src/themes/*.css`
   shapes. The kits only reach the hero, coin, tab bar and progress tracks: Dabba's painted codes on rows,
   Khilona's ring medallions and Patang's kite-string budget rows (all in the prototypes) need hooks in the
   shared row components that don't exist yet.
-- Checked on a phone (portrait, light and dark) for every theme in 3.5; tablets and landscape were not.
+- Checked on a phone (portrait, light and dark) for every theme in 3.5. The rail and two-column layouts were checked in Patang only.
 
 ---
 

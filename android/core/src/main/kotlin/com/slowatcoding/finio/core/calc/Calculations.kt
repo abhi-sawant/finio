@@ -32,6 +32,7 @@ import com.slowatcoding.finio.core.model.TransactionSplit
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.DEFAULT_MONTH_START_DAY
+import com.slowatcoding.finio.core.period.DEFAULT_WEEK_STARTS_ON
 import com.slowatcoding.finio.core.period.PeriodRange
 import com.slowatcoding.finio.core.period.PeriodType
 import com.slowatcoding.finio.core.period.daysElapsedInPeriod
@@ -298,6 +299,7 @@ data class BudgetPeriodOptions(
     val monthStartDay: Int? = null,
     /** Overridable for tests and for previewing a period other than the live one. */
     val now: Instant? = null,
+    val weekStartsOn: Int? = null,
 )
 
 /** Identifies what a budget is a limit *for*. Two budgets may not share one scope. */
@@ -346,11 +348,12 @@ private fun priorPeriods(
     transactions: List<Transaction>,
     currentRange: PeriodRange,
     monthStartDay: Int,
+    weekStartsOn: Int,
     lookback: Int,
 ): List<BudgetPeriodResult> {
     val created = parseIso(budget.createdAt)
     val createdStart = if (created == null) currentRange.start
-    else periodStart(budget.period.toPeriodType(), created, monthStartDay)
+    else periodStart(budget.period.toPeriodType(), created, monthStartDay, weekStartsOn)
 
     val ranges = mutableListOf<PeriodRange>()
     var cursor = shiftPeriod(currentRange, -1)
@@ -383,14 +386,15 @@ fun computeBudgetStatuses(
 ): List<BudgetStatus> {
     val now = options.now ?: nowInstant()
     val monthStartDay = options.monthStartDay ?: DEFAULT_MONTH_START_DAY
+    val weekStartsOn = options.weekStartsOn ?: DEFAULT_WEEK_STARTS_ON
 
     return budgets.map { budget ->
-        val range = periodRange(budget.period.toPeriodType(), now, monthStartDay)
+        val range = periodRange(budget.period.toPeriodType(), now, monthStartDay, weekStartsOn)
         val spent = sumBudgetMatched(budget, transactionsInPeriod(transactions, range))
 
         var carryover = 0.0
         if (budget.rollover) {
-            val priors = priorPeriods(budget, transactions, range, monthStartDay, MAX_ROLLOVER_LOOKBACK)
+            val priors = priorPeriods(budget, transactions, range, monthStartDay, weekStartsOn, MAX_ROLLOVER_LOOKBACK)
             priors.lastOrNull()?.let { carryover = it.limit - it.spent }
         }
 
@@ -431,10 +435,11 @@ fun computeBudgetHistory(
 ): List<BudgetPeriodResult> {
     val now = options.now ?: nowInstant()
     val monthStartDay = options.monthStartDay ?: DEFAULT_MONTH_START_DAY
-    val range = periodRange(budget.period.toPeriodType(), now, monthStartDay)
+    val weekStartsOn = options.weekStartsOn ?: DEFAULT_WEEK_STARTS_ON
+    val range = periodRange(budget.period.toPeriodType(), now, monthStartDay, weekStartsOn)
     // Walk the full rollover window so carried-over limits are right, then show the tail.
     val lookback = max(count, if (budget.rollover) MAX_ROLLOVER_LOOKBACK else count)
-    val priors = priorPeriods(budget, transactions, range, monthStartDay, lookback)
+    val priors = priorPeriods(budget, transactions, range, monthStartDay, weekStartsOn, lookback)
     return jsSliceTail(priors, count).reversed()
 }
 

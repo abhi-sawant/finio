@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Plus, ChevronDown, ChevronRight } from 'lucide-react';
-import { toast } from 'sonner';
-import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLedger } from '@/hooks/useLedger';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
@@ -14,10 +12,8 @@ import {
   getTotalDepositValue,
 } from '@/utils/calculations';
 import { isDepositAccount } from '@/utils/deposit';
-import type { Account } from '@/types';
 import { AccountCard } from '@/components/accounts/AccountCard';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
-import { useConfirm } from '@/components/ui/use-confirm';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -26,11 +22,8 @@ import { noteFigureClass } from '@/components/ui/note-figure';
 
 export default function Accounts() {
   const navigate = useNavigate();
-  const confirm = useConfirm();
   const { accounts, posted } = useLedger();
   const transactions = useFinanceStore((s) => s.transactions);
-  const handleDelete = useDeleteAccount();
-  const setAccountArchived = useFinanceStore((s) => s.setAccountArchived);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const trackerMode = useTrackerMode();
 
@@ -64,28 +57,6 @@ export default function Accounts() {
     return counts;
   }, [transactions]);
 
-  const handleToggleArchive = async (account: Account) => {
-    if (account.archivedAt) {
-      setAccountArchived(account.id, false);
-      toast.success(`"${account.name}" reopened`);
-      return;
-    }
-
-    const confirmed = await confirm({
-      title: `Archive "${account.name}"?`,
-      description:
-        'Its transactions stay in your history, but the account drops out of pickers and running totals. You can reopen it any time.',
-      confirmLabel: 'Archive',
-      destructive: false,
-    });
-    if (confirmed) {
-      setAccountArchived(account.id, true);
-      toast.success(`"${account.name}" archived`, {
-        action: { label: 'Undo', onClick: () => setAccountArchived(account.id, false) },
-      });
-    }
-  };
-
   return (
     <>
       {/* Header */}
@@ -106,7 +77,7 @@ export default function Accounts() {
         {/* Summary — a balance total, so there is none in transactions-only mode */}
         {!trackerMode && (
           <NoteCard>
-            <p className="text-muted-foreground text-sm font-medium">Net balance</p>
+            <p className="text-muted-foreground text-sm font-medium">Total balance</p>
             <p
               className={`font-money mt-1 leading-[1.05] ${noteFigureClass(formatCurrency(totalBalance, false, hideAmounts))}`}
             >
@@ -145,8 +116,6 @@ export default function Accounts() {
                   transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/account/${account.id}`)}
-                  onDelete={() => handleDelete(account)}
-                  onToggleArchive={() => handleToggleArchive(account)}
                 />
               ))}
             </div>
@@ -165,8 +134,6 @@ export default function Accounts() {
                   transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/account/${account.id}`)}
-                  onDelete={() => handleDelete(account)}
-                  onToggleArchive={() => handleToggleArchive(account)}
                 />
               ))}
             </div>
@@ -185,8 +152,6 @@ export default function Accounts() {
                   transactions={posted}
                   forceCompact={openCompact}
                   onClick={() => navigate(`/account/${account.id}`)}
-                  onDelete={() => handleDelete(account)}
-                  onToggleArchive={() => handleToggleArchive(account)}
                 />
               ))}
             </div>
@@ -214,8 +179,6 @@ export default function Accounts() {
                     forceCompact={archivedCompact}
                     transactionCount={txCountByAccount.get(account.id) ?? 0}
                     onClick={() => navigate(`/account/${account.id}`)}
-                    onDelete={() => handleDelete(account)}
-                    onToggleArchive={() => handleToggleArchive(account)}
                   />
                 ))}
               </div>
@@ -230,7 +193,7 @@ export default function Accounts() {
               onClick={() => navigate('/add-account')}
               className="bg-grad-primary shadow-glow-primary rounded-full px-5 py-2.5 text-sm font-medium text-white"
             >
-              Add Account
+              Add account
             </button>
           </div>
         )}

@@ -17703,6 +17703,4510 @@
     {
       "fn": "computeBudgetStatuses",
       "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 4853.5,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 55146.5,
+          "percent": 8.089166666666667,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 1136,
+          "carryover": 45486,
+          "limit": 50486,
+          "remaining": 49350,
+          "percent": 2.250128748563958,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "carryover": 29043,
+          "limit": 32043,
+          "remaining": 30042.75,
+          "percent": 6.242393034360079,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 1407,
+          "limit": 1907,
+          "remaining": 1608,
+          "percent": 15.6790770844258,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 2000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": -100.25,
+          "percent": 111.1388888888889,
+          "isOver": true
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 418,
+          "carryover": 6815,
+          "limit": 7615,
+          "remaining": 7197,
+          "percent": 5.489166119500985,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-13T18:30:00.000Z",
+            "end": "2026-06-20T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-05-31T18:30:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 24957.3,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 35042.7,
+          "percent": 41.595499999999994,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 499,
+          "carryover": 51571,
+          "limit": 56571,
+          "remaining": 56072,
+          "percent": 0.8820773894751728,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 909,
+          "carryover": 26813.25,
+          "limit": 29813.25,
+          "remaining": 28904.25,
+          "percent": 3.048979899876733,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0.30000000000000004,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 3999.7,
+          "percent": 0.007500000000000001,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 1005,
+          "limit": 1505,
+          "remaining": 1206,
+          "percent": 19.867109634551493,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 2000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 7046,
+          "limit": 7846,
+          "remaining": 7846,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 22000,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": -1000,
+          "percent": 104.76190476190477,
+          "isOver": true
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-05-24T18:29:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 434,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 59566,
+          "percent": 0.7233333333333333,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 50773,
+          "limit": 55773,
+          "remaining": 55773,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 26813.25,
+          "limit": 29813.25,
+          "remaining": 29813.25,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 804,
+          "limit": 1304,
+          "remaining": 1005,
+          "percent": 22.929447852760738,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 282000,
+          "limit": 307000,
+          "remaining": 307000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 135,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 1865,
+          "percent": 6.75,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 6397,
+          "limit": 7197,
+          "remaining": 7197,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-01-14T18:30:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 6156.25,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 53843.75,
+          "percent": 10.260416666666666,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 951,
+          "carryover": 0,
+          "limit": 5000,
+          "remaining": 4049,
+          "percent": 19.02,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "carryover": 29257.5,
+          "limit": 32257.5,
+          "remaining": 30257.25,
+          "percent": 6.200883515461521,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 340.75,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 3659.25,
+          "percent": 8.51875,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 500,
+          "remaining": 500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 340.75,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 1659.25,
+          "percent": 17.0375,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 1446,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 54,
+          "percent": 96.39999999999999,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": -100.25,
+          "percent": 111.1388888888889,
+          "isOver": true
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 418,
+          "carryover": 6017,
+          "limit": 6817,
+          "remaining": 6399,
+          "percent": 6.131729499779962,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-10T18:30:00.000Z",
+            "end": "2026-01-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-12-31T18:29:00.000Z",
+          "weekStartsOn": 0
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 60000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 60000,
+          "limit": 65000,
+          "remaining": 65000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 36000,
+          "limit": 39000,
+          "remaining": 39000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 6000,
+          "limit": 6500,
+          "remaining": 6500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 24000,
+          "limit": 26000,
+          "remaining": 26000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 9600,
+          "limit": 10400,
+          "remaining": 10400,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-26T18:30:00.000Z",
+            "end": "2027-01-02T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-overall",
+          "categoryId": "",
+          "amount": 60000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 10222.25,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 24957.3,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 434,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 4512,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 3394.75,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 3155.5,
+          "limit": 60000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-food",
+          "categoryId": "cat-1",
+          "amount": 5000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-01-15T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 7522.5,
+          "limit": 53008.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 499,
+          "limit": 48507.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 43507.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 1212.5,
+          "limit": 39720,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 1099,
+          "limit": 35819,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 1222,
+          "limit": 32041,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-groc",
+          "categoryId": "cat-25",
+          "amount": 3000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-10-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 29043,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 909,
+          "limit": 26952,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 23952,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "limit": 22952.25,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 19952.25,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 985.5,
+          "limit": 17937.75,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-disc",
+          "categoryId": "",
+          "amount": 4000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z",
+          "labelId": "lbl-2"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 1363.25,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0.30000000000000004,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 340.75,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 985.5,
+          "limit": 4000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-gym",
+          "categoryId": "cat-29",
+          "amount": 500,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-05-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1706,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1505,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1304,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1103,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 902,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 701,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-travel",
+          "categoryId": "cat-15",
+          "amount": 25000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-01-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 300000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 275000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 250000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 225000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 200000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 175000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-ent",
+          "categoryId": "cat-4",
+          "amount": 0,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-transport",
+          "categoryId": "cat-2",
+          "amount": 2000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-09-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": []
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-util",
+          "categoryId": "cat-5",
+          "amount": 1500,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "not a date"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": []
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-home",
+          "categoryId": "cat-32",
+          "amount": 900,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "limit": 900,
+          "isOver": true
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-subs",
+          "categoryId": "cat-18",
+          "amount": 800,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 649,
+          "limit": 7464,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 6664,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 5864,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 5064,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 418,
+          "limit": 4682,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 649,
+          "limit": 4531,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-emptylabel",
+          "categoryId": "cat-28",
+          "amount": 21000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z",
+          "labelId": ""
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 0
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-06T18:30:00.000Z",
+            "end": "2026-06-13T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-30T18:30:00.000Z",
+            "end": "2026-06-06T18:29:59.999Z"
+          },
+          "spent": 22000,
+          "limit": 21000,
+          "isOver": true
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-23T18:30:00.000Z",
+            "end": "2026-05-30T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-16T18:30:00.000Z",
+            "end": "2026-05-23T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-09T18:30:00.000Z",
+            "end": "2026-05-16T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-02T18:30:00.000Z",
+            "end": "2026-05-09T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 3717.5,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 56282.5,
+          "percent": 6.195833333333333,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 44350,
+          "limit": 49350,
+          "remaining": 49350,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "carryover": 29043,
+          "limit": 32043,
+          "remaining": 30042.75,
+          "percent": 6.242393034360079,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 1407,
+          "limit": 1907,
+          "remaining": 1608,
+          "percent": 15.6790770844258,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 2000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": -100.25,
+          "percent": 111.1388888888889,
+          "isOver": true
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 418,
+          "carryover": 6815,
+          "limit": 7615,
+          "remaining": 7197,
+          "percent": 5.489166119500985,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-14T18:30:00.000Z",
+            "end": "2026-06-21T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-05-31T18:30:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 25287.3,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 34712.7,
+          "percent": 42.1455,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 180,
+          "carryover": 51252,
+          "limit": 56252,
+          "remaining": 56072,
+          "percent": 0.3199886226267511,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 909,
+          "carryover": 26813.25,
+          "limit": 29813.25,
+          "remaining": 28904.25,
+          "percent": 3.048979899876733,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0.30000000000000004,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 3999.7,
+          "percent": 0.007500000000000001,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 1005,
+          "limit": 1505,
+          "remaining": 1206,
+          "percent": 19.867109634551493,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 2000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 649,
+          "carryover": 7046,
+          "limit": 7846,
+          "remaining": 7197,
+          "percent": 8.271730818251338,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 22000,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": -1000,
+          "percent": 104.76190476190477,
+          "isOver": true
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-05-24T18:29:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 1571.5,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 58428.5,
+          "percent": 2.6191666666666666,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 1212.5,
+          "carryover": 51985.5,
+          "limit": 56985.5,
+          "remaining": 55773,
+          "percent": 2.1277342481859423,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 26813.25,
+          "limit": 29813.25,
+          "remaining": 29813.25,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 299,
+          "carryover": 603,
+          "limit": 1103,
+          "remaining": 804,
+          "percent": 27.107887579329105,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 282000,
+          "limit": 307000,
+          "remaining": 307000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 60,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 1940,
+          "percent": 3,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 6397,
+          "limit": 7197,
+          "remaining": 7197,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-01-14T18:30:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 5815.5,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 54184.5,
+          "percent": 9.692499999999999,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 951,
+          "carryover": 0,
+          "limit": 5000,
+          "remaining": 4049,
+          "percent": 19.02,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "carryover": 29257.5,
+          "limit": 32257.5,
+          "remaining": 30257.25,
+          "percent": 6.200883515461521,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 500,
+          "remaining": 500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 2000,
+          "remaining": 2000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 1446,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 54,
+          "percent": 96.39999999999999,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": -100.25,
+          "percent": 111.1388888888889,
+          "isOver": true
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 418,
+          "carryover": 6017,
+          "limit": 6817,
+          "remaining": 6399,
+          "percent": 6.131729499779962,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-01-11T18:30:00.000Z",
+            "end": "2026-01-18T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
+        [
+          {
+            "id": "b-overall",
+            "categoryId": "",
+            "amount": 60000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-food",
+            "categoryId": "cat-1",
+            "amount": 5000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-01-15T04:30:00.000Z"
+          },
+          {
+            "id": "b-groc",
+            "categoryId": "cat-25",
+            "amount": 3000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-10-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-disc",
+            "categoryId": "",
+            "amount": 4000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": "lbl-2"
+          },
+          {
+            "id": "b-gym",
+            "categoryId": "cat-29",
+            "amount": 500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-05-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-travel",
+            "categoryId": "cat-15",
+            "amount": 25000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-01-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-ent",
+            "categoryId": "cat-4",
+            "amount": 0,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-transport",
+            "categoryId": "cat-2",
+            "amount": 2000,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2026-09-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-util",
+            "categoryId": "cat-5",
+            "amount": 1500,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "not a date"
+          },
+          {
+            "id": "b-home",
+            "categoryId": "cat-32",
+            "amount": 900,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-subs",
+            "categoryId": "cat-18",
+            "amount": 800,
+            "period": "weekly",
+            "rollover": true,
+            "createdAt": "2025-11-01T04:30:00.000Z"
+          },
+          {
+            "id": "b-emptylabel",
+            "categoryId": "cat-28",
+            "amount": 21000,
+            "period": "weekly",
+            "rollover": false,
+            "createdAt": "2025-11-01T04:30:00.000Z",
+            "labelId": ""
+          }
+        ],
+        "@ledger.transactions",
+        {
+          "now": "2026-12-31T18:29:00.000Z",
+          "weekStartsOn": 1
+        }
+      ],
+      "out": [
+        {
+          "budget": "b-overall",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 60000,
+          "remaining": 60000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-food",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 60000,
+          "limit": 65000,
+          "remaining": 65000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-groc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 36000,
+          "limit": 39000,
+          "remaining": 39000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-disc",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 4000,
+          "remaining": 4000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-gym",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 6000,
+          "limit": 6500,
+          "remaining": 6500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-travel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 300000,
+          "limit": 325000,
+          "remaining": 325000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-ent",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 0,
+          "remaining": 0,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-transport",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 24000,
+          "limit": 26000,
+          "remaining": 26000,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-util",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 1500,
+          "remaining": 1500,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-home",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 900,
+          "remaining": 900,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-subs",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 9600,
+          "limit": 10400,
+          "remaining": 10400,
+          "percent": 0,
+          "isOver": false
+        },
+        {
+          "budget": "b-emptylabel",
+          "range": {
+            "type": "weekly",
+            "start": "2026-12-27T18:30:00.000Z",
+            "end": "2027-01-03T18:29:59.999Z"
+          },
+          "spent": 0,
+          "carryover": 0,
+          "limit": 21000,
+          "remaining": 21000,
+          "percent": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-overall",
+          "categoryId": "",
+          "amount": 60000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 10709.25,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 25287.3,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 693,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 1571.5,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 6395.25,
+          "limit": 60000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 2283.5,
+          "limit": 60000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-food",
+          "categoryId": "cat-1",
+          "amount": 5000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-01-15T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 8658.5,
+          "limit": 53008.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 180,
+          "limit": 48188.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 319,
+          "limit": 43507.5,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 1212.5,
+          "limit": 39720,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 1099,
+          "limit": 35819,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 350,
+          "limit": 31169,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-groc",
+          "categoryId": "cat-25",
+          "amount": 3000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-10-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 29043,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 909,
+          "limit": 26952,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 23952,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 20952,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 2000.25,
+          "limit": 19952.25,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 985.5,
+          "limit": 17937.75,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-disc",
+          "categoryId": "",
+          "amount": 4000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z",
+          "labelId": "lbl-2"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 1363.25,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0.30000000000000004,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 340.75,
+          "limit": 4000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 985.5,
+          "limit": 4000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-gym",
+          "categoryId": "cat-29",
+          "amount": 500,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-05-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1706,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1505,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1304,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 1103,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 902,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 299,
+          "limit": 701,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-travel",
+          "categoryId": "cat-15",
+          "amount": 25000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-01-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 300000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 275000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 250000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 225000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 200000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 175000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-ent",
+          "categoryId": "cat-4",
+          "amount": 0,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 0,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-transport",
+          "categoryId": "cat-2",
+          "amount": 2000,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2026-09-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": []
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-util",
+          "categoryId": "cat-5",
+          "amount": 1500,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "not a date"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": []
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-home",
+          "categoryId": "cat-32",
+          "amount": 900,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 1000.25,
+          "limit": 900,
+          "isOver": true
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 900,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-subs",
+          "categoryId": "cat-18",
+          "amount": 800,
+          "period": "weekly",
+          "rollover": true,
+          "createdAt": "2025-11-01T04:30:00.000Z"
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 6815,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 649,
+          "limit": 6664,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 5864,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 5064,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 418,
+          "limit": 4682,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 649,
+          "limit": 4531,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetHistory",
+      "args": [
+        {
+          "id": "b-emptylabel",
+          "categoryId": "cat-28",
+          "amount": 21000,
+          "period": "weekly",
+          "rollover": false,
+          "createdAt": "2025-11-01T04:30:00.000Z",
+          "labelId": ""
+        },
+        "@ledger.transactions",
+        {
+          "now": "2026-06-18T10:00:00.000Z",
+          "weekStartsOn": 1
+        },
+        6
+      ],
+      "out": [
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-06-07T18:30:00.000Z",
+            "end": "2026-06-14T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-31T18:30:00.000Z",
+            "end": "2026-06-07T18:29:59.999Z"
+          },
+          "spent": 22000,
+          "limit": 21000,
+          "isOver": true
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-24T18:30:00.000Z",
+            "end": "2026-05-31T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-17T18:30:00.000Z",
+            "end": "2026-05-24T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-10T18:30:00.000Z",
+            "end": "2026-05-17T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        },
+        {
+          "range": {
+            "type": "weekly",
+            "start": "2026-05-03T18:30:00.000Z",
+            "end": "2026-05-10T18:29:59.999Z"
+          },
+          "spent": 0,
+          "limit": 21000,
+          "isOver": false
+        }
+      ]
+    },
+    {
+      "fn": "computeBudgetStatuses",
+      "args": [
         "@ledger.budgets",
         [],
         {

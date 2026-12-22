@@ -8,6 +8,7 @@ import {
   PERIOD_TYPES,
   PERIOD_LABELS,
   normalizeMonthStartDay,
+  normalizeWeekStartsOn,
   type PeriodType,
 } from '@/utils/period';
 import { CategoryIcon } from '@/components/categories/CategoryIcon';
@@ -56,12 +57,13 @@ export function PeriodComparison() {
   const categories = useFinanceStore((s) => s.categories);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const monthStartDay = normalizeMonthStartDay(useFinanceStore((s) => s.settings.monthStartDay));
+  const weekStartsOn = normalizeWeekStartsOn(useFinanceStore((s) => s.settings.weekStartsOn));
 
   const [type, setType] = useState<PeriodType>('monthly');
 
   const comparison = useMemo(
-    () => buildPeriodComparison(transactions, { type, monthStartDay }),
-    [transactions, type, monthStartDay],
+    () => buildPeriodComparison(transactions, { type, monthStartDay, weekStartsOn }),
+    [transactions, type, monthStartDay, weekStartsOn],
   );
 
   // Destructured first: a dependency literally named `current` reads as a ref to the lint rules.

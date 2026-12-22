@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cleanAmountInput,
   formatCurrency,
   formatDayMonth,
   formatFullDate,
@@ -102,5 +103,21 @@ describe('localDayKey / todayKey', () => {
 
   it('formats today from local fields', () => {
     expect(todayKey(new Date(2026, 9, 1, 0, 10))).toBe('2026-10-01');
+  });
+});
+
+describe('cleanAmountInput', () => {
+  it('keeps what an amount can be and drops the rest', () => {
+    expect(cleanAmountInput('₹1,22,999.5', '')).toBe('122999.5');
+    expect(cleanAmountInput('', '12')).toBe('');
+    expect(cleanAmountInput('.5', '')).toBe('0.5');
+    expect(cleanAmountInput('12.', '12')).toBe('12.');
+    expect(cleanAmountInput('05', '0')).toBe('5');
+  });
+
+  it('stops at two decimals, one dot and ten digits', () => {
+    expect(cleanAmountInput('12.345', '12.34')).toBe('12.34');
+    expect(cleanAmountInput('1.2.3', '1.2')).toBe('1.2');
+    expect(cleanAmountInput('12345678901', '1234567890')).toBe('1234567890');
   });
 });

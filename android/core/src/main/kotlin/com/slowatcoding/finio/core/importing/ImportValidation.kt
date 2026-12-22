@@ -41,6 +41,7 @@ import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.model.wireName
 import com.slowatcoding.finio.core.notify.MAX_NOTIFY_LEAD_DAYS
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
+import com.slowatcoding.finio.core.period.normalizeWeekStartsOn
 import com.slowatcoding.finio.core.store.ImportedAccount
 import com.slowatcoding.finio.core.store.ruleInterval
 import com.slowatcoding.finio.core.util.jsTrim
@@ -566,6 +567,7 @@ private fun parseSettings(value: JsonElement?): Settings? {
         userName = asId(value["userName"]) ?: d.userName,
         autoLocalBackup = flag("autoLocalBackup", d.autoLocalBackup),
         monthStartDay = normalizeMonthStartDay(value["monthStartDay"]),
+        weekStartsOn = normalizeWeekStartsOn(value["weekStartsOn"]),
         hideAmounts = flag("hideAmounts", d.hideAmounts),
         notificationsEnabled = flag("notificationsEnabled", d.notificationsEnabled),
         notifyBills = flag("notifyBills", d.notifyBills),

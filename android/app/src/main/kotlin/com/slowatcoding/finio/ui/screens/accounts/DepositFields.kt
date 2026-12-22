@@ -21,7 +21,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.slowatcoding.finio.core.deposit.DEPOSIT_COMPOUNDING_OPTIONS
 import com.slowatcoding.finio.core.deposit.depositInvested
 import com.slowatcoding.finio.core.deposit.depositMaturityAmount
@@ -161,7 +160,7 @@ fun DepositFields(
     val m = { n: Double -> money(n) }
 
     Column {
-        FieldLabel(if (isFd) "Amount" else "Monthly Installment")
+        FieldLabel(if (isFd) "Amount" else "Monthly installment")
         if (locked) {
             LockedField(m(jsParseFloat(values.amount) ?: 0.0))
         } else {
@@ -171,10 +170,11 @@ fun DepositFields(
 
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
-            FieldLabel("Interest Rate (% p.a.)")
+            FieldLabel("Interest rate (% p.a.)")
             FinioTextField(
-                values.interestRate,
-                { onChange(values.copy(interestRate = it)) },
+                value = values.interestRate,
+                label = "Interest rate (% p.a.)",
+                onValueChange = { onChange(values.copy(interestRate = it)) },
                 placeholder = "e.g. 6.65",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             )
@@ -183,6 +183,7 @@ fun DepositFields(
             if (isFd) {
                 FieldLabel("Compounding")
                 FinioSelect(
+                    label = "Compounding",
                     value = values.compounding,
                     options = DEPOSIT_COMPOUNDING_OPTIONS.map { SelectOption(it.value, it.label) },
                     onValueChange = { onChange(values.copy(compounding = it)) },
@@ -191,8 +192,9 @@ fun DepositFields(
             } else {
                 FieldLabel("Period (months)")
                 FinioTextField(
-                    values.tenureMonths,
-                    { onChange(values.copy(tenureMonths = it)) },
+                    value = values.tenureMonths,
+                    label = "Period (months)",
+                    onValueChange = { onChange(values.copy(tenureMonths = it)) },
                     placeholder = "e.g. 36",
                     enabled = !locked,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -204,13 +206,13 @@ fun DepositFields(
     Column {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
-                FieldLabel(if (isFd) "Investment Date" else "First Installment")
-                FinioDatePicker(values.startDate, { onChange(values.copy(startDate = it)) }, enabled = !locked)
+                FieldLabel(if (isFd) "Investment date" else "First installment")
+                FinioDatePicker(values.startDate, { onChange(values.copy(startDate = it)) }, enabled = !locked, label = if (isFd) "Investment date" else "First installment")
             }
             if (isFd) {
                 Column(Modifier.weight(1f)) {
-                    FieldLabel("Maturity Date")
-                    FinioDatePicker(values.maturityDate, { onChange(values.copy(maturityDate = it)) })
+                    FieldLabel("Maturity date")
+                    FinioDatePicker(values.maturityDate, { onChange(values.copy(maturityDate = it)) }, label = "Maturity date")
                 }
             } else {
                 Box(Modifier.weight(1f))
@@ -221,14 +223,14 @@ fun DepositFields(
             Text(
                 "The installment is deducted on this day every month.",
                 Modifier.padding(top = 8.dp),
-                style = FinioType.micro.copy(fontSize = 10.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal),
+                style = FinioType.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal),
                 color = colors.mutedForeground,
             )
         }
     }
 
     Column {
-        FieldLabel(if (isFd) "Funded From & Redeemed To" else "Deduct From & Pay Out To")
+        FieldLabel(if (isFd) "Funded from & redeemed to" else "Deduct from & pay out to")
         when {
             locked -> LockedField(linkedName ?: "Unknown account")
             linkableAccounts.isEmpty() -> Text(
@@ -241,7 +243,7 @@ fun DepositFields(
                 options = linkableAccounts.map { SelectOption(it.id, it.name) },
                 onValueChange = { onChange(values.copy(linkedAccountId = it)) },
                 placeholder = "Choose account",
-                title = if (isFd) "Funded From & Redeemed To" else "Deduct From & Pay Out To",
+                title = if (isFd) "Funded from & redeemed to" else "Deduct from & pay out to",
             )
         }
     }

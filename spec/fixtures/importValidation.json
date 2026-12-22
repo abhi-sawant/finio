@@ -48818,6 +48818,7 @@
             "userName": "Asha",
             "autoLocalBackup": true,
             "monthStartDay": 25,
+            "weekStartsOn": 0,
             "onboardedAt": "2026-01-01T00:00:00.000Z",
             "hideAmounts": true,
             "notificationsEnabled": true,
@@ -49091,6 +49092,7 @@
             "userName": "Asha",
             "autoLocalBackup": true,
             "monthStartDay": 25,
+            "weekStartsOn": 0,
             "hideAmounts": true,
             "notificationsEnabled": true,
             "notifyBills": false,
@@ -49310,6 +49312,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -49544,6 +49547,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -49746,6 +49750,672 @@
     },
     {
       "fn": "validateBackup",
+      "name": "weekStartsOn Monday",
+      "args": [
+        {
+          "settings": {
+            "weekStartsOn": 1
+          }
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "settings": {
+            "theme": "system",
+            "trackingMode": "full",
+            "amoledDark": false,
+            "userName": "",
+            "autoLocalBackup": false,
+            "monthStartDay": 1,
+            "weekStartsOn": 1,
+            "hideAmounts": false,
+            "notificationsEnabled": false,
+            "notifyBills": true,
+            "notifyBudgets": true,
+            "notifyCreditDue": true,
+            "notifyLeadDays": 2,
+            "notifyDailyLog": true
+          }
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "weekStartsOn Monday",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "weekStartsOn unusable",
+      "args": [
+        {
+          "settings": {
+            "weekStartsOn": 6
+          }
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "settings": {
+            "theme": "system",
+            "trackingMode": "full",
+            "amoledDark": false,
+            "userName": "",
+            "autoLocalBackup": false,
+            "monthStartDay": 1,
+            "weekStartsOn": 1,
+            "hideAmounts": false,
+            "notificationsEnabled": false,
+            "notifyBills": true,
+            "notifyBudgets": true,
+            "notifyCreditDue": true,
+            "notifyLeadDays": 2,
+            "notifyDailyLog": true
+          }
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "weekStartsOn unusable",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
+      "name": "weekStartsOn text",
+      "args": [
+        {
+          "settings": {
+            "weekStartsOn": "0"
+          }
+        },
+        "2026-10-05T09:00:00.000Z"
+      ],
+      "out": {
+        "meta": {},
+        "data": {
+          "settings": {
+            "theme": "system",
+            "trackingMode": "full",
+            "amoledDark": false,
+            "userName": "",
+            "autoLocalBackup": false,
+            "monthStartDay": 1,
+            "weekStartsOn": 1,
+            "hideAmounts": false,
+            "notificationsEnabled": false,
+            "notifyBills": true,
+            "notifyBudgets": true,
+            "notifyCreditDue": true,
+            "notifyLeadDays": 2,
+            "notifyDailyLog": true
+          }
+        },
+        "report": {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "fn": "hasImportableData",
+      "name": "weekStartsOn text",
+      "args": [
+        {
+          "counts": {
+            "accounts": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "transactions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "categories": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "labels": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "budgets": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "recurring": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "templates": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goals": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "goalContributions": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "people": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "debtEntries": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "netWorthSnapshots": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loans": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            },
+            "loanPrepayments": {
+              "present": false,
+              "total": 0,
+              "accepted": 0,
+              "rejected": 0
+            }
+          },
+          "hasSettings": true,
+          "issues": [],
+          "warnings": []
+        }
+      ],
+      "out": true
+    },
+    {
+      "fn": "validateBackup",
       "name": "monthStartDay 0",
       "args": [
         {
@@ -49766,6 +50436,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -49988,6 +50659,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 28,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -50211,6 +50883,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 15,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -50434,6 +51107,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -50655,6 +51329,7 @@
             "userName": "  Asha ",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -50902,6 +51577,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -57979,6 +58655,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -59979,6 +60656,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,
@@ -61538,6 +62216,7 @@
             "userName": "",
             "autoLocalBackup": false,
             "monthStartDay": 1,
+            "weekStartsOn": 1,
             "hideAmounts": false,
             "notificationsEnabled": false,
             "notifyBills": true,

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Palette, CalendarRange, Moon, Receipt } from 'lucide-react';
+import { User, Palette, CalendarDays, CalendarRange, Moon, Receipt } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { api } from '@/services/api';
@@ -26,6 +26,7 @@ import {
   MAX_MONTH_START_DAY,
   MIN_MONTH_START_DAY,
   normalizeMonthStartDay,
+  normalizeWeekStartsOn,
   periodLabel,
   periodRange,
 } from '@/utils/period';
@@ -57,6 +58,7 @@ export function ProfileSection() {
   const [showMonthStartPicker, setShowMonthStartPicker] = useState(false);
 
   const monthStartDay = normalizeMonthStartDay(settings.monthStartDay);
+  const weekStartsOn = normalizeWeekStartsOn(settings.weekStartsOn);
   const currentCycleLabel = periodLabel(
     periodRange('monthly', new Date(), monthStartDay),
     monthStartDay,
@@ -166,6 +168,28 @@ export function ProfileSection() {
           >
             {formatOrdinal(monthStartDay)}
           </button>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 p-4">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <CalendarDays size={18} className="text-muted-foreground shrink-0" />
+            <div className="min-w-0">
+              <p className="text-sm font-medium">Week starts on</p>
+              <p className="text-muted-foreground text-xs">Used by calendars and weekly budgets</p>
+            </div>
+          </div>
+          <Select
+            value={String(weekStartsOn)}
+            onValueChange={(v) => updateSettings({ weekStartsOn: v === '0' ? 0 : 1 })}
+          >
+            <SelectTrigger aria-label="Week starts on">
+              <SelectValue>{weekStartsOn === 0 ? 'Sunday' : 'Monday'}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1">Monday</SelectItem>
+              <SelectItem value="0">Sunday</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         <Dialog open={showMonthStartPicker} onOpenChange={setShowMonthStartPicker}>

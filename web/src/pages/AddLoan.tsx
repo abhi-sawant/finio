@@ -258,7 +258,7 @@ export default function AddLoan() {
 
   return (
     <>
-      <Header innerClassName="lg:max-w-xl">
+      <Header innerClassName="rail:max-w-xl">
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
@@ -272,7 +272,7 @@ export default function AddLoan() {
         )}
       </Header>
 
-      <Main className="lg:max-w-xl">
+      <Main className="rail:max-w-xl">
         {!existing && (
           <div
             role="radiogroup"

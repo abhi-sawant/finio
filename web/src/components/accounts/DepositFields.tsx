@@ -64,7 +64,7 @@ export function DepositFields({
   return (
     <>
       <div>
-        <Label className={fieldLabel}>{isFd ? 'Amount' : 'Monthly Installment'}</Label>
+        <Label className={fieldLabel}>{isFd ? 'Amount' : 'Monthly installment'}</Label>
         {locked ? (
           <p className="bg-muted border-border flex h-10 items-center rounded-sm border px-3 text-base md:text-sm">
             {money(parseFloat(values.amount) || 0)}
@@ -77,7 +77,7 @@ export function DepositFields({
       <div className="grid grid-cols-2 gap-3">
         <div>
           <Label htmlFor="depositRate" className={fieldLabel}>
-            Interest Rate (% p.a.)
+            Interest rate (% p.a.)
           </Label>
           <Input
             id="depositRate"
@@ -132,7 +132,7 @@ export function DepositFields({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <Label className={fieldLabel}>{isFd ? 'Investment Date' : 'First Installment'}</Label>
+          <Label className={fieldLabel}>{isFd ? 'Investment date' : 'First installment'}</Label>
           <DatePicker
             value={values.startDate}
             onChange={(startDate) => onChange({ startDate })}
@@ -141,7 +141,7 @@ export function DepositFields({
         </div>
         {isFd && (
           <div>
-            <Label className={fieldLabel}>Maturity Date</Label>
+            <Label className={fieldLabel}>Maturity date</Label>
             <DatePicker
               value={values.maturityDate}
               onChange={(maturityDate) => onChange({ maturityDate })}
@@ -150,14 +150,14 @@ export function DepositFields({
         )}
       </div>
       {!isFd && (
-        <p className="text-muted-foreground -mt-2 text-[10px]">
+        <p className="text-muted-foreground -mt-2 text-xs">
           The installment is deducted on this day every month.
         </p>
       )}
 
       <div>
         <Label className={fieldLabel}>
-          {isFd ? 'Funded From & Redeemed To' : 'Deduct From & Pay Out To'}
+          {isFd ? 'Funded from & redeemed to' : 'Deduct from & pay out to'}
         </Label>
         {locked ? (
           <p className="bg-muted border-border flex h-10 items-center rounded-sm border px-3 text-base md:text-sm">

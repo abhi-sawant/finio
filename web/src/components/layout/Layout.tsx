@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Plus, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,6 +8,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { syncFromOtherWindows } from '@/store/financeStorage';
 import { useLongPress } from '@/hooks/useLongPress';
 import { useToday } from '@/hooks/useToday';
+import { useScrollingDown } from '@/hooks/useScrollingDown';
 import { formatCurrency } from '@/utils/formatters';
 import { isSessionExpiredError } from '@/services/api';
 import { autoBackupIfNeeded, autoLocalBackupIfNeeded } from '@/services/backup';
@@ -40,6 +41,7 @@ export function Layout() {
     location.pathname === '/tools' ||
     moreNavItems.some((i) => location.pathname.startsWith(i.path));
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const scrollingDown = useScrollingDown();
   const { firedRef: fabLongPressFiredRef, handlers: fabLongPressHandlers } = useLongPress(() =>
     setTemplatesOpen(true),
   );
@@ -163,14 +165,14 @@ export function Layout() {
 
   return (
     <>
-      {/* Desktop sidebar (lg+) sits beside the content column; #root itself stays a plain
+      {/* Sidebar (a slim rail on tablets, full width on lg+) sits beside the content column; #root itself stays a plain
           flex-col so standalone (non-Layout) routes don't inherit a row direction meant only
           for this layout. */}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <Sidebar />
 
         {/* Content column */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:pl-60">
+        <div className="rail:pl-20 flex min-h-0 min-w-0 flex-1 flex-col lg:pl-60">
           <Outlet />
         </div>
       </div>
@@ -196,8 +198,12 @@ export function Layout() {
           }}
           data-slot="fab"
           className={cn(
-            'bg-coin fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full transition-transform active:scale-95 in-data-[tx-selecting]:hidden lg:hidden',
+            'bg-coin rail:hidden fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full transition-[transform,opacity] duration-200 active:scale-95 in-data-[tx-selecting]:hidden',
             hideFab && 'hidden',
+            // Out of the way while reading down a list; back on the way up, or for the keyboard.
+            scrollingDown &&
+              !templatesOpen &&
+              'pointer-events-none translate-y-6 opacity-0 focus-visible:translate-y-0 focus-visible:opacity-100',
           )}
           style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 5.5rem)' }}
           aria-label="Add transaction. Long-press for templates."
@@ -212,7 +218,7 @@ export function Layout() {
       {/* Bottom Nav — mobile only */}
       <nav
         data-slot="tab-bar"
-        className="pb-safe glass-chrome fixed right-0 left-0 z-40 flex w-full items-center border-t border-[var(--glass-border)] px-2 pt-2 shadow-[0_-12px_30px_-22px_rgb(40_26_110/0.45)] lg:hidden"
+        className="pb-safe glass-chrome rail:hidden fixed right-0 left-0 z-40 flex w-full items-center border-t border-[var(--glass-border)] px-2 pt-2 shadow-[0_-12px_30px_-22px_rgb(40_26_110/0.45)]"
         style={{ bottom: 0 }}
       >
         {navTabs
@@ -221,9 +227,9 @@ export function Layout() {
             const isActive = isTabActive(location.pathname, tab.path);
             const Icon = tab.icon;
             return (
-              <button
+              <Link
                 key={tab.path}
-                onClick={() => navigate(tab.path)}
+                to={tab.path}
                 aria-current={isActive ? 'page' : undefined}
                 data-slot="tab"
                 className={cn(
@@ -238,11 +244,11 @@ export function Layout() {
                   aria-hidden="true"
                 />
                 <span className="text-xs font-medium">{tab.label}</span>
-              </button>
+              </Link>
             );
           })}
-        <button
-          onClick={() => navigate('/tools')}
+        <Link
+          to="/tools"
           aria-current={location.pathname === '/tools' ? 'page' : undefined}
           data-slot="tab"
           className={cn(
@@ -257,7 +263,7 @@ export function Layout() {
             aria-hidden="true"
           />
           <span className="text-xs font-medium">Tools</span>
-        </button>
+        </Link>
       </nav>
     </>
   );

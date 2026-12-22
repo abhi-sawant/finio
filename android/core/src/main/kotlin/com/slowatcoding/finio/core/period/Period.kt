@@ -39,8 +39,18 @@ fun BudgetPeriod.toPeriodType(): PeriodType = when (this) {
     BudgetPeriod.Yearly -> PeriodType.Yearly
 }
 
-/** Weeks run Monday–Sunday. */
-const val WEEK_STARTS_ON = 1
+/** 0 = Sunday, 1 = Monday. Monday keeps a weekend inside one weekly budget. */
+const val DEFAULT_WEEK_STARTS_ON = 1
+
+/** Coerce anything persisted or imported into a usable first day of the week. */
+fun normalizeWeekStartsOn(value: Any?): Int {
+    val n: Double? = when (value) {
+        is Number -> value.toDouble()
+        is JsonPrimitive -> if (value.isString) null else value.doubleOrNull
+        else -> null
+    }
+    return if (n == 0.0) 0 else DEFAULT_WEEK_STARTS_ON
+}
 
 const val MIN_MONTH_START_DAY = 1
 /** 29–31 don't exist in every month, so a cycle can never be anchored past the 28th. */
@@ -95,9 +105,14 @@ fun yearPeriodStart(date: Instant, monthStartDay: Int = DEFAULT_MONTH_START_DAY)
     return if (date.toEpochMilli() >= anchor.toEpochMilli()) anchor else addYears(anchor, -1)
 }
 
-fun periodStart(type: PeriodType, date: Instant, monthStartDay: Int = DEFAULT_MONTH_START_DAY): Instant =
+fun periodStart(
+    type: PeriodType,
+    date: Instant,
+    monthStartDay: Int = DEFAULT_MONTH_START_DAY,
+    weekStartsOn: Int = DEFAULT_WEEK_STARTS_ON,
+): Instant =
     when (type) {
-        PeriodType.Weekly -> startOfWeek(date, WEEK_STARTS_ON)
+        PeriodType.Weekly -> startOfWeek(date, weekStartsOn)
         PeriodType.Monthly -> monthPeriodStart(date, monthStartDay)
         PeriodType.Yearly -> yearPeriodStart(date, monthStartDay)
     }
@@ -113,8 +128,13 @@ private fun rangeFromStart(type: PeriodType, start: Instant): PeriodRange =
     PeriodRange(type, start, Instant.ofEpochMilli(addPeriods(type, start, 1).toEpochMilli() - 1))
 
 /** The period of [type] that contains [date]. */
-fun periodRange(type: PeriodType, date: Instant, monthStartDay: Int = DEFAULT_MONTH_START_DAY): PeriodRange =
-    rangeFromStart(type, periodStart(type, date, monthStartDay))
+fun periodRange(
+    type: PeriodType,
+    date: Instant,
+    monthStartDay: Int = DEFAULT_MONTH_START_DAY,
+    weekStartsOn: Int = DEFAULT_WEEK_STARTS_ON,
+): PeriodRange =
+    rangeFromStart(type, periodStart(type, date, monthStartDay, weekStartsOn))
 
 /** The period [delta] whole periods away from [range] (negative = earlier). */
 fun shiftPeriod(range: PeriodRange, delta: Int): PeriodRange =
