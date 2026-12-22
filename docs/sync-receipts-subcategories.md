@@ -1,9 +1,30 @@
 # Sync, receipts and subcategories — plan for F12, F9 and F10
 
-Status: **planned, nothing here is built.** Written 22 December 2026, on branch `data-safety`, after F1–F8
-and F11.
+Status: **future scope. Nothing here is built or scheduled.** Written 22 December 2026, after F1–F8 and F11,
+and set aside the same day.
 
-Build in this order:
+## If this is picked up again
+
+A review on 22 December 2026 suggested a smaller scope than the full plan below. These are suggestions, not
+decisions:
+
+- **F9 doesn't need sync.** A photo never changes once added, so there is nothing to merge. Start with
+  photos on the device plus the zip export, and say clearly that unexported photos are lost with the device.
+  An encrypted cloud copy, using the backup key, can follow.
+- **F12 is only worth it for someone who edits on more than one device.** Households aren't wanted for now.
+  Without them, one encrypted, compressed file per user with a version number could replace the row tables,
+  key pairs, invites and ledger switcher: download, merge on the device, upload, and repeat if the version
+  moved. Measure the file size on a realistic ledger first. Still needed: the three-way merge, shared ids for
+  automatic rows (3.6), the deletion guards (3.4), keeping unknown fields (3.7) and a remembered key.
+- **F10 is optional.** Its gain is a combined total and budget over several categories. Separate categories
+  or a label with its own budget come close today. Build it only if that total is missed.
+
+Suggested order: F9 on the device, F12 phase 0, single-person sync if needed, cloud copy of photos, then F10
+if wanted.
+
+## The full plan
+
+The original order, with households included:
 
 1. **F12 — real sync**, first between one person's devices, then shared with a household.
 2. **F9 — receipt photos**, which need sync's encrypted storage.
@@ -382,7 +403,7 @@ subcategories first.
 - `store/useFinanceStore.ts`, `data/sampleData.ts`, and the Android file of the same name for each
 
 The picker shows the most used categories first (`frequentCategoryIds`), then groups the rest under their
-parents. Turn none of the 35 built-in categories into children; people have history on them.
+parents. Turn none of the built-in categories into children; people have history on them.
 
 ### Account groups
 
@@ -410,8 +431,8 @@ agree, and a version 2 app opens a version 3 file without losing money.
 
 Suggested first message:
 
-> Read docs/sync-receipts-subcategories.md. Go through the decisions in section 1 with me, then build phase 0
-> of F12.
+> Read docs/sync-receipts-subcategories.md, starting with "If this is picked up again". Settle the scope with
+> me, then the decisions in section 1 that still apply, before building anything.
 
 Working rules that held for A–F and still apply:
 
