@@ -8,8 +8,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,14 +18,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -41,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -50,15 +57,23 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.slowatcoding.finio.core.calc.TemplateFields
 import com.slowatcoding.finio.core.calc.activeAccounts
+import com.slowatcoding.finio.core.calc.duplicateOf
 import com.slowatcoding.finio.core.calc.findTransferCategory
+import com.slowatcoding.finio.core.calc.frequentCategoryIds
+import com.slowatcoding.finio.core.calc.frequentLabelIds
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
+import com.slowatcoding.finio.core.calc.lastUsedAccounts
 import com.slowatcoding.finio.core.calc.miscLast
+import com.slowatcoding.finio.core.calc.templateFieldsOf
 import com.slowatcoding.finio.core.format.toLocalDateTimeInputValue
 import com.slowatcoding.finio.core.js.finioZone
 import com.slowatcoding.finio.core.js.jsNumberToString
@@ -84,9 +99,11 @@ import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberUnsavedGuard
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
-import com.slowatcoding.finio.ui.components.CategoryGrid
+import com.slowatcoding.finio.ui.components.ButtonVariant
+import com.slowatcoding.finio.ui.components.CategoryPicker
 import com.slowatcoding.finio.ui.components.CategoryTileData
 import com.slowatcoding.finio.ui.components.FieldLabel
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -111,12 +128,14 @@ import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
+import com.slowatcoding.finio.ui.screens.labels.LabelPicker
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import java.time.LocalDateTime
 import kotlin.math.abs
 import com.slowatcoding.finio.core.format.todayKey
+import kotlinx.coroutines.launch
 
 private data class SplitRow(val categoryId: String = "", val amount: String = "")
 
@@ -146,6 +165,8 @@ private class FormSeed(
 
 private fun Transaction.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
 
+private fun TemplateFields.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
+
 private fun TransactionTemplate.seed() = FormSeed(type, amount, accountId, toAccountId, categoryId, note, merchant, labels, splits)
 
 /** Fixed and recurring deposits are funded and paid out by the deposit flow, never by hand. */
@@ -167,9 +188,9 @@ private fun TransactionTemplate.openAccountsOnly(accounts: List<Account>): FormS
  * @param transactionId non-null on `/edit-transaction/:id` (already EditGuard-ed by the shell).
  * @param usedTemplateId fills in a new transaction from a template ("Use" on the Templates page).
  * @param templateId non-null on `/edit-template/:id`.
+ * @param templateSourceId `/add-template?from=`: starts the template from this transaction.
  * @param draft share-sheet / shortcut draft; seeds a blank form only, never an edit.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AddTransactionScreen(
     nav: FinioNavigator,
@@ -178,6 +199,7 @@ fun AddTransactionScreen(
     usedTemplateId: String? = null,
     asTemplate: Boolean = false,
     templateId: String? = null,
+    templateSourceId: String? = null,
 ) {
     val store = financeStore()
     val state by collectFinanceState()
@@ -191,23 +213,38 @@ fun AddTransactionScreen(
     val existing = remember(transactionId) { transactionId?.let { id -> store.current.transactions.find { it.id == id } } }
 
     val editingTemplate = remember(templateId) { templateId?.let { id -> store.current.templates.find { it.id == id } } }
-    val seed = remember(existing, editingTemplate, usedTemplateId) {
-        existing?.seed() ?: editingTemplate?.seed()
+    val templateSource = remember(templateSourceId) { templateSourceId?.let { id -> store.current.transactions.find { it.id == id } } }
+    val edited = existing != null || editingTemplate != null
+    val seed = remember(existing, editingTemplate, templateSource, usedTemplateId) {
+        existing?.seed() ?: editingTemplate?.seed() ?: templateSource?.let { templateFieldsOf(it).seed() }
             ?: store.current.templates.find { it.id == usedTemplateId }?.openAccountsOnly(store.current.accounts)
     }
 
     /** The OS-provided draft only ever seeds a blank form. */
     val shared = if (existing != null) null else draft
 
-    var name by rememberSaveable { mutableStateOf(editingTemplate?.name ?: "") }
+    /** The account the last entry of this type used, so nobody has to change it every time. */
+    fun lastUsed(forType: TransactionType) = lastUsedAccounts(
+        store.current.transactions,
+        forType,
+        store.current.accounts.filter { it.takesNewMoney() }.mapTo(HashSet()) { it.id },
+    )
+
+    var name by rememberSaveable {
+        mutableStateOf(editingTemplate?.name ?: templateSource?.let { it.merchant ?: it.note.take(MAX_NAME_LENGTH) } ?: "")
+    }
     var type by rememberSaveable { mutableStateOf(seed?.type ?: shared?.type ?: TransactionType.Expense) }
     var amount by rememberSaveable { mutableStateOf(seed?.let { jsNumberToString(it.amount) } ?: shared?.amount ?: "") }
     var accountId by rememberSaveable {
         mutableStateOf(seed?.accountId
             ?: matchAccountEnding(shared?.accountEnding, activeAccounts(store.current.accounts))?.id
+            ?: lastUsed(shared?.type ?: TransactionType.Expense)?.accountId
             ?: store.current.accounts.firstOrNull { it.takesNewMoney() }?.id ?: "")
     }
     var toAccountId by rememberSaveable { mutableStateOf(seed?.toAccountId ?: "") }
+
+    // Until the user picks an account, changing the type moves on to that type's last-used one.
+    var accountPicked by rememberSaveable { mutableStateOf(seed?.accountId != null || shared?.accountEnding != null) }
     var categoryId by rememberSaveable { mutableStateOf(seed?.categoryId ?: "") }
     var date by rememberSaveable {
         mutableStateOf(
@@ -231,7 +268,10 @@ fun AddTransactionScreen(
         val t = saved.openAccountsOnly(store.current.accounts)
         type = t.type
         amount = jsNumberToString(t.amount)
-        t.accountId?.let { accountId = it }
+        t.accountId?.let {
+            accountId = it
+            accountPicked = true
+        }
         toAccountId = t.toAccountId ?: ""
         categoryId = t.categoryId
         merchant = t.merchant ?: ""
@@ -250,6 +290,11 @@ fun AddTransactionScreen(
     val handleTypeChange = { next: TransactionType ->
         if (next != type) {
             type = next
+            if (!accountPicked) {
+                val last = lastUsed(next)
+                if (last != null) accountId = last.accountId
+                if (next == TransactionType.Transfer) toAccountId = last?.toAccountId ?: ""
+            }
             // Clear anything the new type can't take.
             val isValid = { id: String -> categories.find { it.id == id }?.let { isCategoryValidForType(it, next) } == true }
             val staleCategory = categoryId.isNotEmpty() && !isValid(categoryId)
@@ -310,43 +355,76 @@ fun AddTransactionScreen(
         }
     }
 
+    val frequentCategories = remember(state.transactions, type) { frequentCategoryIds(state.transactions, type) }
+    val frequentLabels = remember(state.transactions) { frequentLabelIds(state.transactions) }
+
+    // Type and account on a new entry are choices the form made itself, so on their own they are not
+    // something to lose.
+    fun entered(): String = listOf(
+        name, amount, categoryId, date, note, merchant, selectedLabels, splitMode, splitRows.toList(),
+        if (edited) listOf(type, accountId, toAccountId) else null,
+    ).toString()
+    var untouched by rememberSaveable { mutableStateOf(entered()) }
+    val dirty = entered() != untouched
+    val requestLeave = rememberUnsavedGuard(dirty, goBack)
+
+    val scrollState = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     val submitting = remember { booleanArrayOf(false) }
 
-    val handleSubmit = submit@{
-        if (submitting[0]) return@submit
+    /** Clear the form for the next entry. The type, account and date stay as they are. */
+    fun startNextEntry() {
+        amount = ""
+        categoryId = ""
+        merchant = ""
+        note = ""
+        selectedLabels = emptyList()
+        splitMode = false
+        splitRows.clear()
+        splitRows.addAll(blankSplitRows())
+        accountPicked = true
+        untouched = entered()
+        submitting[0] = false
+        focusManager.clearFocus(force = true)
+        scope.launch { scrollState.scrollTo(0) }
+    }
+
+    fun handleSubmit(addAnother: Boolean = false) {
+        if (submitting[0]) return
         val parsedAmount = parseFloatJs(amount)
         if (parsedAmount.isNaN() || parsedAmount <= 0) {
             toast.error("Enter an amount")
-            return@submit
+            return
         }
         if (accountId.isEmpty()) {
             toast.error("Select an account")
-            return@submit
+            return
         }
         if (type == TransactionType.Transfer) {
             if (toAccountId.isEmpty()) {
                 toast.error("Select a destination account")
-                return@submit
+                return
             }
             if (toAccountId == accountId) {
                 toast.error("Source and destination must differ")
-                return@submit
+                return
             }
         } else if (useSplits) {
             val issue = splitRowIssue()
             if (issue != null) {
                 toast.error(issue)
-                return@submit
+                return
             }
             if (abs(splitRemaining) > 0.01) {
                 toast.error(
                     if (splitRemaining > 0) "${money(splitRemaining)} left to allocate" else "${money(-splitRemaining)} over the total",
                 )
-                return@submit
+                return
             }
         } else if (categoryId.isEmpty() || filteredCategories.none { it.id == categoryId }) {
             toast.error("Select a category")
-            return@submit
+            return
         }
 
         val templateName = cleanText(name, MAX_NAME_LENGTH)
@@ -354,7 +432,7 @@ fun AddTransactionScreen(
             .ifEmpty { cleanText(note, MAX_NAME_LENGTH) }
         if (asTemplate && templateName.isEmpty()) {
             toast.error("Name the template")
-            return@submit
+            return
         }
 
         submitting[0] = true
@@ -404,7 +482,18 @@ fun AddTransactionScreen(
                 ),
             )
             toast.success("Transaction added")
+            if (addAnother) {
+                startNextEntry()
+                return
+            }
         }
+        goBack()
+    }
+
+    fun handleDuplicate() {
+        val tx = existing ?: return
+        val newId = store.addTransaction(duplicateOf(tx, nowInstant()))
+        undoToast("Copy added for today") { store.deleteTransaction(newId) }
         goBack()
     }
 
@@ -427,9 +516,10 @@ fun AddTransactionScreen(
     var footerHeight by remember { mutableIntStateOf(0) }
     Box(Modifier.fillMaxSize().imePadding()) {
         FinioScreen(
+            scrollState = scrollState,
             bottomObscured = with(LocalDensity.current) { footerHeight.toDp() },
             header = {
-                BackButton(nav, onBack = goBack)
+                BackButton(nav, onBack = requestLeave)
                 ScreenTitle(
                     when {
                         editingTemplate != null -> "Edit template"
@@ -497,7 +587,10 @@ fun AddTransactionScreen(
                 FinioSelect(
                     value = accountId.ifEmpty { null },
                     options = accountOptions(selectableAccounts),
-                    onValueChange = { accountId = it },
+                    onValueChange = {
+                        accountId = it
+                        accountPicked = true
+                    },
                     placeholder = "Select account",
                 )
                 if (selectableAccounts.isEmpty()) {
@@ -598,11 +691,14 @@ fun AddTransactionScreen(
                             )
                         }
                     } else {
-                        CategoryGrid(
-                            categories = filteredCategories.map { CategoryTileData(it.id, it.name, it.icon, parseHexColor(it.color)) },
-                            selectedId = categoryId.ifEmpty { null },
-                            onSelect = { categoryId = it },
-                        )
+                        key(type) {
+                            CategoryPicker(
+                                categories = filteredCategories.map { CategoryTileData(it.id, it.name, it.icon, parseHexColor(it.color)) },
+                                selectedId = categoryId.ifEmpty { null },
+                                onSelect = { categoryId = it },
+                                frequentIds = frequentCategories,
+                            )
+                        }
                     }
                 }
             }
@@ -640,14 +736,26 @@ fun AddTransactionScreen(
             if (labels.isNotEmpty()) {
                 Column {
                     FieldLabel("Labels")
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        labels.forEach { label ->
-                            val active = label.id in selectedLabels
-                            LabelToggle(label.name, parseHexColor(label.color), active) {
-                                selectedLabels = if (active) selectedLabels - label.id else selectedLabels + label.id
-                            }
-                        }
-                    }
+                    LabelPicker(
+                        labels = labels,
+                        selectedIds = selectedLabels,
+                        onToggle = { id -> selectedLabels = if (id in selectedLabels) selectedLabels - id else selectedLabels + id },
+                        frequentIds = frequentLabels,
+                    )
+                }
+            }
+
+            // Both work from the saved transaction, so not while there are changes to save.
+            if (existing != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FinioButton(
+                        "Duplicate", ::handleDuplicate, Modifier.weight(1f),
+                        variant = ButtonVariant.Secondary, enabled = !dirty, leadingIcon = LucideIcons.Copy,
+                    )
+                    FinioButton(
+                        "Save as template", { nav.navigate(Routes.AddTemplate(from = existing.id)) }, Modifier.weight(1f),
+                        variant = ButtonVariant.Secondary, enabled = !dirty, leadingIcon = LucideIcons.BookmarkPlus,
+                    )
                 }
             }
         }
@@ -664,39 +772,48 @@ fun AddTransactionScreen(
                 .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            FinioButton(
-                when {
-                    editingTemplate != null -> "Update template"
-                    asTemplate -> "Save template"
-                    existing != null -> "Update transaction"
-                    else -> "Add transaction"
-                },
-                onClick = handleSubmit,
-                modifier = Modifier.widthIn(max = 512.dp).fillMaxWidth(),
-                size = ButtonSize.Lg,
-            )
+            Row(Modifier.widthIn(max = 512.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val adding = !asTemplate && existing == null
+                // Two labels share the bar when adding: tighter sides, so neither is cut off.
+                val padding = if (adding) PaddingValues(horizontal = 8.dp) else null
+                if (adding) {
+                    FinioButton(
+                        onClick = { handleSubmit(addAnother = true) },
+                        modifier = Modifier.weight(1.2f),
+                        variant = ButtonVariant.Secondary,
+                        size = ButtonSize.Lg,
+                        contentPadding = padding,
+                    ) { SubmitLabel("Save and add another") }
+                }
+                FinioButton(
+                    onClick = { handleSubmit() },
+                    modifier = Modifier.weight(1f),
+                    size = ButtonSize.Lg,
+                    contentPadding = padding,
+                ) {
+                    SubmitLabel(
+                        when {
+                            editingTemplate != null -> "Update template"
+                            asTemplate -> "Save template"
+                            existing != null -> "Update transaction"
+                            else -> "Add transaction"
+                        },
+                    )
+                }
+            }
         }
     }
 }
 
-/** A label toggle: muted when off; on, a soft tint of the label's colour with its colour as the border. */
+/** A submit button's label: steps its size down until it fits on one line. */
 @Composable
-private fun LabelToggle(name: String, color: Color, active: Boolean, onClick: () -> Unit) {
-    val colors = FinioTheme.colors
-    Row(
-        Modifier
-            .clip(FinioShapes.full)
-            .background(if (active) color.copy(alpha = 0.18f) else colors.muted)
-            .border(1.dp, if (active) color else Color.Transparent, FinioShapes.full)
-            .semantics { selected = active }
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(8.dp).clip(FinioShapes.full).background(color))
-        Text(name, style = FinioType.label, color = if (active) colors.foreground else colors.mutedForeground)
-    }
+private fun SubmitLabel(text: String) {
+    BasicText(
+        text,
+        style = LocalTextStyle.current.copy(color = LocalContentColor.current, textAlign = TextAlign.Center),
+        maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = LocalTextStyle.current.fontSize, stepSize = 0.5.sp),
+    )
 }
 
 /** Distinct, trimmed, non-empty values of one transaction field, newest first — feeds a field's suggestions. */

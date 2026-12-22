@@ -54,6 +54,7 @@ import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
 import com.slowatcoding.finio.ui.common.rememberTrackerMode
+import com.slowatcoding.finio.ui.common.rememberUnsavedGuard
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
@@ -141,11 +142,19 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
     val linkableAccounts = remember(accounts, initial) {
         accounts.filter { isLiquidAccount(it) && (it.archivedAt.isNullOrEmpty() || it.id == initial?.deposit?.linkedAccountId) }
     }
-    var depositForm by remember {
+    var depositForm by rememberSaveable(stateSaver = DepositFormSaver) {
         mutableStateOf(
             depositFormFromAccount(initial, activeAccounts(store.current.accounts).filter { isLiquidAccount(it) }.firstOrNull()?.id ?: ""),
         )
     }
+
+    // The type alone is one tap, not something to lose. An untyped balance follows the store.
+    val entered = listOf(
+        name, creditLimit, statementCloseDay, paymentDueDays, minimumDuePercent,
+        if (balanceDirty) listOf(balance, due) else null, depositForm,
+    ).toString()
+    val untouched = rememberSaveable { entered }
+    val requestLeave = rememberUnsavedGuard(entered != untouched) { nav.back() }
 
     val isDepositType = type == AccountType.Fd || type == AccountType.Rd
     val depositTerms = if (isDepositType) depositTermsFromForm(type, depositForm) else null
@@ -276,7 +285,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
     }
 
     FinioScreen(header = {
-        BackButton(nav)
+        BackButton(nav, onBack = requestLeave)
         ScreenTitle(if (initial != null) "Edit Account" else "Add Account")
         if (initial != null) {
             HeaderIconButton(LucideIcons.Trash2, "Delete", onClick = handleDelete, tone = HeaderIconTone.Destructive)

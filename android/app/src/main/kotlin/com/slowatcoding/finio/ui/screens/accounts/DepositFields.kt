@@ -13,6 +13,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,6 +60,25 @@ data class DepositFormValues(
     val compounding: DepositCompounding = DepositCompounding.Quarterly,
     val linkedAccountId: String = "",
     val deductPast: Boolean = false,
+)
+
+/** Keeps a half-filled deposit across a rotation. */
+val DepositFormSaver: Saver<DepositFormValues, Any> = listSaver(
+    save = {
+        listOf(
+            it.amount, it.interestRate, it.startDate?.toString() ?: "", it.maturityDate?.toString() ?: "",
+            it.tenureMonths, it.compounding.name, it.linkedAccountId, it.deductPast.toString(),
+        )
+    },
+    restore = { v ->
+        DepositFormValues(
+            amount = v[0], interestRate = v[1],
+            startDate = v[2].ifEmpty { null }?.let(LocalDate::parse),
+            maturityDate = v[3].ifEmpty { null }?.let(LocalDate::parse),
+            tenureMonths = v[4], compounding = DepositCompounding.valueOf(v[5]),
+            linkedAccountId = v[6], deductPast = v[7].toBoolean(),
+        )
+    },
 )
 
 private fun isoDay(iso: String): LocalDate? = parseIso(iso)?.localDate()

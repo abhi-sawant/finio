@@ -61,7 +61,7 @@ import { SwitchField } from '@/components/ui/switch';
 import { useConfirm } from '@/components/ui/use-confirm';
 import { SecretDialogShell, SecretDialogError } from './SecretDialogShell';
 import { ImportPreviewDialog, type ImportPreview } from './ImportPreviewDialog';
-import { validateBackup } from '@/utils/importValidation';
+import { pickBackupFile } from '@/services/pickBackupFile';
 import {
   formatCurrency,
   formatFileSize,
@@ -176,34 +176,9 @@ export function BackupSection() {
     toast.success('Backup folder disconnected');
   };
 
-  const handleImport = () => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.json,application/json';
-    input.onchange = (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        let parsed: unknown;
-        try {
-          parsed = JSON.parse(event.target?.result as string);
-        } catch {
-          toast.error("That file isn't valid JSON");
-          return;
-        }
-        try {
-          // Validate and preview first — an import rewrites every row in the app.
-          setPreview({ backup: validateBackup(parsed), source: file.name, fromCloud: false });
-        } catch (err) {
-          toast.error(getErrorMessage(err, 'Invalid backup file'));
-        }
-      };
-      reader.onerror = () => toast.error("Couldn't read that file");
-      reader.readAsText(file);
-    };
-    input.click();
-  };
+  // Preview first: an import rewrites every row in the app.
+  const handleImport = () =>
+    pickBackupFile((backup, source) => setPreview({ backup, source, fromCloud: false }));
 
   const handleReconcile = () => {
     const { changed, totalDrift } = recomputeBalances();

@@ -35,10 +35,13 @@ export function ImportPreviewDialog({
   preview,
   onClose,
   onImported,
+  firstRun = false,
 }: {
   preview: ImportPreview | null;
   onClose: () => void;
   onImported?: () => void;
+  /** Nothing on this device yet, so there is nothing to merge with or replace. */
+  firstRun?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const report = preview?.backup.report;
@@ -49,7 +52,13 @@ export function ImportPreviewDialog({
     setBusy(true);
     try {
       await applyImport(preview.backup.data, mode, { fromCloud: preview.fromCloud });
-      toast.success(mode === 'merge' ? 'Backup merged' : 'Data replaced from backup');
+      toast.success(
+        firstRun
+          ? 'Backup restored'
+          : mode === 'merge'
+            ? 'Backup merged'
+            : 'Data replaced from backup',
+      );
       onClose();
       onImported?.();
     } catch (err) {
@@ -118,36 +127,54 @@ export function ImportPreviewDialog({
               <p className="text-destructive text-xs font-medium">Nothing valid to import</p>
             )}
 
-            <p className="text-muted-foreground text-xs">
-              Merge keeps everything on this device, including settings, and adds only what is
-              missing. Replace swaps your data for this backup. You can undo either one from Backup
-              settings.
-            </p>
-
-            <div className="flex flex-col gap-2">
-              <Button
-                onClick={() => runImport('merge')}
-                disabled={!importable || busy}
-                size="lg"
-                className="w-full"
-              >
-                Merge with existing data
-              </Button>
+            {firstRun ? (
               <div className="flex gap-2">
                 <Button
-                  variant="destructive"
                   onClick={() => runImport('replace')}
                   disabled={!importable || busy}
                   size="lg"
                   className="flex-1"
                 >
-                  Replace everything
+                  Restore this backup
                 </Button>
                 <Button variant="secondary" onClick={onClose} disabled={busy} size="lg">
                   Cancel
                 </Button>
               </div>
-            </div>
+            ) : (
+              <>
+                <p className="text-muted-foreground text-xs">
+                  Merge keeps everything on this device, including settings, and adds only what is
+                  missing. Replace swaps your data for this backup. You can undo either one from
+                  Backup settings.
+                </p>
+
+                <div className="flex flex-col gap-2">
+                  <Button
+                    onClick={() => runImport('merge')}
+                    disabled={!importable || busy}
+                    size="lg"
+                    className="w-full"
+                  >
+                    Merge with existing data
+                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="destructive"
+                      onClick={() => runImport('replace')}
+                      disabled={!importable || busy}
+                      size="lg"
+                      className="flex-1"
+                    >
+                      Replace everything
+                    </Button>
+                    <Button variant="secondary" onClick={onClose} disabled={busy} size="lg">
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
       </DialogContent>

@@ -31,10 +31,14 @@ import com.slowatcoding.finio.core.importing.importedAccounts
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseJsDate
 import com.slowatcoding.finio.core.js.startOfDay
+import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.toIso
-import com.slowatcoding.finio.core.loan.calculateEmi
+import com.slowatcoding.finio.core.loan.LoanScheduleInput
+import com.slowatcoding.finio.core.loan.buildAmortizationSchedule
 import com.slowatcoding.finio.core.loan.loanInstallmentAmount
+import com.slowatcoding.finio.core.loan.loanRuleAmount
 import com.slowatcoding.finio.core.loan.loanScheduleInput
+import com.slowatcoding.finio.core.loan.loanTermsOn
 import com.slowatcoding.finio.core.loan.maxPrepayment
 import com.slowatcoding.finio.core.loan.syncLoanRules
 import com.slowatcoding.finio.core.model.Account
@@ -54,6 +58,7 @@ import com.slowatcoding.finio.core.model.ImportPayload
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
+import com.slowatcoding.finio.core.model.LoanRateChange
 import com.slowatcoding.finio.core.model.NetWorthSnapshot
 import com.slowatcoding.finio.core.model.Person
 import com.slowatcoding.finio.core.model.RecurrenceFrequency
@@ -257,6 +262,7 @@ data class NewRecurring(
     val merchant: String? = null,
     val labels: List<String> = emptyList(),
     val frequency: RecurrenceFrequency,
+    val interval: Int? = null,
     val startDate: String,
     val endDate: String? = null,
     val maxOccurrences: Int? = null,
@@ -306,6 +312,9 @@ data class NewLoan(
     val accountId: String,
     val categoryId: String,
     val closedAt: String? = null,
+    /** The bank's own EMI, when it isn't the formula's. */
+    val emi: Double? = null,
+    val rateChanges: List<LoanRateChange>? = null,
 )
 
 /** `Omit<LoanPrepayment, 'id' | 'createdAt' | 'transactionId'>`. */
@@ -995,7 +1004,7 @@ class FinanceStore(
         val created = RecurringTransaction(
             id = idGen(), type = rule.type, amount = rule.amount, accountId = rule.accountId,
             toAccountId = rule.toAccountId, categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels,
-            frequency = rule.frequency, startDate = rule.startDate, endDate = rule.endDate,
+            frequency = rule.frequency, interval = rule.interval, startDate = rule.startDate, endDate = rule.endDate,
             maxOccurrences = rule.maxOccurrences, occurrenceCount = 0, pausedAt = rule.pausedAt,
             lastRunDate = rule.lastRunDate, createdAt = clock().toIso(), goalId = rule.goalId,
         )
@@ -1150,6 +1159,25 @@ class FinanceStore(
         )
         publish(s.copy(goalContributions = listOf(created) + s.goalContributions))
         created.id
+    }
+
+    /**
+     * Edits an amount (signed, never zero), date or note. Neither a withdrawal nor a smaller
+     * contribution may leave the goal below zero. One a rule posted takes its amount and date from
+     * its transaction, so only its note can change here.
+     */
+    fun updateContribution(id: String, amount: Double? = null, date: String? = null, note: String? = null) = atomically { s ->
+        val entry = s.goalContributions.find { it.id == id } ?: return@atomically
+        var next = entry
+        if (note != null) next = next.copy(note = cleanText(note, MAX_NOTE_LENGTH))
+        val own = entry.transactionId.isNullOrEmpty()
+        if (own && !date.isNullOrEmpty()) next = next.copy(date = date)
+        if (own && amount != null && amount.isFinite()) {
+            val others = s.goalContributions.filter { it.goalId == entry.goalId && it.id != id }.fold(0.0) { sum, c -> sum + c.amount }
+            val clamped = roundMoney(max(amount, -others))
+            if (clamped != 0.0) next = next.copy(amount = clamped)
+        }
+        publish(s.copy(goalContributions = s.goalContributions.map { if (it.id == id) next else it }))
     }
 
     fun deleteContribution(id: String): GoalContribution? = atomically { s ->
@@ -1331,17 +1359,20 @@ class FinanceStore(
     fun addLoan(loan: NewLoan, logPastEmis: Boolean = false): String = atomically { s ->
         val now = clock()
         val createdAt = now.toIso()
+        val terms = LoanScheduleInput(
+            loan.principal, loan.interestRate, loan.tenureMonths, loan.startDate, emi = loan.emi, rateChanges = loan.rateChanges,
+        )
         var recurring = RecurringTransaction(
             id = idGen(),
             type = TransactionType.Expense,
-            amount = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths),
+            amount = loanTermsOn(terms, iso(loan.startDate)).emi,
             accountId = loan.accountId,
             categoryId = loan.categoryId,
             note = "EMI — ${loan.name}",
             labels = emptyList(),
             frequency = RecurrenceFrequency.Monthly,
             startDate = loan.startDate,
-            maxOccurrences = loan.tenureMonths,
+            maxOccurrences = buildAmortizationSchedule(terms).size.takeIf { it > 0 } ?: loan.tenureMonths,
             occurrenceCount = 0,
             lastRunDate = null,
             createdAt = createdAt,
@@ -1355,9 +1386,12 @@ class FinanceStore(
         val created = Loan(
             id = idGen(), name = loan.name, principal = loan.principal, interestRate = loan.interestRate,
             tenureMonths = loan.tenureMonths, startDate = loan.startDate, accountId = loan.accountId,
-            categoryId = loan.categoryId, recurringId = recurring.id, closedAt = loan.closedAt, createdAt = createdAt,
+            categoryId = loan.categoryId, emi = loan.emi, rateChanges = loan.rateChanges, recurringId = recurring.id,
+            closedAt = loan.closedAt, createdAt = createdAt,
         )
-        publish(s.copy(loans = s.loans + created, recurring = s.recurring + recurring))
+        // Charges the EMI in force now, which a rate change may already have moved.
+        val rule = syncLoanRules(listOf(recurring), listOf(created), emptyList())
+        publish(s.copy(loans = s.loans + created, recurring = s.recurring + rule))
         created.id
     }
 
@@ -1369,7 +1403,7 @@ class FinanceStore(
         val recurring = if (!ruleId.isNullOrEmpty()) {
             s.recurring.map { r ->
                 if (r.id != ruleId) r else r.copy(
-                    amount = calculateEmi(next.principal, next.interestRate, next.tenureMonths),
+                    amount = loanRuleAmount(next, r.occurrenceCount + 1),
                     accountId = next.accountId,
                     categoryId = next.categoryId,
                     startDate = next.startDate,
@@ -1576,13 +1610,13 @@ class FinanceStore(
             this@FinanceStore.addPerson(NewPerson(person.name, person.icon, person.color))
 
         override fun addBudget(budget: NewSampleBudget) =
-            this@FinanceStore.addBudget(NewBudget(budget.categoryId, null, budget.amount, budget.period, budget.rollover))
+            this@FinanceStore.addBudget(NewBudget(budget.categoryId, budget.labelId, budget.amount, budget.period, budget.rollover))
 
         override fun addRecurring(rule: NewSampleRecurring): String = this@FinanceStore.addRecurring(
             NewRecurring(
                 type = rule.type, amount = rule.amount, accountId = rule.accountId, toAccountId = rule.toAccountId,
-                categoryId = rule.categoryId, note = rule.note, labels = rule.labels, frequency = rule.frequency,
-                startDate = rule.startDate, goalId = rule.goalId,
+                categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels,
+                frequency = rule.frequency, interval = rule.interval, startDate = rule.startDate, goalId = rule.goalId,
             ),
         )
 
@@ -1598,9 +1632,16 @@ class FinanceStore(
                 transactions.map {
                     NewTransaction(
                         type = it.type, amount = it.amount, accountId = it.accountId, toAccountId = it.toAccountId,
-                        categoryId = it.categoryId, date = it.date, note = it.note, labels = it.labels,
+                        categoryId = it.categoryId, date = it.date, note = it.note, merchant = it.merchant,
+                        labels = it.labels, splits = it.splits,
                     )
                 },
             )
+
+        override fun addDeposit(input: NewDeposit): String = this@FinanceStore.addDeposit(input)
+
+        override fun addLoan(loan: NewLoan, logPastEmis: Boolean): String = this@FinanceStore.addLoan(loan, logPastEmis)
+
+        override fun addTemplate(template: NewTemplate): String = this@FinanceStore.addTemplate(template)
     }
 }

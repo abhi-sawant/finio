@@ -144,7 +144,7 @@ export default function Accounts() {
                   account={account}
                   transactions={posted}
                   forceCompact={openCompact}
-                  onClick={() => navigate(`/edit-account/${account.id}`)}
+                  onClick={() => navigate(`/account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
                   onToggleArchive={() => handleToggleArchive(account)}
                 />
@@ -164,7 +164,7 @@ export default function Accounts() {
                   account={account}
                   transactions={posted}
                   forceCompact={openCompact}
-                  onClick={() => navigate(`/edit-account/${account.id}`)}
+                  onClick={() => navigate(`/account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
                   onToggleArchive={() => handleToggleArchive(account)}
                 />
@@ -184,7 +184,7 @@ export default function Accounts() {
                   account={account}
                   transactions={posted}
                   forceCompact={openCompact}
-                  onClick={() => navigate(`/edit-account/${account.id}`)}
+                  onClick={() => navigate(`/account/${account.id}`)}
                   onDelete={() => handleDelete(account)}
                   onToggleArchive={() => handleToggleArchive(account)}
                 />
@@ -213,7 +213,7 @@ export default function Accounts() {
                     transactions={posted}
                     forceCompact={archivedCompact}
                     transactionCount={txCountByAccount.get(account.id) ?? 0}
-                    onClick={() => navigate(`/edit-account/${account.id}`)}
+                    onClick={() => navigate(`/account/${account.id}`)}
                     onDelete={() => handleDelete(account)}
                     onToggleArchive={() => handleToggleArchive(account)}
                   />

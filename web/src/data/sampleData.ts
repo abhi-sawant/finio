@@ -1,15 +1,20 @@
-import { addDays, subMonths } from 'date-fns';
+import { addDays, startOfDay, subMonths } from 'date-fns';
 import type {
   AccountType,
   Budget,
   BudgetPeriod,
   DebtEntry,
+  DepositCompounding,
   Goal,
   GoalContribution,
+  Loan,
+  NewDeposit,
   Person,
   RecurrenceFrequency,
   RecurringTransaction,
   Transaction,
+  TransactionSplit,
+  TransactionTemplate,
   TransactionType,
 } from '@/types';
 
@@ -44,11 +49,14 @@ export interface SampleTransactionSpec {
   categoryId: string;
   date: string;
   note: string;
+  merchant?: string;
   labels: string[];
+  splits?: TransactionSplit[];
 }
 
 export interface SampleBudgetSpec {
   categoryId: string;
+  labelId?: string;
   amount: number;
   period: BudgetPeriod;
   rollover: boolean;
@@ -61,8 +69,10 @@ export interface SampleRecurringSpec {
   toAccountKey?: string;
   categoryId: string;
   note: string;
+  merchant?: string;
   labels: string[];
   frequency: RecurrenceFrequency;
+  interval?: number;
   startDate: string;
   goalKey?: string;
 }
@@ -97,6 +107,42 @@ export interface SampleDebtEntrySpec {
   note: string;
 }
 
+export interface SampleDepositSpec {
+  type: 'fd' | 'rd';
+  name: string;
+  color: string;
+  amount: number;
+  interestRate: number;
+  startDate: string;
+  maturityDate?: string;
+  tenureMonths?: number;
+  compounding?: DepositCompounding;
+  linkedAccountKey: string;
+  deductPast: boolean;
+}
+
+export interface SampleLoanSpec {
+  name: string;
+  principal: number;
+  interestRate: number;
+  tenureMonths: number;
+  startDate: string;
+  accountKey: string;
+  categoryId: string;
+  logPastEmis: boolean;
+}
+
+export interface SampleTemplateSpec {
+  name: string;
+  type: TransactionType;
+  amount: number;
+  accountKey: string;
+  categoryId: string;
+  note: string;
+  merchant?: string;
+  labels: string[];
+}
+
 export interface SampleData {
   accounts: SampleAccountSpec[];
   transactions: SampleTransactionSpec[];
@@ -106,18 +152,30 @@ export interface SampleData {
   contributions: SampleContributionSpec[];
   people: SamplePersonSpec[];
   debtEntries: SampleDebtEntrySpec[];
+  deposits: SampleDepositSpec[];
+  loans: SampleLoanSpec[];
+  templates: SampleTemplateSpec[];
 }
 
 const PRIMARY = 'primary';
 const SAVINGS = 'savings';
 const CARD = 'card';
+const WALLET = 'wallet';
 const VACATION_GOAL = 'vacation';
 const EMERGENCY_GOAL = 'emergency';
 const RAHUL = 'rahul';
+const PRIYA = 'priya';
+
+/** Full months before the current one. */
+const MONTHS_OF_HISTORY = 3;
 
 /** Day-of-month offsets used to spread a category's charges across a sample month. */
 const GROCERY_DAYS = [3, 10, 17, 24];
 const FOOD_DAYS = [2, 6, 13, 20, 27];
+const GROCERY_AMOUNTS = [1800, 2200, 1500, 2000];
+const FOOD_AMOUNTS = [350, 620, 480, 900, 275];
+/** Everything one sample month puts on the card. */
+const CARD_MONTH_TOTAL = 499 + 1400 + 800;
 
 function at(now: Date, monthsAgo: number, day: number, hour = 12): string {
   const base = subMonths(now, monthsAgo);
@@ -132,7 +190,7 @@ export function generateSampleData(now = new Date()): SampleData {
       type: 'savings',
       color: '#146b54',
       icon: 'landmark',
-      balance: 15000,
+      balance: 28000,
     },
     {
       key: SAVINGS,
@@ -148,105 +206,110 @@ export function generateSampleData(now = new Date()): SampleData {
       type: 'credit',
       color: '#ef4444',
       icon: 'credit-card',
-      balance: 0,
+      // Owed from before the sample starts, and cleared by its first payment.
+      balance: -4200,
       creditLimit: 100000,
       statementCloseDay: 28,
       paymentDueDays: 18,
     },
+    {
+      key: WALLET,
+      name: 'Cash',
+      type: 'cash',
+      color: '#f59e0b',
+      icon: 'banknote',
+      balance: 2500,
+    },
   ];
 
   const transactions: SampleTransactionSpec[] = [];
+  // Three full months, then the current one up to now: nothing here has a date still to come.
+  const add = (transaction: SampleTransactionSpec) => {
+    if (new Date(transaction.date).getTime() <= now.getTime()) transactions.push(transaction);
+  };
 
-  // Salary + freelance income, one of each per sample month.
-  for (let m = 3; m >= 1; m -= 1) {
-    transactions.push({
+  for (let m = MONTHS_OF_HISTORY; m >= 0; m -= 1) {
+    // Midnight on the 1st, so even a first look on that day has income.
+    add({
       type: 'income',
       amount: 65000,
       accountKey: PRIMARY,
       categoryId: 'cat-9',
-      date: at(now, m, 1),
+      date: at(now, m, 1, 0),
       note: 'Monthly salary',
+      merchant: 'Acme Technologies',
       labels: [],
     });
-  }
-  transactions.push({
-    type: 'income',
-    amount: 12000,
-    accountKey: PRIMARY,
-    categoryId: 'cat-10',
-    date: at(now, 2, 15),
-    note: 'Freelance project',
-    labels: [],
-  });
-
-  // Rent, paid from Current, every sample month.
-  for (let m = 3; m >= 1; m -= 1) {
-    transactions.push({
-      type: 'expense',
-      amount: 15000,
-      accountKey: PRIMARY,
-      categoryId: 'cat-8',
-      date: at(now, m, 2),
-      note: 'Monthly rent',
-      labels: ['lbl-1'],
-    });
-  }
-
-  // Groceries and everyday food, on Current, spread across the month.
-  const groceryAmounts = [1800, 2200, 1500, 2000];
-  const foodAmounts = [350, 620, 480, 900, 275];
-  for (let m = 3; m >= 1; m -= 1) {
-    GROCERY_DAYS.forEach((day, i) => {
-      transactions.push({
+    // The current month's rent comes from the recurring rule below.
+    if (m > 0) {
+      add({
         type: 'expense',
-        amount: groceryAmounts[i],
+        amount: 15000,
+        accountKey: PRIMARY,
+        categoryId: 'cat-8',
+        date: at(now, m, 2),
+        note: 'Monthly rent',
+        labels: ['lbl-1'],
+      });
+    }
+    GROCERY_DAYS.forEach((day, i) => {
+      add({
+        type: 'expense',
+        amount: GROCERY_AMOUNTS[i],
         accountKey: PRIMARY,
         categoryId: 'cat-1',
         date: at(now, m, day),
         note: 'Groceries',
+        merchant: 'BigBasket',
         labels: ['lbl-1'],
       });
     });
     FOOD_DAYS.forEach((day, i) => {
-      transactions.push({
+      const order = i % 2 !== 0;
+      add({
         type: 'expense',
-        amount: foodAmounts[i],
-        accountKey: PRIMARY,
+        amount: FOOD_AMOUNTS[i],
+        accountKey: order ? PRIMARY : WALLET,
         categoryId: 'cat-1',
         date: at(now, m, day),
-        note: i % 2 === 0 ? 'Lunch with friends' : 'Zomato order',
+        note: order ? 'Dinner order' : 'Lunch with friends',
+        ...(order ? { merchant: 'Zomato' } : {}),
         labels: ['lbl-2'],
       });
     });
-  }
-
-  // Transport, on Current.
-  for (let m = 3; m >= 1; m -= 1) {
-    transactions.push({
+    add({
+      type: 'transfer',
+      amount: 2000,
+      accountKey: PRIMARY,
+      toAccountKey: WALLET,
+      categoryId: 'cat-13',
+      date: at(now, m, 4),
+      note: 'ATM withdrawal',
+      labels: [],
+    });
+    add({
       type: 'expense',
       amount: 1200,
       accountKey: PRIMARY,
       categoryId: 'cat-2',
       date: at(now, m, 8),
       note: 'Fuel',
+      merchant: 'Indian Oil',
       labels: [],
     });
-    transactions.push({
+    add({
       type: 'expense',
       amount: 450,
       accountKey: PRIMARY,
       categoryId: 'cat-2',
       date: at(now, m, 22),
       note: 'Cab rides',
+      merchant: 'Uber',
       labels: [],
     });
-  }
-
-  // Card spend: shopping, entertainment, and a recognisable recurring-looking subscription
-  // (same note, same amount, monthly) — left uncovered by any recurring rule on purpose, so
-  // the Insights feed offers to turn it into one.
-  for (let m = 3; m >= 1; m -= 1) {
-    transactions.push({
+    // A recognisable subscription (same note, same amount, monthly), left uncovered by any
+    // recurring rule on purpose, so the Insights feed offers to turn it into one.
+    add({
       type: 'expense',
       amount: 499,
       accountKey: CARD,
@@ -255,29 +318,43 @@ export function generateSampleData(now = new Date()): SampleData {
       note: 'Netflix',
       labels: ['lbl-3'],
     });
-    transactions.push({
+    // Last month's card spending, paid in full: the card never holds more than was put on it.
+    add({
+      type: 'transfer',
+      amount: m === MONTHS_OF_HISTORY ? 4200 : CARD_MONTH_TOTAL,
+      accountKey: PRIMARY,
+      toAccountKey: CARD,
+      categoryId: 'cat-13',
+      date: at(now, m, 10),
+      note: 'Credit card payment',
+      labels: [],
+    });
+    // One receipt, two categories.
+    add({
       type: 'expense',
       amount: 1400,
       accountKey: CARD,
-      categoryId: 'cat-3',
+      categoryId: '',
+      splits: [
+        { categoryId: 'cat-3', amount: 950 },
+        { categoryId: 'cat-17', amount: 450 },
+      ],
       date: at(now, m, 14),
-      note: 'Online shopping',
+      note: 'Clothes and toiletries',
+      merchant: 'D-Mart',
       labels: ['lbl-2'],
     });
-    transactions.push({
+    add({
       type: 'expense',
       amount: 800,
       accountKey: CARD,
       categoryId: 'cat-4',
       date: at(now, m, 19),
       note: 'Movie night',
+      merchant: 'PVR',
       labels: ['lbl-2'],
     });
-  }
-
-  // Utilities, paid from Current.
-  for (let m = 3; m >= 1; m -= 1) {
-    transactions.push({
+    add({
       type: 'expense',
       amount: 2200,
       accountKey: PRIMARY,
@@ -288,24 +365,40 @@ export function generateSampleData(now = new Date()): SampleData {
     });
   }
 
-  // Paying down the card from Current, each sample month.
-  for (let m = 2; m >= 1; m -= 1) {
-    transactions.push({
-      type: 'transfer',
-      amount: 5000,
-      accountKey: PRIMARY,
-      toAccountKey: CARD,
-      categoryId: 'cat-13',
-      date: at(now, m, 20),
-      note: 'Credit card payment',
-      labels: [],
-    });
-  }
+  add({
+    type: 'income',
+    amount: 12000,
+    accountKey: PRIMARY,
+    categoryId: 'cat-10',
+    date: at(now, 2, 15),
+    note: 'Freelance project',
+    labels: ['lbl-11'],
+  });
+  add({
+    type: 'expense',
+    amount: 40,
+    accountKey: WALLET,
+    categoryId: 'cat-1',
+    date: startOfDay(now).toISOString(),
+    note: 'Morning chai',
+    labels: [],
+  });
+  // Entered ahead of time, so the list has something under "Upcoming".
+  transactions.push({
+    type: 'expense',
+    amount: 1800,
+    accountKey: PRIMARY,
+    categoryId: 'cat-16',
+    date: addDays(now, 5).toISOString(),
+    note: 'Birthday gift',
+    labels: ['lbl-13'],
+  });
 
   const budgets: SampleBudgetSpec[] = [
-    { categoryId: '', amount: 40000, period: 'monthly', rollover: false },
-    { categoryId: 'cat-1', amount: 8000, period: 'monthly', rollover: false },
+    { categoryId: '', amount: 45000, period: 'monthly', rollover: false },
+    { categoryId: 'cat-1', amount: 11000, period: 'monthly', rollover: false },
     { categoryId: 'cat-3', amount: 3000, period: 'monthly', rollover: true },
+    { categoryId: '', labelId: 'lbl-2', amount: 5000, period: 'monthly', rollover: false },
   ];
 
   const goals: SampleGoalSpec[] = [
@@ -327,11 +420,14 @@ export function generateSampleData(now = new Date()): SampleData {
   ];
 
   const contributions: SampleContributionSpec[] = [
-    { goalKey: EMERGENCY_GOAL, amount: 20000, date: at(now, 2, 5), note: 'Starting balance' },
+    { goalKey: EMERGENCY_GOAL, amount: 20000, date: at(now, 3, 5), note: 'Starting balance' },
+    { goalKey: EMERGENCY_GOAL, amount: 5000, date: at(now, 1, 6), note: 'Top-up' },
+    { goalKey: VACATION_GOAL, amount: 8000, date: at(now, 3, 20), note: 'Starting balance' },
   ];
 
   // Rent going forward as a real rule (the last three rent transactions above are its
-  // backfilled history), and a goal-linked transfer that auto-funds the Vacation Fund.
+  // backfilled history), a goal-linked transfer that auto-funds the Vacation Fund, and a
+  // quarterly premium. What they already owe is posted by `processRecurring`.
   const recurring: SampleRecurringSpec[] = [
     {
       type: 'expense',
@@ -352,20 +448,107 @@ export function generateSampleData(now = new Date()): SampleData {
       note: 'Vacation savings',
       labels: [],
       frequency: 'monthly',
-      startDate: at(now, 0, 25),
+      startDate: at(now, 3, 25),
       goalKey: VACATION_GOAL,
+    },
+    {
+      type: 'expense',
+      amount: 3600,
+      accountKey: PRIMARY,
+      categoryId: 'cat-26',
+      note: 'Health insurance',
+      merchant: 'Star Health',
+      labels: ['lbl-1', 'lbl-4'],
+      frequency: 'monthly',
+      interval: 3,
+      startDate: at(now, 2, 7),
     },
   ];
 
   const people: SamplePersonSpec[] = [
     { key: RAHUL, name: 'Rahul', icon: 'user', color: '#06b6d4' },
+    { key: PRIYA, name: 'Priya', icon: 'user', color: '#ec4899' },
   ];
 
   const debtEntries: SampleDebtEntrySpec[] = [
     { personKey: RAHUL, amount: 1500, date: at(now, 1, 16), note: 'Lent for dinner' },
+    { personKey: PRIYA, amount: -800, date: at(now, 1, 21), note: 'Concert ticket' },
   ];
 
-  return { accounts, transactions, budgets, recurring, goals, contributions, people, debtEntries };
+  const deposits: SampleDepositSpec[] = [
+    {
+      type: 'fd',
+      name: 'SBI Fixed Deposit',
+      color: '#eab308',
+      amount: 50000,
+      interestRate: 7.1,
+      startDate: at(now, 5, 12),
+      maturityDate: at(now, -7, 12),
+      compounding: 'quarterly',
+      linkedAccountKey: SAVINGS,
+      deductPast: false,
+    },
+    {
+      type: 'rd',
+      name: 'HDFC Recurring Deposit',
+      color: '#f97316',
+      amount: 2000,
+      interestRate: 6.8,
+      startDate: at(now, 3, 11),
+      tenureMonths: 12,
+      linkedAccountKey: PRIMARY,
+      deductPast: true,
+    },
+  ];
+
+  const loans: SampleLoanSpec[] = [
+    {
+      name: 'Bike loan',
+      principal: 90000,
+      interestRate: 10.5,
+      tenureMonths: 24,
+      startDate: at(now, 3, 6),
+      accountKey: PRIMARY,
+      categoryId: 'cat-27',
+      logPastEmis: true,
+    },
+  ];
+
+  const templates: SampleTemplateSpec[] = [
+    {
+      name: 'Auto to office',
+      type: 'expense',
+      amount: 120,
+      accountKey: WALLET,
+      categoryId: 'cat-2',
+      note: 'Auto to office',
+      labels: [],
+    },
+    {
+      name: 'Weekly groceries',
+      type: 'expense',
+      amount: 1800,
+      accountKey: PRIMARY,
+      categoryId: 'cat-1',
+      note: 'Groceries',
+      merchant: 'BigBasket',
+      labels: ['lbl-1'],
+    },
+  ];
+
+  return {
+    accounts,
+    transactions,
+    budgets,
+    recurring,
+    goals,
+    contributions,
+    people,
+    debtEntries,
+    deposits,
+    loans,
+    templates,
+  };
 }
 
 /** The store actions `loadSampleData` needs — matches (a subset of) `FinanceStore`. */
@@ -389,6 +572,12 @@ export interface SampleDataActions {
   addContribution: (contribution: Omit<GoalContribution, 'id' | 'createdAt'>) => string;
   addDebtEntry: (entry: Omit<DebtEntry, 'id' | 'createdAt'>) => string;
   bulkAddTransactions: (transactions: Omit<Transaction, 'id' | 'createdAt'>[]) => number;
+  addDeposit: (input: NewDeposit) => string;
+  addLoan: (
+    loan: Omit<Loan, 'id' | 'createdAt' | 'recurringId'>,
+    options?: { logPastEmis?: boolean },
+  ) => string;
+  addTemplate: (template: Omit<TransactionTemplate, 'id' | 'createdAt'>) => string;
 }
 
 /**
@@ -451,6 +640,8 @@ export function loadSampleData(actions: SampleDataActions, now = new Date()): vo
       note: rule.note,
       labels: rule.labels,
       frequency: rule.frequency,
+      ...(rule.interval ? { interval: rule.interval } : {}),
+      ...(rule.merchant ? { merchant: rule.merchant } : {}),
       startDate: rule.startDate,
       ...(rule.toAccountKey ? { toAccountId: resolveAccount(rule.toAccountKey) } : {}),
       ...(rule.goalKey ? { goalId: goalIds.get(rule.goalKey) } : {}),
@@ -489,6 +680,54 @@ export function loadSampleData(actions: SampleDataActions, now = new Date()): vo
       note: t.note,
       labels: t.labels,
       ...(t.toAccountKey ? { toAccountId: resolveAccount(t.toAccountKey) } : {}),
+      ...(t.merchant ? { merchant: t.merchant } : {}),
+      ...(t.splits ? { splits: t.splits } : {}),
     })),
   );
+
+  for (const deposit of data.deposits) {
+    actions.addDeposit({
+      type: deposit.type,
+      name: deposit.name,
+      color: deposit.color,
+      terms: {
+        amount: deposit.amount,
+        interestRate: deposit.interestRate,
+        startDate: deposit.startDate,
+        ...(deposit.maturityDate ? { maturityDate: deposit.maturityDate } : {}),
+        ...(deposit.tenureMonths ? { tenureMonths: deposit.tenureMonths } : {}),
+        ...(deposit.compounding ? { compounding: deposit.compounding } : {}),
+        linkedAccountId: resolveAccount(deposit.linkedAccountKey),
+      },
+      deductPast: deposit.deductPast,
+    });
+  }
+
+  for (const loan of data.loans) {
+    actions.addLoan(
+      {
+        name: loan.name,
+        principal: loan.principal,
+        interestRate: loan.interestRate,
+        tenureMonths: loan.tenureMonths,
+        startDate: loan.startDate,
+        accountId: resolveAccount(loan.accountKey),
+        categoryId: loan.categoryId,
+      },
+      { logPastEmis: loan.logPastEmis },
+    );
+  }
+
+  for (const template of data.templates) {
+    actions.addTemplate({
+      name: template.name,
+      type: template.type,
+      amount: template.amount,
+      accountId: resolveAccount(template.accountKey),
+      categoryId: template.categoryId,
+      note: template.note,
+      labels: template.labels,
+      ...(template.merchant ? { merchant: template.merchant } : {}),
+    });
+  }
 }

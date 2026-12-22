@@ -15,7 +15,7 @@
             "type": "savings",
             "color": "#146b54",
             "icon": "landmark",
-            "balance": 15000
+            "balance": 28000
           },
           {
             "key": "savings",
@@ -31,10 +31,18 @@
             "type": "credit",
             "color": "#ef4444",
             "icon": "credit-card",
-            "balance": 0,
+            "balance": -4200,
             "creditLimit": 100000,
             "statementCloseDay": 28,
             "paymentDueDays": 18
+          },
+          {
+            "key": "wallet",
+            "name": "Cash",
+            "type": "cash",
+            "color": "#f59e0b",
+            "icon": "banknote",
+            "balance": 2500
           }
         ],
         "transactions": [
@@ -43,35 +51,9 @@
             "amount": 65000,
             "accountKey": "primary",
             "categoryId": "cat-9",
-            "date": "2026-03-01T06:30:00.000Z",
+            "date": "2026-02-28T18:30:00.000Z",
             "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2026-04-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2026-05-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 12000,
-            "accountKey": "primary",
-            "categoryId": "cat-10",
-            "date": "2026-04-15T06:30:00.000Z",
-            "note": "Freelance project",
+            "merchant": "Acme Technologies",
             "labels": []
           },
           {
@@ -87,33 +69,12 @@
           },
           {
             "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2026-04-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2026-05-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
             "amount": 1800,
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2026-03-03T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -125,6 +86,7 @@
             "categoryId": "cat-1",
             "date": "2026-03-10T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -136,6 +98,7 @@
             "categoryId": "cat-1",
             "date": "2026-03-17T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -147,6 +110,7 @@
             "categoryId": "cat-1",
             "date": "2026-03-24T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -154,7 +118,7 @@
           {
             "type": "expense",
             "amount": 350,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2026-03-02T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -168,7 +132,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2026-03-06T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -176,7 +141,7 @@
           {
             "type": "expense",
             "amount": 480,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2026-03-13T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -190,7 +155,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2026-03-20T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -198,7 +164,7 @@
           {
             "type": "expense",
             "amount": 275,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2026-03-27T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -207,202 +173,14 @@
             ]
           },
           {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
+            "type": "transfer",
             "amount": 2000,
             "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-04-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2000,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-05-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2026-03-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
           },
           {
             "type": "expense",
@@ -411,6 +189,7 @@
             "categoryId": "cat-2",
             "date": "2026-03-08T06:30:00.000Z",
             "note": "Fuel",
+            "merchant": "Indian Oil",
             "labels": []
           },
           {
@@ -420,42 +199,7 @@
             "categoryId": "cat-2",
             "date": "2026-03-22T06:30:00.000Z",
             "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-04-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-04-22T06:30:00.000Z",
-            "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-05-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-05-22T06:30:00.000Z",
-            "note": "Cab rides",
+            "merchant": "Uber",
             "labels": []
           },
           {
@@ -470,12 +214,33 @@
             ]
           },
           {
+            "type": "transfer",
+            "amount": 4200,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2026-03-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
             "type": "expense",
             "amount": 1400,
             "accountKey": "card",
-            "categoryId": "cat-3",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
             "date": "2026-03-14T06:30:00.000Z",
-            "note": "Online shopping",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
             "labels": [
               "lbl-2"
             ]
@@ -487,72 +252,7 @@
             "categoryId": "cat-4",
             "date": "2026-03-19T06:30:00.000Z",
             "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2026-04-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2026-04-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2026-04-19T06:30:00.000Z",
-            "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2026-05-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2026-05-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2026-05-19T06:30:00.000Z",
-            "note": "Movie night",
+            "merchant": "PVR",
             "labels": [
               "lbl-2"
             ]
@@ -569,6 +269,217 @@
             ]
           },
           {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2026-03-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2026-04-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-04-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-04-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-04-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-04-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2026-04-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-04-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-04-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2026-04-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2026-04-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2026-04-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2026-04-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
             "type": "expense",
             "amount": 2200,
             "accountKey": "primary",
@@ -577,6 +488,217 @@
             "note": "Electricity bill",
             "labels": [
               "lbl-1"
+            ]
+          },
+          {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2026-04-30T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2026-05-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-05-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-05-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-05-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-05-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2026-05-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-05-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-05-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2026-05-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2026-05-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2026-05-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2026-05-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
             ]
           },
           {
@@ -591,36 +713,189 @@
             ]
           },
           {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2026-05-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-06-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-06-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-06-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-06-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-06-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
             "type": "transfer",
-            "amount": 5000,
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2026-06-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-06-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2026-06-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
             "accountKey": "primary",
             "toAccountKey": "card",
             "categoryId": "cat-13",
-            "date": "2026-04-20T06:30:00.000Z",
+            "date": "2026-06-10T06:30:00.000Z",
             "note": "Credit card payment",
             "labels": []
           },
           {
-            "type": "transfer",
-            "amount": 5000,
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2026-06-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
             "accountKey": "primary",
-            "toAccountKey": "card",
-            "categoryId": "cat-13",
-            "date": "2026-05-20T06:30:00.000Z",
-            "note": "Credit card payment",
+            "categoryId": "cat-5",
+            "date": "2026-06-12T06:30:00.000Z",
+            "note": "Electricity bill",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "income",
+            "amount": 12000,
+            "accountKey": "primary",
+            "categoryId": "cat-10",
+            "date": "2026-04-15T06:30:00.000Z",
+            "note": "Freelance project",
+            "labels": [
+              "lbl-11"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 40,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-06-14T18:30:00.000Z",
+            "note": "Morning chai",
             "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-16",
+            "date": "2026-06-20T12:00:00.000Z",
+            "note": "Birthday gift",
+            "labels": [
+              "lbl-13"
+            ]
           }
         ],
         "budgets": [
           {
             "categoryId": "",
-            "amount": 40000,
+            "amount": 45000,
             "period": "monthly",
             "rollover": false
           },
           {
             "categoryId": "cat-1",
-            "amount": 8000,
+            "amount": 11000,
             "period": "monthly",
             "rollover": false
           },
@@ -629,6 +904,13 @@
             "amount": 3000,
             "period": "monthly",
             "rollover": true
+          },
+          {
+            "categoryId": "",
+            "labelId": "lbl-2",
+            "amount": 5000,
+            "period": "monthly",
+            "rollover": false
           }
         ],
         "recurring": [
@@ -653,8 +935,23 @@
             "note": "Vacation savings",
             "labels": [],
             "frequency": "monthly",
-            "startDate": "2026-06-25T06:30:00.000Z",
+            "startDate": "2026-03-25T06:30:00.000Z",
             "goalKey": "vacation"
+          },
+          {
+            "type": "expense",
+            "amount": 3600,
+            "accountKey": "primary",
+            "categoryId": "cat-26",
+            "note": "Health insurance",
+            "merchant": "Star Health",
+            "labels": [
+              "lbl-1",
+              "lbl-4"
+            ],
+            "frequency": "monthly",
+            "interval": 3,
+            "startDate": "2026-04-07T06:30:00.000Z"
           }
         ],
         "goals": [
@@ -678,7 +975,19 @@
           {
             "goalKey": "emergency",
             "amount": 20000,
-            "date": "2026-04-05T06:30:00.000Z",
+            "date": "2026-03-05T06:30:00.000Z",
+            "note": "Starting balance"
+          },
+          {
+            "goalKey": "emergency",
+            "amount": 5000,
+            "date": "2026-05-06T06:30:00.000Z",
+            "note": "Top-up"
+          },
+          {
+            "goalKey": "vacation",
+            "amount": 8000,
+            "date": "2026-03-20T06:30:00.000Z",
             "note": "Starting balance"
           }
         ],
@@ -688,6 +997,12 @@
             "name": "Rahul",
             "icon": "user",
             "color": "#06b6d4"
+          },
+          {
+            "key": "priya",
+            "name": "Priya",
+            "icon": "user",
+            "color": "#ec4899"
           }
         ],
         "debtEntries": [
@@ -696,6 +1011,72 @@
             "amount": 1500,
             "date": "2026-05-16T06:30:00.000Z",
             "note": "Lent for dinner"
+          },
+          {
+            "personKey": "priya",
+            "amount": -800,
+            "date": "2026-05-21T06:30:00.000Z",
+            "note": "Concert ticket"
+          }
+        ],
+        "deposits": [
+          {
+            "type": "fd",
+            "name": "SBI Fixed Deposit",
+            "color": "#eab308",
+            "amount": 50000,
+            "interestRate": 7.1,
+            "startDate": "2026-01-12T06:30:00.000Z",
+            "maturityDate": "2027-01-12T06:30:00.000Z",
+            "compounding": "quarterly",
+            "linkedAccountKey": "savings",
+            "deductPast": false
+          },
+          {
+            "type": "rd",
+            "name": "HDFC Recurring Deposit",
+            "color": "#f97316",
+            "amount": 2000,
+            "interestRate": 6.8,
+            "startDate": "2026-03-11T06:30:00.000Z",
+            "tenureMonths": 12,
+            "linkedAccountKey": "primary",
+            "deductPast": true
+          }
+        ],
+        "loans": [
+          {
+            "name": "Bike loan",
+            "principal": 90000,
+            "interestRate": 10.5,
+            "tenureMonths": 24,
+            "startDate": "2026-03-06T06:30:00.000Z",
+            "accountKey": "primary",
+            "categoryId": "cat-27",
+            "logPastEmis": true
+          }
+        ],
+        "templates": [
+          {
+            "name": "Auto to office",
+            "type": "expense",
+            "amount": 120,
+            "accountKey": "wallet",
+            "categoryId": "cat-2",
+            "note": "Auto to office",
+            "labels": []
+          },
+          {
+            "name": "Weekly groceries",
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
           }
         ]
       }
@@ -713,7 +1094,7 @@
             "type": "savings",
             "color": "#146b54",
             "icon": "landmark",
-            "balance": 15000
+            "balance": 28000
           },
           {
             "key": "savings",
@@ -729,10 +1110,18 @@
             "type": "credit",
             "color": "#ef4444",
             "icon": "credit-card",
-            "balance": 0,
+            "balance": -4200,
             "creditLimit": 100000,
             "statementCloseDay": 28,
             "paymentDueDays": 18
+          },
+          {
+            "key": "wallet",
+            "name": "Cash",
+            "type": "cash",
+            "color": "#f59e0b",
+            "icon": "banknote",
+            "balance": 2500
           }
         ],
         "transactions": [
@@ -741,35 +1130,9 @@
             "amount": 65000,
             "accountKey": "primary",
             "categoryId": "cat-9",
-            "date": "2025-11-01T06:30:00.000Z",
+            "date": "2025-10-31T18:30:00.000Z",
             "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2025-12-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2026-01-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 12000,
-            "accountKey": "primary",
-            "categoryId": "cat-10",
-            "date": "2025-12-15T06:30:00.000Z",
-            "note": "Freelance project",
+            "merchant": "Acme Technologies",
             "labels": []
           },
           {
@@ -785,33 +1148,12 @@
           },
           {
             "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2025-12-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2026-01-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
             "amount": 1800,
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2025-11-03T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -823,6 +1165,7 @@
             "categoryId": "cat-1",
             "date": "2025-11-10T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -834,6 +1177,7 @@
             "categoryId": "cat-1",
             "date": "2025-11-17T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -845,6 +1189,7 @@
             "categoryId": "cat-1",
             "date": "2025-11-24T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -852,7 +1197,7 @@
           {
             "type": "expense",
             "amount": 350,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2025-11-02T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -866,7 +1211,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2025-11-06T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -874,7 +1220,7 @@
           {
             "type": "expense",
             "amount": 480,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2025-11-13T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -888,7 +1234,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2025-11-20T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -896,7 +1243,7 @@
           {
             "type": "expense",
             "amount": 275,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2025-11-27T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -905,202 +1252,14 @@
             ]
           },
           {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
+            "type": "transfer",
             "amount": 2000,
             "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2025-12-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2000,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2026-01-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2025-11-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
           },
           {
             "type": "expense",
@@ -1109,6 +1268,7 @@
             "categoryId": "cat-2",
             "date": "2025-11-08T06:30:00.000Z",
             "note": "Fuel",
+            "merchant": "Indian Oil",
             "labels": []
           },
           {
@@ -1118,42 +1278,7 @@
             "categoryId": "cat-2",
             "date": "2025-11-22T06:30:00.000Z",
             "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2025-12-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2025-12-22T06:30:00.000Z",
-            "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-01-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2026-01-22T06:30:00.000Z",
-            "note": "Cab rides",
+            "merchant": "Uber",
             "labels": []
           },
           {
@@ -1168,12 +1293,33 @@
             ]
           },
           {
+            "type": "transfer",
+            "amount": 4200,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2025-11-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
             "type": "expense",
             "amount": 1400,
             "accountKey": "card",
-            "categoryId": "cat-3",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
             "date": "2025-11-14T06:30:00.000Z",
-            "note": "Online shopping",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
             "labels": [
               "lbl-2"
             ]
@@ -1185,72 +1331,7 @@
             "categoryId": "cat-4",
             "date": "2025-11-19T06:30:00.000Z",
             "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2025-12-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2025-12-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2025-12-19T06:30:00.000Z",
-            "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2026-01-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2026-01-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2026-01-19T06:30:00.000Z",
-            "note": "Movie night",
+            "merchant": "PVR",
             "labels": [
               "lbl-2"
             ]
@@ -1267,6 +1348,217 @@
             ]
           },
           {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2025-11-30T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2025-12-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2025-12-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2025-12-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2025-12-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2025-12-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2025-12-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2025-12-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2025-12-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2025-12-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2025-12-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2025-12-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2025-12-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
             "type": "expense",
             "amount": 2200,
             "accountKey": "primary",
@@ -1275,6 +1567,217 @@
             "note": "Electricity bill",
             "labels": [
               "lbl-1"
+            ]
+          },
+          {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2025-12-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2026-01-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-01-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-01-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2026-01-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-01-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2026-01-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-01-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2026-01-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2026-01-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2026-01-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2026-01-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2026-01-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
             ]
           },
           {
@@ -1289,36 +1792,57 @@
             ]
           },
           {
-            "type": "transfer",
-            "amount": 5000,
+            "type": "income",
+            "amount": 65000,
             "accountKey": "primary",
-            "toAccountKey": "card",
-            "categoryId": "cat-13",
-            "date": "2025-12-20T06:30:00.000Z",
-            "note": "Credit card payment",
+            "categoryId": "cat-9",
+            "date": "2026-01-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
             "labels": []
           },
           {
-            "type": "transfer",
-            "amount": 5000,
+            "type": "income",
+            "amount": 12000,
             "accountKey": "primary",
-            "toAccountKey": "card",
-            "categoryId": "cat-13",
-            "date": "2026-01-20T06:30:00.000Z",
-            "note": "Credit card payment",
+            "categoryId": "cat-10",
+            "date": "2025-12-15T06:30:00.000Z",
+            "note": "Freelance project",
+            "labels": [
+              "lbl-11"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 40,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2026-01-31T18:30:00.000Z",
+            "note": "Morning chai",
             "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-16",
+            "date": "2026-02-05T20:00:00.000Z",
+            "note": "Birthday gift",
+            "labels": [
+              "lbl-13"
+            ]
           }
         ],
         "budgets": [
           {
             "categoryId": "",
-            "amount": 40000,
+            "amount": 45000,
             "period": "monthly",
             "rollover": false
           },
           {
             "categoryId": "cat-1",
-            "amount": 8000,
+            "amount": 11000,
             "period": "monthly",
             "rollover": false
           },
@@ -1327,6 +1851,13 @@
             "amount": 3000,
             "period": "monthly",
             "rollover": true
+          },
+          {
+            "categoryId": "",
+            "labelId": "lbl-2",
+            "amount": 5000,
+            "period": "monthly",
+            "rollover": false
           }
         ],
         "recurring": [
@@ -1351,8 +1882,23 @@
             "note": "Vacation savings",
             "labels": [],
             "frequency": "monthly",
-            "startDate": "2026-02-25T06:30:00.000Z",
+            "startDate": "2025-11-25T06:30:00.000Z",
             "goalKey": "vacation"
+          },
+          {
+            "type": "expense",
+            "amount": 3600,
+            "accountKey": "primary",
+            "categoryId": "cat-26",
+            "note": "Health insurance",
+            "merchant": "Star Health",
+            "labels": [
+              "lbl-1",
+              "lbl-4"
+            ],
+            "frequency": "monthly",
+            "interval": 3,
+            "startDate": "2025-12-07T06:30:00.000Z"
           }
         ],
         "goals": [
@@ -1376,7 +1922,19 @@
           {
             "goalKey": "emergency",
             "amount": 20000,
-            "date": "2025-12-05T06:30:00.000Z",
+            "date": "2025-11-05T06:30:00.000Z",
+            "note": "Starting balance"
+          },
+          {
+            "goalKey": "emergency",
+            "amount": 5000,
+            "date": "2026-01-06T06:30:00.000Z",
+            "note": "Top-up"
+          },
+          {
+            "goalKey": "vacation",
+            "amount": 8000,
+            "date": "2025-11-20T06:30:00.000Z",
             "note": "Starting balance"
           }
         ],
@@ -1386,6 +1944,12 @@
             "name": "Rahul",
             "icon": "user",
             "color": "#06b6d4"
+          },
+          {
+            "key": "priya",
+            "name": "Priya",
+            "icon": "user",
+            "color": "#ec4899"
           }
         ],
         "debtEntries": [
@@ -1394,6 +1958,72 @@
             "amount": 1500,
             "date": "2026-01-16T06:30:00.000Z",
             "note": "Lent for dinner"
+          },
+          {
+            "personKey": "priya",
+            "amount": -800,
+            "date": "2026-01-21T06:30:00.000Z",
+            "note": "Concert ticket"
+          }
+        ],
+        "deposits": [
+          {
+            "type": "fd",
+            "name": "SBI Fixed Deposit",
+            "color": "#eab308",
+            "amount": 50000,
+            "interestRate": 7.1,
+            "startDate": "2025-09-12T06:30:00.000Z",
+            "maturityDate": "2026-09-12T06:30:00.000Z",
+            "compounding": "quarterly",
+            "linkedAccountKey": "savings",
+            "deductPast": false
+          },
+          {
+            "type": "rd",
+            "name": "HDFC Recurring Deposit",
+            "color": "#f97316",
+            "amount": 2000,
+            "interestRate": 6.8,
+            "startDate": "2025-11-11T06:30:00.000Z",
+            "tenureMonths": 12,
+            "linkedAccountKey": "primary",
+            "deductPast": true
+          }
+        ],
+        "loans": [
+          {
+            "name": "Bike loan",
+            "principal": 90000,
+            "interestRate": 10.5,
+            "tenureMonths": 24,
+            "startDate": "2025-11-06T06:30:00.000Z",
+            "accountKey": "primary",
+            "categoryId": "cat-27",
+            "logPastEmis": true
+          }
+        ],
+        "templates": [
+          {
+            "name": "Auto to office",
+            "type": "expense",
+            "amount": 120,
+            "accountKey": "wallet",
+            "categoryId": "cat-2",
+            "note": "Auto to office",
+            "labels": []
+          },
+          {
+            "name": "Weekly groceries",
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
           }
         ]
       }
@@ -1411,7 +2041,7 @@
             "type": "savings",
             "color": "#146b54",
             "icon": "landmark",
-            "balance": 15000
+            "balance": 28000
           },
           {
             "key": "savings",
@@ -1427,10 +2057,18 @@
             "type": "credit",
             "color": "#ef4444",
             "icon": "credit-card",
-            "balance": 0,
+            "balance": -4200,
             "creditLimit": 100000,
             "statementCloseDay": 28,
             "paymentDueDays": 18
+          },
+          {
+            "key": "wallet",
+            "name": "Cash",
+            "type": "cash",
+            "color": "#f59e0b",
+            "icon": "banknote",
+            "balance": 2500
           }
         ],
         "transactions": [
@@ -1439,35 +2077,9 @@
             "amount": 65000,
             "accountKey": "primary",
             "categoryId": "cat-9",
-            "date": "2023-12-01T06:30:00.000Z",
+            "date": "2023-11-30T18:30:00.000Z",
             "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2024-01-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 65000,
-            "accountKey": "primary",
-            "categoryId": "cat-9",
-            "date": "2024-02-01T06:30:00.000Z",
-            "note": "Monthly salary",
-            "labels": []
-          },
-          {
-            "type": "income",
-            "amount": 12000,
-            "accountKey": "primary",
-            "categoryId": "cat-10",
-            "date": "2024-01-15T06:30:00.000Z",
-            "note": "Freelance project",
+            "merchant": "Acme Technologies",
             "labels": []
           },
           {
@@ -1483,33 +2095,12 @@
           },
           {
             "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2024-01-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 15000,
-            "accountKey": "primary",
-            "categoryId": "cat-8",
-            "date": "2024-02-02T06:30:00.000Z",
-            "note": "Monthly rent",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
             "amount": 1800,
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2023-12-03T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -1521,6 +2112,7 @@
             "categoryId": "cat-1",
             "date": "2023-12-10T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -1532,6 +2124,7 @@
             "categoryId": "cat-1",
             "date": "2023-12-17T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -1543,6 +2136,7 @@
             "categoryId": "cat-1",
             "date": "2023-12-24T06:30:00.000Z",
             "note": "Groceries",
+            "merchant": "BigBasket",
             "labels": [
               "lbl-1"
             ]
@@ -1550,7 +2144,7 @@
           {
             "type": "expense",
             "amount": 350,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2023-12-02T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -1564,7 +2158,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2023-12-06T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -1572,7 +2167,7 @@
           {
             "type": "expense",
             "amount": 480,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2023-12-13T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -1586,7 +2181,8 @@
             "accountKey": "primary",
             "categoryId": "cat-1",
             "date": "2023-12-20T06:30:00.000Z",
-            "note": "Zomato order",
+            "note": "Dinner order",
+            "merchant": "Zomato",
             "labels": [
               "lbl-2"
             ]
@@ -1594,7 +2190,7 @@
           {
             "type": "expense",
             "amount": 275,
-            "accountKey": "primary",
+            "accountKey": "wallet",
             "categoryId": "cat-1",
             "date": "2023-12-27T06:30:00.000Z",
             "note": "Lunch with friends",
@@ -1603,202 +2199,14 @@
             ]
           },
           {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
+            "type": "transfer",
             "amount": 2000,
             "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-01-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1800,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-03T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2200,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-10T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1500,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-17T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 2000,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-24T06:30:00.000Z",
-            "note": "Groceries",
-            "labels": [
-              "lbl-1"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 350,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-02T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 620,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-06T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 480,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-13T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 900,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-20T06:30:00.000Z",
-            "note": "Zomato order",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 275,
-            "accountKey": "primary",
-            "categoryId": "cat-1",
-            "date": "2024-02-27T06:30:00.000Z",
-            "note": "Lunch with friends",
-            "labels": [
-              "lbl-2"
-            ]
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2023-12-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
           },
           {
             "type": "expense",
@@ -1807,6 +2215,7 @@
             "categoryId": "cat-2",
             "date": "2023-12-08T06:30:00.000Z",
             "note": "Fuel",
+            "merchant": "Indian Oil",
             "labels": []
           },
           {
@@ -1816,42 +2225,7 @@
             "categoryId": "cat-2",
             "date": "2023-12-22T06:30:00.000Z",
             "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2024-01-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2024-01-22T06:30:00.000Z",
-            "note": "Cab rides",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 1200,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2024-02-08T06:30:00.000Z",
-            "note": "Fuel",
-            "labels": []
-          },
-          {
-            "type": "expense",
-            "amount": 450,
-            "accountKey": "primary",
-            "categoryId": "cat-2",
-            "date": "2024-02-22T06:30:00.000Z",
-            "note": "Cab rides",
+            "merchant": "Uber",
             "labels": []
           },
           {
@@ -1866,12 +2240,33 @@
             ]
           },
           {
+            "type": "transfer",
+            "amount": 4200,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2023-12-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
             "type": "expense",
             "amount": 1400,
             "accountKey": "card",
-            "categoryId": "cat-3",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
             "date": "2023-12-14T06:30:00.000Z",
-            "note": "Online shopping",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
             "labels": [
               "lbl-2"
             ]
@@ -1883,72 +2278,7 @@
             "categoryId": "cat-4",
             "date": "2023-12-19T06:30:00.000Z",
             "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2024-01-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2024-01-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2024-01-19T06:30:00.000Z",
-            "note": "Movie night",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 499,
-            "accountKey": "card",
-            "categoryId": "cat-18",
-            "date": "2024-02-05T06:30:00.000Z",
-            "note": "Netflix",
-            "labels": [
-              "lbl-3"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 1400,
-            "accountKey": "card",
-            "categoryId": "cat-3",
-            "date": "2024-02-14T06:30:00.000Z",
-            "note": "Online shopping",
-            "labels": [
-              "lbl-2"
-            ]
-          },
-          {
-            "type": "expense",
-            "amount": 800,
-            "accountKey": "card",
-            "categoryId": "cat-4",
-            "date": "2024-02-19T06:30:00.000Z",
-            "note": "Movie night",
+            "merchant": "PVR",
             "labels": [
               "lbl-2"
             ]
@@ -1965,6 +2295,217 @@
             ]
           },
           {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2023-12-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2024-01-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-01-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-01-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-01-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-01-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2024-01-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-01-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-01-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2024-01-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2024-01-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2024-01-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2024-01-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
             "type": "expense",
             "amount": 2200,
             "accountKey": "primary",
@@ -1973,6 +2514,217 @@
             "note": "Electricity bill",
             "labels": [
               "lbl-1"
+            ]
+          },
+          {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2024-01-31T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 15000,
+            "accountKey": "primary",
+            "categoryId": "cat-8",
+            "date": "2024-02-02T06:30:00.000Z",
+            "note": "Monthly rent",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-02-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-02-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-02-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-02-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2024-02-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-02-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-02-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2024-02-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
+            "accountKey": "primary",
+            "toAccountKey": "card",
+            "categoryId": "cat-13",
+            "date": "2024-02-10T06:30:00.000Z",
+            "note": "Credit card payment",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2024-02-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2024-02-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
             ]
           },
           {
@@ -1987,36 +2739,258 @@
             ]
           },
           {
+            "type": "income",
+            "amount": 65000,
+            "accountKey": "primary",
+            "categoryId": "cat-9",
+            "date": "2024-02-29T18:30:00.000Z",
+            "note": "Monthly salary",
+            "merchant": "Acme Technologies",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-03T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-10T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 1500,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-17T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2000,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-24T06:30:00.000Z",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 350,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-03-02T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 620,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-06T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 480,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-03-13T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 900,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "date": "2024-03-20T06:30:00.000Z",
+            "note": "Dinner order",
+            "merchant": "Zomato",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 275,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-03-27T06:30:00.000Z",
+            "note": "Lunch with friends",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
             "type": "transfer",
-            "amount": 5000,
+            "amount": 2000,
+            "accountKey": "primary",
+            "toAccountKey": "wallet",
+            "categoryId": "cat-13",
+            "date": "2024-03-04T06:30:00.000Z",
+            "note": "ATM withdrawal",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1200,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-03-08T06:30:00.000Z",
+            "note": "Fuel",
+            "merchant": "Indian Oil",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 450,
+            "accountKey": "primary",
+            "categoryId": "cat-2",
+            "date": "2024-03-22T06:30:00.000Z",
+            "note": "Cab rides",
+            "merchant": "Uber",
+            "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 499,
+            "accountKey": "card",
+            "categoryId": "cat-18",
+            "date": "2024-03-05T06:30:00.000Z",
+            "note": "Netflix",
+            "labels": [
+              "lbl-3"
+            ]
+          },
+          {
+            "type": "transfer",
+            "amount": 2699,
             "accountKey": "primary",
             "toAccountKey": "card",
             "categoryId": "cat-13",
-            "date": "2024-01-20T06:30:00.000Z",
+            "date": "2024-03-10T06:30:00.000Z",
             "note": "Credit card payment",
             "labels": []
           },
           {
-            "type": "transfer",
-            "amount": 5000,
+            "type": "expense",
+            "amount": 1400,
+            "accountKey": "card",
+            "categoryId": "",
+            "splits": [
+              {
+                "categoryId": "cat-3",
+                "amount": 950
+              },
+              {
+                "categoryId": "cat-17",
+                "amount": 450
+              }
+            ],
+            "date": "2024-03-14T06:30:00.000Z",
+            "note": "Clothes and toiletries",
+            "merchant": "D-Mart",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 800,
+            "accountKey": "card",
+            "categoryId": "cat-4",
+            "date": "2024-03-19T06:30:00.000Z",
+            "note": "Movie night",
+            "merchant": "PVR",
+            "labels": [
+              "lbl-2"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 2200,
             "accountKey": "primary",
-            "toAccountKey": "card",
-            "categoryId": "cat-13",
-            "date": "2024-02-20T06:30:00.000Z",
-            "note": "Credit card payment",
+            "categoryId": "cat-5",
+            "date": "2024-03-12T06:30:00.000Z",
+            "note": "Electricity bill",
+            "labels": [
+              "lbl-1"
+            ]
+          },
+          {
+            "type": "income",
+            "amount": 12000,
+            "accountKey": "primary",
+            "categoryId": "cat-10",
+            "date": "2024-01-15T06:30:00.000Z",
+            "note": "Freelance project",
+            "labels": [
+              "lbl-11"
+            ]
+          },
+          {
+            "type": "expense",
+            "amount": 40,
+            "accountKey": "wallet",
+            "categoryId": "cat-1",
+            "date": "2024-03-30T18:30:00.000Z",
+            "note": "Morning chai",
             "labels": []
+          },
+          {
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-16",
+            "date": "2024-04-05T09:15:00.000Z",
+            "note": "Birthday gift",
+            "labels": [
+              "lbl-13"
+            ]
           }
         ],
         "budgets": [
           {
             "categoryId": "",
-            "amount": 40000,
+            "amount": 45000,
             "period": "monthly",
             "rollover": false
           },
           {
             "categoryId": "cat-1",
-            "amount": 8000,
+            "amount": 11000,
             "period": "monthly",
             "rollover": false
           },
@@ -2025,6 +2999,13 @@
             "amount": 3000,
             "period": "monthly",
             "rollover": true
+          },
+          {
+            "categoryId": "",
+            "labelId": "lbl-2",
+            "amount": 5000,
+            "period": "monthly",
+            "rollover": false
           }
         ],
         "recurring": [
@@ -2049,8 +3030,23 @@
             "note": "Vacation savings",
             "labels": [],
             "frequency": "monthly",
-            "startDate": "2024-03-25T06:30:00.000Z",
+            "startDate": "2023-12-25T06:30:00.000Z",
             "goalKey": "vacation"
+          },
+          {
+            "type": "expense",
+            "amount": 3600,
+            "accountKey": "primary",
+            "categoryId": "cat-26",
+            "note": "Health insurance",
+            "merchant": "Star Health",
+            "labels": [
+              "lbl-1",
+              "lbl-4"
+            ],
+            "frequency": "monthly",
+            "interval": 3,
+            "startDate": "2024-01-07T06:30:00.000Z"
           }
         ],
         "goals": [
@@ -2074,7 +3070,19 @@
           {
             "goalKey": "emergency",
             "amount": 20000,
-            "date": "2024-01-05T06:30:00.000Z",
+            "date": "2023-12-05T06:30:00.000Z",
+            "note": "Starting balance"
+          },
+          {
+            "goalKey": "emergency",
+            "amount": 5000,
+            "date": "2024-02-06T06:30:00.000Z",
+            "note": "Top-up"
+          },
+          {
+            "goalKey": "vacation",
+            "amount": 8000,
+            "date": "2023-12-20T06:30:00.000Z",
             "note": "Starting balance"
           }
         ],
@@ -2084,6 +3092,12 @@
             "name": "Rahul",
             "icon": "user",
             "color": "#06b6d4"
+          },
+          {
+            "key": "priya",
+            "name": "Priya",
+            "icon": "user",
+            "color": "#ec4899"
           }
         ],
         "debtEntries": [
@@ -2092,6 +3106,72 @@
             "amount": 1500,
             "date": "2024-02-16T06:30:00.000Z",
             "note": "Lent for dinner"
+          },
+          {
+            "personKey": "priya",
+            "amount": -800,
+            "date": "2024-02-21T06:30:00.000Z",
+            "note": "Concert ticket"
+          }
+        ],
+        "deposits": [
+          {
+            "type": "fd",
+            "name": "SBI Fixed Deposit",
+            "color": "#eab308",
+            "amount": 50000,
+            "interestRate": 7.1,
+            "startDate": "2023-10-12T06:30:00.000Z",
+            "maturityDate": "2024-10-12T06:30:00.000Z",
+            "compounding": "quarterly",
+            "linkedAccountKey": "savings",
+            "deductPast": false
+          },
+          {
+            "type": "rd",
+            "name": "HDFC Recurring Deposit",
+            "color": "#f97316",
+            "amount": 2000,
+            "interestRate": 6.8,
+            "startDate": "2023-12-11T06:30:00.000Z",
+            "tenureMonths": 12,
+            "linkedAccountKey": "primary",
+            "deductPast": true
+          }
+        ],
+        "loans": [
+          {
+            "name": "Bike loan",
+            "principal": 90000,
+            "interestRate": 10.5,
+            "tenureMonths": 24,
+            "startDate": "2023-12-06T06:30:00.000Z",
+            "accountKey": "primary",
+            "categoryId": "cat-27",
+            "logPastEmis": true
+          }
+        ],
+        "templates": [
+          {
+            "name": "Auto to office",
+            "type": "expense",
+            "amount": 120,
+            "accountKey": "wallet",
+            "categoryId": "cat-2",
+            "note": "Auto to office",
+            "labels": []
+          },
+          {
+            "name": "Weekly groceries",
+            "type": "expense",
+            "amount": 1800,
+            "accountKey": "primary",
+            "categoryId": "cat-1",
+            "note": "Groceries",
+            "merchant": "BigBasket",
+            "labels": [
+              "lbl-1"
+            ]
           }
         ]
       }
@@ -2109,7 +3189,7 @@
             "type": "savings",
             "color": "#146b54",
             "icon": "landmark",
-            "balance": 15000
+            "balance": 28000
           }
         },
         {
@@ -2129,10 +3209,20 @@
             "type": "credit",
             "color": "#ef4444",
             "icon": "credit-card",
-            "balance": 0,
+            "balance": -4200,
             "creditLimit": 100000,
             "statementCloseDay": 28,
             "paymentDueDays": 18
+          }
+        },
+        {
+          "fn": "addAccount",
+          "arg": {
+            "name": "Cash",
+            "type": "cash",
+            "color": "#f59e0b",
+            "icon": "banknote",
+            "balance": 2500
           }
         },
         {
@@ -2163,10 +3253,18 @@
           }
         },
         {
+          "fn": "addPerson",
+          "arg": {
+            "name": "Priya",
+            "icon": "user",
+            "color": "#ec4899"
+          }
+        },
+        {
           "fn": "addBudget",
           "arg": {
             "categoryId": "",
-            "amount": 40000,
+            "amount": 45000,
             "period": "monthly",
             "rollover": false
           }
@@ -2175,7 +3273,7 @@
           "fn": "addBudget",
           "arg": {
             "categoryId": "cat-1",
-            "amount": 8000,
+            "amount": 11000,
             "period": "monthly",
             "rollover": false
           }
@@ -2187,6 +3285,16 @@
             "amount": 3000,
             "period": "monthly",
             "rollover": true
+          }
+        },
+        {
+          "fn": "addBudget",
+          "arg": {
+            "categoryId": "",
+            "labelId": "lbl-2",
+            "amount": 5000,
+            "period": "monthly",
+            "rollover": false
           }
         },
         {
@@ -2214,27 +3322,72 @@
             "note": "Vacation savings",
             "labels": [],
             "frequency": "monthly",
-            "startDate": "2026-06-25T06:30:00.000Z",
+            "startDate": "2026-03-25T06:30:00.000Z",
             "toAccountId": "acc-1",
-            "goalId": "goal-3"
+            "goalId": "goal-4"
+          }
+        },
+        {
+          "fn": "addRecurring",
+          "arg": {
+            "type": "expense",
+            "amount": 3600,
+            "accountId": "acc-0",
+            "categoryId": "cat-26",
+            "note": "Health insurance",
+            "labels": [
+              "lbl-1",
+              "lbl-4"
+            ],
+            "frequency": "monthly",
+            "interval": 3,
+            "merchant": "Star Health",
+            "startDate": "2026-04-07T06:30:00.000Z"
+          }
+        },
+        {
+          "fn": "addContribution",
+          "arg": {
+            "goalId": "goal-5",
+            "amount": 20000,
+            "date": "2026-03-05T06:30:00.000Z",
+            "note": "Starting balance"
+          }
+        },
+        {
+          "fn": "addContribution",
+          "arg": {
+            "goalId": "goal-5",
+            "amount": 5000,
+            "date": "2026-05-06T06:30:00.000Z",
+            "note": "Top-up"
           }
         },
         {
           "fn": "addContribution",
           "arg": {
             "goalId": "goal-4",
-            "amount": 20000,
-            "date": "2026-04-05T06:30:00.000Z",
+            "amount": 8000,
+            "date": "2026-03-20T06:30:00.000Z",
             "note": "Starting balance"
           }
         },
         {
           "fn": "addDebtEntry",
           "arg": {
-            "personId": "person-5",
+            "personId": "person-6",
             "amount": 1500,
             "date": "2026-05-16T06:30:00.000Z",
             "note": "Lent for dinner"
+          }
+        },
+        {
+          "fn": "addDebtEntry",
+          "arg": {
+            "personId": "person-7",
+            "amount": -800,
+            "date": "2026-05-21T06:30:00.000Z",
+            "note": "Concert ticket"
           }
         },
         {
@@ -2245,36 +3398,10 @@
               "amount": 65000,
               "accountId": "acc-0",
               "categoryId": "cat-9",
-              "date": "2026-03-01T06:30:00.000Z",
+              "date": "2026-02-28T18:30:00.000Z",
               "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 65000,
-              "accountId": "acc-0",
-              "categoryId": "cat-9",
-              "date": "2026-04-01T06:30:00.000Z",
-              "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 65000,
-              "accountId": "acc-0",
-              "categoryId": "cat-9",
-              "date": "2026-05-01T06:30:00.000Z",
-              "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 12000,
-              "accountId": "acc-0",
-              "categoryId": "cat-10",
-              "date": "2026-04-15T06:30:00.000Z",
-              "note": "Freelance project",
-              "labels": []
+              "labels": [],
+              "merchant": "Acme Technologies"
             },
             {
               "type": "expense",
@@ -2282,28 +3409,6 @@
               "accountId": "acc-0",
               "categoryId": "cat-8",
               "date": "2026-03-02T06:30:00.000Z",
-              "note": "Monthly rent",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 15000,
-              "accountId": "acc-0",
-              "categoryId": "cat-8",
-              "date": "2026-04-02T06:30:00.000Z",
-              "note": "Monthly rent",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 15000,
-              "accountId": "acc-0",
-              "categoryId": "cat-8",
-              "date": "2026-05-02T06:30:00.000Z",
               "note": "Monthly rent",
               "labels": [
                 "lbl-1"
@@ -2318,7 +3423,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -2329,7 +3435,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -2340,7 +3447,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -2351,12 +3459,13 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
               "amount": 350,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2026-03-02T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -2370,15 +3479,16 @@
               "accountId": "acc-0",
               "categoryId": "cat-1",
               "date": "2026-03-06T06:30:00.000Z",
-              "note": "Zomato order",
+              "note": "Dinner order",
               "labels": [
                 "lbl-2"
-              ]
+              ],
+              "merchant": "Zomato"
             },
             {
               "type": "expense",
               "amount": 480,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2026-03-13T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -2392,15 +3502,16 @@
               "accountId": "acc-0",
               "categoryId": "cat-1",
               "date": "2026-03-20T06:30:00.000Z",
-              "note": "Zomato order",
+              "note": "Dinner order",
               "labels": [
                 "lbl-2"
-              ]
+              ],
+              "merchant": "Zomato"
             },
             {
               "type": "expense",
               "amount": 275,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2026-03-27T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -2409,202 +3520,14 @@
               ]
             },
             {
-              "type": "expense",
-              "amount": 1800,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-03T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2200,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-10T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1500,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-17T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
+              "type": "transfer",
               "amount": 2000,
               "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-24T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 350,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-02T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 620,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-06T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 480,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-13T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 900,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-20T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 275,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-04-27T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1800,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-03T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2200,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-10T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1500,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-17T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2000,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-24T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 350,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-02T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 620,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-06T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 480,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-13T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 900,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-20T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 275,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-05-27T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
+              "categoryId": "cat-13",
+              "date": "2026-03-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
             },
             {
               "type": "expense",
@@ -2613,7 +3536,8 @@
               "categoryId": "cat-2",
               "date": "2026-03-08T06:30:00.000Z",
               "note": "Fuel",
-              "labels": []
+              "labels": [],
+              "merchant": "Indian Oil"
             },
             {
               "type": "expense",
@@ -2622,43 +3546,8 @@
               "categoryId": "cat-2",
               "date": "2026-03-22T06:30:00.000Z",
               "note": "Cab rides",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 1200,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-04-08T06:30:00.000Z",
-              "note": "Fuel",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 450,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-04-22T06:30:00.000Z",
-              "note": "Cab rides",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 1200,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-05-08T06:30:00.000Z",
-              "note": "Fuel",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 450,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-05-22T06:30:00.000Z",
-              "note": "Cab rides",
-              "labels": []
+              "labels": [],
+              "merchant": "Uber"
             },
             {
               "type": "expense",
@@ -2672,14 +3561,35 @@
               ]
             },
             {
+              "type": "transfer",
+              "amount": 4200,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-03-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
               "type": "expense",
               "amount": 1400,
               "accountId": "acc-2",
-              "categoryId": "cat-3",
+              "categoryId": "",
               "date": "2026-03-14T06:30:00.000Z",
-              "note": "Online shopping",
+              "note": "Clothes and toiletries",
               "labels": [
                 "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
               ]
             },
             {
@@ -2691,73 +3601,8 @@
               "note": "Movie night",
               "labels": [
                 "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 499,
-              "accountId": "acc-2",
-              "categoryId": "cat-18",
-              "date": "2026-04-05T06:30:00.000Z",
-              "note": "Netflix",
-              "labels": [
-                "lbl-3"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1400,
-              "accountId": "acc-2",
-              "categoryId": "cat-3",
-              "date": "2026-04-14T06:30:00.000Z",
-              "note": "Online shopping",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 800,
-              "accountId": "acc-2",
-              "categoryId": "cat-4",
-              "date": "2026-04-19T06:30:00.000Z",
-              "note": "Movie night",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 499,
-              "accountId": "acc-2",
-              "categoryId": "cat-18",
-              "date": "2026-05-05T06:30:00.000Z",
-              "note": "Netflix",
-              "labels": [
-                "lbl-3"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1400,
-              "accountId": "acc-2",
-              "categoryId": "cat-3",
-              "date": "2026-05-14T06:30:00.000Z",
-              "note": "Online shopping",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 800,
-              "accountId": "acc-2",
-              "categoryId": "cat-4",
-              "date": "2026-05-19T06:30:00.000Z",
-              "note": "Movie night",
-              "labels": [
-                "lbl-2"
-              ]
+              ],
+              "merchant": "PVR"
             },
             {
               "type": "expense",
@@ -2771,6 +3616,217 @@
               ]
             },
             {
+              "type": "income",
+              "amount": 65000,
+              "accountId": "acc-0",
+              "categoryId": "cat-9",
+              "date": "2026-03-31T18:30:00.000Z",
+              "note": "Monthly salary",
+              "labels": [],
+              "merchant": "Acme Technologies"
+            },
+            {
+              "type": "expense",
+              "amount": 15000,
+              "accountId": "acc-0",
+              "categoryId": "cat-8",
+              "date": "2026-04-02T06:30:00.000Z",
+              "note": "Monthly rent",
+              "labels": [
+                "lbl-1"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-03T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-10T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-17T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-24T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 350,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-04-02T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 620,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-06T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 480,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-04-13T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 900,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-04-20T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 275,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-04-27T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-04-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
+            },
+            {
+              "type": "expense",
+              "amount": 1200,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-04-08T06:30:00.000Z",
+              "note": "Fuel",
+              "labels": [],
+              "merchant": "Indian Oil"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-04-22T06:30:00.000Z",
+              "note": "Cab rides",
+              "labels": [],
+              "merchant": "Uber"
+            },
+            {
+              "type": "expense",
+              "amount": 499,
+              "accountId": "acc-2",
+              "categoryId": "cat-18",
+              "date": "2026-04-05T06:30:00.000Z",
+              "note": "Netflix",
+              "labels": [
+                "lbl-3"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2699,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-04-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
+              "type": "expense",
+              "amount": 1400,
+              "accountId": "acc-2",
+              "categoryId": "",
+              "date": "2026-04-14T06:30:00.000Z",
+              "note": "Clothes and toiletries",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 800,
+              "accountId": "acc-2",
+              "categoryId": "cat-4",
+              "date": "2026-04-19T06:30:00.000Z",
+              "note": "Movie night",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "PVR"
+            },
+            {
               "type": "expense",
               "amount": 2200,
               "accountId": "acc-0",
@@ -2780,6 +3836,217 @@
               "labels": [
                 "lbl-1"
               ]
+            },
+            {
+              "type": "income",
+              "amount": 65000,
+              "accountId": "acc-0",
+              "categoryId": "cat-9",
+              "date": "2026-04-30T18:30:00.000Z",
+              "note": "Monthly salary",
+              "labels": [],
+              "merchant": "Acme Technologies"
+            },
+            {
+              "type": "expense",
+              "amount": 15000,
+              "accountId": "acc-0",
+              "categoryId": "cat-8",
+              "date": "2026-05-02T06:30:00.000Z",
+              "note": "Monthly rent",
+              "labels": [
+                "lbl-1"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-03T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-10T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-17T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-24T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 350,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-05-02T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 620,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-06T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 480,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-05-13T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 900,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-05-20T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 275,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-05-27T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-05-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
+            },
+            {
+              "type": "expense",
+              "amount": 1200,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-05-08T06:30:00.000Z",
+              "note": "Fuel",
+              "labels": [],
+              "merchant": "Indian Oil"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-05-22T06:30:00.000Z",
+              "note": "Cab rides",
+              "labels": [],
+              "merchant": "Uber"
+            },
+            {
+              "type": "expense",
+              "amount": 499,
+              "accountId": "acc-2",
+              "categoryId": "cat-18",
+              "date": "2026-05-05T06:30:00.000Z",
+              "note": "Netflix",
+              "labels": [
+                "lbl-3"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2699,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-05-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
+              "type": "expense",
+              "amount": 1400,
+              "accountId": "acc-2",
+              "categoryId": "",
+              "date": "2026-05-14T06:30:00.000Z",
+              "note": "Clothes and toiletries",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 800,
+              "accountId": "acc-2",
+              "categoryId": "cat-4",
+              "date": "2026-05-19T06:30:00.000Z",
+              "note": "Movie night",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "PVR"
             },
             {
               "type": "expense",
@@ -2793,26 +4060,252 @@
               ]
             },
             {
+              "type": "income",
+              "amount": 65000,
+              "accountId": "acc-0",
+              "categoryId": "cat-9",
+              "date": "2026-05-31T18:30:00.000Z",
+              "note": "Monthly salary",
+              "labels": [],
+              "merchant": "Acme Technologies"
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-06-03T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-06-10T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 350,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-06-02T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 620,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-06-06T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 480,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-06-13T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
               "type": "transfer",
-              "amount": 5000,
+              "amount": 2000,
               "accountId": "acc-0",
               "categoryId": "cat-13",
-              "date": "2026-04-20T06:30:00.000Z",
+              "date": "2026-06-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
+            },
+            {
+              "type": "expense",
+              "amount": 1200,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-06-08T06:30:00.000Z",
+              "note": "Fuel",
+              "labels": [],
+              "merchant": "Indian Oil"
+            },
+            {
+              "type": "expense",
+              "amount": 499,
+              "accountId": "acc-2",
+              "categoryId": "cat-18",
+              "date": "2026-06-05T06:30:00.000Z",
+              "note": "Netflix",
+              "labels": [
+                "lbl-3"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2699,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-06-10T06:30:00.000Z",
               "note": "Credit card payment",
               "labels": [],
               "toAccountId": "acc-2"
             },
             {
-              "type": "transfer",
-              "amount": 5000,
+              "type": "expense",
+              "amount": 1400,
+              "accountId": "acc-2",
+              "categoryId": "",
+              "date": "2026-06-14T06:30:00.000Z",
+              "note": "Clothes and toiletries",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
               "accountId": "acc-0",
-              "categoryId": "cat-13",
-              "date": "2026-05-20T06:30:00.000Z",
-              "note": "Credit card payment",
-              "labels": [],
-              "toAccountId": "acc-2"
+              "categoryId": "cat-5",
+              "date": "2026-06-12T06:30:00.000Z",
+              "note": "Electricity bill",
+              "labels": [
+                "lbl-1"
+              ]
+            },
+            {
+              "type": "income",
+              "amount": 12000,
+              "accountId": "acc-0",
+              "categoryId": "cat-10",
+              "date": "2026-04-15T06:30:00.000Z",
+              "note": "Freelance project",
+              "labels": [
+                "lbl-11"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 40,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-06-14T18:30:00.000Z",
+              "note": "Morning chai",
+              "labels": []
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-16",
+              "date": "2026-06-20T12:00:00.000Z",
+              "note": "Birthday gift",
+              "labels": [
+                "lbl-13"
+              ]
             }
           ]
+        },
+        {
+          "fn": "addDeposit",
+          "arg": {
+            "type": "fd",
+            "name": "SBI Fixed Deposit",
+            "color": "#eab308",
+            "terms": {
+              "amount": 50000,
+              "interestRate": 7.1,
+              "startDate": "2026-01-12T06:30:00.000Z",
+              "maturityDate": "2027-01-12T06:30:00.000Z",
+              "compounding": "quarterly",
+              "linkedAccountId": "acc-1"
+            },
+            "deductPast": false
+          }
+        },
+        {
+          "fn": "addDeposit",
+          "arg": {
+            "type": "rd",
+            "name": "HDFC Recurring Deposit",
+            "color": "#f97316",
+            "terms": {
+              "amount": 2000,
+              "interestRate": 6.8,
+              "startDate": "2026-03-11T06:30:00.000Z",
+              "tenureMonths": 12,
+              "linkedAccountId": "acc-0"
+            },
+            "deductPast": true
+          }
+        },
+        {
+          "fn": "addLoan",
+          "arg": {
+            "name": "Bike loan",
+            "principal": 90000,
+            "interestRate": 10.5,
+            "tenureMonths": 24,
+            "startDate": "2026-03-06T06:30:00.000Z",
+            "accountId": "acc-0",
+            "categoryId": "cat-27",
+            "logPastEmis": true
+          }
+        },
+        {
+          "fn": "addTemplate",
+          "arg": {
+            "name": "Auto to office",
+            "type": "expense",
+            "amount": 120,
+            "accountId": "acc-3",
+            "categoryId": "cat-2",
+            "note": "Auto to office",
+            "labels": []
+          }
+        },
+        {
+          "fn": "addTemplate",
+          "arg": {
+            "name": "Weekly groceries",
+            "type": "expense",
+            "amount": 1800,
+            "accountId": "acc-0",
+            "categoryId": "cat-1",
+            "note": "Groceries",
+            "labels": [
+              "lbl-1"
+            ],
+            "merchant": "BigBasket"
+          }
         }
       ]
     },
@@ -2829,7 +4322,7 @@
             "type": "savings",
             "color": "#146b54",
             "icon": "landmark",
-            "balance": 15000
+            "balance": 28000
           }
         },
         {
@@ -2849,10 +4342,20 @@
             "type": "credit",
             "color": "#ef4444",
             "icon": "credit-card",
-            "balance": 0,
+            "balance": -4200,
             "creditLimit": 100000,
             "statementCloseDay": 28,
             "paymentDueDays": 18
+          }
+        },
+        {
+          "fn": "addAccount",
+          "arg": {
+            "name": "Cash",
+            "type": "cash",
+            "color": "#f59e0b",
+            "icon": "banknote",
+            "balance": 2500
           }
         },
         {
@@ -2883,10 +4386,18 @@
           }
         },
         {
+          "fn": "addPerson",
+          "arg": {
+            "name": "Priya",
+            "icon": "user",
+            "color": "#ec4899"
+          }
+        },
+        {
           "fn": "addBudget",
           "arg": {
             "categoryId": "",
-            "amount": 40000,
+            "amount": 45000,
             "period": "monthly",
             "rollover": false
           }
@@ -2895,7 +4406,7 @@
           "fn": "addBudget",
           "arg": {
             "categoryId": "cat-1",
-            "amount": 8000,
+            "amount": 11000,
             "period": "monthly",
             "rollover": false
           }
@@ -2907,6 +4418,16 @@
             "amount": 3000,
             "period": "monthly",
             "rollover": true
+          }
+        },
+        {
+          "fn": "addBudget",
+          "arg": {
+            "categoryId": "",
+            "labelId": "lbl-2",
+            "amount": 5000,
+            "period": "monthly",
+            "rollover": false
           }
         },
         {
@@ -2934,27 +4455,72 @@
             "note": "Vacation savings",
             "labels": [],
             "frequency": "monthly",
-            "startDate": "2026-02-25T06:30:00.000Z",
+            "startDate": "2025-11-25T06:30:00.000Z",
             "toAccountId": "acc-1",
-            "goalId": "goal-3"
+            "goalId": "goal-4"
+          }
+        },
+        {
+          "fn": "addRecurring",
+          "arg": {
+            "type": "expense",
+            "amount": 3600,
+            "accountId": "acc-0",
+            "categoryId": "cat-26",
+            "note": "Health insurance",
+            "labels": [
+              "lbl-1",
+              "lbl-4"
+            ],
+            "frequency": "monthly",
+            "interval": 3,
+            "merchant": "Star Health",
+            "startDate": "2025-12-07T06:30:00.000Z"
+          }
+        },
+        {
+          "fn": "addContribution",
+          "arg": {
+            "goalId": "goal-5",
+            "amount": 20000,
+            "date": "2025-11-05T06:30:00.000Z",
+            "note": "Starting balance"
+          }
+        },
+        {
+          "fn": "addContribution",
+          "arg": {
+            "goalId": "goal-5",
+            "amount": 5000,
+            "date": "2026-01-06T06:30:00.000Z",
+            "note": "Top-up"
           }
         },
         {
           "fn": "addContribution",
           "arg": {
             "goalId": "goal-4",
-            "amount": 20000,
-            "date": "2025-12-05T06:30:00.000Z",
+            "amount": 8000,
+            "date": "2025-11-20T06:30:00.000Z",
             "note": "Starting balance"
           }
         },
         {
           "fn": "addDebtEntry",
           "arg": {
-            "personId": "person-5",
+            "personId": "person-6",
             "amount": 1500,
             "date": "2026-01-16T06:30:00.000Z",
             "note": "Lent for dinner"
+          }
+        },
+        {
+          "fn": "addDebtEntry",
+          "arg": {
+            "personId": "person-7",
+            "amount": -800,
+            "date": "2026-01-21T06:30:00.000Z",
+            "note": "Concert ticket"
           }
         },
         {
@@ -2965,36 +4531,10 @@
               "amount": 65000,
               "accountId": "acc-0",
               "categoryId": "cat-9",
-              "date": "2025-11-01T06:30:00.000Z",
+              "date": "2025-10-31T18:30:00.000Z",
               "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 65000,
-              "accountId": "acc-0",
-              "categoryId": "cat-9",
-              "date": "2025-12-01T06:30:00.000Z",
-              "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 65000,
-              "accountId": "acc-0",
-              "categoryId": "cat-9",
-              "date": "2026-01-01T06:30:00.000Z",
-              "note": "Monthly salary",
-              "labels": []
-            },
-            {
-              "type": "income",
-              "amount": 12000,
-              "accountId": "acc-0",
-              "categoryId": "cat-10",
-              "date": "2025-12-15T06:30:00.000Z",
-              "note": "Freelance project",
-              "labels": []
+              "labels": [],
+              "merchant": "Acme Technologies"
             },
             {
               "type": "expense",
@@ -3002,28 +4542,6 @@
               "accountId": "acc-0",
               "categoryId": "cat-8",
               "date": "2025-11-02T06:30:00.000Z",
-              "note": "Monthly rent",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 15000,
-              "accountId": "acc-0",
-              "categoryId": "cat-8",
-              "date": "2025-12-02T06:30:00.000Z",
-              "note": "Monthly rent",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 15000,
-              "accountId": "acc-0",
-              "categoryId": "cat-8",
-              "date": "2026-01-02T06:30:00.000Z",
               "note": "Monthly rent",
               "labels": [
                 "lbl-1"
@@ -3038,7 +4556,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -3049,7 +4568,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -3060,7 +4580,8 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
@@ -3071,12 +4592,13 @@
               "note": "Groceries",
               "labels": [
                 "lbl-1"
-              ]
+              ],
+              "merchant": "BigBasket"
             },
             {
               "type": "expense",
               "amount": 350,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2025-11-02T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -3090,15 +4612,16 @@
               "accountId": "acc-0",
               "categoryId": "cat-1",
               "date": "2025-11-06T06:30:00.000Z",
-              "note": "Zomato order",
+              "note": "Dinner order",
               "labels": [
                 "lbl-2"
-              ]
+              ],
+              "merchant": "Zomato"
             },
             {
               "type": "expense",
               "amount": 480,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2025-11-13T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -3112,15 +4635,16 @@
               "accountId": "acc-0",
               "categoryId": "cat-1",
               "date": "2025-11-20T06:30:00.000Z",
-              "note": "Zomato order",
+              "note": "Dinner order",
               "labels": [
                 "lbl-2"
-              ]
+              ],
+              "merchant": "Zomato"
             },
             {
               "type": "expense",
               "amount": 275,
-              "accountId": "acc-0",
+              "accountId": "acc-3",
               "categoryId": "cat-1",
               "date": "2025-11-27T06:30:00.000Z",
               "note": "Lunch with friends",
@@ -3129,202 +4653,14 @@
               ]
             },
             {
-              "type": "expense",
-              "amount": 1800,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-03T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2200,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-10T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1500,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-17T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
+              "type": "transfer",
               "amount": 2000,
               "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-24T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 350,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-02T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 620,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-06T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 480,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-13T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 900,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-20T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 275,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2025-12-27T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1800,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-03T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2200,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-10T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1500,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-17T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 2000,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-24T06:30:00.000Z",
-              "note": "Groceries",
-              "labels": [
-                "lbl-1"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 350,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-02T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 620,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-06T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 480,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-13T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 900,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-20T06:30:00.000Z",
-              "note": "Zomato order",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 275,
-              "accountId": "acc-0",
-              "categoryId": "cat-1",
-              "date": "2026-01-27T06:30:00.000Z",
-              "note": "Lunch with friends",
-              "labels": [
-                "lbl-2"
-              ]
+              "categoryId": "cat-13",
+              "date": "2025-11-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
             },
             {
               "type": "expense",
@@ -3333,7 +4669,8 @@
               "categoryId": "cat-2",
               "date": "2025-11-08T06:30:00.000Z",
               "note": "Fuel",
-              "labels": []
+              "labels": [],
+              "merchant": "Indian Oil"
             },
             {
               "type": "expense",
@@ -3342,43 +4679,8 @@
               "categoryId": "cat-2",
               "date": "2025-11-22T06:30:00.000Z",
               "note": "Cab rides",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 1200,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2025-12-08T06:30:00.000Z",
-              "note": "Fuel",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 450,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2025-12-22T06:30:00.000Z",
-              "note": "Cab rides",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 1200,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-01-08T06:30:00.000Z",
-              "note": "Fuel",
-              "labels": []
-            },
-            {
-              "type": "expense",
-              "amount": 450,
-              "accountId": "acc-0",
-              "categoryId": "cat-2",
-              "date": "2026-01-22T06:30:00.000Z",
-              "note": "Cab rides",
-              "labels": []
+              "labels": [],
+              "merchant": "Uber"
             },
             {
               "type": "expense",
@@ -3392,14 +4694,35 @@
               ]
             },
             {
+              "type": "transfer",
+              "amount": 4200,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2025-11-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
               "type": "expense",
               "amount": 1400,
               "accountId": "acc-2",
-              "categoryId": "cat-3",
+              "categoryId": "",
               "date": "2025-11-14T06:30:00.000Z",
-              "note": "Online shopping",
+              "note": "Clothes and toiletries",
               "labels": [
                 "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
               ]
             },
             {
@@ -3411,73 +4734,8 @@
               "note": "Movie night",
               "labels": [
                 "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 499,
-              "accountId": "acc-2",
-              "categoryId": "cat-18",
-              "date": "2025-12-05T06:30:00.000Z",
-              "note": "Netflix",
-              "labels": [
-                "lbl-3"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1400,
-              "accountId": "acc-2",
-              "categoryId": "cat-3",
-              "date": "2025-12-14T06:30:00.000Z",
-              "note": "Online shopping",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 800,
-              "accountId": "acc-2",
-              "categoryId": "cat-4",
-              "date": "2025-12-19T06:30:00.000Z",
-              "note": "Movie night",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 499,
-              "accountId": "acc-2",
-              "categoryId": "cat-18",
-              "date": "2026-01-05T06:30:00.000Z",
-              "note": "Netflix",
-              "labels": [
-                "lbl-3"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 1400,
-              "accountId": "acc-2",
-              "categoryId": "cat-3",
-              "date": "2026-01-14T06:30:00.000Z",
-              "note": "Online shopping",
-              "labels": [
-                "lbl-2"
-              ]
-            },
-            {
-              "type": "expense",
-              "amount": 800,
-              "accountId": "acc-2",
-              "categoryId": "cat-4",
-              "date": "2026-01-19T06:30:00.000Z",
-              "note": "Movie night",
-              "labels": [
-                "lbl-2"
-              ]
+              ],
+              "merchant": "PVR"
             },
             {
               "type": "expense",
@@ -3491,6 +4749,217 @@
               ]
             },
             {
+              "type": "income",
+              "amount": 65000,
+              "accountId": "acc-0",
+              "categoryId": "cat-9",
+              "date": "2025-11-30T18:30:00.000Z",
+              "note": "Monthly salary",
+              "labels": [],
+              "merchant": "Acme Technologies"
+            },
+            {
+              "type": "expense",
+              "amount": 15000,
+              "accountId": "acc-0",
+              "categoryId": "cat-8",
+              "date": "2025-12-02T06:30:00.000Z",
+              "note": "Monthly rent",
+              "labels": [
+                "lbl-1"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-03T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-10T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-17T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-24T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 350,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2025-12-02T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 620,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-06T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 480,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2025-12-13T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 900,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2025-12-20T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 275,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2025-12-27T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2025-12-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
+            },
+            {
+              "type": "expense",
+              "amount": 1200,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2025-12-08T06:30:00.000Z",
+              "note": "Fuel",
+              "labels": [],
+              "merchant": "Indian Oil"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2025-12-22T06:30:00.000Z",
+              "note": "Cab rides",
+              "labels": [],
+              "merchant": "Uber"
+            },
+            {
+              "type": "expense",
+              "amount": 499,
+              "accountId": "acc-2",
+              "categoryId": "cat-18",
+              "date": "2025-12-05T06:30:00.000Z",
+              "note": "Netflix",
+              "labels": [
+                "lbl-3"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2699,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2025-12-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
+              "type": "expense",
+              "amount": 1400,
+              "accountId": "acc-2",
+              "categoryId": "",
+              "date": "2025-12-14T06:30:00.000Z",
+              "note": "Clothes and toiletries",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 800,
+              "accountId": "acc-2",
+              "categoryId": "cat-4",
+              "date": "2025-12-19T06:30:00.000Z",
+              "note": "Movie night",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "PVR"
+            },
+            {
               "type": "expense",
               "amount": 2200,
               "accountId": "acc-0",
@@ -3500,6 +4969,217 @@
               "labels": [
                 "lbl-1"
               ]
+            },
+            {
+              "type": "income",
+              "amount": 65000,
+              "accountId": "acc-0",
+              "categoryId": "cat-9",
+              "date": "2025-12-31T18:30:00.000Z",
+              "note": "Monthly salary",
+              "labels": [],
+              "merchant": "Acme Technologies"
+            },
+            {
+              "type": "expense",
+              "amount": 15000,
+              "accountId": "acc-0",
+              "categoryId": "cat-8",
+              "date": "2026-01-02T06:30:00.000Z",
+              "note": "Monthly rent",
+              "labels": [
+                "lbl-1"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-03T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2200,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-10T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 1500,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-17T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-24T06:30:00.000Z",
+              "note": "Groceries",
+              "labels": [
+                "lbl-1"
+              ],
+              "merchant": "BigBasket"
+            },
+            {
+              "type": "expense",
+              "amount": 350,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-01-02T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 620,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-06T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 480,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-01-13T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 900,
+              "accountId": "acc-0",
+              "categoryId": "cat-1",
+              "date": "2026-01-20T06:30:00.000Z",
+              "note": "Dinner order",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "Zomato"
+            },
+            {
+              "type": "expense",
+              "amount": 275,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-01-27T06:30:00.000Z",
+              "note": "Lunch with friends",
+              "labels": [
+                "lbl-2"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2000,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-01-04T06:30:00.000Z",
+              "note": "ATM withdrawal",
+              "labels": [],
+              "toAccountId": "acc-3"
+            },
+            {
+              "type": "expense",
+              "amount": 1200,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-01-08T06:30:00.000Z",
+              "note": "Fuel",
+              "labels": [],
+              "merchant": "Indian Oil"
+            },
+            {
+              "type": "expense",
+              "amount": 450,
+              "accountId": "acc-0",
+              "categoryId": "cat-2",
+              "date": "2026-01-22T06:30:00.000Z",
+              "note": "Cab rides",
+              "labels": [],
+              "merchant": "Uber"
+            },
+            {
+              "type": "expense",
+              "amount": 499,
+              "accountId": "acc-2",
+              "categoryId": "cat-18",
+              "date": "2026-01-05T06:30:00.000Z",
+              "note": "Netflix",
+              "labels": [
+                "lbl-3"
+              ]
+            },
+            {
+              "type": "transfer",
+              "amount": 2699,
+              "accountId": "acc-0",
+              "categoryId": "cat-13",
+              "date": "2026-01-10T06:30:00.000Z",
+              "note": "Credit card payment",
+              "labels": [],
+              "toAccountId": "acc-2"
+            },
+            {
+              "type": "expense",
+              "amount": 1400,
+              "accountId": "acc-2",
+              "categoryId": "",
+              "date": "2026-01-14T06:30:00.000Z",
+              "note": "Clothes and toiletries",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "D-Mart",
+              "splits": [
+                {
+                  "categoryId": "cat-3",
+                  "amount": 950
+                },
+                {
+                  "categoryId": "cat-17",
+                  "amount": 450
+                }
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 800,
+              "accountId": "acc-2",
+              "categoryId": "cat-4",
+              "date": "2026-01-19T06:30:00.000Z",
+              "note": "Movie night",
+              "labels": [
+                "lbl-2"
+              ],
+              "merchant": "PVR"
             },
             {
               "type": "expense",
@@ -3513,26 +5193,120 @@
               ]
             },
             {
-              "type": "transfer",
-              "amount": 5000,
+              "type": "income",
+              "amount": 65000,
               "accountId": "acc-0",
-              "categoryId": "cat-13",
-              "date": "2025-12-20T06:30:00.000Z",
-              "note": "Credit card payment",
+              "categoryId": "cat-9",
+              "date": "2026-01-31T18:30:00.000Z",
+              "note": "Monthly salary",
               "labels": [],
-              "toAccountId": "acc-2"
+              "merchant": "Acme Technologies"
             },
             {
-              "type": "transfer",
-              "amount": 5000,
+              "type": "income",
+              "amount": 12000,
               "accountId": "acc-0",
-              "categoryId": "cat-13",
-              "date": "2026-01-20T06:30:00.000Z",
-              "note": "Credit card payment",
-              "labels": [],
-              "toAccountId": "acc-2"
+              "categoryId": "cat-10",
+              "date": "2025-12-15T06:30:00.000Z",
+              "note": "Freelance project",
+              "labels": [
+                "lbl-11"
+              ]
+            },
+            {
+              "type": "expense",
+              "amount": 40,
+              "accountId": "acc-3",
+              "categoryId": "cat-1",
+              "date": "2026-01-31T18:30:00.000Z",
+              "note": "Morning chai",
+              "labels": []
+            },
+            {
+              "type": "expense",
+              "amount": 1800,
+              "accountId": "acc-0",
+              "categoryId": "cat-16",
+              "date": "2026-02-05T20:00:00.000Z",
+              "note": "Birthday gift",
+              "labels": [
+                "lbl-13"
+              ]
             }
           ]
+        },
+        {
+          "fn": "addDeposit",
+          "arg": {
+            "type": "fd",
+            "name": "SBI Fixed Deposit",
+            "color": "#eab308",
+            "terms": {
+              "amount": 50000,
+              "interestRate": 7.1,
+              "startDate": "2025-09-12T06:30:00.000Z",
+              "maturityDate": "2026-09-12T06:30:00.000Z",
+              "compounding": "quarterly",
+              "linkedAccountId": "acc-1"
+            },
+            "deductPast": false
+          }
+        },
+        {
+          "fn": "addDeposit",
+          "arg": {
+            "type": "rd",
+            "name": "HDFC Recurring Deposit",
+            "color": "#f97316",
+            "terms": {
+              "amount": 2000,
+              "interestRate": 6.8,
+              "startDate": "2025-11-11T06:30:00.000Z",
+              "tenureMonths": 12,
+              "linkedAccountId": "acc-0"
+            },
+            "deductPast": true
+          }
+        },
+        {
+          "fn": "addLoan",
+          "arg": {
+            "name": "Bike loan",
+            "principal": 90000,
+            "interestRate": 10.5,
+            "tenureMonths": 24,
+            "startDate": "2025-11-06T06:30:00.000Z",
+            "accountId": "acc-0",
+            "categoryId": "cat-27",
+            "logPastEmis": true
+          }
+        },
+        {
+          "fn": "addTemplate",
+          "arg": {
+            "name": "Auto to office",
+            "type": "expense",
+            "amount": 120,
+            "accountId": "acc-3",
+            "categoryId": "cat-2",
+            "note": "Auto to office",
+            "labels": []
+          }
+        },
+        {
+          "fn": "addTemplate",
+          "arg": {
+            "name": "Weekly groceries",
+            "type": "expense",
+            "amount": 1800,
+            "accountId": "acc-0",
+            "categoryId": "cat-1",
+            "note": "Groceries",
+            "labels": [
+              "lbl-1"
+            ],
+            "merchant": "BigBasket"
+          }
         }
       ]
     }

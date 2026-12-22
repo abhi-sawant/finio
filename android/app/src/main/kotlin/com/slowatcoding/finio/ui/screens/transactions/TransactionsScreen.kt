@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,27 +45,35 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.DateGroup
-import com.slowatcoding.finio.core.calc.activeAccounts
+import com.slowatcoding.finio.core.calc.QuickRange
+import com.slowatcoding.finio.core.calc.TransactionSort
 import com.slowatcoding.finio.core.calc.buildSearchIndex
+import com.slowatcoding.finio.core.calc.dateRangeLabel
+import com.slowatcoding.finio.core.calc.duplicateOf
 import com.slowatcoding.finio.core.calc.groupTransactionsByDate
+import com.slowatcoding.finio.core.calc.isAmountInRange
+import com.slowatcoding.finio.core.calc.isAmountSort
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
 import com.slowatcoding.finio.core.calc.isUpcoming
 import com.slowatcoding.finio.core.calc.miscLast
+import com.slowatcoding.finio.core.calc.quickRangeDays
+import com.slowatcoding.finio.core.calc.sortTransactions
 import com.slowatcoding.finio.core.calc.transactionMatchesQuery
 import com.slowatcoding.finio.core.calc.transactionsToCsv
 import com.slowatcoding.finio.core.format.formatDate
+import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.js.finioZone
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseJsDate
-import com.slowatcoding.finio.core.js.toIso
+import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.store.NewTemplate
-import com.slowatcoding.finio.core.store.NewTransaction
 import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
@@ -81,6 +90,7 @@ import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.common.rememberDerived
 import com.slowatcoding.finio.ui.common.rememberLedger
 import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberToday
 import com.slowatcoding.finio.ui.common.undoToast
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
@@ -123,6 +133,11 @@ private const val ALL = "all"
 /** The filtered ledger and its derived views, computed off the main thread. */
 private class FilteredLedger(val filtered: List<Transaction>, val groups: List<DateGroup>, val income: Double, val expense: Double)
 
+/** A typed amount bound; null when empty or not a number. */
+private fun parseBound(s: String): Double? = s.toDoubleOrNull()?.takeIf { it.isFinite() }
+
+private fun Account.filterLabel() = if (archivedAt.isNullOrEmpty()) name else "$name (closed)"
+
 private fun parseDay(s: String): LocalDate? = if (s.isEmpty()) null else runCatching { LocalDate.parse(s) }.getOrNull()
 
 /**
@@ -150,9 +165,15 @@ fun TransactionsScreen(nav: FinioNavigator) {
     var labelFilter by rememberSaveable { mutableStateOf(ALL) }
     var fromDate by rememberSaveable { mutableStateOf("") }
     var toDate by rememberSaveable { mutableStateOf("") }
+    var minAmount by rememberSaveable { mutableStateOf("") }
+    var maxAmount by rememberSaveable { mutableStateOf("") }
+    var sort by rememberSaveable { mutableStateOf(TransactionSort.Newest) }
     var showFilters by rememberSaveable { mutableStateOf(false) }
 
-    val filterableAccounts = remember(accounts) { activeAccounts(accounts) }
+    // Closed accounts keep their history, so they can still be looked up here, after the open ones.
+    val filterableAccounts = remember(accounts) { accounts.sortedBy { !it.archivedAt.isNullOrEmpty() } }
+    // Sorted by amount there are no days, so each row is its own item and carries its date.
+    val byAmount = isAmountSort(sort)
     val categoryById = remember(categories) { categories.associateBy { it.id } }
     val accountById = remember(accounts) { accounts.associateBy { it.id } }
     val labelById = remember(labels) { labels.associateBy { it.id } }
@@ -182,11 +203,15 @@ fun TransactionsScreen(nav: FinioNavigator) {
     val reportable = rememberLedger().reportable
     val ledger = rememberDerived(
         transactions, reportable, debouncedSearch, typeFilter, accountFilter, categoryFilter, labelFilter, searchIndex, fromDate, toDate,
+        minAmount, maxAmount, sort,
     ) {
         val q = debouncedSearch.trim()
         val fromMs = parseDay(fromDate)?.atStartOfDay(finioZone)?.toInstant()?.toEpochMilli()
         val toMs = parseDay(toDate)?.atTime(23, 59, 59)?.atZone(finioZone)?.toInstant()?.toEpochMilli()
-        val filtered = transactions.filter { t ->
+        val min = parseBound(minAmount)
+        val max = parseBound(maxAmount)
+        val matching = transactions.filter { t ->
+            if (!isAmountInRange(t.amount, min, max)) return@filter false
             if (typeFilter != ALL && t.type.wire != typeFilter) return@filter false
             if (accountFilter != ALL && t.accountId != accountFilter && t.toAccountId != accountFilter) return@filter false
             if (categoryFilter != ALL) {
@@ -204,6 +229,12 @@ fun TransactionsScreen(nav: FinioNavigator) {
             }
             transactionMatchesQuery(t, q, searchIndex)
         }
+        val filtered = sortTransactions(matching, sort)
+        val groups = when {
+            byAmount -> filtered.map { DateGroup(it.date, listOf(it)) }
+            sort == TransactionSort.Oldest -> groupTransactionsByDate(filtered).asReversed().map { it.copy(transactions = it.transactions.asReversed()) }
+            else -> groupTransactionsByDate(filtered)
+        }
         var income = 0.0
         var expense = 0.0
         val counted = reportable.mapTo(HashSet(reportable.size)) { it.id }
@@ -212,7 +243,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
             if (t.type == TransactionType.Income) income += t.amount
             else if (t.type == TransactionType.Expense) expense += t.amount
         }
-        FilteredLedger(filtered, groupTransactionsByDate(filtered), income, expense)
+        FilteredLedger(filtered, groups, income, expense)
     }
 
     // What the selection can be recategorized to. Transfers keep their Transfer category, so
@@ -249,12 +280,12 @@ fun TransactionsScreen(nav: FinioNavigator) {
     }
 
     val hasActiveFilters = typeFilter != ALL || accountFilter != ALL || categoryFilter != ALL ||
-        labelFilter != ALL || fromDate.isNotEmpty() || toDate.isNotEmpty()
+        labelFilter != ALL || fromDate.isNotEmpty() || toDate.isNotEmpty() || minAmount.isNotEmpty() || maxAmount.isNotEmpty()
 
     var exportCount by remember { mutableIntStateOf(0) }
     val exporter = rememberDocumentExporter(FinioMime.CSV) { result ->
         when (result) {
-            is ExportResult.Saved -> toast.success("Exported $exportCount transactions")
+            is ExportResult.Saved -> toast.success("Exported $exportCount transaction${if (exportCount == 1) "" else "s"}")
             is ExportResult.Failed -> toast.error(getErrorMessage(result.error, "Export failed"))
             ExportResult.Cancelled -> Unit
         }
@@ -267,15 +298,9 @@ fun TransactionsScreen(nav: FinioNavigator) {
             exportCount = filtered.size
             val cats = categories
             val accs = accounts
-            exporter.export("finio-transactions-${todayKey()}.csv") {
-                // Newest first, the same order as the list on screen.
-                val sorted = filtered.sortedWith { a, b ->
-                    val ta = parseJsDate(a.date)?.toEpochMilli() ?: 0L
-                    val tb = parseJsDate(b.date)?.toEpochMilli() ?: 0L
-                    if (tb != ta) tb.compareTo(ta) else b.createdAt.compareTo(a.createdAt)
-                }
-                transactionsToCsv(sorted, cats, accs)
-            }
+            val labs = labels
+            // In the same order as the list on screen.
+            exporter.export("finio-transactions-${todayKey()}.csv") { transactionsToCsv(filtered, cats, accs, labs) }
         }
     }
 
@@ -294,20 +319,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
             TransactionRowAction.Duplicate -> {
                 // A duplicate is a fresh, manually-entered transaction — dated now, not linked to
                 // whatever recurring rule (if any) generated the original.
-                val newId = store.addTransaction(
-                    NewTransaction(
-                        type = tx.type,
-                        amount = tx.amount,
-                        accountId = tx.accountId,
-                        toAccountId = tx.toAccountId?.takeIf { it.isNotEmpty() },
-                        categoryId = tx.categoryId,
-                        date = nowInstant().toIso(),
-                        note = tx.note,
-                        merchant = tx.merchant,
-                        labels = tx.labels,
-                        splits = tx.splits,
-                    ),
-                )
+                val newId = store.addTransaction(duplicateOf(tx, nowInstant()))
                 undoToast("Transaction duplicated") { store.deleteTransaction(newId) }
             }
             TransactionRowAction.Template -> {
@@ -329,6 +341,8 @@ fun TransactionsScreen(nav: FinioNavigator) {
         labelFilter = ALL
         fromDate = ""
         toDate = ""
+        minAmount = ""
+        maxAmount = ""
     }
 
     val wide = isWideLayout()
@@ -362,7 +376,12 @@ fun TransactionsScreen(nav: FinioNavigator) {
             }
 
             item("totals") {
-                Row(column.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
+                FlowRow(
+                    column.padding(top = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(dateRangeLabel(fromDate, toDate), Modifier.weight(1f), style = FinioType.caption, color = colors.mutedForeground)
                     Text(
                         buildAnnotatedString {
                             append("Earned ")
@@ -398,7 +417,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                 FieldLabel("Account")
                                 FinioSelect(
                                     value = accountFilter,
-                                    options = listOf(SelectOption(ALL, "All accounts")) + filterableAccounts.map { SelectOption(it.id, it.name) },
+                                    options = listOf(SelectOption(ALL, "All accounts")) + filterableAccounts.map { SelectOption(it.id, it.filterLabel()) },
                                     onValueChange = { accountFilter = it },
                                 )
                             }
@@ -418,6 +437,19 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                         options = listOf(SelectOption(ALL, "All labels")) + labels.map { SelectOption(it.id, it.name) },
                                         onValueChange = { labelFilter = it },
                                     )
+                                }
+                            }
+                            val today = rememberToday()
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                QuickRange.entries.forEach { range ->
+                                    val days = remember(range, today, state.settings.monthStartDay) {
+                                        quickRangeDays(range, nowInstant(), state.settings.monthStartDay)
+                                    }
+                                    val active = days.from == fromDate && days.to == toDate
+                                    FinioChip(range.label, selected = active, onClick = {
+                                        fromDate = if (active) "" else days.from
+                                        toDate = if (active) "" else days.to
+                                    })
                                 }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -445,6 +477,28 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                     "The from date is after the to date — no transactions can match.",
                                     style = FinioType.caption,
                                     color = colors.destructive,
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AmountFilter("Amount from", minAmount, Modifier.weight(1f)) { minAmount = it }
+                                AmountFilter("Amount to", maxAmount, Modifier.weight(1f)) { maxAmount = it }
+                            }
+                            val lowest = parseBound(minAmount)
+                            val highest = parseBound(maxAmount)
+                            if (lowest != null && highest != null && lowest > highest) {
+                                Text(
+                                    "The lowest amount is above the highest, so no transactions can match.",
+                                    style = FinioType.caption,
+                                    color = colors.destructive,
+                                )
+                            }
+                            Column {
+                                FieldLabel("Sort")
+                                FinioSelect(
+                                    value = sort,
+                                    options = TransactionSort.entries.map { SelectOption(it, it.label) },
+                                    onValueChange = { sort = it },
+                                    title = "Sort",
                                 )
                             }
                             if (hasActiveFilters) {
@@ -495,9 +549,9 @@ fun TransactionsScreen(nav: FinioNavigator) {
                         },
                     )
                 }
-                else -> items(ledger.groups, key = { it.date }) { group ->
-                    Column(column.padding(bottom = 12.dp)) {
-                        Text(
+                else -> items(ledger.groups, key = { if (byAmount) it.transactions.first().id else it.date }) { group ->
+                    Column(column.padding(bottom = if (byAmount) 8.dp else 12.dp)) {
+                        if (!byAmount) Text(
                             if (isUpcoming(group.transactions.first(), nowInstant())) "Upcoming · ${formatDate(group.date)}" else formatDate(group.date),
                             Modifier.padding(start = 8.dp, bottom = 6.dp).semantics { heading() },
                             style = FinioType.label,
@@ -515,6 +569,7 @@ fun TransactionsScreen(nav: FinioNavigator) {
                                     selectionMode = selectionMode,
                                     selected = tx.id in selectedIds,
                                     onLongPressAction = handleRowAction,
+                                    date = if (byAmount) formatShortDate(tx.date) else null,
                                     onClick = {
                                         if (selectionMode) {
                                             selectedIds = if (tx.id in selectedIds) selectedIds - tx.id else selectedIds + tx.id
@@ -693,6 +748,20 @@ fun TransactionsScreen(nav: FinioNavigator) {
                 placeholder = "Select label",
             )
         }
+    }
+}
+
+/** One end of the amount range; empty leaves it open. */
+@Composable
+private fun AmountFilter(label: String, value: String, modifier: Modifier, onChange: (String) -> Unit) {
+    Column(modifier) {
+        FieldLabel(label)
+        FinioTextField(
+            value = value,
+            onValueChange = { v -> if (v.all { it.isDigit() || it == '.' } && v.count { it == '.' } <= 1) onChange(v) },
+            placeholder = "Any",
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        )
     }
 }
 

@@ -29,7 +29,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,11 +44,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.slowatcoding.finio.core.calc.shortList
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.core.calc.BudgetHealth
@@ -172,95 +176,75 @@ fun parseHexColor(hex: String, fallback: Color = Color(0xFF94A3B8)): Color {
     return full.toLongOrNull(16)?.let { Color(0xFF000000 or it) } ?: fallback
 }
 
-/** One category choice for [CategoryGrid]. */
+/** One category choice for [CategoryPicker]. */
 @Immutable
 data class CategoryTileData(val id: String, val name: String, val icon: String, val color: Color)
 
+/** Two rows of four, the last tile being "More". */
+private const val CATEGORY_SHORT_LIST_SIZE = 7
+
 /**
- * The shared 4-column category tile grid (CategoryGrid.tsx + AddTransaction's tiles): 8dp gaps,
- * a fixed max height (216dp) that scrolls, and a "Scroll for N more" hint while tiles are hidden
- * below the fold. Each tile is a `sm`-radius bordered card with a 32dp disc in the category colour
- * carrying a white 16dp icon over a 10sp two-line name; the selected tile wears the lavender ring
- * (`ring-grad-primary`: 1.5dp primary + Float shadow) on the category colour at 13%. The selected
- * tile is scrolled into view on first show.
+ * Category tiles (CategoryPicker.tsx), four to a row: the ones used most first ([frequentIds], from
+ * core `frequentCategoryIds`), everything else behind "More". Each tile is a `sm`-radius bordered
+ * card with a 32dp disc in the category colour carrying a white 16dp icon over a 10sp two-line name;
+ * the selected tile wears the lavender ring (`ring-grad-primary`) on the category colour at 13%.
  */
 @Composable
-fun CategoryGrid(
+fun CategoryPicker(
     categories: List<CategoryTileData>,
     selectedId: String?,
     onSelect: (String) -> Unit,
+    frequentIds: List<String>,
     modifier: Modifier = Modifier,
-    maxHeight: Dp = 216.dp,
-    scrollState: ScrollState = rememberScrollState(),
 ) {
-    val colors = FinioTheme.colors
-    val density = LocalDensity.current
-    var viewport by remember { mutableIntStateOf(0) }
-    var rowHeight by remember { mutableIntStateOf(0) }
-    val gap = with(density) { 8.dp.roundToPx() }
-    // Room for the selected tile's ring + shadow, which the scroll container would otherwise clip.
-    val edge = with(density) { 4.dp.roundToPx() }
-    val rows = ceil(categories.size / 4.0).toInt()
-
-    // Scroll only the grid, never the page, so the selected tile sits mid-view.
-    LaunchedEffect(rowHeight, viewport) {
-        val index = categories.indexOfFirst { it.id == selectedId }
-        if (index >= 0 && rowHeight > 0 && viewport > 0) {
-            val top = edge + (index / 4) * (rowHeight + gap)
-            scrollState.scrollTo((top - (viewport - rowHeight) / 2).coerceAtLeast(0))
-        }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val short = remember(categories, frequentIds, selectedId) {
+        shortList(categories, frequentIds, listOfNotNull(selectedId), CATEGORY_SHORT_LIST_SIZE) { it.id }
     }
-
-    val hidden = if (rowHeight == 0 || viewport == 0) {
-        0
-    } else {
-        // A tile counts as hidden when its centre is below the visible bottom (CategoryGrid.tsx).
-        val bottom = scrollState.value + viewport
-        categories.indices.count { i ->
-            val row = i / 4
-            edge + row * (rowHeight + gap) + rowHeight / 2 > bottom + 1
-        }
-    }
-
-    Column(modifier) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(max = maxHeight)
-                .onSizeChanged { viewport = it.height }
-                .verticalScroll(scrollState)
-                .padding(start = 4.dp, top = 4.dp, end = 4.dp, bottom = 4.dp),
-        ) {
-            Layout(
-                content = {
-                    categories.forEach { c ->
-                        CategoryTile(c, selected = c.id == selectedId, onClick = { onSelect(c.id) })
-                    }
-                },
-            ) { measurables, constraints ->
-                val cell = (constraints.maxWidth - gap * 3) / 4
-                val placeables = measurables.map { it.measure(constraints.copy(minWidth = cell, maxWidth = cell, minHeight = 0)) }
-                val rowHeights = placeables.chunked(4).map { row -> row.maxOf { it.height } }
-                if (rowHeights.isNotEmpty() && rowHeight != rowHeights.first()) rowHeight = rowHeights.first()
-                val height = rowHeights.sum() + gap * (rows - 1).coerceAtLeast(0)
-                layout(constraints.maxWidth, height) {
-                    var y = 0
-                    placeables.chunked(4).forEachIndexed { r, row ->
-                        row.forEachIndexed { i, p -> p.place(i * (cell + gap), y) }
-                        y += rowHeights[r] + gap
-                    }
-                }
+    val hidden = categories.size - short.size
+    val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
+    Layout(
+        // Room for the selected tile's ring and shadow.
+        modifier = modifier.fillMaxWidth().padding(4.dp),
+        content = {
+            (if (expanded) categories else short).forEach { c ->
+                CategoryTile(c, selected = c.id == selectedId, onClick = { onSelect(c.id) })
+            }
+            if (hidden > 0) MoreTile(if (expanded) "Less" else "$hidden more", expanded) { expanded = !expanded }
+        },
+    ) { measurables, constraints ->
+        val cell = (constraints.maxWidth - gap * 3) / 4
+        val rows = measurables.map { it.measure(constraints.copy(minWidth = cell, maxWidth = cell, minHeight = 0)) }.chunked(4)
+        val heights = rows.map { row -> row.maxOf { it.height } }
+        layout(constraints.maxWidth, heights.sum() + gap * (rows.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            rows.forEachIndexed { r, row ->
+                row.forEachIndexed { i, p -> p.place(i * (cell + gap), y) }
+                y += heights[r] + gap
             }
         }
-        if (hidden > 0) {
-            Text(
-                "Scroll for $hidden more",
-                Modifier.fillMaxWidth().padding(top = 6.dp),
-                style = FinioType.caption.copy(fontSize = 11.sp),
-                color = colors.mutedForeground,
-                textAlign = TextAlign.Center,
-            )
+    }
+}
+
+/** The last tile: shows the rest of the categories, or folds them away again. */
+@Composable
+private fun MoreTile(label: String, expanded: Boolean, onClick: () -> Unit) {
+    val colors = FinioTheme.colors
+    Column(
+        Modifier
+            .clip(FinioShapes.sm)
+            .background(colors.card)
+            .border(1.dp, colors.border, FinioShapes.sm)
+            .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(Modifier.size(32.dp).clip(FinioShapes.full).background(colors.muted), contentAlignment = Alignment.Center) {
+            Icon(LucideIcons.MoreHorizontal, null, Modifier.size(16.dp), tint = colors.mutedForeground)
         }
+        TileLabel(label, color = colors.foreground)
     }
 }
 
@@ -332,6 +316,9 @@ data class RowLabel(val name: String, val color: Color)
  * green and "+" for income, foreground and "−" for expense, muted and unsigned for transfers.
  * [amount] is the formatted figure without a sign. Rows pad 12dp × 12dp, tinted muted while
  * pressed; [onLongClick] opens the row menu; [selectionMode] shows a checkbox.
+ *
+ * On an account's own page [delta] signs the amount by what it did to that account, and
+ * [balanceAfter] (already formatted) is the balance it left.
  */
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -347,14 +334,22 @@ fun TransactionRow(
     onLongClick: (() -> Unit)? = null,
     selectionMode: Boolean = false,
     selected: Boolean = false,
+    delta: Double? = null,
+    balanceAfter: String? = null,
 ) {
     val colors = FinioTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val (amountColor, prefix, typeLabel) = when (type) {
-        TransactionType.Income -> Triple(colors.positive, "+", "Income")
-        TransactionType.Expense -> Triple(colors.foreground, "-", "Expense")
-        TransactionType.Transfer -> Triple(colors.mutedForeground, "", "Transfer")
+    val typeLabel = when (type) {
+        TransactionType.Income -> "Income"
+        TransactionType.Expense -> "Expense"
+        TransactionType.Transfer -> "Transfer"
+    }
+    val (amountColor, prefix) = when {
+        delta != null -> if (delta > 0) colors.positive to "+" else colors.foreground to "-"
+        type == TransactionType.Income -> colors.positive to "+"
+        type == TransactionType.Expense -> colors.foreground to "-"
+        else -> colors.mutedForeground to ""
     }
     Row(
         modifier
@@ -402,12 +397,23 @@ fun TransactionRow(
                 }
             }
         }
-        Text(
-            "$prefix$amount",
-            Modifier.semantics { contentDescription = "$typeLabel: $prefix$amount" },
-            style = FinioType.rowValue,
-            color = amountColor,
-            maxLines = 1,
-        )
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                "$prefix$amount",
+                Modifier.semantics { contentDescription = "$typeLabel: $prefix$amount" },
+                style = FinioType.rowValue,
+                color = amountColor,
+                maxLines = 1,
+            )
+            if (balanceAfter != null) {
+                Text(
+                    balanceAfter,
+                    Modifier.semantics { contentDescription = "Balance $balanceAfter" },
+                    style = FinioType.caption,
+                    color = colors.mutedForeground,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }

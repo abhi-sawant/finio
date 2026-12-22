@@ -1,6 +1,10 @@
 package com.slowatcoding.finio.ui.screens.onboarding
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -46,7 +50,14 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.slowatcoding.finio.core.data.COLOR_PALETTE
 import com.slowatcoding.finio.core.data.loadSampleData
 import com.slowatcoding.finio.core.js.nowInstant
@@ -56,7 +67,9 @@ import com.slowatcoding.finio.core.model.TrackingMode
 import com.slowatcoding.finio.core.store.NewAccount
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
+import com.slowatcoding.finio.core.util.getErrorMessage
 import com.slowatcoding.finio.core.util.stripLeading
+import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.ui.common.financeStore
 import com.slowatcoding.finio.ui.components.ButtonIcon
 import com.slowatcoding.finio.ui.components.ButtonSize
@@ -65,11 +78,29 @@ import com.slowatcoding.finio.ui.components.FinioButton
 import com.slowatcoding.finio.ui.components.FinioTextField
 import com.slowatcoding.finio.ui.components.NumberPad
 import com.slowatcoding.finio.ui.icons.LucideIcons
+import com.slowatcoding.finio.ui.navigation.FinioNavigator
+import com.slowatcoding.finio.ui.navigation.LocalFinioNavigator
+import com.slowatcoding.finio.ui.navigation.Routes
+import com.slowatcoding.finio.ui.screens.auth.ForgotPasswordScreen
+import com.slowatcoding.finio.ui.screens.auth.LoginScreen
+import com.slowatcoding.finio.ui.screens.auth.RegisterScreen
+import com.slowatcoding.finio.ui.screens.auth.ResetPasswordScreen
+import com.slowatcoding.finio.ui.screens.auth.VerifyOtpScreen
+import com.slowatcoding.finio.ui.screens.legal.PrivacyScreen
+import com.slowatcoding.finio.ui.screens.legal.TermsScreen
+import com.slowatcoding.finio.ui.screens.settings.CloudRestore
+import com.slowatcoding.finio.ui.screens.settings.ImportPreview
+import com.slowatcoding.finio.ui.screens.settings.ImportPreviewDialog
+import com.slowatcoding.finio.ui.screens.settings.PassphraseRequiredError
+import com.slowatcoding.finio.ui.screens.settings.SecretDialogError
+import com.slowatcoding.finio.ui.screens.settings.rememberBackupFilePicker
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import com.slowatcoding.finio.ui.theme.cssShadow
 import kotlin.math.abs
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 private data class AccountTypeOption(val value: AccountType, val label: String, val icon: String, val vector: ImageVector)
 
@@ -79,7 +110,7 @@ private val ACCOUNT_TYPES = listOf(
     AccountTypeOption(AccountType.Credit, "Credit Card", "credit-card", LucideIcons.CreditCard),
 )
 
-private enum class Step { Name, Mode, Account, Balance }
+private enum class Step { Name, Mode, Account, Balance, Restore }
 
 private data class ModeOption(val value: TrackingMode, val title: String, val description: String)
 
@@ -91,12 +122,38 @@ private val MODES = listOf(
 /**
  * Port of web/src/components/onboarding/Onboarding.tsx — the first-run wizard: name → mode →
  * first account → opening balance (full mode only), rendered by the shell instead of the app while
- * `settings.onboardedAt` is unset. Every step past the name is skippable (a reinstall can go
- * straight to Settings and restore), and the account step offers the deterministic sample data.
+ * `settings.onboardedAt` is unset. Every step past the name is skippable, the first one offers "I
+ * have a backup", and the account step offers the deterministic sample data.
  * Finishing just stamps `onboardedAt`; the gate lifts by itself — nothing navigates.
  */
 @Composable
 fun OnboardingScreen() {
+    // Signing in to fetch a cloud backup needs the account screens, and the app's own graph isn't
+    // there yet. This small one has the wizard where the Dashboard would be, so a screen that
+    // finishes with "go Home" comes back to it.
+    val navController = rememberNavController()
+    val navigator = remember(navController) { FinioNavigator(navController) }
+    CompositionLocalProvider(LocalFinioNavigator provides navigator) {
+        NavHost(
+            navController,
+            startDestination = Routes.Dashboard,
+            enterTransition = { EnterTransition.None },
+            exitTransition = { ExitTransition.None },
+        ) {
+            composable<Routes.Dashboard> { OnboardingWizard(navigator) }
+            composable<Routes.Login> { LoginScreen(navigator) }
+            composable<Routes.Register> { RegisterScreen(navigator) }
+            composable<Routes.VerifyOtp> { VerifyOtpScreen(navigator, it.toRoute<Routes.VerifyOtp>().email) }
+            composable<Routes.ForgotPassword> { ForgotPasswordScreen(navigator) }
+            composable<Routes.ResetPassword> { ResetPasswordScreen(navigator, it.toRoute<Routes.ResetPassword>().email) }
+            composable<Routes.Privacy> { PrivacyScreen(navigator) }
+            composable<Routes.Terms> { TermsScreen(navigator) }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingWizard(nav: FinioNavigator) {
     val store = financeStore()
     val colors = FinioTheme.colors
 
@@ -110,7 +167,11 @@ fun OnboardingScreen() {
     val color = COLOR_PALETTE[0]
 
     // Transactions-only mode keeps no balances, so it never asks for one.
-    val steps = if (trackingMode == TrackingMode.Transactions) Step.entries - Step.Balance else Step.entries.toList()
+    // Signed in before setting up: they went to get their cloud backup.
+    val auth by appContainer().auth.state.collectAsStateWithLifecycle()
+    LaunchedEffect(auth.token) { if (!auth.token.isNullOrEmpty()) step = Step.Restore }
+
+    val steps = (Step.entries - Step.Restore).filter { it != Step.Balance || trackingMode != TrackingMode.Transactions }
     val trimmedName = cleanText(name, MAX_NAME_LENGTH)
     val trimmedAccountName = cleanText(accountName, MAX_NAME_LENGTH)
 
@@ -156,6 +217,8 @@ fun OnboardingScreen() {
         // The mode goes in first so the sample's transactions are posted under the right rules.
         store.updateSettings { it.copy(trackingMode = trackingMode) }
         loadSampleData(store.sampleDataActions())
+        // The EMIs, installments and bills the sample's rules already owe belong to its history.
+        store.processRecurring()
         completeOnboarding()
     }
 
@@ -168,7 +231,7 @@ fun OnboardingScreen() {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             // Progress
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (step != Step.Restore) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 steps.forEach { s ->
                     Box(
                         Modifier
@@ -207,6 +270,23 @@ fun OnboardingScreen() {
                         enabled = trimmedName.isNotEmpty(),
                         trailingIcon = LucideIcons.ArrowRight,
                     )
+                    FinioButton(
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            step = Step.Restore
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        variant = ButtonVariant.Ghost,
+                        size = ButtonSize.Sm,
+                    ) {
+                        ButtonIcon(LucideIcons.History, tint = colors.primary)
+                        Text("I have a backup", color = colors.primary, maxLines = 1)
+                    }
+                }
+
+                Step.Restore -> StepColumn {
+                    Heading("Restore your backup", "You’ll see what’s in it before anything is added.")
+                    RestoreStep(onSignIn = { nav.navigate(Routes.Login) }, onBack = { step = Step.Name })
                 }
 
                 Step.Mode -> StepColumn {
@@ -304,6 +384,111 @@ fun OnboardingScreen() {
                 }
             }
         }
+    }
+}
+
+/**
+ * Port of RestoreStep.tsx: a file, or the cloud account. Same preview and same `applyImport` as
+ * Settings; importing one completes the setup.
+ */
+@Composable
+private fun RestoreStep(onSignIn: () -> Unit, onBack: () -> Unit) {
+    val container = appContainer()
+    val store = financeStore()
+    val colors = FinioTheme.colors
+    val scope = rememberCoroutineScope()
+    val auth by container.auth.state.collectAsStateWithLifecycle()
+    val signedIn = !auth.token.isNullOrEmpty()
+    var preview by remember { mutableStateOf<ImportPreview?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var askPassphrase by remember { mutableStateOf(false) }
+    var passphrase by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    val pickFile = rememberBackupFilePicker { preview = it }
+
+    fun fromCloud() {
+        if (!signedIn) {
+            onSignIn()
+            return
+        }
+        if (busy || (askPassphrase && passphrase.isEmpty())) return
+        busy = true
+        error = null
+        scope.launch {
+            try {
+                val backup = CloudRestore.fetchCloudBackup(container, null, passphrase.takeIf { askPassphrase })
+                preview = ImportPreview(backup, "Latest cloud backup", fromCloud = true)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (e is PassphraseRequiredError && !askPassphrase) askPassphrase = true
+                else error = getErrorMessage(e, "Couldn't get your backup")
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FinioButton(
+            "Choose a backup file",
+            onClick = pickFile,
+            modifier = Modifier.fillMaxWidth(),
+            variant = ButtonVariant.Outline,
+            size = ButtonSize.Lg,
+            enabled = !busy,
+            leadingIcon = LucideIcons.FileJson,
+        )
+        if (askPassphrase) {
+            Column {
+                FieldCaption("Backup passphrase")
+                val focus = remember { FocusRequester() }
+                LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+                FinioTextField(
+                    value = passphrase,
+                    onValueChange = { passphrase = it },
+                    modifier = Modifier.focusRequester(focus),
+                    enabled = !busy,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
+                    keyboardActions = KeyboardActions(onDone = { fromCloud() }),
+                )
+                Text(
+                    "This backup is encrypted. Enter the passphrase you chose for it.",
+                    Modifier.padding(top = 6.dp),
+                    style = FinioType.caption,
+                    color = colors.mutedForeground,
+                )
+            }
+        }
+        FinioButton(
+            when {
+                busy -> "Getting your backup…"
+                signedIn -> "Use my cloud backup"
+                else -> "Sign in to the cloud"
+            },
+            onClick = ::fromCloud,
+            modifier = Modifier.fillMaxWidth(),
+            variant = ButtonVariant.Outline,
+            size = ButtonSize.Lg,
+            enabled = !busy && !(askPassphrase && passphrase.isEmpty()),
+            leadingIcon = LucideIcons.Cloud,
+        )
+        SecretDialogError(error)
+        FinioButton("Back", onClick = onBack, variant = ButtonVariant.Ghost, size = ButtonSize.Sm, leadingIcon = LucideIcons.ArrowLeft)
+    }
+
+    preview?.let { p ->
+        ImportPreviewDialog(
+            p,
+            onDismiss = { preview = null },
+            firstRun = true,
+            onImported = {
+                store.updateSettings {
+                    it.copy(userName = it.userName.ifEmpty { "there" }, onboardedAt = it.onboardedAt ?: nowInstant().toIso())
+                }
+            },
+        )
     }
 }
 

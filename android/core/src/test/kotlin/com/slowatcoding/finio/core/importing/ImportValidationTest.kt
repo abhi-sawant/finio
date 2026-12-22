@@ -68,7 +68,7 @@ class ImportValidationTest {
         val v = validateBackup(file, now)
         assertTrue(v.report.issues.isEmpty())
         assertTrue(v.report.warnings.isEmpty())
-        assertEquals(54, v.data.transactions!!.size)
+        assertEquals(72, v.data.transactions!!.size)
         assertTrue(v.data.accountsMissingOpeningBalance.isEmpty())
         assertEquals(1, v.meta.version)
     }

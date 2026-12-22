@@ -573,7 +573,7 @@ export default function Dashboard() {
                   return (
                     <button
                       key={account.id}
-                      onClick={() => navigate(`/edit-account/${account.id}`)}
+                      onClick={() => navigate(`/account/${account.id}`)}
                       className="note-tile w-40 shrink-0 snap-start lg:w-auto"
                       style={noteStyle(account.type)}
                     >

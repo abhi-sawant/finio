@@ -173,27 +173,8 @@ fun BackupSection(nav: FinioNavigator) {
         }
     }
 
-    val pickImport = rememberDocumentImporter(FinioMime.JSON_IMPORT) { result ->
-        when (result) {
-            ImportResult.Cancelled -> Unit
-            is ImportResult.Failed -> toast.error("Couldn't read that file")
-            is ImportResult.Loaded -> scope.launch {
-                val parsed = try {
-                    withContext(Dispatchers.Default) { FinioJson.parseToJsonElement(result.text) }
-                } catch (_: Exception) {
-                    toast.error("That file isn't valid JSON")
-                    return@launch
-                }
-                try {
-                    // Validate and preview first — an import rewrites every row in the app.
-                    val validated = withContext(Dispatchers.Default) { validateBackup(parsed) }
-                    preview = ImportPreview(validated, result.displayName, fromCloud = false)
-                } catch (e: Exception) {
-                    toast.error(getErrorMessage(e, "Invalid backup file"))
-                }
-            }
-        }
-    }
+    // Validated and previewed first — an import rewrites every row in the app.
+    val pickImport = rememberBackupFilePicker { preview = it }
 
     fun handleDisconnectBackupFolder() {
         folder.clear()
@@ -781,6 +762,32 @@ fun BackupSection(nav: FinioNavigator) {
     }
 }
 
+/** Port of web `pickBackupFile`: opens the file picker, then hands [onPicked] the validated backup. */
+@Composable
+internal fun rememberBackupFilePicker(onPicked: (ImportPreview) -> Unit): () -> Unit {
+    val scope = rememberCoroutineScope()
+    return rememberDocumentImporter(FinioMime.JSON_IMPORT) { result ->
+        when (result) {
+            ImportResult.Cancelled -> Unit
+            is ImportResult.Failed -> toast.error("Couldn't read that file")
+            is ImportResult.Loaded -> scope.launch {
+                val parsed = try {
+                    withContext(Dispatchers.Default) { FinioJson.parseToJsonElement(result.text) }
+                } catch (_: Exception) {
+                    toast.error("That file isn't valid JSON")
+                    return@launch
+                }
+                try {
+                    val validated = withContext(Dispatchers.Default) { validateBackup(parsed) }
+                    onPicked(ImportPreview(validated, result.displayName, fromCloud = false))
+                } catch (e: Exception) {
+                    toast.error(getErrorMessage(e, "Invalid backup file"))
+                }
+            }
+        }
+    }
+}
+
 /** The passphrase input + error + submit button every passphrase phase shows. */
 @Composable
 internal fun PassphraseForm(
@@ -823,7 +830,13 @@ internal fun PassphraseForm(
  * be imported and what will be skipped, then merges or replaces.
  */
 @Composable
-internal fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit) {
+internal fun ImportPreviewDialog(
+    p: ImportPreview,
+    onDismiss: () -> Unit,
+    /** Nothing on this device yet, so there is nothing to merge with or replace. */
+    firstRun: Boolean = false,
+    onImported: () -> Unit = {},
+) {
     val container = appContainer()
     var busy by remember { mutableStateOf(false) }
     fun runImport(mode: ImportMode) {
@@ -833,7 +846,14 @@ internal fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit) {
         container.scope.launch {
             try {
                 container.applyImport(p.validated.data, mode, p.fromCloud)
-                toast.success(if (mode == ImportMode.Merge) "Backup merged" else "Data replaced from backup")
+                toast.success(
+                    when {
+                        firstRun -> "Backup restored"
+                        mode == ImportMode.Merge -> "Backup merged"
+                        else -> "Data replaced from backup"
+                    },
+                )
+                onImported()
                 onDismiss()
             } catch (e: Exception) {
                 toast.error(getErrorMessage(e, "Import failed"))
@@ -899,6 +919,17 @@ internal fun ImportPreviewDialog(p: ImportPreview, onDismiss: () -> Unit) {
             }
 
             if (!importable) Text("Nothing valid to import", style = FinioType.label, color = colors.destructive)
+
+            if (firstRun) {
+                FinioButton(
+                    "Restore this backup",
+                    onClick = { runImport(ImportMode.Replace) },
+                    enabled = canImport,
+                    size = ButtonSize.Lg,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                return@Column
+            }
 
             Text(
                 "Merge keeps everything on this device, including settings, and adds only what is missing. " +

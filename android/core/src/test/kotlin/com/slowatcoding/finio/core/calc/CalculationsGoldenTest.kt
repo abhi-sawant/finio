@@ -137,7 +137,7 @@ class CalculationsGoldenTest {
             }
             "getTotalOwedToYou" -> JsonPrimitive(getTotalOwedToYou(Golden.decode(c.arg(0)), Golden.decode(c.arg(1))))
             "getTotalYouOwe" -> JsonPrimitive(getTotalYouOwe(Golden.decode(c.arg(0)), Golden.decode(c.arg(1))))
-            "transactionsToCsv" -> JsonPrimitive(transactionsToCsv(txs(c, 0), ledger.decodeArg(c, 1), ledger.decodeArg(c, 2)))
+            "transactionsToCsv" -> JsonPrimitive(transactionsToCsv(txs(c, 0), ledger.decodeArg(c, 1), ledger.decodeArg(c, 2), ledger.decodeArg(c, 3)))
             else -> null
         }
     }

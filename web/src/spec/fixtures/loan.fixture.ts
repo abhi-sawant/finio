@@ -1,15 +1,19 @@
 import {
   buildAmortizationSchedule,
   calculateEmi,
+  emiCoversInterest,
   groupScheduleByYear,
   loanInstallmentAmount,
+  loanRuleAmount,
   loanScheduleInput,
   loanStatus,
+  loanTermsOn,
   loansOutstandingAt,
   maxPrepayment,
   monthlyRate,
   simulatePrepaymentImpact,
   syncLoanRules,
+  tenureForEmi,
   type LoanScheduleInput,
 } from '@/utils/loan';
 import type { Loan, LoanPrepayment, RecurringTransaction } from '@/types';
@@ -24,6 +28,32 @@ const base: LoanScheduleInput = {
 
 const loans: [string, LoanScheduleInput][] = [
   ['textbook', base],
+  // The bank rounds its EMI up, or down, or takes far less than the formula says.
+  ['bank-emi-up', { ...base, emi: 8900 }],
+  ['bank-emi-down', { ...base, emi: 8800 }],
+  ['bank-emi-low', { ...base, emi: 5000 }],
+  ['bank-emi-under-interest', { ...base, emi: 900 }],
+  [
+    'floating',
+    {
+      ...base,
+      tenureMonths: 36,
+      rateChanges: [
+        { date: '2026-06-01T00:00:00.000Z', interestRate: 14 },
+        { date: '2027-02-05T00:00:00.000Z', interestRate: 13.25, emi: 3500 },
+      ],
+    },
+  ],
+  [
+    'floating-prepaid',
+    {
+      ...base,
+      tenureMonths: 24,
+      emi: 4750,
+      rateChanges: [{ date: '2026-04-20T00:00:00.000Z', interestRate: 9 }],
+      prepayments: [{ amount: 20000, date: '2026-08-20T00:00:00.000Z' }],
+    },
+  ],
   ['zero-rate', { ...base, interestRate: 0, tenureMonths: 10 }],
   [
     'zero-rate-uneven',
@@ -141,6 +171,26 @@ export default function cases(): GoldenCase[] {
       );
     }
   }
+  for (const [name, loan] of loans) {
+    out.push(gc('emiCoversInterest', [loan], emiCoversInterest(loan), name));
+    for (const date of [at(2026, 5, 31), at(2026, 6, 5), at(2027, 3, 1)]) {
+      out.push(gc('loanTermsOn', [loan, date], loanTermsOn(loan, date), name));
+    }
+  }
+  for (const [p, r, e] of [
+    [100000, 12, 8884.88],
+    [100000, 12, 8900],
+    [100000, 12, 5000],
+    [100000, 12, 1000],
+    [100000, 12, 1000.5],
+    [100000, 0, 9000],
+    [400, 10, 5000],
+    [0, 10, 5000],
+    [100000, 10, 0],
+    [2_317_450.5, 8.65, 39_469],
+  ]) {
+    out.push(gc('tenureForEmi', [p, r, e], tenureForEmi(p, r, e)));
+  }
   out.push(gc('groupScheduleByYear', [[]], groupScheduleByYear([]), 'empty'));
 
   // Stored loans with their rules and prepayments.
@@ -189,6 +239,36 @@ export default function cases(): GoldenCase[] {
     createdAt: '2026-01-01T00:00:00.000Z',
   });
   const rules = ['plain', 'prepaid', 'closed', 'other'].map(ruleFor);
+  // A bank EMI with a dated change: the rule follows it, unless the amount was typed by hand.
+  const floating: Loan = {
+    ...storedLoans[0],
+    id: 'floating',
+    recurringId: 'rule-floating',
+    emi: 8900,
+    rateChanges: [{ date: '2026-04-01T00:00:00.000Z', interestRate: 14, emi: 9100 }],
+  };
+  const floatingRules = [
+    { ...ruleFor('floating'), amount: 8900, occurrenceCount: 2 },
+    { ...ruleFor('floating'), amount: 8900, occurrenceCount: 3 },
+    { ...ruleFor('floating'), amount: 7000, occurrenceCount: 3 },
+  ];
+  for (const rule of floatingRules) {
+    out.push(gc('syncLoanRules', [[rule], [floating], []], syncLoanRules([rule], [floating], [])));
+  }
+  for (const n of [1, 3, 4, 12, 13]) {
+    out.push(gc('loanRuleAmount', [floating, n], loanRuleAmount(floating, n)));
+    for (const amount of [8900, 9100, 7000]) {
+      out.push(
+        gc(
+          'loanInstallmentAmount',
+          [floating, [], n, amount],
+          loanInstallmentAmount(floating, [], n, amount),
+          'floating',
+        ),
+      );
+    }
+  }
+  out.push(gc('loanScheduleInput', [floating, []], loanScheduleInput(floating, []), 'floating'));
   for (const loan of storedLoans) {
     out.push(
       gc('loanScheduleInput', [loan, prepayments], loanScheduleInput(loan, prepayments), loan.id),

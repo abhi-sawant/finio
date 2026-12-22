@@ -58,6 +58,9 @@ export default async function cases(): Promise<GoldenCase[]> {
         addContribution: s.addContribution,
         addDebtEntry: s.addDebtEntry,
         bulkAddTransactions: s.bulkAddTransactions,
+        addDeposit: s.addDeposit,
+        addLoan: s.addLoan,
+        addTemplate: s.addTemplate,
       },
       NOW,
     );

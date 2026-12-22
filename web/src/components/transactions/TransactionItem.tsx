@@ -1,5 +1,5 @@
 import { memo, useRef, useState } from 'react';
-import { Repeat, Copy, BookmarkPlus, CheckSquare, Trash2 } from 'lucide-react';
+import { Repeat, Copy, BookmarkPlus, CheckSquare, MoreVertical, Trash2 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useLongPress } from '@/hooks/useLongPress';
 import { formatCurrency, formatDate, formatShortDate } from '@/utils/formatters';
@@ -25,7 +25,9 @@ interface TransactionItemProps {
   /** `relative` ("Today", "Fri, 2 Oct") or the canonical `short` ("2 Oct 2026"). */
   dateStyle?: 'relative' | 'short';
   onClick?: () => void;
-  /** Enables the long-press row menu (Select / Duplicate / Save as template / Delete). */
+  /** Shown from one account's side: signed by what it did to it, with the balance it left. */
+  accountView?: { delta: number; balanceAfter: number | null };
+  /** Adds the row menu (Select / Duplicate / Save as template / Delete): a button, or a long press. */
   onLongPressAction?: (action: TransactionRowAction, transaction: Transaction) => void;
   /** Bulk-selection mode: shows a checkbox and disables the long-press menu. `onClick` still toggles it. */
   selectionMode?: boolean;
@@ -40,12 +42,13 @@ export const TransactionItem = memo(function TransactionItem({
   showDate = false,
   dateStyle = 'relative',
   onClick,
+  accountView,
   onLongPressAction,
   selectionMode = false,
   selected = false,
 }: TransactionItemProps) {
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
-  const rowRef = useRef<HTMLButtonElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { firedRef, handlers: longPressHandlers } = useLongPress(() => setMenuOpen(true));
@@ -73,15 +76,25 @@ export const TransactionItem = memo(function TransactionItem({
     ? accounts.find((a) => a.id === transaction.toAccountId)
     : undefined;
 
-  const amountColor =
-    transaction.type === 'income'
+  const amountColor = accountView
+    ? accountView.delta > 0
+      ? 'text-positive'
+      : 'text-foreground'
+    : transaction.type === 'income'
       ? 'text-positive'
       : transaction.type === 'expense'
         ? 'text-foreground'
         : 'text-muted-foreground';
 
-  const amountPrefix =
-    transaction.type === 'income' ? '+' : transaction.type === 'expense' ? '-' : '';
+  const amountPrefix = accountView
+    ? accountView.delta > 0
+      ? '+'
+      : '-'
+    : transaction.type === 'income'
+      ? '+'
+      : transaction.type === 'expense'
+        ? '-'
+        : '';
 
   // The sign and the tint are the only visual cue for which way money moved, and a transfer
   // has neither — so name the type for assistive tech.
@@ -98,7 +111,8 @@ export const TransactionItem = memo(function TransactionItem({
         .join(' + ')
     : undefined;
 
-  const primaryText = transaction.note || transaction.merchant || splitTitle || category?.name || 'Transaction';
+  const primaryText =
+    transaction.note || transaction.merchant || splitTitle || category?.name || 'Transaction';
 
   const rowLabels = labels
     ? transaction.labels.map((id) => labels.find((l) => l.id === id)).filter((l): l is Label => !!l)
@@ -110,9 +124,8 @@ export const TransactionItem = memo(function TransactionItem({
       : `${splitTitle ?? category?.name ?? 'Uncategorized'} · ${account?.name ?? 'Unknown account'}`;
 
   return (
-    <>
+    <div ref={rowRef} className="flex items-center">
       <button
-        ref={rowRef}
         onClick={handleClick}
         aria-pressed={selectionMode ? selected : undefined}
         {...(longPressEnabled ? longPressHandlers : undefined)}
@@ -134,7 +147,7 @@ export const TransactionItem = memo(function TransactionItem({
               }
             : undefined
         }
-        className="hover:bg-muted/40 active:bg-muted/60 flex w-full items-center gap-3 px-3 py-3 text-left transition-colors"
+        className="hover:bg-muted/40 active:bg-muted/60 flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-left transition-colors"
       >
         {selectionMode && (
           <Checkbox checked={selected} className="pointer-events-none shrink-0" tabIndex={-1} />
@@ -180,12 +193,31 @@ export const TransactionItem = memo(function TransactionItem({
           <span className="sr-only">{typeLabel}: </span>
           {amountPrefix}
           {formatCurrency(transaction.amount, false, hideAmounts)}
+          {accountView && accountView.balanceAfter !== null && (
+            <span className="text-muted-foreground block text-right text-xs font-normal">
+              <span className="sr-only">Balance </span>
+              {formatCurrency(accountView.balanceAfter, false, hideAmounts)}
+            </span>
+          )}
         </p>
       </button>
 
       {longPressEnabled && (
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label={`More actions for ${primaryText}`}
+          aria-haspopup="menu"
+          aria-expanded={menuOpen}
+          className="text-muted-foreground hover:text-foreground -ml-2 flex h-11 w-9 shrink-0 items-center justify-center"
+        >
+          <MoreVertical size={16} aria-hidden />
+        </button>
+      )}
+
+      {longPressEnabled && (
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-          <DropdownMenuContent anchor={rowRef} align="start" side="bottom">
+          <DropdownMenuContent anchor={rowRef} align="end" side="bottom">
             <DropdownMenuItem onClick={() => handleMenuAction('select')}>
               <CheckSquare /> Select
             </DropdownMenuItem>
@@ -202,6 +234,6 @@ export const TransactionItem = memo(function TransactionItem({
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-    </>
+    </div>
   );
 });

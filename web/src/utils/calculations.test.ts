@@ -439,11 +439,24 @@ describe('transactionsToCsv', () => {
   ];
 
   it('exports a plain transaction with an empty split detail column', () => {
-    const csv = transactionsToCsv([tx({ type: 'expense', amount: 500 })], categories, accounts);
+    const csv = transactionsToCsv([tx({ type: 'expense', amount: 500 })], categories, accounts, []);
     const [header, row] = csv.split('\n');
-    expect(header).toBe('Date,Type,Amount,Account,To Account,Category,Note,Split Detail,Merchant');
-    expect(row.endsWith(',"",""')).toBe(true);
+    expect(header).toBe(
+      'Date,Type,Amount,Account,To Account,Category,Note,Split Detail,Merchant,Labels',
+    );
+    expect(row.endsWith(',"","",""')).toBe(true);
     expect(row).toContain('"Food"');
+  });
+
+  it('names the labels in the last column', () => {
+    const label = (id: string, name: string) => ({ id, name, color: '#000' });
+    const csv = transactionsToCsv(
+      [tx({ type: 'expense', amount: 500, labels: ['l1', 'gone', 'l2'] })],
+      categories,
+      accounts,
+      [label('l1', 'Tax'), label('l2', 'Family')],
+    );
+    expect(csv.endsWith(',"Tax | Family"')).toBe(true);
   });
 
   it('neutralises spreadsheet formulas by prefixing a quote', () => {
@@ -451,6 +464,7 @@ describe('transactionsToCsv', () => {
       [tx({ type: 'expense', amount: 500, note: '=HYPERLINK("http://x")' })],
       categories,
       accounts,
+      [],
     );
     const [, row] = csv.split('\n');
     expect(row).toContain('"\'=HYPERLINK(""http://x"")"');
@@ -459,6 +473,7 @@ describe('transactionsToCsv', () => {
         [tx({ type: 'expense', amount: 1, note: lead })],
         categories,
         accounts,
+        [],
       );
       expect(out).toContain(`"'${lead}"`);
     }
@@ -466,6 +481,7 @@ describe('transactionsToCsv', () => {
       [tx({ type: 'expense', amount: 1, note: 'Lunch' })],
       categories,
       accounts,
+      [],
     );
     expect(plain).toContain('"Lunch"');
   });
@@ -485,6 +501,7 @@ describe('transactionsToCsv', () => {
       ],
       categories,
       accounts,
+      [],
     );
     const [, row] = csv.split('\n');
     expect(row).toContain('500');

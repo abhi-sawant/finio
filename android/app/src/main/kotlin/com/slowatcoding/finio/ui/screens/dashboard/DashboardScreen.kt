@@ -531,7 +531,7 @@ private fun WhereItSits(data: DashboardData, money: MoneyFormatter, hasAccounts:
                             account.type.label
                         },
                         amount = if (!data.trackerMode || isDepositAccount(account)) money(value, compact = true, forceCompact = data.accountsCompact) else "",
-                        onClick = { nav.navigate(Routes.EditAccount(account.id)) },
+                        onClick = { nav.navigate(Routes.Account(account.id)) },
                         modifier = Modifier.width(160.dp),
                     )
                 }

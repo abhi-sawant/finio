@@ -12,7 +12,13 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
-import { loanStatus, maxPrepayment, simulatePrepaymentImpact } from '@/utils/loan';
+import {
+  loanScheduleInput,
+  loanStatus,
+  loanTermsOn,
+  maxPrepayment,
+  simulatePrepaymentImpact,
+} from '@/utils/loan';
 import { formatCurrency, formatShortDate, todayKey } from '@/utils/formatters';
 import { MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
@@ -53,14 +59,7 @@ function LoanCard({
   const navigate = useNavigate();
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
   const status = useMemo(
-    () =>
-      loanStatus({
-        principal: loan.principal,
-        interestRate: loan.interestRate,
-        tenureMonths: loan.tenureMonths,
-        startDate: loan.startDate,
-        prepayments: prepayments.map((p) => ({ amount: p.amount, date: p.date })),
-      }),
+    () => loanStatus(loanScheduleInput(loan, prepayments)),
     [loan, prepayments],
   );
   const isClosed = !!loan.closedAt;
@@ -167,6 +166,10 @@ function LoanCard({
                 {status.payoffDate ? formatShortDate(status.payoffDate) : '—'}
               </p>
             </div>
+            <div>
+              <p className="text-muted-foreground">Interest rate</p>
+              <p className="font-medium">{loanTermsOn(loan, new Date()).interestRate}%</p>
+            </div>
           </div>
 
           <Button
@@ -243,16 +246,7 @@ export default function Loans() {
   const totalOutstanding = useMemo(
     () =>
       activeLoans.reduce((sum, loan) => {
-        const status = loanStatus({
-          principal: loan.principal,
-          interestRate: loan.interestRate,
-          tenureMonths: loan.tenureMonths,
-          startDate: loan.startDate,
-          prepayments: (prepaymentsByLoan.get(loan.id) ?? []).map((p) => ({
-            amount: p.amount,
-            date: p.date,
-          })),
-        });
+        const status = loanStatus(loanScheduleInput(loan, prepaymentsByLoan.get(loan.id) ?? []));
         return sum + status.outstandingBalance;
       }, 0),
     [activeLoans, prepaymentsByLoan],
@@ -267,16 +261,7 @@ export default function Loans() {
 
   const prepayLimit = useMemo(() => {
     if (!prepayLoan) return 0;
-    return maxPrepayment({
-      principal: prepayLoan.principal,
-      interestRate: prepayLoan.interestRate,
-      tenureMonths: prepayLoan.tenureMonths,
-      startDate: prepayLoan.startDate,
-      prepayments: (prepaymentsByLoan.get(prepayLoan.id) ?? []).map((p) => ({
-        amount: p.amount,
-        date: p.date,
-      })),
-    });
+    return maxPrepayment(loanScheduleInput(prepayLoan, prepaymentsByLoan.get(prepayLoan.id) ?? []));
   }, [prepayLoan, prepaymentsByLoan]);
   const prepayOverLimit = (parseFloat(prepayAmount) || 0) > prepayLimit + 0.005;
 
@@ -285,16 +270,7 @@ export default function Loans() {
     const amount = parseFloat(prepayAmount) || 0;
     if (amount <= 0 || !prepayDate) return null;
     return simulatePrepaymentImpact(
-      {
-        principal: prepayLoan.principal,
-        interestRate: prepayLoan.interestRate,
-        tenureMonths: prepayLoan.tenureMonths,
-        startDate: prepayLoan.startDate,
-        prepayments: (prepaymentsByLoan.get(prepayLoan.id) ?? []).map((p) => ({
-          amount: p.amount,
-          date: p.date,
-        })),
-      },
+      loanScheduleInput(prepayLoan, prepaymentsByLoan.get(prepayLoan.id) ?? []),
       { amount, date: new Date(`${prepayDate}T00:00:00`).toISOString() },
     );
   }, [prepayLoan, prepayAmount, prepayDate, prepaymentsByLoan]);

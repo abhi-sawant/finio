@@ -38,9 +38,11 @@ import androidx.compose.ui.unit.sp
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.js.localDate
+import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.loan.LoanPrepaymentInput
 import com.slowatcoding.finio.core.loan.loanStatus
+import com.slowatcoding.finio.core.loan.loanTermsOn
 import com.slowatcoding.finio.core.loan.maxPrepayment
 import com.slowatcoding.finio.core.loan.scheduleInput
 import com.slowatcoding.finio.core.loan.simulatePrepaymentImpact
@@ -83,6 +85,7 @@ import com.slowatcoding.finio.ui.screens.budgets.FormActions
 import com.slowatcoding.finio.ui.screens.budgets.Micro
 import com.slowatcoding.finio.ui.screens.budgets.PlanningEmpty
 import com.slowatcoding.finio.ui.screens.budgets.TintButton
+import com.slowatcoding.finio.ui.screens.budgets.jsNumberString
 import com.slowatcoding.finio.ui.screens.goals.LedgerRow
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
@@ -383,6 +386,7 @@ private fun LoanCard(
                     "Total interest (life of loan)" to money(status.totalInterest, compact = true),
                     "Interest paid so far" to money(status.totalInterestPaid, compact = true),
                     "Principal" to money(loan.principal, compact = true),
+                    "Interest rate" to "${jsNumberString(loanTermsOn(loan.scheduleInput(), nowInstant()).interestRate)}%",
                     "Payoff date" to (status.payoffDate?.let { formatShortDate(it) } ?: "—"),
                 )
                 pairs.chunked(2).forEach { row ->

@@ -1,11 +1,21 @@
 package com.slowatcoding.finio.ui.screens.transactions
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.Category
 import com.slowatcoding.finio.core.model.Label
@@ -20,6 +30,7 @@ import com.slowatcoding.finio.ui.components.TransactionRow
 import com.slowatcoding.finio.ui.components.parseHexColor
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.label
+import com.slowatcoding.finio.ui.theme.FinioTheme
 
 /** JS `parseFloat`: the longest numeric prefix after leading whitespace, NaN when there is none. */
 internal fun parseFloatJs(raw: String): Double {
@@ -39,7 +50,9 @@ internal enum class TransactionRowAction { Select, Duplicate, Template, Delete }
 
 /**
  * TransactionItem.tsx: the row's title/subtitle/labels derived from the lookups, plus the
- * long-press menu (Select / Duplicate / Save as template / Delete) — disabled in selection mode.
+ * row menu (Select / Duplicate / Save as template / Delete), opened by its button or a long press —
+ * absent in selection mode. [delta] and [balanceAfter] show the row from one account's side, and
+ * [date] adds the day to the subtitle where the list isn't grouped by day.
  */
 @Composable
 internal fun TransactionItem(
@@ -52,6 +65,9 @@ internal fun TransactionItem(
     onLongPressAction: ((TransactionRowAction, Transaction) -> Unit)?,
     selectionMode: Boolean = false,
     selected: Boolean = false,
+    delta: Double? = null,
+    balanceAfter: Double? = null,
+    date: String? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val t = transaction
@@ -71,32 +87,46 @@ internal fun TransactionItem(
     }
     val longPressEnabled = onLongPressAction != null && !selectionMode
 
-    Box {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         TransactionRow(
             title = primary,
-            subtitle = secondary,
+            subtitle = if (date != null) "$secondary · $date" else secondary,
             amount = money(t.amount),
             type = t.type,
+            modifier = Modifier.weight(1f),
             recurring = !t.recurringId.isNullOrEmpty(),
             labels = rowLabels,
             onClick = onClick,
             onLongClick = if (longPressEnabled) ({ menuOpen = true }) else null,
             selectionMode = selectionMode,
             selected = selected,
+            delta = delta,
+            balanceAfter = balanceAfter?.let { money(it) },
         )
-        if (menuOpen && longPressEnabled) {
-            val act = { a: TransactionRowAction -> onLongPressAction!!(a, t) }
-            ActionMenu(
-                onDismissRequest = { menuOpen = false },
-                actions = listOf(
-                    MenuAction("Select", LucideIcons.CheckSquare) { act(TransactionRowAction.Select) },
-                    MenuAction("Duplicate", LucideIcons.Copy) { act(TransactionRowAction.Duplicate) },
-                    MenuAction("Save as template", LucideIcons.BookmarkPlus) { act(TransactionRowAction.Template) },
-                    MenuAction("Delete", LucideIcons.Trash2, destructive = true, separatorBefore = true) {
-                        act(TransactionRowAction.Delete)
-                    },
-                ),
-            )
+        if (longPressEnabled) Box {
+            Box(
+                Modifier
+                    .size(width = 40.dp, height = 48.dp)
+                    .clickable(role = Role.Button) { menuOpen = true }
+                    .semantics { contentDescription = "More actions for $primary" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(LucideIcons.MoreVertical, null, Modifier.size(16.dp), tint = FinioTheme.colors.mutedForeground)
+            }
+            if (menuOpen) {
+                val act = { a: TransactionRowAction -> onLongPressAction!!(a, t) }
+                ActionMenu(
+                    onDismissRequest = { menuOpen = false },
+                    actions = listOf(
+                        MenuAction("Select", LucideIcons.CheckSquare) { act(TransactionRowAction.Select) },
+                        MenuAction("Duplicate", LucideIcons.Copy) { act(TransactionRowAction.Duplicate) },
+                        MenuAction("Save as template", LucideIcons.BookmarkPlus) { act(TransactionRowAction.Template) },
+                        MenuAction("Delete", LucideIcons.Trash2, destructive = true, separatorBefore = true) {
+                            act(TransactionRowAction.Delete)
+                        },
+                    ),
+                )
+            }
         }
     }
 }

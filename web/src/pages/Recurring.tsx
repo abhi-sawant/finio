@@ -5,10 +5,15 @@ import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { withUndo } from '@/store/withUndo';
 import {
+  FREQUENCY_PRESETS,
+  FREQUENCY_UNITS,
+  MAX_RULE_INTERVAL,
+  frequencyLabel,
   isRulePaused,
   lastOccurrenceOnOrBefore,
   nextDueDate,
   previewBackfill,
+  ruleInterval,
   type BackfillPreview,
   withoutPause,
 } from '@/store/recurring';
@@ -19,6 +24,8 @@ import {
   toLocalDateTimeInputValue,
 } from '@/utils/formatters';
 import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
+import { frequentLabelIds } from '@/utils/entryDefaults';
+import { LabelPicker } from '@/components/labels/LabelPicker';
 import { HideAmountsToggle } from '@/components/HideAmountsToggle';
 import { Button } from '@/components/ui/button';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -52,12 +59,11 @@ import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
 
-const FREQ_LABEL: Record<RecurrenceFrequency, string> = {
-  daily: 'Daily',
-  weekly: 'Weekly',
-  monthly: 'Monthly',
-  yearly: 'Yearly',
-};
+const CUSTOM_FREQUENCY = 'custom';
+
+const presetKey = (frequency: RecurrenceFrequency, interval: number) => `${frequency}:${interval}`;
+const isPreset = (frequency: RecurrenceFrequency, interval: number) =>
+  FREQUENCY_PRESETS.some((p) => p.frequency === frequency && p.interval === interval);
 
 type EndMode = 'never' | 'on' | 'after';
 
@@ -102,6 +108,13 @@ export default function Recurring() {
   const [merchant, setMerchant] = useState('');
   const [note, setNote] = useState('');
   const [frequency, setFrequency] = useState<RecurrenceFrequency>('monthly');
+  const [interval, setInterval] = useState('1');
+  const [customFrequency, setCustomFrequency] = useState(false);
+  const parsedInterval = parseInt(interval, 10) || 0;
+  const [selectedLabels, setSelectedLabels] = useState<string[]>([]);
+  const labels = useFinanceStore((s) => s.labels);
+  const transactions = useFinanceStore((s) => s.transactions);
+  const frequentLabels = useMemo(() => frequentLabelIds(transactions), [transactions]);
   const [startDate, setStartDate] = useState(toLocalDateTimeInputValue(new Date()));
   const [endMode, setEndMode] = useState<EndMode>('never');
   const [endDate, setEndDate] = useState('');
@@ -134,6 +147,9 @@ export default function Recurring() {
     setMerchant('');
     setNote('');
     setFrequency('monthly');
+    setInterval('1');
+    setCustomFrequency(false);
+    setSelectedLabels([]);
     setStartDate(toLocalDateTimeInputValue(new Date()));
     setEndMode('never');
     setEndDate('');
@@ -156,6 +172,9 @@ export default function Recurring() {
     setMerchant(rule.merchant ?? '');
     setNote(rule.note);
     setFrequency(rule.frequency);
+    setInterval(String(ruleInterval(rule)));
+    setCustomFrequency(!isPreset(rule.frequency, ruleInterval(rule)));
+    setSelectedLabels(rule.labels);
     setStartDate(toLocalDateTimeInputValue(rule.startDate));
     setEndMode(rule.endDate ? 'on' : rule.maxOccurrences !== undefined ? 'after' : 'never');
     setEndDate(rule.endDate ? localDayKey(rule.endDate) : '');
@@ -175,6 +194,10 @@ export default function Recurring() {
       if (toAccountId === accountId) return 'Choose two different accounts';
     } else if (!categoryId) {
       return 'Select a category';
+    }
+
+    if (parsedInterval < 1 || parsedInterval > MAX_RULE_INTERVAL) {
+      return `Enter a number from 1 to ${MAX_RULE_INTERVAL} for how often it repeats`;
     }
 
     const start = new Date(startDate);
@@ -205,8 +228,9 @@ export default function Recurring() {
       accountId,
       categoryId: type === 'transfer' ? (transferCategory?.id ?? categoryId ?? '') : categoryId,
       note: cleanText(note, MAX_NOTE_LENGTH),
-      labels: existing?.labels ?? [],
+      labels: selectedLabels,
       frequency,
+      ...(parsedInterval > 1 ? { interval: parsedInterval } : {}),
       startDate: start.toISOString(),
       occurrenceCount: existing?.occurrenceCount ?? 0,
       lastRunDate: existing?.lastRunDate ?? null,
@@ -241,6 +265,7 @@ export default function Recurring() {
       merchant: rule.merchant,
       labels: rule.labels,
       frequency: rule.frequency,
+      interval: rule.interval,
       startDate: rule.startDate,
       endDate: rule.endDate,
       maxOccurrences: rule.maxOccurrences,
@@ -487,25 +512,90 @@ export default function Recurring() {
               />
             </div>
 
+            {labels.length > 0 && (
+              <div>
+                <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
+                  Labels
+                </Label>
+                <LabelPicker
+                  labels={labels}
+                  selectedIds={selectedLabels}
+                  onToggle={(labelId) =>
+                    setSelectedLabels((prev) =>
+                      prev.includes(labelId)
+                        ? prev.filter((l) => l !== labelId)
+                        : [...prev, labelId],
+                    )
+                  }
+                  frequentIds={frequentLabels}
+                />
+              </div>
+            )}
+
             <div>
               <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
                 Frequency
               </Label>
               <Select
-                value={frequency}
-                onValueChange={(v) => setFrequency(v as RecurrenceFrequency)}
+                value={customFrequency ? CUSTOM_FREQUENCY : presetKey(frequency, parsedInterval)}
+                onValueChange={(v) => {
+                  const preset = FREQUENCY_PRESETS.find(
+                    (p) => presetKey(p.frequency, p.interval) === v,
+                  );
+                  setCustomFrequency(!preset);
+                  if (preset) {
+                    setFrequency(preset.frequency);
+                    setInterval(String(preset.interval));
+                  } else {
+                    setInterval('2');
+                  }
+                }}
               >
                 <SelectTrigger className="w-full" aria-label="Frequency">
-                  <SelectValue placeholder="Frequency">{FREQ_LABEL[frequency]}</SelectValue>
+                  <SelectValue placeholder="Frequency">
+                    {customFrequency ? 'Every…' : frequencyLabel(frequency, parsedInterval)}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {(Object.keys(FREQ_LABEL) as RecurrenceFrequency[]).map((f) => (
-                    <SelectItem key={f} value={f}>
-                      {FREQ_LABEL[f]}
+                  {FREQUENCY_PRESETS.map((p) => (
+                    <SelectItem
+                      key={presetKey(p.frequency, p.interval)}
+                      value={presetKey(p.frequency, p.interval)}
+                    >
+                      {frequencyLabel(p.frequency, p.interval)}
                     </SelectItem>
                   ))}
+                  <SelectItem value={CUSTOM_FREQUENCY}>Every…</SelectItem>
                 </SelectContent>
               </Select>
+              {customFrequency && (
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <Input
+                    type="number"
+                    min={1}
+                    max={MAX_RULE_INTERVAL}
+                    inputMode="numeric"
+                    aria-label="Repeat every"
+                    value={interval}
+                    onChange={(e) => setInterval(e.target.value)}
+                  />
+                  <Select
+                    value={frequency}
+                    onValueChange={(v) => setFrequency(v as RecurrenceFrequency)}
+                  >
+                    <SelectTrigger className="w-full" aria-label="Unit">
+                      <SelectValue>{FREQUENCY_UNITS[frequency]}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {(Object.keys(FREQUENCY_UNITS) as RecurrenceFrequency[]).map((f) => (
+                        <SelectItem key={f} value={f}>
+                          {FREQUENCY_UNITS[f]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
             </div>
 
             <div>
@@ -632,7 +722,7 @@ export default function Recurring() {
                         {r.note || r.merchant || cat?.name || 'Recurring'}
                       </p>
                       <p className="text-muted-foreground truncate text-xs">
-                        {FREQ_LABEL[r.frequency]} ·{' '}
+                        {frequencyLabel(r.frequency, ruleInterval(r))} ·{' '}
                         {r.type === 'transfer'
                           ? `${accountName(r.accountId)} → ${accountName(r.toAccountId)}`
                           : accountName(r.accountId)}

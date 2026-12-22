@@ -28,6 +28,12 @@ function recorder() {
     addContribution: rec('addContribution', () => `contribution-${next++}`),
     addDebtEntry: rec('addDebtEntry', () => `debt-${next++}`),
     bulkAddTransactions: rec('bulkAddTransactions', (t: unknown[]) => t.length),
+    addDeposit: rec('addDeposit', () => `deposit-${next++}`),
+    addLoan: (loan, options) => {
+      calls.push({ fn: 'addLoan', arg: { ...loan, ...options } });
+      return `loan-${next++}`;
+    },
+    addTemplate: rec('addTemplate', () => `template-${next++}`),
   };
   return { actions, calls };
 }

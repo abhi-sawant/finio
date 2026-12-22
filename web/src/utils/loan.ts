@@ -1,6 +1,6 @@
 import { addMonths, parseISO } from 'date-fns';
 import { roundMoney } from '@/store/balance';
-import type { Loan, LoanPrepayment, RecurringTransaction } from '@/types';
+import type { Loan, LoanPrepayment, LoanRateChange, RecurringTransaction } from '@/types';
 
 /**
  * Loan amortization — pure, so the EMI math and the "what if I prepay" calculator are testable
@@ -23,7 +23,14 @@ export interface LoanScheduleInput {
   /** ISO date of the first EMI. */
   startDate: string;
   prepayments?: LoanPrepaymentInput[];
+  /** The bank's own EMI, when it isn't the formula's. */
+  emi?: number;
+  /** Rate changes of a floating loan, oldest first. */
+  rateChanges?: LoanRateChange[];
 }
+
+/** Longest schedule a loan with its own EMI or rate changes may have: fifty years. */
+export const MAX_LOAN_MONTHS = 600;
 
 export interface AmortizationRow {
   /** 1-based installment number. */
@@ -33,7 +40,7 @@ export interface AmortizationRow {
   openingBalance: number;
   interest: number;
   principal: number;
-  /** `principal + interest` for this row — equal to the fixed EMI except possibly the last row. */
+  /** `principal + interest` for this row — the EMI in force, except possibly the last row. */
   emi: number;
   /** Extra principal applied this month from a dated prepayment, on top of the EMI. */
   prepayment: number;
@@ -41,10 +48,14 @@ export interface AmortizationRow {
 }
 
 export interface LoanStatus {
+  /** The EMI of the next installment due (or of the last one, once all are). */
   emi: number;
   /** Interest over the full schedule, including any prepayments already on record. */
   totalInterest: number;
-  /** Length of the schedule — at or below `tenureMonths`; prepayments only shorten it. */
+  /**
+   * Length of the schedule. Prepayments shorten it; the bank's own EMI or a rate change can move it
+   * either way.
+   */
   totalMonths: number;
   /** Balance right now, i.e. after every installment on or before `now`. */
   outstandingBalance: number;
@@ -80,6 +91,46 @@ export function calculateEmi(
   return roundMoney((principal * r * factor) / (factor - 1));
 }
 
+/** The rate, and the EMI, of the installment due on `date`. */
+export function loanTermsOn(
+  loan: Omit<LoanScheduleInput, 'startDate' | 'prepayments'>,
+  date: Date,
+): { interestRate: number; emi: number } {
+  let interestRate = loan.interestRate;
+  let emi = loan.emi ?? calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths);
+  for (const change of loan.rateChanges ?? []) {
+    if (parseISO(change.date) > date) break;
+    interestRate = change.interestRate;
+    emi = change.emi ?? emi;
+  }
+  return { interestRate, emi };
+}
+
+/**
+ * How many installments of `emi` clear `principal`, or null when it doesn't even cover the interest.
+ * A remainder under half an EMI is added to the last one, as `buildAmortizationSchedule` does.
+ */
+export function tenureForEmi(
+  principal: number,
+  annualRatePercent: number,
+  emi: number,
+): number | null {
+  if (principal <= 0 || emi <= 0) return null;
+  const r = monthlyRate(annualRatePercent);
+  if (emi <= principal * r) return null;
+  const exact = r === 0 ? principal / emi : -Math.log(1 - (principal * r) / emi) / Math.log(1 + r);
+  const months = Math.max(1, Math.round(exact));
+  return months > MAX_LOAN_MONTHS ? null : months;
+}
+
+/** Whether every EMI in force really reduces the loan. False means the bank must have raised it. */
+export function emiCoversInterest(loan: LoanScheduleInput): boolean {
+  return buildAmortizationSchedule(loan).every((row) => {
+    const { interestRate, emi } = loanTermsOn(loan, parseISO(row.date));
+    return emi > row.openingBalance * monthlyRate(interestRate);
+  });
+}
+
 /** Whole calendar months from `startDate` to `date`, floored — which installment a date falls on. */
 function monthsBetween(startDate: string, date: string): number {
   const start = parseISO(startDate);
@@ -88,14 +139,19 @@ function monthsBetween(startDate: string, date: string): number {
 }
 
 /**
- * Month-by-month amortization at a fixed EMI (computed once from the original principal, rate
- * and tenure — it never changes). Prepayments are applied as extra principal on the installment
- * they fall on or after, and the loan simply finishes early rather than the EMI shrinking. That
- * keeps `tenureMonths` a safe upper bound on the schedule's length in every case.
+ * Month-by-month amortization. The EMI is computed once from the original principal, rate and
+ * tenure, unless the loan has the bank's own. Prepayments are applied as extra principal on the
+ * installment they fall on or after, and the loan simply finishes early rather than the EMI
+ * shrinking.
+ *
+ * With the formula's EMI and a fixed rate, `tenureMonths` is the most installments there can be.
+ * With the bank's EMI or a rate change the loan runs until it is cleared: a remainder under half an
+ * EMI at the planned end joins the last installment, and an EMI that has fallen below the interest
+ * is raised to one that still ends the loan on time.
  */
 export function buildAmortizationSchedule(loan: LoanScheduleInput): AmortizationRow[] {
-  const emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths);
-  const r = monthlyRate(loan.interestRate);
+  const ownTerms = loan.emi !== undefined || (loan.rateChanges?.length ?? 0) > 0;
+  const lastMonth = ownTerms ? Math.max(MAX_LOAN_MONTHS, loan.tenureMonths) : loan.tenureMonths;
 
   const prepaymentsByMonth = new Map<number, number>();
   for (const p of loan.prepayments ?? []) {
@@ -108,11 +164,25 @@ export function buildAmortizationSchedule(loan: LoanScheduleInput): Amortization
   let balance = loan.principal;
   let month = 0;
 
-  while (balance > 0.005 && month < loan.tenureMonths) {
+  while (balance > 0.005 && month < lastMonth) {
     month += 1;
     const openingBalance = balance;
-    const interest = roundMoney(openingBalance * r);
-    const principal = roundMoney(Math.min(emi - interest, openingBalance));
+    const date = addMonths(parseISO(loan.startDate), month - 1);
+    const terms = loanTermsOn(loan, date);
+    const interest = roundMoney(openingBalance * monthlyRate(terms.interestRate));
+    let emi = terms.emi;
+    if (ownTerms && emi <= interest) {
+      emi = calculateEmi(
+        openingBalance,
+        terms.interestRate,
+        Math.max(1, loan.tenureMonths - month + 1),
+      );
+    }
+    let principal = roundMoney(Math.min(emi - interest, openingBalance));
+    if (ownTerms && month >= loan.tenureMonths) {
+      const left = roundMoney(openingBalance - principal);
+      if (left < emi / 2 || month === lastMonth) principal = openingBalance;
+    }
     let closingBalance = roundMoney(openingBalance - principal);
 
     const extra = Math.min(prepaymentsByMonth.get(month) ?? 0, closingBalance);
@@ -120,7 +190,7 @@ export function buildAmortizationSchedule(loan: LoanScheduleInput): Amortization
 
     rows.push({
       month,
-      date: addMonths(parseISO(loan.startDate), month - 1).toISOString(),
+      date: date.toISOString(),
       openingBalance,
       interest,
       principal,
@@ -138,11 +208,12 @@ export function buildAmortizationSchedule(loan: LoanScheduleInput): Amortization
 /** Where the loan actually stands `now`, from its schedule (including any real prepayments). */
 export function loanStatus(loan: LoanScheduleInput, now = new Date()): LoanStatus {
   const schedule = buildAmortizationSchedule(loan);
-  const emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths);
   const totalInterest = roundMoney(schedule.reduce((sum, row) => sum + row.interest, 0));
 
   const paidRows = schedule.filter((row) => parseISO(row.date) <= now);
   const remainingRows = schedule.slice(paidRows.length);
+  const nextRow = remainingRows[0] ?? schedule[schedule.length - 1];
+  const { emi } = loanTermsOn(loan, nextRow ? parseISO(nextRow.date) : now);
   const totalInterestPaid = roundMoney(paidRows.reduce((sum, row) => sum + row.interest, 0));
   const afterInstallments =
     paidRows.length > 0
@@ -243,43 +314,63 @@ export function loanScheduleInput(loan: Loan, prepayments: LoanPrepayment[]): Lo
     interestRate: loan.interestRate,
     tenureMonths: loan.tenureMonths,
     startDate: loan.startDate,
+    ...(loan.emi !== undefined ? { emi: loan.emi } : {}),
+    ...(loan.rateChanges ? { rateChanges: loan.rateChanges } : {}),
     prepayments: prepayments
       .filter((p) => p.loanId === loan.id)
       .map((p) => ({ amount: p.amount, date: p.date })),
   };
 }
 
+/** Every EMI the loan has had. A rule charging anything else was changed by the user. */
+function loanEmis(loan: Loan): number[] {
+  return [
+    loan.emi ?? calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths),
+    ...(loan.rateChanges ?? []).flatMap((c) => (c.emi !== undefined ? [c.emi] : [])),
+  ];
+}
+
+/** What the loan's rule should charge for its installment number `number` (1-based). */
+export function loanRuleAmount(loan: Loan, number: number): number {
+  return loanTermsOn(loan, addMonths(parseISO(loan.startDate), number - 1)).emi;
+}
+
 /**
- * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule. Prepayments
- * shorten the schedule, and a rule still capped at the original tenure would keep charging after
- * the loan is finished. Returns the same array when nothing changes.
+ * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule and charging the
+ * EMI now in force. Prepayments shorten the schedule, and a rule still capped at the original tenure
+ * would keep charging after the loan is finished. Returns the same array when nothing changes.
  */
 export function syncLoanRules(
   recurring: RecurringTransaction[],
   loans: Loan[],
   prepayments: LoanPrepayment[],
 ): RecurringTransaction[] {
-  const limits = new Map<string, number>();
+  const byRule = new Map<string, { loan: Loan; limit: number }>();
   for (const loan of loans) {
     if (!loan.recurringId || loan.closedAt) continue;
-    limits.set(
-      loan.recurringId,
-      buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).length,
-    );
+    byRule.set(loan.recurringId, {
+      loan,
+      limit: buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).length,
+    });
   }
   let changed = false;
   const next = recurring.map((rule) => {
-    const limit = limits.get(rule.id);
-    if (!limit || rule.maxOccurrences === limit) return rule;
+    const entry = byRule.get(rule.id);
+    if (!entry || !entry.limit) return rule;
+    const { loan, limit } = entry;
+    const amount = loanEmis(loan).includes(rule.amount)
+      ? loanRuleAmount(loan, rule.occurrenceCount + 1)
+      : rule.amount;
+    if (rule.maxOccurrences === limit && rule.amount === amount) return rule;
     changed = true;
-    return { ...rule, maxOccurrences: limit };
+    return { ...rule, maxOccurrences: limit, amount };
   });
   return changed ? next : recurring;
 }
 
 /**
- * What installment `number` (1-based) really costs. Every EMI is the same except the last, which is
- * only what is left. A rule amount the user has changed by hand is left alone.
+ * What installment `number` (1-based) really costs: the EMI then in force, or for the last one only
+ * what is left. A rule amount the user has changed by hand is left alone.
  */
 export function loanInstallmentAmount(
   loan: Loan,
@@ -287,10 +378,9 @@ export function loanInstallmentAmount(
   number: number,
   ruleAmount: number,
 ): number {
-  const emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths);
-  if (ruleAmount !== emi) return ruleAmount;
+  if (!loanEmis(loan).includes(ruleAmount)) return ruleAmount;
   const schedule = buildAmortizationSchedule(loanScheduleInput(loan, prepayments));
-  return number === schedule.length ? schedule[number - 1].emi : ruleAmount;
+  return schedule[number - 1]?.emi ?? ruleAmount;
 }
 
 /**

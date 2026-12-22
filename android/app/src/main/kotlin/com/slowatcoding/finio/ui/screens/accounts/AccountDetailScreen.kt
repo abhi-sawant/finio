@@ -1,0 +1,165 @@
+package com.slowatcoding.finio.ui.screens.accounts
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.slowatcoding.finio.core.calc.accountHistory
+import com.slowatcoding.finio.core.calc.isUpcoming
+import com.slowatcoding.finio.core.deposit.accountDisplayValue
+import com.slowatcoding.finio.core.deposit.depositCaption
+import com.slowatcoding.finio.core.deposit.isDepositAccount
+import com.slowatcoding.finio.core.format.formatDate
+import com.slowatcoding.finio.core.format.formatShortDate
+import com.slowatcoding.finio.core.format.localDayKey
+import com.slowatcoding.finio.core.js.nowInstant
+import com.slowatcoding.finio.ui.common.BackButton
+import com.slowatcoding.finio.ui.common.SectionLoader
+import com.slowatcoding.finio.ui.common.collectFinanceState
+import com.slowatcoding.finio.ui.common.rememberDerived
+import com.slowatcoding.finio.ui.common.rememberLedger
+import com.slowatcoding.finio.ui.common.rememberMoneyFormatter
+import com.slowatcoding.finio.ui.common.rememberTrackerMode
+import com.slowatcoding.finio.ui.components.ButtonVariant
+import com.slowatcoding.finio.ui.components.FinioButton
+import com.slowatcoding.finio.ui.components.FinioCard
+import com.slowatcoding.finio.ui.components.FinioDivider
+import com.slowatcoding.finio.ui.components.FinioScreen
+import com.slowatcoding.finio.ui.components.HeaderIconButton
+import com.slowatcoding.finio.ui.components.ScreenTitle
+import com.slowatcoding.finio.ui.icons.LucideIcons
+import com.slowatcoding.finio.ui.mudra.label
+import com.slowatcoding.finio.ui.mudra.NoteCard
+import com.slowatcoding.finio.ui.mudra.noteFigureStyle
+import com.slowatcoding.finio.ui.navigation.FinioNavigator
+import com.slowatcoding.finio.ui.navigation.Routes
+import com.slowatcoding.finio.ui.screens.transactions.TransactionItem
+import com.slowatcoding.finio.ui.theme.FinioTheme
+import com.slowatcoding.finio.ui.theme.FinioType
+
+/** Smaller than the web's page: this list isn't lazy. */
+private const val PAGE_SIZE = 50
+
+/**
+ * Port of web/src/pages/AccountDetail.tsx — route `/account/:id`: what one account holds, and
+ * everything that moved it with the balance after each. Editing is the header's pencil.
+ */
+@Composable
+fun AccountDetailScreen(nav: FinioNavigator, accountId: String) {
+    val state by collectFinanceState()
+    val money = rememberMoneyFormatter()
+    val trackerMode = rememberTrackerMode()
+    val accounts = rememberLedger().accounts
+    var shown by rememberSaveable { mutableIntStateOf(PAGE_SIZE) }
+
+    val account = accounts.find { it.id == accountId } ?: return
+    val history = rememberDerived(accountId, account.openingBalance, state.transactions) {
+        accountHistory(accountId, account.openingBalance, state.transactions)
+    }
+    val days = remember(history, shown) {
+        history.orEmpty().take(shown).groupBy { localDayKey(it.transaction.date) }.entries.toList()
+    }
+    val categoryById = remember(state.categories) { state.categories.associateBy { it.id } }
+    val accountById = remember(accounts) { accounts.associateBy { it.id } }
+    val labelById = remember(state.labels) { state.labels.associateBy { it.id } }
+
+    val isArchived = !account.archivedAt.isNullOrEmpty()
+    val deposit = isDepositAccount(account)
+    val value = accountDisplayValue(account)
+
+    FinioScreen(header = {
+        BackButton(nav)
+        ScreenTitle(account.name, Modifier.weight(1f, fill = false).padding(horizontal = 8.dp))
+        HeaderIconButton(LucideIcons.Pencil, "Edit account", onClick = { nav.navigate(Routes.EditAccount(accountId)) })
+    }) {
+        NoteCard(Modifier.fillMaxWidth()) {
+            val colors = FinioTheme.colors // inside the card, so a theme's ink override applies
+            Text(
+                when {
+                    isArchived -> "Closed on ${formatShortDate(account.archivedAt!!)}"
+                    deposit -> depositCaption(account)
+                    else -> account.type.label
+                },
+                style = FinioType.bodyMedium,
+                color = colors.mutedForeground,
+            )
+            if (!trackerMode || (deposit && !isArchived)) {
+                val figure = money(value)
+                Text(
+                    figure,
+                    Modifier.padding(top = 4.dp),
+                    style = noteFigureStyle(figure),
+                    color = if (value < 0) colors.destructive else colors.foreground,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+            if (history != null) {
+                Text(
+                    "${history.size} transaction${if (history.size == 1) "" else "s"}" +
+                        if (!trackerMode && account.openingBalance != 0.0) " · opened with ${money(account.openingBalance)}" else "",
+                    Modifier.padding(top = 6.dp),
+                    style = FinioType.caption,
+                    color = colors.mutedForeground,
+                )
+            }
+        }
+
+        val colors = FinioTheme.colors
+        if (history == null) {
+            SectionLoader()
+            return@FinioScreen
+        }
+        if (history.isEmpty()) {
+            Text(
+                "Nothing recorded on this account yet.",
+                Modifier.fillMaxWidth().padding(vertical = 40.dp),
+                style = FinioType.body,
+                color = colors.mutedForeground,
+                textAlign = TextAlign.Center,
+            )
+        }
+        days.forEach { (_, rows) ->
+            Column {
+                val first = rows.first().transaction
+                Text(
+                    (if (isUpcoming(first, nowInstant())) "Upcoming · " else "") + formatDate(first.date),
+                    Modifier.padding(start = 8.dp, bottom = 6.dp).semantics { heading() },
+                    style = FinioType.label,
+                    color = colors.mutedForeground,
+                )
+                FinioCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp)) {
+                    rows.forEachIndexed { i, row ->
+                        if (i > 0) FinioDivider()
+                        TransactionItem(
+                            transaction = row.transaction,
+                            categories = categoryById,
+                            accounts = accountById,
+                            labels = labelById,
+                            money = money,
+                            onClick = { nav.navigate(Routes.EditTransaction(row.transaction.id)) },
+                            onLongPressAction = null,
+                            delta = row.delta,
+                            balanceAfter = row.balanceAfter.takeUnless { trackerMode },
+                        )
+                    }
+                }
+            }
+        }
+        if (history.size > shown) {
+            FinioButton("Show older transactions", onClick = { shown += PAGE_SIZE }, Modifier.fillMaxWidth(), variant = ButtonVariant.Outline)
+        }
+    }
+}

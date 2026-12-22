@@ -1010,8 +1010,8 @@ export default function cases(): GoldenCase[] {
   out.push(
     gc(
       'transactionsToCsv',
-      [L('transactions'), L('categories'), L('accounts')],
-      transactionsToCsv(txns, categories, accounts),
+      [L('transactions'), L('categories'), L('accounts'), L('labels')],
+      transactionsToCsv(txns, categories, accounts, labels),
     ),
   );
   const nasty = (id: string, note: string, extra: Partial<Transaction> = {}) =>
@@ -1024,7 +1024,7 @@ export default function cases(): GoldenCase[] {
     nasty('c5', '\tTabbed'),
     nasty('c6', '\rCarriage'),
     nasty('c7', 'He said "hi", twice', { merchant: '=Blue "Tokai"' }),
-    nasty('c8', 'a=b is fine'),
+    nasty('c8', 'a=b is fine', { labels: [...labels.slice(0, 2).map((l) => l.id), 'lbl-gone'] }),
     nasty('c9', ' =leading space'),
     nasty('c10', 'split', {
       amount: 2.675 + 1.005,
@@ -1042,11 +1042,11 @@ export default function cases(): GoldenCase[] {
   out.push(
     gc(
       'transactionsToCsv',
-      [csvRows, L('categories'), evilAccounts],
-      transactionsToCsv(csvRows, categories, evilAccounts),
+      [csvRows, L('categories'), evilAccounts, L('labels')],
+      transactionsToCsv(csvRows, categories, evilAccounts, labels),
     ),
   );
-  out.push(gc('transactionsToCsv', [[], [], []], transactionsToCsv([], [], [])));
+  out.push(gc('transactionsToCsv', [[], [], [], []], transactionsToCsv([], [], [], [])));
 
   return out;
 }

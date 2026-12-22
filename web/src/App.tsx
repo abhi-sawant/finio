@@ -1,5 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router';
+import {
+  Navigate,
+  Route,
+  RouterProvider,
+  Routes,
+  createBrowserRouter,
+  useLocation,
+  useParams,
+  useRouteError,
+} from 'react-router';
 import { Toaster } from 'sonner';
 import { Layout } from '@/components/layout/Layout';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -34,6 +43,7 @@ const Settings = lazy(() => import('@/pages/Settings'));
 const Tools = lazy(() => import('@/pages/Tools'));
 const SettingsCategory = lazy(() => import('@/pages/SettingsCategory'));
 const AddTransaction = lazy(() => import('@/pages/AddTransaction'));
+const AccountDetail = lazy(() => import('@/pages/AccountDetail'));
 const AddAccount = lazy(() => import('@/pages/AddAccount'));
 const ManageCategories = lazy(() => import('@/pages/ManageCategories'));
 const ManageLabels = lazy(() => import('@/pages/ManageLabels'));
@@ -89,8 +99,17 @@ const hasTransaction = (id: string) =>
 const hasTemplate = (id: string) => useFinanceStore.getState().templates.some((t) => t.id === id);
 const hasLoan = (id: string) => useFinanceStore.getState().loans.some((l) => l.id === id);
 
-/** Readable before setup, so the landing page's footer links work for a first-time visitor. */
-const PRE_ONBOARDING_PATHS = new Set(['/privacy', '/terms']);
+/** Open before setup: the landing page's footer links, and signing in to restore a backup. */
+const PRE_ONBOARDING_PATHS = new Set([
+  '/privacy',
+  '/terms',
+  // Restoring a cloud backup is offered on the first step, and needs the account.
+  '/login',
+  '/register',
+  '/verify-otp',
+  '/forgot-password',
+  '/reset-password',
+]);
 
 function AppRoutes() {
   const { pathname } = useLocation();
@@ -139,6 +158,14 @@ function AppRoutes() {
             "/" and would drop the shared payload's query params on the way. */}
         <Route path="share-target" element={<AddTransaction />} />
         <Route path="add-account" element={<AddAccount />} />
+        <Route
+          path="account/:id"
+          element={
+            <EditGuard exists={hasAccount} fallback="/accounts">
+              <AccountDetail />
+            </EditGuard>
+          }
+        />
         <Route
           path="edit-account/:id"
           element={
@@ -196,9 +223,44 @@ function AppRoutes() {
   );
 }
 
-export default function App() {
+/** Everything that needs the router. It outlives every route change. */
+function AppShell() {
   // Sonner renders its own light/dark palette; follow the app's setting (incl. "system").
   const theme = useFinanceStore((s) => s.settings.theme);
+  return (
+    <ConfirmProvider>
+      <Suspense fallback={<PageLoader />}>
+        <AppRoutes />
+      </Suspense>
+      <UnhidePinDialogs />
+      <BackupUnlockPrompt />
+      <CloudConflictDialog />
+      <StorageFullDialog />
+      <Toaster
+        position="top-center"
+        theme={theme}
+        closeButton
+        offset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
+        mobileOffset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
+      />
+    </ConfirmProvider>
+  );
+}
+
+/** The router catches render errors itself; hand them to the app's own `ErrorBoundary`. */
+function RethrowRouteError(): never {
+  throw useRouteError();
+}
+
+/**
+ * One catch-all route around `<Routes>`. A data router is what `useBlocker` needs, which is how a
+ * half-filled form can ask before the browser's own Back button leaves it.
+ */
+const router = createBrowserRouter([
+  { path: '*', element: <AppShell />, errorElement: <RethrowRouteError /> },
+]);
+
+export default function App() {
   // Here rather than in AppRoutes: AppRoutes is inside <Suspense>, and a suspending lazy route
   // would tear down the visibility listener while its chunk loads. App never suspends.
   useAutoLock();
@@ -206,27 +268,9 @@ export default function App() {
   useStoreSync();
   useReminderSync();
   useUpdatePrompt();
-
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <ConfirmProvider>
-          <Suspense fallback={<PageLoader />}>
-            <AppRoutes />
-          </Suspense>
-          <UnhidePinDialogs />
-          <BackupUnlockPrompt />
-          <CloudConflictDialog />
-          <StorageFullDialog />
-          <Toaster
-            position="top-center"
-            theme={theme}
-            closeButton
-            offset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
-            mobileOffset={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
-          />
-        </ConfirmProvider>
-      </BrowserRouter>
+      <RouterProvider router={router} />
     </ErrorBoundary>
   );
 }

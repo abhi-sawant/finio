@@ -11,7 +11,8 @@ describe('generateSampleData', () => {
     const labelIds = new Set(defaultLabels.map((l) => l.id));
 
     for (const t of data.transactions) {
-      expect(categoryIds.has(t.categoryId)).toBe(true);
+      const used = t.splits ? t.splits.map((s) => s.categoryId) : [t.categoryId];
+      for (const id of used) expect(categoryIds.has(id)).toBe(true);
       for (const labelId of t.labels) expect(labelIds.has(labelId)).toBe(true);
     }
     for (const b of data.budgets) {
@@ -44,6 +45,26 @@ describe('generateSampleData', () => {
     for (const t of data.transactions) {
       expect(t.amount).toBeGreaterThan(0);
       expect(Number.isNaN(Date.parse(t.date))).toBe(false);
+    }
+  });
+
+  it('never leaves the credit card holding money', () => {
+    for (let day = 0; day < 31; day += 1) {
+      const now = new Date(2026, 6, 1 + day, 9);
+      const data = generateSampleData(now);
+      let balance = data.accounts.find((a) => a.key === 'card')!.balance;
+      const rows = [...data.transactions].sort((a, b) => a.date.localeCompare(b.date));
+      for (const t of rows) {
+        if (t.accountKey === 'card') balance -= t.amount;
+        if (t.toAccountKey === 'card') balance += t.amount;
+        expect(balance).toBeLessThanOrEqual(0);
+      }
+      const month = new Date(2026, 6, 1).toISOString();
+      const current = data.transactions.filter(
+        (t) => t.date >= month && t.date <= now.toISOString(),
+      );
+      expect(current.some((t) => t.type === 'income')).toBe(true);
+      expect(current.some((t) => t.type === 'expense')).toBe(true);
     }
   });
 
@@ -97,6 +118,9 @@ describe('loadSampleData', () => {
         calls.bulkAddTransactions.push(t);
         return t.length;
       }),
+      addDeposit: vi.fn(() => `deposit-${nextId++}`),
+      addLoan: vi.fn(() => `loan-${nextId++}`),
+      addTemplate: vi.fn(() => `template-${nextId++}`),
     };
     return { actions, calls };
   }
@@ -132,15 +156,19 @@ describe('loadSampleData', () => {
     const { actions, calls } = fakeActions();
     loadSampleData(actions, NOW);
 
-    expect(calls.addDebtEntry).toHaveLength(1);
-    expect((calls.addDebtEntry[0] as { personId: string }).personId).toMatch(/^person-\d+$/);
+    expect(calls.addDebtEntry).toHaveLength(2);
+    for (const entry of calls.addDebtEntry as { personId: string }[]) {
+      expect(entry.personId).toMatch(/^person-\d+$/);
+    }
   });
 
   it('resolves the manual contribution to the real goal id', () => {
     const { actions, calls } = fakeActions();
     loadSampleData(actions, NOW);
 
-    expect(calls.addContribution).toHaveLength(1);
-    expect((calls.addContribution[0] as { goalId: string }).goalId).toMatch(/^goal-\d+$/);
+    expect(calls.addContribution).toHaveLength(3);
+    for (const entry of calls.addContribution as { goalId: string }[]) {
+      expect(entry.goalId).toMatch(/^goal-\d+$/);
+    }
   });
 });

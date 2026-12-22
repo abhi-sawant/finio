@@ -10,10 +10,12 @@ import com.slowatcoding.finio.core.js.parseIso
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
+import com.slowatcoding.finio.core.model.LoanRateChange
 import com.slowatcoding.finio.core.model.RecurringTransaction
 import com.slowatcoding.finio.core.money.roundMoney
 import kotlinx.serialization.Serializable
 import java.time.Instant
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -39,11 +41,22 @@ data class LoanScheduleInput(
     /** ISO date of the first EMI. */
     val startDate: String,
     val prepayments: List<LoanPrepaymentInput>? = null,
+    /** The bank's own EMI, when it isn't the formula's. */
+    val emi: Double? = null,
+    /** Rate changes of a floating loan, oldest first. */
+    val rateChanges: List<LoanRateChange>? = null,
 )
+
+/** Longest schedule a loan with its own EMI or rate changes may have: fifty years. */
+const val MAX_LOAN_MONTHS = 600
 
 /** A stored loan plus its recorded prepayments, as the schedule input. */
 fun Loan.scheduleInput(prepayments: List<LoanPrepayment> = emptyList()): LoanScheduleInput =
-    LoanScheduleInput(principal, interestRate, tenureMonths, startDate, prepayments.map { LoanPrepaymentInput(it.amount, it.date) })
+    LoanScheduleInput(
+        principal, interestRate, tenureMonths, startDate,
+        prepayments.map { LoanPrepaymentInput(it.amount, it.date) },
+        emi, rateChanges,
+    )
 
 @Serializable
 data class AmortizationRow(
@@ -54,7 +67,7 @@ data class AmortizationRow(
     val openingBalance: Double,
     val interest: Double,
     val principal: Double,
-    /** `principal + interest` — equal to the fixed EMI except possibly the last row. */
+    /** `principal + interest` — the EMI in force, except possibly the last row. */
     val emi: Double,
     /** Extra principal applied this month from a dated prepayment, on top of the EMI. */
     val prepayment: Double,
@@ -63,10 +76,14 @@ data class AmortizationRow(
 
 @Serializable
 data class LoanStatus(
+    /** The EMI of the next installment due (or of the last one, once all are). */
     val emi: Double,
     /** Interest over the full schedule, including any prepayments already on record. */
     val totalInterest: Double,
-    /** Length of the schedule — at or below `tenureMonths`. */
+    /**
+     * Length of the schedule. Prepayments shorten it; the bank's own EMI or a rate change can move
+     * it either way.
+     */
     val totalMonths: Int,
     /** Balance right now, i.e. after every installment on or before `now`. */
     val outstandingBalance: Double,
@@ -97,16 +114,57 @@ fun calculateEmi(principal: Double, annualRatePercent: Double, tenureMonths: Int
     return roundMoney((principal * r * factor) / (factor - 1))
 }
 
+/** The rate, and the EMI, of one installment. */
+@Serializable
+data class LoanTerms(val interestRate: Double, val emi: Double)
+
+/** The rate, and the EMI, of the installment due on [date]. */
+fun loanTermsOn(loan: LoanScheduleInput, date: Instant): LoanTerms {
+    var interestRate = loan.interestRate
+    var emi = loan.emi ?: calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)
+    for (change in loan.rateChanges.orEmpty()) {
+        if (iso(change.date).isAfter(date)) break
+        interestRate = change.interestRate
+        emi = change.emi ?: emi
+    }
+    return LoanTerms(interestRate, emi)
+}
+
+/**
+ * How many installments of [emi] clear [principal], or null when it doesn't even cover the interest.
+ * A remainder under half an EMI is added to the last one, as [buildAmortizationSchedule] does.
+ */
+fun tenureForEmi(principal: Double, annualRatePercent: Double, emi: Double): Int? {
+    if (principal <= 0 || emi <= 0) return null
+    val r = monthlyRate(annualRatePercent)
+    if (emi <= principal * r) return null
+    val exact = if (r == 0.0) principal / emi else -ln(1 - (principal * r) / emi) / ln(1 + r)
+    val months = max(1L, Math.round(exact))
+    return if (months > MAX_LOAN_MONTHS) null else months.toInt()
+}
+
+/** Whether every EMI in force really reduces the loan. False means the bank must have raised it. */
+fun emiCoversInterest(loan: LoanScheduleInput): Boolean = buildAmortizationSchedule(loan).all { row ->
+    val terms = loanTermsOn(loan, iso(row.date))
+    terms.emi > row.openingBalance * monthlyRate(terms.interestRate)
+}
+
 /** Whole calendar months from [startDate] to [date] — which installment a date falls on. */
 private fun monthsBetween(startDate: String, date: String): Int = differenceInCalendarMonths(iso(date), iso(startDate))
 
 /**
- * Month-by-month amortization at a fixed EMI. Prepayments are extra principal on the installment
- * they fall on or after; the loan finishes early rather than the EMI shrinking.
+ * Month-by-month amortization. The EMI comes from the original principal, rate and tenure, unless
+ * the loan has the bank's own. Prepayments are extra principal on the installment they fall on or
+ * after; the loan finishes early rather than the EMI shrinking.
+ *
+ * With the formula's EMI and a fixed rate, `tenureMonths` is the most installments there can be.
+ * With the bank's EMI or a rate change the loan runs until it is cleared: a remainder under half an
+ * EMI at the planned end joins the last installment, and an EMI that has fallen below the interest
+ * is raised to one that still ends the loan on time.
  */
 fun buildAmortizationSchedule(loan: LoanScheduleInput): List<AmortizationRow> {
-    val emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)
-    val r = monthlyRate(loan.interestRate)
+    val ownTerms = loan.emi != null || !loan.rateChanges.isNullOrEmpty()
+    val lastMonth = if (ownTerms) max(MAX_LOAN_MONTHS, loan.tenureMonths) else loan.tenureMonths
 
     val prepaymentsByMonth = HashMap<Int, Double>()
     for (p in loan.prepayments.orEmpty()) {
@@ -120,11 +178,21 @@ fun buildAmortizationSchedule(loan: LoanScheduleInput): List<AmortizationRow> {
     var month = 0
     val start = iso(loan.startDate)
 
-    while (balance > 0.005 && month < loan.tenureMonths) {
+    while (balance > 0.005 && month < lastMonth) {
         month += 1
         val openingBalance = balance
-        val interest = roundMoney(openingBalance * r)
-        val principal = roundMoney(min(emi - interest, openingBalance))
+        val date = addMonths(start, month - 1)
+        val terms = loanTermsOn(loan, date)
+        val interest = roundMoney(openingBalance * monthlyRate(terms.interestRate))
+        var emi = terms.emi
+        if (ownTerms && emi <= interest) {
+            emi = calculateEmi(openingBalance, terms.interestRate, max(1, loan.tenureMonths - month + 1))
+        }
+        var principal = roundMoney(min(emi - interest, openingBalance))
+        if (ownTerms && month >= loan.tenureMonths) {
+            val left = roundMoney(openingBalance - principal)
+            if (left < emi / 2 || month == lastMonth) principal = openingBalance
+        }
         var closingBalance = roundMoney(openingBalance - principal)
 
         val extra = min(prepaymentsByMonth[month] ?: 0.0, closingBalance)
@@ -132,7 +200,7 @@ fun buildAmortizationSchedule(loan: LoanScheduleInput): List<AmortizationRow> {
 
         rows += AmortizationRow(
             month = month,
-            date = addMonths(start, month - 1).toIso(),
+            date = date.toIso(),
             openingBalance = openingBalance,
             interest = interest,
             principal = principal,
@@ -148,11 +216,12 @@ fun buildAmortizationSchedule(loan: LoanScheduleInput): List<AmortizationRow> {
 /** Where the loan actually stands [now], from its schedule (including any real prepayments). */
 fun loanStatus(loan: LoanScheduleInput, now: Instant = nowInstant()): LoanStatus {
     val schedule = buildAmortizationSchedule(loan)
-    val emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)
     val totalInterest = roundMoney(schedule.fold(0.0) { sum, row -> sum + row.interest })
 
     val paidRows = schedule.filter { !isAfter(iso(it.date), now) }
     val remainingRows = schedule.drop(paidRows.size)
+    val nextRow = remainingRows.firstOrNull() ?: schedule.lastOrNull()
+    val emi = loanTermsOn(loan, nextRow?.let { iso(it.date) } ?: now).emi
     val totalInterestPaid = roundMoney(paidRows.fold(0.0) { sum, row -> sum + row.interest })
     val afterInstallments = if (paidRows.isNotEmpty()) paidRows.last().closingBalance else (schedule.firstOrNull()?.openingBalance ?: 0.0)
     // A prepayment dated on or before `now` has already left the account, but the schedule files
@@ -228,41 +297,51 @@ fun groupScheduleByYear(schedule: List<AmortizationRow>): List<ScheduleYearGroup
 fun loanScheduleInput(loan: Loan, prepayments: List<LoanPrepayment>): LoanScheduleInput =
     loan.scheduleInput(prepayments.filter { it.loanId == loan.id })
 
+/** Every EMI the loan has had. A rule charging anything else was changed by the user. */
+private fun loanEmis(loan: Loan): List<Double> =
+    listOf(loan.emi ?: calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)) +
+        loan.rateChanges.orEmpty().mapNotNull { it.emi }
+
+/** What the loan's rule should charge for its installment number [number] (1-based). */
+fun loanRuleAmount(loan: Loan, number: Int): Double =
+    loanTermsOn(loan.scheduleInput(), addMonths(iso(loan.startDate), number - 1)).emi
+
 /**
- * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule. Prepayments
- * shorten the schedule, and a rule still capped at the original tenure would keep charging after the
- * loan is finished. Returns the same list when nothing changes.
+ * Each open loan's EMI rule, stopped at the end of the loan's *current* schedule and charging the
+ * EMI now in force. Prepayments shorten the schedule, and a rule still capped at the original tenure
+ * would keep charging after the loan is finished. Returns the same list when nothing changes.
  */
 fun syncLoanRules(
     recurring: List<RecurringTransaction>,
     loans: List<Loan>,
     prepayments: List<LoanPrepayment>,
 ): List<RecurringTransaction> {
-    val limits = HashMap<String, Int>()
+    val byRule = HashMap<String, Pair<Loan, Int>>()
     for (loan in loans) {
         val ruleId = loan.recurringId
         if (ruleId.isNullOrEmpty() || !loan.closedAt.isNullOrEmpty()) continue
-        limits[ruleId] = buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).size
+        byRule[ruleId] = loan to buildAmortizationSchedule(loanScheduleInput(loan, prepayments)).size
     }
     var changed = false
     val next = recurring.map { rule ->
-        val limit = limits[rule.id] ?: 0
-        if (limit == 0 || rule.maxOccurrences == limit) return@map rule
+        val (loan, limit) = byRule[rule.id] ?: return@map rule
+        if (limit == 0) return@map rule
+        val amount = if (rule.amount in loanEmis(loan)) loanRuleAmount(loan, rule.occurrenceCount + 1) else rule.amount
+        if (rule.maxOccurrences == limit && rule.amount == amount) return@map rule
         changed = true
-        rule.copy(maxOccurrences = limit)
+        rule.copy(maxOccurrences = limit, amount = amount)
     }
     return if (changed) next else recurring
 }
 
 /**
- * What installment [number] (1-based) really costs. Every EMI is the same except the last, which is
- * only what is left. A rule amount the user has changed by hand is left alone.
+ * What installment [number] (1-based) really costs: the EMI then in force, or for the last one only
+ * what is left. A rule amount the user has changed by hand is left alone.
  */
 fun loanInstallmentAmount(loan: Loan, prepayments: List<LoanPrepayment>, number: Int, ruleAmount: Double): Double {
-    val emi = calculateEmi(loan.principal, loan.interestRate, loan.tenureMonths)
-    if (ruleAmount != emi) return ruleAmount
+    if (ruleAmount !in loanEmis(loan)) return ruleAmount
     val schedule = buildAmortizationSchedule(loanScheduleInput(loan, prepayments))
-    return if (schedule.isNotEmpty() && number == schedule.size) schedule.last().emi else ruleAmount
+    return schedule.getOrNull(number - 1)?.emi ?: ruleAmount
 }
 
 /**

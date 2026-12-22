@@ -190,6 +190,8 @@ data class RecurringTransaction(
     val merchant: String? = null,
     val labels: List<String> = emptyList(),
     val frequency: RecurrenceFrequency,
+    /** Runs every [interval] of [frequency]: monthly × 3 is quarterly. Null means every one. */
+    val interval: Int? = null,
     val startDate: String,
     val endDate: String? = null,
     val maxOccurrences: Int? = null,
@@ -314,6 +316,14 @@ data class DebtEntry(
     val createdAt: String,
 )
 
+/**
+ * From the installment due on or after [date], the loan runs at [interestRate]. The EMI stays the
+ * same and the loan gets longer or shorter, which is what banks do by default, unless [emi] gives
+ * the new one.
+ */
+@Serializable
+data class LoanRateChange(val date: String, val interestRate: Double, val emi: Double? = null)
+
 @Serializable
 data class Loan(
     val id: String,
@@ -328,6 +338,10 @@ data class Loan(
     val recurringId: String? = null,
     val closedAt: String? = null,
     val createdAt: String,
+    /** The bank's exact EMI, when it differs from the formula's. Null means use the formula. */
+    val emi: Double? = null,
+    /** A floating rate's changes, oldest first. Null when there were none. */
+    val rateChanges: List<LoanRateChange>? = null,
 )
 
 @Serializable

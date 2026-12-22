@@ -44,7 +44,7 @@ class CalcTest {
 
     @Test
     fun csvEscapesFormulaCells() {
-        val csv = transactionsToCsv(listOf(tx("t", 5.0, note = "=1+1")), emptyList(), emptyList())
-        assertEquals("2026-06-05T00:00:00.000Z,expense,5,\"\",\"\",\"\",\"'=1+1\",\"\",\"\"", csv.lines()[1])
+        val csv = transactionsToCsv(listOf(tx("t", 5.0, note = "=1+1")), emptyList(), emptyList(), emptyList())
+        assertEquals("2026-06-05T00:00:00.000Z,expense,5,\"\",\"\",\"\",\"'=1+1\",\"\",\"\",\"\"", csv.lines()[1])
     }
 }

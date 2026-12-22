@@ -1,6 +1,7 @@
 import { defaultSettings } from '@/data/defaultData';
 import { MAX_NOTIFY_LEAD_DAYS } from './notifications';
 import { normalizeMonthStartDay } from './period';
+import { ruleInterval } from '@/store/recurring';
 import type {
   Budget,
   Category,
@@ -14,6 +15,7 @@ import type {
   Label,
   Loan,
   LoanPrepayment,
+  LoanRateChange,
   NetWorthSnapshot,
   Person,
   RecurringTransaction,
@@ -360,6 +362,7 @@ const parseRecurring: RowParser<RecurringTransaction> = (row) => {
   const pausedAt = asIsoDate(row.pausedAt);
   const goalId = asId(row.goalId);
   const merchant = asString(row.merchant, '').trim();
+  const interval = ruleInterval({ interval: asFiniteNumber(row.interval) });
 
   return {
     id,
@@ -370,6 +373,7 @@ const parseRecurring: RowParser<RecurringTransaction> = (row) => {
     note: asString(row.note, ''),
     labels: asStringArray(row.labels),
     frequency: frequency as RecurringTransaction['frequency'],
+    ...(interval > 1 ? { interval } : {}),
     startDate,
     // Pre-v7 backups carry none of the lifecycle fields — the defaults mean "runs forever".
     occurrenceCount:
@@ -536,6 +540,21 @@ const parseNetWorthSnapshot: RowParser<NetWorthSnapshot> = (row) => {
   };
 };
 
+/** A floating rate's changes, oldest first. Unusable entries are left out. */
+function parseRateChanges(value: unknown): LoanRateChange[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .flatMap((row): LoanRateChange[] => {
+      if (!isRecord(row)) return [];
+      const date = asIsoDate(row.date);
+      const interestRate = asFiniteNumber(row.interestRate);
+      if (!date || interestRate === undefined || interestRate < 0) return [];
+      const emi = asFiniteNumber(row.emi);
+      return [{ date, interestRate, ...(emi !== undefined && emi > 0 ? { emi } : {}) }];
+    })
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+}
+
 const parseLoan: RowParser<Loan> = (row) => {
   const id = asId(row.id);
   if (!id) return 'missing id';
@@ -558,6 +577,8 @@ const parseLoan: RowParser<Loan> = (row) => {
 
   const recurringId = asId(row.recurringId);
   const closedAt = asIsoDate(row.closedAt);
+  const emi = asFiniteNumber(row.emi);
+  const rateChanges = parseRateChanges(row.rateChanges);
 
   return {
     id,
@@ -569,6 +590,8 @@ const parseLoan: RowParser<Loan> = (row) => {
     accountId,
     categoryId,
     createdAt: asIsoDate(row.createdAt) ?? startDate,
+    ...(emi !== undefined && emi > 0 ? { emi } : {}),
+    ...(rateChanges.length > 0 ? { rateChanges } : {}),
     ...(recurringId ? { recurringId } : {}),
     ...(closedAt ? { closedAt } : {}),
   };

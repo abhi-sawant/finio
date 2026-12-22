@@ -37,8 +37,8 @@ takes the opposite approach: it is a plain web app that keeps a ledger for you, 
 ## Getting Started
 
 The first time you open Finio, a short wizard asks for your name, your first account, and its
-current balance. You can skip past the account step — handy if you're reinstalling and want to go
-straight to Settings and restore a backup. If you'd rather look around before entering real
+current balance. Reinstalling? Tap **I have a backup** on the first step and restore a file or your
+cloud backup right there. If you'd rather look around before entering real
 numbers, the wizard also offers to load a **sample dataset** — a small, realistic set of accounts,
 transactions, budgets and goals you can explore or delete at any time.
 
@@ -53,7 +53,8 @@ After that:
 4. **Watch it come together** — the Analytics tab fills in as your history grows.
 
 **Two shortcuts worth knowing early:** long-press the **+** button to re-add a saved template in
-one tap, and long-press any transaction row for Duplicate / Save as template / Select / Delete.
+one tap, and tap **⋮** on any transaction row (or long-press it) for Duplicate / Save as template / Select /
+Delete.
 
 ---
 
@@ -101,7 +102,10 @@ Credit cards get a full lifecycle: a credit limit with a utilization reading, pl
 statement cycle (close day, days until payment is due, minimum-due percentage). Set it once and
 Finio tracks the due date and warns you before it arrives.
 
-Balance drifted from your real bank or card statement? Open the account and tap **Reconcile
+Tap an account to see everything that moved it, with the balance after each transaction. The pencil
+there opens its settings.
+
+Balance drifted from your real bank or card statement? Edit the account and tap **Reconcile
 Balance** — enter the statement figure and Finio posts a single adjustment transaction to close
 the gap, with a note you can edit. (There's also a global, non-destructive **Reconcile Balances**
 in Settings that just recomputes every cached balance from history — see below.)
@@ -116,7 +120,10 @@ The full ledger, grouped by date and virtualized so it stays fast with tens of t
 
 - **Search** across notes, categories, both sides of a transfer, labels, and amounts —
   typing `₹1,200` finds `1200`.
-- **Filter** by type, account, and date range.
+- **Filter** by type, account (closed ones too), category, label, dates and amount, with one-tap
+  choices such as "Last month", and **sort** by date or amount.
+- **Quick entry** — each type remembers the last account you used, your most used categories and
+  labels come first, and **Save and add another** keeps the account and date.
 - **Split one expense across categories** — a ₹3,000 supermarket run can be ₹2,200 Food and ₹800
   Household, and both budgets see their share.
 - **Bulk actions** — select multiple rows to add a label, recategorize, or delete them together.
@@ -140,7 +147,8 @@ history so you can see whether you actually hit it last month.
 Set a target amount and an optional deadline, then log contributions and withdrawals against the
 goal. Finio shows the percentage complete, what's left, and — once it has enough history — a
 projected completion date based on your actual pace. You can also point a recurring rule at a
-goal so every occurrence auto-logs a contribution, instead of remembering to do it by hand.
+goal so every occurrence auto-logs a contribution, instead of remembering to do it by hand. Any
+entry can be dated in the past and edited later.
 
 Goal contributions are their own ledger, deliberately separate from your accounts, so tracking a
 goal can never accidentally move a real balance.
@@ -160,6 +168,10 @@ creates a recurring rule that posts it automatically every month — no manual e
 the EMI drifting out of sync with the numbers that produced it. Each loan's card shows the full
 amortization picture: outstanding balance, interest paid so far, next due date, and payoff date.
 
+Bank's EMI a little different? Enter theirs. On a floating rate, add each **rate change** with its date.
+Already part-way through a loan? Choose **I already have it** and copy today's outstanding, the rate,
+the EMI and the next date from your statement.
+
 Made an extra payment? Log a **prepayment** and Finio shows exactly how many months and how much
 interest it saves, before you confirm — prepayments are real money leaving an account, so they
 post a genuine expense transaction alongside the ledger entry. Mark a loan paid off (or reopen it)
@@ -175,7 +187,8 @@ at a glance.
 
 ### Recurring Transactions
 
-Rules for daily, weekly, monthly, or yearly income, expenses, or transfers. Open the app after a
+Rules for income, expenses, or transfers: daily, weekly, monthly, quarterly, half-yearly, yearly, or
+every N days, weeks, months or years, with labels if you like. Open the app after a
 week away and everything you missed is filed automatically.
 
 Rules are fully editable — pause and resume them, set an end date or a maximum number of
@@ -387,8 +400,8 @@ Read [CLAUDE.md](CLAUDE.md) for the full set. The short version:
 - **There are two different "reconcile" flows.** Settings' global `recomputeBalances()` just
   recomputes the cache; the per-account `ReconcileAccountDialog` posts a real adjustment
   transaction against a bank/card statement. They are not interchangeable.
-- **A loan's EMI is derived, never stored** — `web/src/utils/loan.ts` recomputes it from
-  principal/rate/tenure every time, the same way an account's balance is a cache, not a source.
+- **A loan's EMI is derived unless the bank's differs** — `web/src/utils/loan.ts` works it out from
+  principal/rate/tenure every time; only an EMI you typed in, or a rate change, is stored.
 - **Merchants are a computed view, not a schema entity.** `web/src/utils/merchants.ts` groups
   transactions by merchant, or by note when there is none; there's no `Merchant` id anywhere.
 - **"This month" is a financial month.** Never call `startOfMonth`/`endOfMonth` in feature code —

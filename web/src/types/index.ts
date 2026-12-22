@@ -156,6 +156,8 @@ export interface RecurringTransaction {
   merchant?: string;
   labels: string[];
   frequency: RecurrenceFrequency;
+  /** Runs every `interval` of `frequency`: monthly × 3 is quarterly. Absent means every one. */
+  interval?: number;
   /** ISO date of the first occurrence (also next due if never run). */
   startDate: string;
   /** ISO date after which the rule stops generating. Absent means it runs forever. */
@@ -385,6 +387,10 @@ export interface Loan {
   tenureMonths: number;
   /** ISO date of the first EMI. */
   startDate: string;
+  /** The bank's exact EMI, when it differs from the formula's. Absent means use the formula. */
+  emi?: number;
+  /** A floating rate's changes, oldest first. Absent when there were none. */
+  rateChanges?: LoanRateChange[];
   /** Account each EMI (and prepayment) is paid from. */
   accountId: string;
   categoryId: string;
@@ -393,6 +399,17 @@ export interface Loan {
   /** ISO timestamp of when the loan was marked paid off/closed, or absent while active. */
   closedAt?: string;
   createdAt: string;
+}
+
+/**
+ * From the installment due on or after `date`, the loan runs at `interestRate`. The EMI stays the
+ * same and the loan gets longer or shorter, which is what banks do by default, unless `emi` gives
+ * the new one.
+ */
+export interface LoanRateChange {
+  date: string;
+  interestRate: number;
+  emi?: number;
 }
 
 /**
@@ -572,6 +589,11 @@ export interface FinanceStore {
   deleteGoal: (id: string) => void;
 
   addContribution: (contribution: Omit<GoalContribution, 'id' | 'createdAt'>) => string;
+  /** Edit an amount (signed, never zero), date or note. A withdrawal stays within what is saved. */
+  updateContribution: (
+    id: string,
+    updates: Partial<Pick<GoalContribution, 'amount' | 'date' | 'note'>>,
+  ) => void;
   /** Removes the contribution. Returns the removed row so callers can undo. */
   deleteContribution: (id: string) => GoalContribution | null;
   /** Re-insert a previously deleted contribution verbatim — same id, no double-undo. */

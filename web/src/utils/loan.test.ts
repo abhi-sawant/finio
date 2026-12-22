@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAmortizationSchedule,
   calculateEmi,
+  emiCoversInterest,
   groupScheduleByYear,
   loanStatus,
   maxPrepayment,
   simulatePrepaymentImpact,
+  tenureForEmi,
   type LoanScheduleInput,
 } from './loan';
 
@@ -210,5 +212,53 @@ describe('groupScheduleByYear', () => {
 
   it('is empty for an empty schedule', () => {
     expect(groupScheduleByYear([])).toEqual([]);
+  });
+});
+
+describe('a loan with the bank’s own terms', () => {
+  const base = {
+    principal: 100000,
+    interestRate: 12,
+    tenureMonths: 12,
+    startDate: new Date(2026, 0, 5).toISOString(),
+  };
+  const paid = (rows: ReturnType<typeof buildAmortizationSchedule>) =>
+    rows.reduce((sum, r) => sum + r.principal + r.prepayment, 0);
+
+  it('clears the principal exactly, folding a small remainder into the last EMI', () => {
+    for (const emi of [8800, 8884.88, 8900, 5000]) {
+      const rows = buildAmortizationSchedule({ ...base, emi });
+      expect(rows[rows.length - 1].closingBalance).toBe(0);
+      expect(paid(rows)).toBeCloseTo(100000, 2);
+      expect(rows[0].emi).toBe(emi);
+    }
+    expect(buildAmortizationSchedule({ ...base, emi: 8800 })).toHaveLength(12);
+  });
+
+  it('runs longer after a rate rise with the same EMI, and on the new EMI when given', () => {
+    const date = new Date(2026, 3, 1).toISOString();
+    const loan = { ...base, tenureMonths: 60 };
+    const before = buildAmortizationSchedule(loan);
+    const longer = buildAmortizationSchedule({
+      ...loan,
+      rateChanges: [{ date, interestRate: 15 }],
+    });
+    expect(longer.length).toBeGreaterThan(before.length);
+    expect(longer[2].interest).toBe(before[2].interest);
+    expect(longer[3].interest).toBeGreaterThan(before[3].interest);
+    const raised = buildAmortizationSchedule({
+      ...loan,
+      rateChanges: [{ date, interestRate: 15, emi: 3000 }],
+    });
+    expect(raised[2].emi).toBe(before[2].emi);
+    expect(raised[3].emi).toBe(3000);
+  });
+
+  it('finds the months left from the outstanding amount and the EMI', () => {
+    const emi = calculateEmi(100000, 12, 12);
+    expect(tenureForEmi(100000, 12, emi)).toBe(12);
+    expect(tenureForEmi(100000, 12, 1000)).toBeNull();
+    expect(emiCoversInterest({ ...base, emi: 900 })).toBe(false);
+    expect(emiCoversInterest(base)).toBe(true);
   });
 });

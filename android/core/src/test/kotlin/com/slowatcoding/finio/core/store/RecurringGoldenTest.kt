@@ -33,7 +33,11 @@ class RecurringGoldenTest {
     fun matchesTypeScript() = Golden.verify("recurring") { c ->
         when (c.fn) {
             "MAX_OCCURRENCES_PER_RULE" -> JsonPrimitive(MAX_OCCURRENCES_PER_RULE)
-            "occurrenceAt" -> occurrenceAt(c.arg(0).instant, Golden.decode<RecurrenceFrequency>(c.arg(1)), c.arg(2).i).json()
+            "occurrenceAt" -> occurrenceAt(c.arg(0).instant, Golden.decode<RecurrenceFrequency>(c.arg(1)), c.arg(2).i, if (c.args.size > 3) c.arg(3).i else 1).json()
+            "MAX_RULE_INTERVAL" -> JsonPrimitive(MAX_RULE_INTERVAL)
+            "FREQUENCY_PRESETS" -> Golden.encode(FREQUENCY_PRESETS)
+            "frequencyLabel" -> JsonPrimitive(frequencyLabel(Golden.decode(c.arg(0)), c.arg(1).i))
+            "ruleInterval" -> JsonPrimitive(ruleInterval(c.arg(0).jsonObject["interval"]?.i))
             "isRulePaused" -> JsonPrimitive(isRulePaused(rule(c.arg(0))))
             "remainingOccurrences" -> remainingOccurrences(rule(c.arg(0))).let { if (it.isInfinite()) JsonNull else JsonPrimitive(it) }
             "nextDueDate" -> nextDueDate(rule(c.arg(0))).json()

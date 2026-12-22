@@ -37,7 +37,7 @@ import com.slowatcoding.finio.ui.components.AlertBand
 import com.slowatcoding.finio.ui.components.BudgetHealthBadge
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
-import com.slowatcoding.finio.ui.components.CategoryGrid
+import com.slowatcoding.finio.ui.components.CategoryPicker
 import com.slowatcoding.finio.ui.components.CategoryTileData
 import com.slowatcoding.finio.ui.components.ConfirmHost
 import com.slowatcoding.finio.ui.components.EmptyState
@@ -303,7 +303,7 @@ private fun GalleryContent() {
     FinioCard {
         SectionHeader("Category")
         var selected by remember { mutableStateOf("cat-9") }
-        CategoryGrid(SampleCategories, selected, { selected = it })
+        CategoryPicker(SampleCategories, selected, { selected = it }, emptyList())
     }
 
     // ── Pads ──
@@ -555,6 +555,6 @@ private fun PinPadPreview() = Column {
 @Preview(name = "Categories", widthDp = 380)
 @Composable
 private fun CategoriesPreview() = Column {
-    listOf(false, true).forEach { d -> PreviewFrame(d) { CategoryGrid(SampleCategories, "cat-3", {}) } }
+    listOf(false, true).forEach { d -> PreviewFrame(d) { CategoryPicker(SampleCategories, "cat-3", {}, emptyList()) } }
 }
 

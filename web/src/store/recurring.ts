@@ -16,6 +16,9 @@ export const MAX_OCCURRENCES_PER_RULE = 365;
 /** Upper bound on the walk in `lastOccurrenceOnOrBefore` — ~55 years of a daily rule. */
 const MAX_SCAN_STEPS = 20_000;
 
+/** The largest "every N" a rule may have. */
+export const MAX_RULE_INTERVAL = 99;
+
 type Frequency = RecurringTransaction['frequency'];
 
 /**
@@ -23,17 +26,54 @@ type Frequency = RecurringTransaction['frequency'];
  * previous run: stepping from 28 February would leave a rule that starts on the 31st on the 28th
  * for good.
  */
-export function occurrenceAt(start: Date, freq: Frequency, index: number): Date {
+export function occurrenceAt(start: Date, freq: Frequency, index: number, interval = 1): Date {
+  const steps = index * interval;
   switch (freq) {
     case 'daily':
-      return addDays(start, index);
+      return addDays(start, steps);
     case 'weekly':
-      return addWeeks(start, index);
+      return addWeeks(start, steps);
     case 'monthly':
-      return addMonths(start, index);
+      return addMonths(start, steps);
     case 'yearly':
-      return addYears(start, index);
+      return addYears(start, steps);
   }
+}
+
+/** A rule's "every N" as a usable whole number. Absent, zero or nonsense means every one. */
+export function ruleInterval(rule: Pick<RecurringTransaction, 'interval'>): number {
+  const n = Math.trunc(rule.interval ?? 1);
+  return Number.isFinite(n) && n > 1 ? Math.min(n, MAX_RULE_INTERVAL) : 1;
+}
+
+const FREQUENCY_NAMES: Record<string, string> = {
+  'daily:1': 'Daily',
+  'weekly:1': 'Weekly',
+  'monthly:1': 'Monthly',
+  'monthly:3': 'Quarterly',
+  'monthly:6': 'Half-yearly',
+  'yearly:1': 'Yearly',
+};
+export const FREQUENCY_UNITS: Record<Frequency, string> = {
+  daily: 'days',
+  weekly: 'weeks',
+  monthly: 'months',
+  yearly: 'years',
+};
+
+/** The choices offered by name; anything else is "every N". */
+export const FREQUENCY_PRESETS: { frequency: Frequency; interval: number }[] = [
+  { frequency: 'daily', interval: 1 },
+  { frequency: 'weekly', interval: 1 },
+  { frequency: 'monthly', interval: 1 },
+  { frequency: 'monthly', interval: 3 },
+  { frequency: 'monthly', interval: 6 },
+  { frequency: 'yearly', interval: 1 },
+];
+
+/** "Monthly", "Quarterly", "Every 2 weeks". */
+export function frequencyLabel(freq: Frequency, interval = 1): string {
+  return FREQUENCY_NAMES[`${freq}:${interval}`] ?? `Every ${interval} ${FREQUENCY_UNITS[freq]}`;
 }
 
 /**
@@ -41,7 +81,11 @@ export function occurrenceAt(start: Date, freq: Frequency, index: number): Date 
  * date, so a run recorded on the wrong day (a 28th from before this was anchored) still counts as
  * that month's run and is never charged twice.
  */
-function occurrenceIndex(start: Date, freq: Frequency, date: Date): number {
+function occurrenceIndex(start: Date, freq: Frequency, date: Date, interval: number): number {
+  return Math.floor(unitIndex(start, freq, date) / interval);
+}
+
+function unitIndex(start: Date, freq: Frequency, date: Date): number {
   switch (freq) {
     case 'daily':
       return differenceInCalendarDays(date, start);
@@ -55,9 +99,9 @@ function occurrenceIndex(start: Date, freq: Frequency, date: Date): number {
 }
 
 /** The index of the occurrence due after `last`: 0 when the rule never ran, or ran before `start`. */
-function nextIndex(start: Date, freq: Frequency, last: Date | null): number {
+function nextIndex(start: Date, freq: Frequency, last: Date | null, interval: number): number {
   if (!last || differenceInCalendarDays(last, start) < 0) return 0;
-  return occurrenceIndex(start, freq, last) + 1;
+  return occurrenceIndex(start, freq, last, interval) + 1;
 }
 
 function parseDate(value: string | null | undefined): Date | null {
@@ -86,10 +130,12 @@ export function nextDueDate(rule: RecurringTransaction): Date | null {
 
   const start = parseDate(rule.startDate);
   if (!start) return null;
+  const interval = ruleInterval(rule);
   const next = occurrenceAt(
     start,
     rule.frequency,
-    nextIndex(start, rule.frequency, parseDate(rule.lastRunDate)),
+    nextIndex(start, rule.frequency, parseDate(rule.lastRunDate), interval),
+    interval,
   );
 
   const end = parseDate(rule.endDate);
@@ -109,15 +155,16 @@ export function isRuleFinished(rule: RecurringTransaction): boolean {
  * stays anchored to `startDate`, only the backfill is skipped.
  */
 export function lastOccurrenceOnOrBefore(
-  rule: Pick<RecurringTransaction, 'startDate' | 'frequency'>,
+  rule: Pick<RecurringTransaction, 'startDate' | 'frequency' | 'interval'>,
   now: Date,
 ): Date | null {
   const start = parseDate(rule.startDate);
   if (!start || isAfter(start, now)) return null;
 
+  const interval = ruleInterval(rule);
   let last = start;
   for (let step = 1; step <= MAX_SCAN_STEPS; step += 1) {
-    const next = occurrenceAt(start, rule.frequency, step);
+    const next = occurrenceAt(start, rule.frequency, step, interval);
     if (isAfter(next, now)) return last;
     last = next;
   }
@@ -148,11 +195,12 @@ export function futureOccurrences(
   const end = parseDate(rule.endDate);
   const dates: Date[] = [];
   let remaining = remainingOccurrences(rule);
-  const first = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate));
+  const interval = ruleInterval(rule);
+  const first = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate), interval);
 
   for (let step = 0; step < MAX_SCAN_STEPS; step += 1) {
     if (remaining <= 0 || dates.length >= cap) break;
-    const cursor = occurrenceAt(start, rule.frequency, first + step);
+    const cursor = occurrenceAt(start, rule.frequency, first + step, interval);
     if (isAfter(cursor, to)) break;
     if (end && isAfter(cursor, end)) break;
 
@@ -204,8 +252,9 @@ export function planRecurring(
 
     const start = parseDate(rule.startDate);
     if (!start) return rule;
-    let index = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate));
-    let next = occurrenceAt(start, rule.frequency, index);
+    const interval = ruleInterval(rule);
+    let index = nextIndex(start, rule.frequency, parseDate(rule.lastRunDate), interval);
+    let next = occurrenceAt(start, rule.frequency, index, interval);
 
     const end = parseDate(rule.endDate);
     let lastRun: Date | null = null;
@@ -217,7 +266,7 @@ export function planRecurring(
       ruleGenerated += 1;
       lastRun = next;
       index += 1;
-      next = occurrenceAt(start, rule.frequency, index);
+      next = occurrenceAt(start, rule.frequency, index, interval);
     }
 
     if (

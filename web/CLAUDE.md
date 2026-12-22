@@ -24,7 +24,7 @@ npm test             # Vitest (unit suite, run once)
 npm run test:watch   # Vitest watch mode
 ```
 
-Tests live next to their subject as `*.test.ts` — 637 of them across 29 files — and cover the
+Tests live next to their subject as `*.test.ts` — 706 of them across 38 files — and cover the
 pure money logic (`src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
 `src/utils/period.ts`, `src/utils/importValidation.ts`,
 `src/utils/analytics.ts`, `src/utils/forecast.ts`,
@@ -67,7 +67,7 @@ If `VITE_API_URL` is not set, the API client defaults to `https://api.finio.slow
 ```
 src/
 ├── main.tsx                  # React root, wraps in ThemeProvider
-├── App.tsx                   # BrowserRouter, gates (lock → onboarding), lazy routes, Sonner
+├── App.tsx                   # Data router (createBrowserRouter), gates (lock → onboarding), lazy routes, Sonner
 ├── pages/                    # Route-level components (all lazy-loaded)
 │   ├── legal/                # PrivacyPolicy, TermsOfService — static, linked from Settings' footer
 │   └── auth/                 # Login, Register, VerifyOtp, ForgotPassword, ResetPassword
@@ -89,6 +89,7 @@ src/
 │   ├── useToday.ts           # The current day; changes at midnight and on return to the app
 │   ├── useLedger.ts          # What screens show figures from: current balances, posted / reportable / upcoming
 │   ├── useReminderSync.ts    # Rebuilds the reminder schedule after every relevant change
+│   ├── useUnsavedGuard.ts    # Asks before leaving a form with something typed in it
 │   ├── useAutoLock.ts        # visibilitychange/pagehide → re-lock after the grace window
 │   ├── useAutoHide.ts        # hide amounts on page hide / cold start when the unhide PIN opts in
 │   └── useLongPress.ts       # Pointer-based long-press (transaction rows, template FAB)
@@ -104,6 +105,7 @@ src/
 │   ├── api.ts                # Typed fetch wrapper, Bearer token injection
 │   ├── backup.ts             # Cloud upload/download (E2EE) + local JSON export/import
 │   ├── backupFolder.ts       # File System Access API folder handle for local auto-backups
+│   ├── pickBackupFile.ts     # File picker → validateBackup, shared by Settings and onboarding
 │   ├── download.ts           # downloadBlob() — object-URL file download, shared by backup/CSV export
 │   ├── notifications.ts      # DOM-side: permission, schedule refresh, periodic sync
 │   ├── notificationDb.ts     # IndexedDB schedule + fired ledger (shared with the SW)
@@ -113,6 +115,9 @@ src/
 ├── types/index.ts            # All domain interfaces (Account, Transaction, Budget, Loan, etc.)
 ├── utils/
 │   ├── calculations.ts       # Financial aggregations, budget status/history, CSV export
+│   ├── entryDefaults.ts      # Last-used accounts, frequent categories/labels, shortList, duplicateOf
+│   ├── transactionFilters.ts # Sorting, amount range, quick date ranges, the period's label
+│   ├── accountHistory.ts     # One account's rows with the balance after each
 │   ├── period.ts             # Weekly/monthly/yearly period math (honours monthStartDay)
 │   ├── importValidation.ts   # Backup shape validation + dry-run report
 │   ├── analytics.ts          # Period-over-period comparison, spending calendar grid, Year in Review
@@ -164,16 +169,18 @@ Four Zustand stores, all persisted to localStorage:
 React Router v7 (the `react-router` package — `react-router-dom` is not a dependency). All pages
 are lazy-loaded (dynamic `import()`). **There is no auth guard on any route:** the app is
 offline-first and works signed-out, so the old `ProtectedRoute` was deleted. What _does_ gate the
-app is rendered above `<Routes>` in `App.tsx` — hydration → app lock → onboarding.
+app is rendered above the routes in `App.tsx` — hydration → app lock → onboarding. The `/login` family stays reachable
+before onboarding, because "I have a backup" may need a sign-in first.
 
 - `/` — Dashboard (index)
 - `/accounts`, `/transactions`, `/analytics`, `/settings`, `/budgets`, `/recurring`
 - `/add-transaction`, `/edit-transaction/:id`, `/add-account`, `/edit-account/:id`
+- `/account/:id` — one account's history with a running balance; tapping an account anywhere lands here, and its pencil opens `/edit-account/:id`
 - `/manage-categories`, `/manage-labels`
 - `/goals`, `/debts`
 - `/loans`, `/add-loan`, `/edit-loan/:id`
-- `/templates`, `/add-template`, `/edit-template/:id` — saved templates; the forms are `AddTransaction` with `asTemplate`. `/add-transaction?template=<id>` starts a transaction from one
-- `/transactions` keeps its search and filters in the address (`q`, `type`, `account`, `category`, `label`, `from`, `to`), always written with `replace`, so Back from a transaction finds them again
+- `/templates`, `/add-template`, `/edit-template/:id` — saved templates; the forms are `AddTransaction` with `asTemplate`. `/add-transaction?template=<id>` starts a transaction from one, `/add-template?from=<transaction id>` a template from a transaction
+- `/transactions` keeps its search and filters in the address (`q`, `type`, `account`, `category`, `label`, `from`, `to`, `min`, `max`, `sort`), always written with `replace`, so Back from a transaction finds them again
 - `/merchants` — grouped view of who transactions went to/came from
 - `/year-in-review` — annual look-back, year-offset navigable
 - `/share-target` — Web Share Target; renders `AddTransaction`. **Must stay an explicit route**, or the `*` catch-all would redirect to `/` and drop the shared payload's query params.

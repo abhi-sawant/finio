@@ -675,7 +675,9 @@ export function transactionsToCsv(
   transactions: Transaction[],
   categories: Category[],
   accounts: Account[],
+  labels: Label[],
 ): string {
+  const labelMap = new Map(labels.map((l) => [l.id, l.name]));
   const catMap = new Map(categories.map((c) => [c.id, c.name]));
   const accMap = new Map(accounts.map((a) => [a.id, a.name]));
   // A cell opening with = + - @ tab or CR is run as a formula by Excel/Sheets; a leading `'`
@@ -695,6 +697,7 @@ export function transactionsToCsv(
     'Split Detail',
     // Last, so the columns before it keep their positions in sheets people already have.
     'Merchant',
+    'Labels',
   ].join(',');
   const rows = transactions.map((t) => {
     const isSplit = !!t.splits && t.splits.length > 0;
@@ -713,6 +716,7 @@ export function transactionsToCsv(
       escape(t.note ?? ''),
       escape(splitDetail),
       escape(t.merchant ?? ''),
+      escape(t.labels.flatMap((id) => labelMap.get(id) ?? []).join(' | ')),
     ].join(',');
   });
   return [header, ...rows].join('\n');

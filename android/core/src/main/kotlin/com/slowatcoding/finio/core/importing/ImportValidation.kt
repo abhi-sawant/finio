@@ -5,6 +5,7 @@ import com.slowatcoding.finio.core.backup.BackupMeta
 import com.slowatcoding.finio.core.backup.jsDateParses
 import com.slowatcoding.finio.core.backup.readBackupMeta
 import com.slowatcoding.finio.core.data.defaultSettings
+import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.jsNumberToString
 import com.slowatcoding.finio.core.js.jsRound
 import com.slowatcoding.finio.core.js.jsTrunc
@@ -25,6 +26,7 @@ import com.slowatcoding.finio.core.model.ImportPayload
 import com.slowatcoding.finio.core.model.Label
 import com.slowatcoding.finio.core.model.Loan
 import com.slowatcoding.finio.core.model.LoanPrepayment
+import com.slowatcoding.finio.core.model.LoanRateChange
 import com.slowatcoding.finio.core.model.NetWorthSnapshot
 import com.slowatcoding.finio.core.model.Person
 import com.slowatcoding.finio.core.model.RecurrenceFrequency
@@ -40,6 +42,7 @@ import com.slowatcoding.finio.core.model.wireName
 import com.slowatcoding.finio.core.notify.MAX_NOTIFY_LEAD_DAYS
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
 import com.slowatcoding.finio.core.store.ImportedAccount
+import com.slowatcoding.finio.core.store.ruleInterval
 import com.slowatcoding.finio.core.util.jsTrim
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -372,6 +375,7 @@ private fun parseRecurring(row: JsonObject): RecurringTransaction {
         merchant = asString(row["merchant"], "").trim().ifEmpty { null },
         labels = asStringArray(row["labels"]),
         frequency = frequency,
+        interval = ruleInterval(asFiniteNumber(row["interval"])?.truncInt()).takeIf { it > 1 },
         startDate = startDate,
         // Pre-v7 backups carry none of the lifecycle fields — the defaults mean "runs forever".
         occurrenceCount = if (occurrenceRaw != null && occurrenceRaw > 0) occurrenceRaw.truncInt() else 0,
@@ -493,6 +497,15 @@ private fun parseNetWorthSnapshot(row: JsonObject): NetWorthSnapshot {
     return NetWorthSnapshot(id, periodKey, date, assets, liabilities, asIsoDate(row["createdAt"]) ?: date)
 }
 
+/** A floating rate's changes, oldest first. Unusable entries are left out. */
+private fun parseRateChanges(value: JsonElement?): List<LoanRateChange> =
+    (value as? JsonArray).orEmpty().mapNotNull { entry ->
+        val row = entry as? JsonObject ?: return@mapNotNull null
+        val date = asIsoDate(row["date"]) ?: return@mapNotNull null
+        val interestRate = asFiniteNumber(row["interestRate"])?.takeIf { it >= 0 } ?: return@mapNotNull null
+        LoanRateChange(date, interestRate, asFiniteNumber(row["emi"])?.takeIf { it > 0 })
+    }.sortedBy { iso(it.date) }
+
 private fun parseLoan(row: JsonObject): Loan {
     val id = asId(row["id"]) ?: reject("missing id")
     val name = asId(row["name"]) ?: reject("missing name")
@@ -516,6 +529,8 @@ private fun parseLoan(row: JsonObject): Loan {
         accountId = accountId,
         categoryId = categoryId,
         createdAt = asIsoDate(row["createdAt"]) ?: startDate,
+        emi = asFiniteNumber(row["emi"])?.takeIf { it > 0 },
+        rateChanges = parseRateChanges(row["rateChanges"]).ifEmpty { null },
         recurringId = asId(row["recurringId"]),
         closedAt = asIsoDate(row["closedAt"]),
     )

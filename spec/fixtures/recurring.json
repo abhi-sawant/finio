@@ -584,6 +584,359 @@
       "out": "2039-12-31T23:59:59.999Z"
     },
     {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "daily",
+        5,
+        2
+      ],
+      "out": "2026-02-09T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "daily",
+        2
+      ],
+      "out": "Every 2 days"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "daily",
+        5,
+        3
+      ],
+      "out": "2026-02-14T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "daily",
+        3
+      ],
+      "out": "Every 3 days"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "daily",
+        5,
+        6
+      ],
+      "out": "2026-03-01T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "daily",
+        6
+      ],
+      "out": "Every 6 days"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "daily",
+        1
+      ],
+      "out": "Daily"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "weekly",
+        5,
+        2
+      ],
+      "out": "2026-04-10T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "weekly",
+        2
+      ],
+      "out": "Every 2 weeks"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "weekly",
+        5,
+        3
+      ],
+      "out": "2026-05-15T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "weekly",
+        3
+      ],
+      "out": "Every 3 weeks"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "weekly",
+        5,
+        6
+      ],
+      "out": "2026-08-28T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "weekly",
+        6
+      ],
+      "out": "Every 6 weeks"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "weekly",
+        1
+      ],
+      "out": "Weekly"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "monthly",
+        5,
+        2
+      ],
+      "out": "2026-11-29T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "monthly",
+        2
+      ],
+      "out": "Every 2 months"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "monthly",
+        5,
+        3
+      ],
+      "out": "2027-04-29T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "monthly",
+        3
+      ],
+      "out": "Quarterly"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "monthly",
+        5,
+        6
+      ],
+      "out": "2028-07-30T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "monthly",
+        6
+      ],
+      "out": "Half-yearly"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "monthly",
+        1
+      ],
+      "out": "Monthly"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "yearly",
+        5,
+        2
+      ],
+      "out": "2036-01-30T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "yearly",
+        2
+      ],
+      "out": "Every 2 years"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "yearly",
+        5,
+        3
+      ],
+      "out": "2041-01-30T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "yearly",
+        3
+      ],
+      "out": "Every 3 years"
+    },
+    {
+      "fn": "occurrenceAt",
+      "args": [
+        "2026-01-30T18:30:00.000Z",
+        "yearly",
+        5,
+        6
+      ],
+      "out": "2056-01-30T18:30:00.000Z"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "yearly",
+        6
+      ],
+      "out": "Every 6 years"
+    },
+    {
+      "fn": "frequencyLabel",
+      "args": [
+        "yearly",
+        1
+      ],
+      "out": "Yearly"
+    },
+    {
+      "fn": "MAX_RULE_INTERVAL",
+      "args": [],
+      "out": 99
+    },
+    {
+      "fn": "FREQUENCY_PRESETS",
+      "args": [],
+      "out": [
+        {
+          "frequency": "daily",
+          "interval": 1
+        },
+        {
+          "frequency": "weekly",
+          "interval": 1
+        },
+        {
+          "frequency": "monthly",
+          "interval": 1
+        },
+        {
+          "frequency": "monthly",
+          "interval": 3
+        },
+        {
+          "frequency": "monthly",
+          "interval": 6
+        },
+        {
+          "frequency": "yearly",
+          "interval": 1
+        }
+      ]
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {}
+      ],
+      "out": 1
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 0
+        }
+      ],
+      "out": 1
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 1
+        }
+      ],
+      "out": 1
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 2
+        }
+      ],
+      "out": 2
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 3.9
+        }
+      ],
+      "out": 3
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": -4
+        }
+      ],
+      "out": 1
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 99
+        }
+      ],
+      "out": 99
+    },
+    {
+      "fn": "ruleInterval",
+      "args": [
+        {
+          "interval": 1000
+        }
+      ],
+      "out": 99
+    },
+    {
       "fn": "isRulePaused",
       "name": "basic",
       "args": [
@@ -12915,6 +13268,1879 @@
     },
     {
       "fn": "isRulePaused",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "remainingOccurrences",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        }
+      ],
+      "out": null
+    },
+    {
+      "fn": "nextDueDate",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        }
+      ],
+      "out": "2025-11-30T00:00:00.000Z"
+    },
+    {
+      "fn": "isRuleFinished",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "count": 3,
+        "total": 300,
+        "firstDate": "2025-11-30T00:00:00.000Z",
+        "lastDate": "2026-05-30T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": "2025-11-30T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 1,
+        "total": 100,
+        "firstDate": "2025-11-30T00:00:00.000Z",
+        "lastDate": "2025-11-30T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "planRecurring",
+      "name": "quarterly",
+      "args": [
+        [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          }
+        ],
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "occurrences": [
+          {
+            "ruleId": "quarterly",
+            "date": "2025-11-30T00:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly",
+            "date": "2026-02-28T00:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly",
+            "date": "2026-05-30T00:00:00.000Z"
+          }
+        ],
+        "rules": [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          }
+        ],
+        "cappedRuleIds": []
+      }
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2026-09-15T12:00:00.000Z"
+      ],
+      "out": [
+        "2026-08-30T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "quarterly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2027-12-31T00:00:00.000Z",
+        5
+      ],
+      "out": [
+        "2026-08-30T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2027-02-28T00:00:00.000Z",
+        "2027-05-30T00:00:00.000Z",
+        "2027-08-30T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "isRulePaused",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "remainingOccurrences",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        }
+      ],
+      "out": null
+    },
+    {
+      "fn": "nextDueDate",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        }
+      ],
+      "out": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "fn": "isRuleFinished",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": "2026-05-30T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "count": 1,
+        "total": 100,
+        "firstDate": "2026-05-30T00:00:00.000Z",
+        "lastDate": "2026-05-30T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": "2025-11-30T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "planRecurring",
+      "name": "quarterly-resumed",
+      "args": [
+        [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 2,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          }
+        ],
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "occurrences": [
+          {
+            "ruleId": "quarterly-resumed",
+            "date": "2026-05-30T00:00:00.000Z"
+          }
+        ],
+        "rules": [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          }
+        ],
+        "cappedRuleIds": []
+      }
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2026-09-15T12:00:00.000Z"
+      ],
+      "out": [
+        "2026-08-30T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "quarterly-resumed",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "monthly",
+          "startDate": "2025-11-30T00:00:00.000Z",
+          "occurrenceCount": 2,
+          "lastRunDate": "2026-02-28T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "quarterly-resumed",
+          "interval": 3
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2027-12-31T00:00:00.000Z",
+        5
+      ],
+      "out": [
+        "2026-08-30T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2027-02-28T00:00:00.000Z",
+        "2027-05-30T00:00:00.000Z",
+        "2027-08-30T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "isRulePaused",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "remainingOccurrences",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        }
+      ],
+      "out": 4
+    },
+    {
+      "fn": "nextDueDate",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        }
+      ],
+      "out": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "fn": "isRuleFinished",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": "2026-06-13T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "count": 4,
+        "total": 400,
+        "firstDate": "2026-01-10T00:00:00.000Z",
+        "lastDate": "2026-02-21T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 1,
+        "total": 100,
+        "firstDate": "2026-01-10T00:00:00.000Z",
+        "lastDate": "2026-01-10T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "planRecurring",
+      "name": "fortnightly",
+      "args": [
+        [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          }
+        ],
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "occurrences": [
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-01-10T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-01-24T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-02-07T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-02-21T00:00:00.000Z"
+          }
+        ],
+        "rules": [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-21T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          }
+        ],
+        "cappedRuleIds": []
+      }
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2026-09-15T12:00:00.000Z"
+      ],
+      "out": []
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "fortnightly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "weekly",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "fortnightly",
+          "interval": 2,
+          "maxOccurrences": 4
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2027-12-31T00:00:00.000Z",
+        5
+      ],
+      "out": []
+    },
+    {
+      "fn": "isRulePaused",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "remainingOccurrences",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        }
+      ],
+      "out": null
+    },
+    {
+      "fn": "nextDueDate",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        }
+      ],
+      "out": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "fn": "isRuleFinished",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": "2026-06-09T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "count": 1,
+        "total": 100,
+        "firstDate": "2026-06-09T00:00:00.000Z",
+        "lastDate": "2026-06-09T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": "2026-01-10T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "planRecurring",
+      "name": "reintervalled",
+      "args": [
+        [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": "2026-06-02T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          }
+        ],
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "occurrences": [
+          {
+            "ruleId": "reintervalled",
+            "date": "2026-06-09T00:00:00.000Z"
+          }
+        ],
+        "rules": [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 1,
+            "lastRunDate": "2026-06-09T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          }
+        ],
+        "cappedRuleIds": []
+      }
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2026-09-15T12:00:00.000Z"
+      ],
+      "out": [
+        "2026-06-19T00:00:00.000Z",
+        "2026-06-29T00:00:00.000Z",
+        "2026-07-09T00:00:00.000Z",
+        "2026-07-19T00:00:00.000Z",
+        "2026-07-29T00:00:00.000Z",
+        "2026-08-08T00:00:00.000Z",
+        "2026-08-18T00:00:00.000Z",
+        "2026-08-28T00:00:00.000Z",
+        "2026-09-07T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "reintervalled",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "daily",
+          "startDate": "2026-01-10T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": "2026-06-02T00:00:00.000Z",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "reintervalled",
+          "interval": 10
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2027-12-31T00:00:00.000Z",
+        5
+      ],
+      "out": [
+        "2026-06-19T00:00:00.000Z",
+        "2026-06-29T00:00:00.000Z",
+        "2026-07-09T00:00:00.000Z",
+        "2026-07-19T00:00:00.000Z",
+        "2026-07-29T00:00:00.000Z"
+      ]
+    },
+    {
+      "fn": "isRulePaused",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "remainingOccurrences",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        }
+      ],
+      "out": null
+    },
+    {
+      "fn": "nextDueDate",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        }
+      ],
+      "out": "2020-02-29T00:00:00.000Z"
+    },
+    {
+      "fn": "isRuleFinished",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        }
+      ],
+      "out": false
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": "2026-02-28T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "count": 4,
+        "total": 400,
+        "firstDate": "2020-02-29T00:00:00.000Z",
+        "lastDate": "2026-02-28T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": "2024-02-29T00:00:00.000Z"
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-01-10T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 3,
+        "total": 300,
+        "firstDate": "2020-02-29T00:00:00.000Z",
+        "lastDate": "2024-02-29T00:00:00.000Z",
+        "capped": false
+      }
+    },
+    {
+      "fn": "lastOccurrenceOnOrBefore",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": null
+    },
+    {
+      "fn": "previewBackfill",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2019-01-01T00:00:00.000Z"
+      ],
+      "out": {
+        "count": 0,
+        "total": 0,
+        "firstDate": null,
+        "lastDate": null,
+        "capped": false
+      }
+    },
+    {
+      "fn": "planRecurring",
+      "name": "two-yearly",
+      "args": [
+        [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          }
+        ],
+        [
+          "acc-1",
+          "acc-2"
+        ],
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "occurrences": [
+          {
+            "ruleId": "two-yearly",
+            "date": "2020-02-29T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2022-02-28T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2024-02-29T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2026-02-28T00:00:00.000Z"
+          }
+        ],
+        "rules": [
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          }
+        ],
+        "cappedRuleIds": []
+      }
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2026-09-15T12:00:00.000Z"
+      ],
+      "out": []
+    },
+    {
+      "fn": "futureOccurrences",
+      "name": "two-yearly",
+      "args": [
+        {
+          "type": "expense",
+          "amount": 100,
+          "accountId": "acc-1",
+          "categoryId": "cat-1",
+          "note": "",
+          "labels": [],
+          "frequency": "yearly",
+          "startDate": "2020-02-29T00:00:00.000Z",
+          "occurrenceCount": 0,
+          "lastRunDate": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "id": "two-yearly",
+          "interval": 2
+        },
+        "2026-06-15T12:00:00.000Z",
+        "2027-12-31T00:00:00.000Z",
+        5
+      ],
+      "out": []
+    },
+    {
+      "fn": "isRulePaused",
       "name": "daily-capped-max",
       "args": [
         {
@@ -18793,6 +21019,82 @@
             "categoryId": "cat-1",
             "note": "",
             "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 2,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": "2026-06-02T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
             "frequency": "daily",
             "startDate": "2024-01-01T00:00:00.000Z",
             "occurrenceCount": 0,
@@ -20739,6 +23041,58 @@
           {
             "ruleId": "local-dt",
             "date": "2026-05-01T04:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly",
+            "date": "2025-11-30T00:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly",
+            "date": "2026-02-28T00:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly",
+            "date": "2026-05-30T00:00:00.000Z"
+          },
+          {
+            "ruleId": "quarterly-resumed",
+            "date": "2026-05-30T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-01-10T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-01-24T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-02-07T00:00:00.000Z"
+          },
+          {
+            "ruleId": "fortnightly",
+            "date": "2026-02-21T00:00:00.000Z"
+          },
+          {
+            "ruleId": "reintervalled",
+            "date": "2026-06-09T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2020-02-29T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2022-02-28T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2024-02-29T00:00:00.000Z"
+          },
+          {
+            "ruleId": "two-yearly",
+            "date": "2026-02-28T00:00:00.000Z"
           },
           {
             "ruleId": "daily-capped-max",
@@ -25548,6 +27902,82 @@
             "categoryId": "cat-1",
             "note": "",
             "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-21T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 1,
+            "lastRunDate": "2026-06-09T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
             "frequency": "daily",
             "startDate": "2024-01-01T00:00:00.000Z",
             "occurrenceCount": 365,
@@ -26017,6 +28447,82 @@
             "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "local-dt",
             "endDate": "2026-05-01T09:30:00"
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-21T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 1,
+            "lastRunDate": "2026-06-09T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
           },
           {
             "type": "expense",
@@ -27964,6 +30470,82 @@
             "categoryId": "cat-1",
             "note": "",
             "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 3,
+            "lastRunDate": "2026-05-30T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-21T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 1,
+            "lastRunDate": "2026-06-09T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 4,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
             "frequency": "daily",
             "startDate": "2024-01-01T00:00:00.000Z",
             "occurrenceCount": 365,
@@ -28439,6 +31021,82 @@
             "categoryId": "cat-1",
             "note": "",
             "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 2,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": "2026-06-02T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
             "frequency": "daily",
             "startDate": "2024-01-01T00:00:00.000Z",
             "occurrenceCount": 0,
@@ -28902,6 +31560,82 @@
             "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "local-dt",
             "endDate": "2026-05-01T09:30:00"
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "monthly",
+            "startDate": "2025-11-30T00:00:00.000Z",
+            "occurrenceCount": 2,
+            "lastRunDate": "2026-02-28T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "quarterly-resumed",
+            "interval": 3
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "weekly",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "fortnightly",
+            "interval": 2,
+            "maxOccurrences": 4
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "daily",
+            "startDate": "2026-01-10T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": "2026-06-02T00:00:00.000Z",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "reintervalled",
+            "interval": 10
+          },
+          {
+            "type": "expense",
+            "amount": 100,
+            "accountId": "acc-1",
+            "categoryId": "cat-1",
+            "note": "",
+            "labels": [],
+            "frequency": "yearly",
+            "startDate": "2020-02-29T00:00:00.000Z",
+            "occurrenceCount": 0,
+            "lastRunDate": null,
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "two-yearly",
+            "interval": 2
           },
           {
             "type": "expense",

@@ -38,7 +38,9 @@ class RouteForPathTest {
     @Test
     fun templates() {
         assertEquals(Routes.Templates, routeForPath("/templates"))
-        assertEquals(Routes.AddTemplate, routeForPath("/add-template"))
+        assertEquals(Routes.AddTemplate(), routeForPath("/add-template"))
+        assertEquals(Routes.AddTemplate(from = "tx1"), routeForPath("/add-template?from=tx1"))
+        assertEquals(Routes.Account("acc-1"), routeForPath("/account/acc-1"))
         assertEquals(Routes.EditTemplate("t1"), routeForPath("/edit-template/t1"))
         val use = routeForPath("/add-transaction?template=t1") as Routes.AddTransaction
         assertEquals("t1", use.template)

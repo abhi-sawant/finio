@@ -4,12 +4,15 @@ import {
   ArrowRight,
   Banknote,
   CreditCard,
+  History,
   PiggyBank,
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { loadSampleData } from '@/data/sampleData';
+import { useAuthStore } from '@/store/useAuthStore';
+import { RestoreStep } from './RestoreStep';
 import { COLOR_PALETTE } from '@/data/colorPalette';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,7 +41,7 @@ const MODES: { value: TrackingMode; title: string; description: string }[] = [
   },
 ];
 
-type Step = 'name' | 'mode' | 'account' | 'balance';
+type Step = 'name' | 'mode' | 'account' | 'balance' | 'restore';
 
 // Transactions-only mode keeps no balances, so it never asks for one.
 const STEPS: Step[] = ['name', 'mode', 'account', 'balance'];
@@ -48,8 +51,7 @@ const TRACKER_STEPS: Step[] = ['name', 'mode', 'account'];
  * First-run wizard: name → mode → first account → opening balance (full mode only).
  *
  * Rendered instead of the app when `settings.onboardedAt` is unset. Every step past the name
- * is skippable so someone reinstalling can get straight to Settings and restore a backup
- * rather than being forced to invent an account first. The account step also offers
+ * is skippable, and the first one offers "I have a backup" to someone who is coming back. The account step also offers
  * `loadSampleData()` — a few months of realistic accounts/transactions/budgets/goals, for a
  * first look that isn't an empty dashboard.
  */
@@ -63,8 +65,15 @@ export function Onboarding() {
   const addContribution = useFinanceStore((s) => s.addContribution);
   const addDebtEntry = useFinanceStore((s) => s.addDebtEntry);
   const bulkAddTransactions = useFinanceStore((s) => s.bulkAddTransactions);
+  const addDeposit = useFinanceStore((s) => s.addDeposit);
+  const addLoan = useFinanceStore((s) => s.addLoan);
+  const addTemplate = useFinanceStore((s) => s.addTemplate);
+  const processRecurring = useFinanceStore((s) => s.processRecurring);
 
-  const [step, setStep] = useState<Step>('name');
+  // Signed in before setting up: they went to get their cloud backup.
+  const [step, setStep] = useState<Step>(() =>
+    useAuthStore.getState().token ? 'restore' : 'name',
+  );
   const [trackingMode, setTrackingMode] = useState<TrackingMode>('full');
   const [name, setName] = useState('');
   const [accountName, setAccountName] = useState('');
@@ -113,7 +122,12 @@ export function Onboarding() {
       addContribution,
       addDebtEntry,
       bulkAddTransactions,
+      addDeposit,
+      addLoan,
+      addTemplate,
     });
+    // The EMIs, installments and bills the sample's rules already owe belong to its history.
+    processRecurring();
     updateSettings({ userName: trimmedName || 'there', onboardedAt: new Date().toISOString() });
   };
 
@@ -121,7 +135,7 @@ export function Onboarding() {
     <div className="flex min-h-dvh w-full items-center justify-center p-6">
       <div className="w-full max-w-sm space-y-6">
         {/* Progress */}
-        <div className="flex gap-1.5" role="presentation">
+        <div className={step === 'restore' ? 'hidden' : 'flex gap-1.5'} role="presentation">
           {steps.map((s, i) => (
             <span
               key={s}
@@ -131,6 +145,8 @@ export function Onboarding() {
             />
           ))}
         </div>
+
+        {step === 'restore' && <RestoreStep onBack={() => setStep('name')} />}
 
         {step === 'name' && (
           <div className="space-y-5">
@@ -164,6 +180,14 @@ export function Onboarding() {
               onClick={() => setStep('mode')}
             >
               Continue <ArrowRight size={16} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-primary w-full"
+              onClick={() => setStep('restore')}
+            >
+              <History size={14} /> I have a backup
             </Button>
           </div>
         )}

@@ -4,6 +4,7 @@ import { ArrowLeft, CircleCheck } from 'lucide-react';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import {
   buildAmortizationSchedule,
+  loanScheduleInput,
   groupScheduleByYear,
   loanStatus,
   type LoanScheduleInput,
@@ -26,19 +27,10 @@ export default function LoanSchedule() {
   const loanPrepayments = useFinanceStore((s) => s.loanPrepayments);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
 
-  // The exact shape Loans.tsx builds, so this schedule always agrees with the loan card.
-  const input = useMemo<LoanScheduleInput | null>(() => {
-    if (!loan) return null;
-    return {
-      principal: loan.principal,
-      interestRate: loan.interestRate,
-      tenureMonths: loan.tenureMonths,
-      startDate: loan.startDate,
-      prepayments: loanPrepayments
-        .filter((p) => p.loanId === loan.id)
-        .map((p) => ({ amount: p.amount, date: p.date })),
-    };
-  }, [loan, loanPrepayments]);
+  const input = useMemo<LoanScheduleInput | null>(
+    () => (loan ? loanScheduleInput(loan, loanPrepayments) : null),
+    [loan, loanPrepayments],
+  );
 
   const schedule = useMemo(() => (input ? buildAmortizationSchedule(input) : []), [input]);
   const status = useMemo(() => (input ? loanStatus(input) : null), [input]);

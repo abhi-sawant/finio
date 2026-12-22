@@ -13,13 +13,7 @@ import {
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { COLOR_PALETTE } from '@/data/colorPalette';
-import {
-  formatCurrency,
-  formatDayMonth,
-  formatShortDate,
-  localDayKey,
-  todayKey,
-} from '@/utils/formatters';
+import { formatCurrency, formatShortDate, localDayKey, todayKey } from '@/utils/formatters';
 import {
   MAX_NAME_LENGTH,
   MAX_NOTE_LENGTH,
@@ -45,7 +39,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { computeGoalStatus, activeAccounts, type GoalStatus } from '@/utils/calculations';
-import type { Goal } from '@/types';
+import type { Goal, GoalContribution } from '@/types';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
@@ -53,6 +47,13 @@ import Main from '@/components/ui/main';
 const NO_ACCOUNT = '__none__';
 
 const goalColors = COLOR_PALETTE;
+
+/** What the goal would hold without one entry. Negative when later withdrawals rely on it. */
+function withdrawLimitRaw(rows: GoalContribution[], goalId: string, exceptId: string): number {
+  return rows
+    .filter((c) => c.goalId === goalId && c.id !== exceptId)
+    .reduce((sum, c) => sum + c.amount, 0);
+}
 
 export default function Goals() {
   const navigate = useNavigate();
@@ -65,6 +66,7 @@ export default function Goals() {
   const deleteGoal = useFinanceStore((s) => s.deleteGoal);
   const addContribution = useFinanceStore((s) => s.addContribution);
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
+  const updateContribution = useFinanceStore((s) => s.updateContribution);
   const deleteContribution = useFinanceStore((s) => s.deleteContribution);
   const restoreContribution = useFinanceStore((s) => s.restoreContribution);
 
@@ -80,7 +82,10 @@ export default function Goals() {
   const [contributionGoal, setContributionGoal] = useState<{
     goal: Goal;
     mode: 'add' | 'withdraw';
+    /** The entry being changed, or null for a new one. */
+    entry: GoalContribution | null;
   } | null>(null);
+  const [contributionDate, setContributionDate] = useState(todayKey());
   const [contributionAmount, setContributionAmount] = useState('');
   const [contributionNote, setContributionNote] = useState('');
 
@@ -171,13 +176,30 @@ export default function Goals() {
   };
 
   const openContribution = (goal: Goal, mode: 'add' | 'withdraw') => {
-    setContributionGoal({ goal, mode });
+    setContributionGoal({ goal, mode, entry: null });
     setContributionAmount('');
+    setContributionDate(todayKey());
     setContributionNote('');
   };
 
+  const openContributionEdit = (goal: Goal, entry: GoalContribution) => {
+    // Posted by a rule: the money is a transaction, and changing that one changes this too.
+    if (entry.transactionId) {
+      navigate(`/edit-transaction/${entry.transactionId}`);
+      return;
+    }
+    setContributionGoal({ goal, mode: entry.amount < 0 ? 'withdraw' : 'add', entry });
+    setContributionAmount(String(Math.abs(entry.amount)));
+    setContributionDate(localDayKey(entry.date));
+    setContributionNote(entry.note);
+  };
+
   const withdrawLimit = contributionGoal
-    ? Math.max(0, statuses.find((s) => s.goal.id === contributionGoal.goal.id)?.current ?? 0)
+    ? Math.max(
+        0,
+        (statuses.find((s) => s.goal.id === contributionGoal.goal.id)?.current ?? 0) -
+          (contributionGoal.entry?.amount ?? 0),
+      )
     : 0;
 
   const handleContributionSubmit = () => {
@@ -195,12 +217,38 @@ export default function Goals() {
       );
       return;
     }
-    addContribution({
-      goalId: contributionGoal.goal.id,
-      amount: contributionGoal.mode === 'withdraw' ? -parsed : parsed,
-      date: new Date().toISOString(),
+    if (!contributionDate) {
+      toast.error('Pick a date');
+      return;
+    }
+    const { entry, goal, mode } = contributionGoal;
+    const sameDay = (iso: string) => localDayKey(iso) === contributionDate;
+    const now = new Date().toISOString();
+    const data = {
+      amount: mode === 'withdraw' ? -parsed : parsed,
+      // Keep the time of day of an entry whose date didn't change, and today's for a new one.
+      date:
+        entry && sameDay(entry.date)
+          ? entry.date
+          : sameDay(now)
+            ? now
+            : new Date(`${contributionDate}T12:00:00`).toISOString(),
       note: cleanText(contributionNote, MAX_NOTE_LENGTH),
-    });
+    };
+    if (entry) {
+      const others = withdrawLimitRaw(contributions, goal.id, entry.id);
+      if (others + data.amount < -0.005) {
+        toast.error(
+          `More has been withdrawn since. Enter at least ${formatCurrency(-others, false, hideAmounts)}`,
+        );
+        return;
+      }
+      updateContribution(entry.id, data);
+      toast.success(mode === 'withdraw' ? 'Withdrawal updated' : 'Contribution updated');
+      setContributionGoal(null);
+      return;
+    }
+    addContribution({ goalId: goal.id, ...data });
     toast.success(
       contributionGoal.mode === 'withdraw' ? 'Withdrawal logged' : 'Contribution added',
     );
@@ -369,7 +417,10 @@ export default function Goals() {
                     ? accounts.find((a) => a.id === status.goal.linkedAccountId)?.name
                     : undefined
                 }
-                contributions={contributions.filter((c) => c.goalId === status.goal.id)}
+                contributions={contributions
+                  .filter((c) => c.goalId === status.goal.id)
+                  .sort((a, b) => b.date.localeCompare(a.date))}
+                onEditContribution={(c) => openContributionEdit(status.goal, c)}
                 expanded={expandedId === status.goal.id}
                 onToggleHistory={() =>
                   setExpandedId((id) => (id === status.goal.id ? null : status.goal.id))
@@ -410,7 +461,13 @@ export default function Goals() {
           <DialogHeader>
             {/* Right padding keeps a long goal name wrapping clear of the close button. */}
             <DialogTitle className="pr-8 break-words">
-              {contributionGoal?.mode === 'withdraw' ? 'Withdraw from' : 'Add funds to'}{' '}
+              {contributionGoal?.entry
+                ? contributionGoal.mode === 'withdraw'
+                  ? 'Edit withdrawal from'
+                  : 'Edit contribution to'
+                : contributionGoal?.mode === 'withdraw'
+                  ? 'Withdraw from'
+                  : 'Add funds to'}{' '}
               {contributionGoal?.goal.name}
             </DialogTitle>
           </DialogHeader>
@@ -422,6 +479,12 @@ export default function Goals() {
                 withdraw.
               </p>
             )}
+            <DatePicker
+              value={contributionDate}
+              onChange={setContributionDate}
+              maxDate={todayKey()}
+              placeholder="Pick a date"
+            />
             <Input
               type="text"
               placeholder="Note (optional)"
@@ -431,7 +494,11 @@ export default function Goals() {
             />
             <div className="flex gap-2">
               <Button onClick={handleContributionSubmit} className="flex-1">
-                {contributionGoal?.mode === 'withdraw' ? 'Withdraw' : 'Add'}
+                {contributionGoal?.entry
+                  ? 'Save changes'
+                  : contributionGoal?.mode === 'withdraw'
+                    ? 'Withdraw'
+                    : 'Add'}
               </Button>
               <Button variant="secondary" onClick={() => setContributionGoal(null)}>
                 Cancel
@@ -447,7 +514,8 @@ export default function Goals() {
 interface GoalCardProps {
   status: GoalStatus;
   linkedAccountName?: string;
-  contributions: Array<{ id: string; amount: number; date: string; note: string }>;
+  contributions: GoalContribution[];
+  onEditContribution: (contribution: GoalContribution) => void;
   expanded: boolean;
   onToggleHistory: () => void;
   onAddFunds: () => void;
@@ -467,6 +535,7 @@ function GoalCard({
   onWithdraw,
   onEdit,
   onDelete,
+  onEditContribution,
   onDeleteContribution,
 }: GoalCardProps) {
   const hideAmounts = useFinanceStore((s) => s.settings.hideAmounts);
@@ -563,8 +632,8 @@ function GoalCard({
           ) : (
             contributions.map((c) => (
               <div key={c.id} className="flex items-center gap-2 text-[11px]">
-                <span className="text-muted-foreground w-14 shrink-0">
-                  {formatDayMonth(c.date)}
+                <span className="text-muted-foreground w-20 shrink-0">
+                  {formatShortDate(c.date)}
                 </span>
                 <span className="min-w-0 flex-1 truncate">
                   {c.note || (c.amount < 0 ? 'Withdrawal' : 'Contribution')}
@@ -576,9 +645,18 @@ function GoalCard({
                   {formatCurrency(Math.abs(c.amount), true, hideAmounts)}
                 </span>
                 <button
+                  onClick={() => onEditContribution(c)}
+                  aria-label={
+                    c.transactionId ? 'Edit the transaction behind this' : 'Edit contribution'
+                  }
+                  className="text-muted-foreground shrink-0 p-1"
+                >
+                  <Pencil size={12} />
+                </button>
+                <button
                   onClick={() => onDeleteContribution(c.id)}
                   aria-label="Delete contribution"
-                  className="text-muted-foreground shrink-0"
+                  className="text-muted-foreground shrink-0 p-1"
                 >
                   <Trash2 size={12} />
                 </button>

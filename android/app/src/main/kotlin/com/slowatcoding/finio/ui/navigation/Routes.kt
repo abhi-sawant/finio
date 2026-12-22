@@ -76,14 +76,17 @@ object Routes {
     /** `/templates` */
     @Serializable data object Templates : FinioRoute
 
-    /** `/add-template` */
-    @Serializable data object AddTemplate : FinioRoute
+    /** `/add-template`. [from] (`?from=`) starts it from that transaction. */
+    @Serializable data class AddTemplate(val from: String? = null) : FinioRoute
 
     /** `/edit-template/:id` — guarded: a stale id goes back to Templates. */
     @Serializable data class EditTemplate(val id: String) : FinioRoute
 
     /** `/add-account` */
     @Serializable data object AddAccount : FinioRoute
+
+    /** `/account/:id` — one account's history. Guarded: a stale id goes back to Accounts. */
+    @Serializable data class Account(val id: String) : FinioRoute
 
     /** `/edit-account/:id` — guarded: a stale id goes back to Accounts. */
     @Serializable data class EditAccount(val id: String) : FinioRoute
@@ -157,7 +160,7 @@ fun routeForPath(path: String): FinioRoute {
                 else if (params["template"] != null) Routes.AddTransaction(template = params["template"])
                 else Routes.AddTransaction.from(parseSharePayload(params["title"], params["text"], params["url"], params["type"]))
             "templates" -> Routes.Templates
-            "add-template" -> Routes.AddTemplate
+            "add-template" -> Routes.AddTemplate(from = params["from"])
             "add-account" -> Routes.AddAccount
             "manage-categories" -> Routes.ManageCategories
             "manage-labels" -> Routes.ManageLabels
@@ -182,6 +185,7 @@ fun routeForPath(path: String): FinioRoute {
             "settings" -> Routes.SettingsCategory(arg)
             "edit-transaction" -> Routes.EditTransaction(arg)
             "edit-template" -> Routes.EditTemplate(arg)
+            "account" -> Routes.Account(arg)
             "edit-account" -> Routes.EditAccount(arg)
             "edit-loan" -> Routes.EditLoan(arg)
             "loan-schedule" -> Routes.LoanSchedule(arg)

@@ -1,5 +1,8 @@
 import {
+  FREQUENCY_PRESETS,
   MAX_OCCURRENCES_PER_RULE,
+  MAX_RULE_INTERVAL,
+  frequencyLabel,
   futureOccurrences,
   isRuleFinished,
   isRulePaused,
@@ -9,6 +12,7 @@ import {
   planRecurring,
   previewBackfill,
   remainingOccurrences,
+  ruleInterval,
 } from '@/store/recurring';
 import type { RecurrenceFrequency, RecurringTransaction } from '@/types';
 import { at, gc, type GoldenCase } from '../golden';
@@ -66,6 +70,28 @@ const rules: RecurringTransaction[] = [
   rule({ id: 'income', type: 'income', amount: 52000.5, startDate: '2026-05-31T18:30:00.000Z' }),
   rule({ id: 'date-only', startDate: '2026-02-15', frequency: 'weekly' }),
   rule({ id: 'local-dt', startDate: '2026-03-01T09:30:00', endDate: '2026-05-01T09:30:00' }),
+  rule({ id: 'quarterly', interval: 3, startDate: '2025-11-30T00:00:00.000Z' }),
+  rule({
+    id: 'quarterly-resumed',
+    interval: 3,
+    startDate: '2025-11-30T00:00:00.000Z',
+    lastRunDate: '2026-02-28T00:00:00.000Z',
+    occurrenceCount: 2,
+  }),
+  rule({ id: 'fortnightly', frequency: 'weekly', interval: 2, maxOccurrences: 4 }),
+  // Its interval was changed after it last ran: the schedule restarts from the start date.
+  rule({
+    id: 'reintervalled',
+    frequency: 'daily',
+    interval: 10,
+    lastRunDate: '2026-06-02T00:00:00.000Z',
+  }),
+  rule({
+    id: 'two-yearly',
+    frequency: 'yearly',
+    interval: 2,
+    startDate: '2020-02-29T00:00:00.000Z',
+  }),
   rule({
     id: 'daily-capped-max',
     frequency: 'daily',
@@ -107,6 +133,21 @@ export default function cases(): GoldenCase[] {
         out.push(gc('occurrenceAt', [base, f, i], occurrenceAt(base, f, i)));
       }
     }
+  }
+
+  for (const f of FREQS) {
+    for (const interval of [2, 3, 6]) {
+      out.push(
+        gc('occurrenceAt', [bases[1], f, 5, interval], occurrenceAt(bases[1], f, 5, interval)),
+      );
+      out.push(gc('frequencyLabel', [f, interval], frequencyLabel(f, interval)));
+    }
+    out.push(gc('frequencyLabel', [f, 1], frequencyLabel(f, 1)));
+  }
+  out.push(gc('MAX_RULE_INTERVAL', [], MAX_RULE_INTERVAL));
+  out.push(gc('FREQUENCY_PRESETS', [], FREQUENCY_PRESETS));
+  for (const interval of [undefined, 0, 1, 2, 3.9, -4, 99, 1000]) {
+    out.push(gc('ruleInterval', [{ interval }], ruleInterval({ interval })));
   }
 
   const accounts = ['acc-1', 'acc-2'];

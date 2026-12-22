@@ -11,9 +11,19 @@ import { isUpcoming } from '@/utils/ledger';
 import { cn } from '@/lib/utils';
 import { downloadBlob } from '@/services/download';
 import { formatCurrency, formatDate, todayKey } from '@/utils/formatters';
+import { duplicateOf, templateFieldsOf } from '@/utils/entryDefaults';
+import {
+  QUICK_RANGES,
+  TRANSACTION_SORTS,
+  TRANSACTION_SORT_LABELS,
+  dateRangeLabel,
+  isAmountInRange,
+  isAmountSort,
+  quickRangeDays,
+  sortTransactions,
+} from '@/utils/transactionFilters';
 import { MAX_NAME_LENGTH, cleanText, isRangeInverted, stripLeading } from '@/utils/validation';
 import {
-  activeAccounts,
   buildSearchIndex,
   groupTransactionsByDate,
   isCategoryValidForType,
@@ -45,13 +55,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { Transaction } from '@/types';
+import type { Account, Transaction } from '@/types';
 import Header from '@/components/ui/header';
 import { HeaderIconButton } from '@/components/ui/header-icon-button';
 import Main from '@/components/ui/main';
 
 /** One virtualized item = one day: its date heading plus that day's rows in a single card. */
 type DateGroup = { date: string; transactions: Transaction[] };
+
+/** Every filter in the address, cleared. The sort order isn't one: it hides nothing. */
+const NO_FILTERS = {
+  type: '',
+  account: '',
+  category: '',
+  label: '',
+  from: '',
+  to: '',
+  min: '',
+  max: '',
+};
 
 const TYPE_FILTERS = ['all', 'expense', 'income', 'transfer'] as const;
 
@@ -94,6 +116,14 @@ export default function Transactions() {
   const labelFilter = known('label', labels);
   const fromDate = dayParam('from');
   const toDate = dayParam('to');
+  const amountParam = (name: string) => {
+    const value = params.get(name) ?? '';
+    return /^\d+(\.\d+)?$/.test(value) ? value : '';
+  };
+  const minAmount = amountParam('min');
+  const maxAmount = amountParam('max');
+  const sort = TRANSACTION_SORTS.find((s) => s === params.get('sort')) ?? 'newest';
+  const monthStartDay = useFinanceStore((s) => s.settings.monthStartDay);
 
   /** Change some of the address's values; `''` and `'all'` remove one. */
   const patchParams = useCallback(
@@ -115,7 +145,11 @@ export default function Transactions() {
   const [search, setSearch] = useState(debouncedSearch);
   const [showFilters, setShowFilters] = useState(false);
 
-  const filterableAccounts = useMemo(() => activeAccounts(accounts), [accounts]);
+  // Closed accounts keep their history, so they can still be looked up here, after the open ones.
+  const filterableAccounts = useMemo(
+    () => [...accounts].sort((a, b) => Number(!!a.archivedAt) - Number(!!b.archivedAt)),
+    [accounts],
+  );
 
   // Debounce the search query — filtering, sorting and grouping the full list on every
   // keystroke is fine at hundreds of rows but not at thousands.
@@ -171,7 +205,10 @@ export default function Transactions() {
     const fromMs = fromDate ? new Date(fromDate + 'T00:00:00').getTime() : null;
     const toMs = toDate ? new Date(toDate + 'T23:59:59').getTime() : null;
 
-    return transactions.filter((t) => {
+    const min = minAmount ? parseFloat(minAmount) : null;
+    const max = maxAmount ? parseFloat(maxAmount) : null;
+
+    const matching = transactions.filter((t) => {
       if (typeFilter !== 'all' && t.type !== typeFilter) return false;
       if (
         accountFilter !== 'all' &&
@@ -189,8 +226,10 @@ export default function Transactions() {
         if (fromMs !== null && ts < fromMs) return false;
         if (toMs !== null && ts > toMs) return false;
       }
+      if (!isAmountInRange(t.amount, min, max)) return false;
       return transactionMatchesQuery(t, q, searchIndex);
     });
+    return sortTransactions(matching, sort);
   }, [
     transactions,
     debouncedSearch,
@@ -201,6 +240,9 @@ export default function Transactions() {
     searchIndex,
     fromDate,
     toDate,
+    minAmount,
+    maxAmount,
+    sort,
   ]);
 
   // Upcoming rows and settled debts are listed, but are not income or spending.
@@ -218,11 +260,19 @@ export default function Transactions() {
 
   // Each virtual item is a whole day, so a day's rows can share one glass card. Days are short
   // (a handful of rows), so virtualizing per day keeps the DOM small at any ledger size.
-  const groups = useMemo<DateGroup[]>(() => groupTransactionsByDate(filtered), [filtered]);
+  // Sorted by amount there are no days, so each row is its own item and carries its date.
+  const byAmount = isAmountSort(sort);
+  const groups = useMemo<DateGroup[]>(() => {
+    if (byAmount) return filtered.map((t) => ({ date: t.date, transactions: [t] }));
+    const byDay = groupTransactionsByDate(filtered);
+    return sort === 'oldest'
+      ? byDay.reverse().map((g) => ({ ...g, transactions: [...g.transactions].reverse() }))
+      : byDay;
+  }, [filtered, byAmount, sort]);
 
   const virtualizer = useWindowVirtualizer({
     count: groups.length,
-    estimateSize: (index) => 40 + groups[index].transactions.length * 72,
+    estimateSize: (index) => (byAmount ? 8 : 40) + groups[index].transactions.length * 72,
     overscan: 4,
     scrollMargin,
   });
@@ -277,22 +327,19 @@ export default function Transactions() {
     categoryFilter !== 'all' ||
     labelFilter !== 'all' ||
     !!fromDate ||
-    !!toDate;
+    !!toDate ||
+    !!minAmount ||
+    !!maxAmount;
 
   const handleExportCsv = () => {
     if (filtered.length === 0) {
       toast.error('No transactions to export');
       return;
     }
-    // Newest first, the same order as the list on screen.
-    const sorted = [...filtered].sort(
-      (a, b) =>
-        new Date(b.date).getTime() - new Date(a.date).getTime() ||
-        b.createdAt.localeCompare(a.createdAt),
-    );
-    const csv = transactionsToCsv(sorted, categories, accounts);
+    // In the same order as the list on screen.
+    const csv = transactionsToCsv(filtered, categories, accounts, labels);
     downloadBlob(`finio-transactions-${todayKey()}.csv`, csv, 'text/csv;charset=utf-8');
-    toast.success(`Exported ${filtered.length} transactions`);
+    toast.success(`Exported ${filtered.length} transaction${filtered.length === 1 ? '' : 's'}`);
   };
 
   const handleNavigate = useCallback(
@@ -327,18 +374,7 @@ export default function Transactions() {
     if (action === 'duplicate') {
       // A duplicate is a fresh, manually-entered transaction — dated today, not linked to
       // whatever recurring rule (if any) generated the original.
-      const newId = addTransaction({
-        type: tx.type,
-        amount: tx.amount,
-        accountId: tx.accountId,
-        ...(tx.toAccountId ? { toAccountId: tx.toAccountId } : {}),
-        categoryId: tx.categoryId,
-        date: new Date().toISOString(),
-        note: tx.note,
-        ...(tx.merchant ? { merchant: tx.merchant } : {}),
-        labels: tx.labels,
-        ...(tx.splits ? { splits: tx.splits } : {}),
-      });
+      const newId = addTransaction(duplicateOf(tx, new Date()));
       toast.success('Transaction duplicated', {
         action: { label: 'Undo', onClick: () => deleteTransaction(newId) },
       });
@@ -365,15 +401,7 @@ export default function Transactions() {
         cleanText(templateTx.note, MAX_NAME_LENGTH) ||
         cleanText(templateTx.merchant ?? '', MAX_NAME_LENGTH) ||
         'Template',
-      type: templateTx.type,
-      amount: templateTx.amount,
-      accountId: templateTx.accountId,
-      ...(templateTx.toAccountId ? { toAccountId: templateTx.toAccountId } : {}),
-      categoryId: templateTx.categoryId,
-      note: templateTx.note,
-      ...(templateTx.merchant ? { merchant: templateTx.merchant } : {}),
-      labels: templateTx.labels,
-      ...(templateTx.splits ? { splits: templateTx.splits } : {}),
+      ...templateFieldsOf(templateTx),
     });
     toast.success('Template saved');
     setTemplateTx(null);
@@ -422,12 +450,12 @@ export default function Transactions() {
   const items = virtualizer.getVirtualItems();
 
   const clearFilters = () => {
-    patchParams({ type: '', account: '', category: '', label: '', from: '', to: '' });
+    patchParams(NO_FILTERS);
   };
 
   const clearSearchAndFilters = () => {
     setSearch('');
-    patchParams({ q: '', type: '', account: '', category: '', label: '', from: '', to: '' });
+    patchParams({ ...NO_FILTERS, q: '' });
   };
 
   return (
@@ -467,7 +495,10 @@ export default function Transactions() {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+          <span className="text-muted-foreground mr-auto text-xs">
+            {dateRangeLabel(fromDate, toDate)}
+          </span>
           <span className="text-muted-foreground text-xs">
             Earned{' '}
             <span className="text-positive font-bold">
@@ -512,14 +543,14 @@ export default function Transactions() {
               <Select value={accountFilter} onValueChange={(v) => patchParams({ account: v })}>
                 <SelectTrigger className="w-full">
                   <SelectValue>
-                    {accounts.find((a) => a.id === accountFilter)?.name || 'All accounts'}
+                    {accountLabel(accounts.find((a) => a.id === accountFilter)) || 'All accounts'}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All accounts</SelectItem>
                   {filterableAccounts.map((a) => (
                     <SelectItem key={a.id} value={a.id}>
-                      {a.name}
+                      {accountLabel(a)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -567,6 +598,27 @@ export default function Transactions() {
                 </Select>
               </div>
             </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Quick dates">
+              {QUICK_RANGES.map(({ id, label }) => {
+                const days = quickRangeDays(id, new Date(today), monthStartDay);
+                const active = days.from === fromDate && days.to === toDate;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => patchParams(active ? { from: '', to: '' } : days)}
+                    aria-pressed={active}
+                    className={cn(
+                      'rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
+                      active
+                        ? 'bg-grad-primary shadow-glow-primary text-white'
+                        : 'bg-muted text-muted-foreground',
+                    )}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
@@ -594,6 +646,43 @@ export default function Transactions() {
                 The from date is after the to date — no transactions can match.
               </p>
             )}
+            <div className="grid grid-cols-2 gap-2">
+              <AmountFilter
+                id="min-amount"
+                label="Amount from"
+                value={minAmount}
+                onChange={(v) => patchParams({ min: v })}
+              />
+              <AmountFilter
+                id="max-amount"
+                label="Amount to"
+                value={maxAmount}
+                onChange={(v) => patchParams({ max: v })}
+              />
+            </div>
+            {minAmount && maxAmount && parseFloat(minAmount) > parseFloat(maxAmount) && (
+              <p role="alert" className="text-destructive text-xs">
+                The lowest amount is above the highest, so no transactions can match.
+              </p>
+            )}
+            <div>
+              <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">Sort</Label>
+              <Select
+                value={sort}
+                onValueChange={(v) => patchParams({ sort: v === 'newest' ? '' : v })}
+              >
+                <SelectTrigger className="w-full" aria-label="Sort">
+                  <SelectValue>{TRANSACTION_SORT_LABELS[sort]}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {TRANSACTION_SORTS.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {TRANSACTION_SORT_LABELS[s]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             {hasActiveFilters && (
               <Button
                 variant="ghost"
@@ -651,9 +740,11 @@ export default function Transactions() {
                   className="absolute top-0 left-0 w-full pb-3"
                   aria-label={heading}
                 >
-                  <h2 className="text-muted-foreground ps-2 pb-1.5 text-xs font-medium">
-                    {heading}
-                  </h2>
+                  {!byAmount && (
+                    <h2 className="text-muted-foreground ps-2 pb-1.5 text-xs font-medium">
+                      {heading}
+                    </h2>
+                  )}
                   <div className="card-elevated divide-border divide-y overflow-hidden rounded-md">
                     {group.transactions.map((tx) => (
                       <TransactionItem
@@ -662,6 +753,8 @@ export default function Transactions() {
                         categories={categories}
                         accounts={accounts}
                         labels={labels}
+                        showDate={byAmount}
+                        dateStyle="short"
                         selectionMode={selectionMode}
                         selected={selectedIds.has(tx.id)}
                         onLongPressAction={handleRowLongPressAction}
@@ -853,5 +946,53 @@ export default function Transactions() {
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+const accountLabel = (account: Account | undefined) =>
+  account && (account.archivedAt ? `${account.name} (closed)` : account.name);
+
+/** An amount bound that reaches the address once typing pauses, like the search box. */
+function AmountFilter({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [text, setText] = useState(value);
+  const [seen, setSeen] = useState(value);
+  // Changed from outside, by "Clear filters" or Back.
+  if (value !== seen) {
+    setSeen(value);
+    if (parseFloat(value) !== parseFloat(text)) setText(value);
+  }
+  useEffect(() => {
+    const parsed = parseFloat(text);
+    const next = Number.isFinite(parsed) && parsed >= 0 ? String(parsed) : '';
+    if (next === value) return;
+    const timer = setTimeout(() => onChange(next), 300);
+    return () => clearTimeout(timer);
+  }, [text, value, onChange]);
+
+  return (
+    <div>
+      <Label htmlFor={id} className="text-muted-foreground mb-1.5 block text-xs font-medium">
+        {label}
+      </Label>
+      <Input
+        id={id}
+        type="number"
+        inputMode="decimal"
+        min={0}
+        placeholder="Any"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+    </div>
   );
 }

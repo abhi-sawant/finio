@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner';
 import { useDeleteAccount } from '@/components/accounts/useDeleteAccount';
 import { useFinanceStore } from '@/store/useFinanceStore';
+import { useUnsavedGuard } from '@/hooks/useUnsavedGuard';
 import { useLedger } from '@/hooks/useLedger';
 import { roundMoney } from '@/store/balance';
 import { useTrackerMode } from '@/hooks/useTrackerMode';
@@ -133,6 +134,19 @@ export default function AddAccount() {
   const updateDepositForm = (patch: Partial<DepositFormValues>) =>
     setDepositForm((prev) => ({ ...prev, ...patch }));
 
+  // The type alone is one tap, not something to lose. An untyped balance follows the store.
+  const entered = JSON.stringify([
+    [name, creditLimit, statementCloseDay, paymentDueDays, minimumDuePercent],
+    balanceDirty && [balance, due],
+    depositForm,
+  ]);
+  const [untouched] = useState(entered);
+  const allowLeaving = useUnsavedGuard(entered !== untouched);
+  const leave = () => {
+    allowLeaving();
+    navigate(-1);
+  };
+
   const isDepositType = type === 'fd' || type === 'rd';
   const depositTerms = isDepositType
     ? depositTermsFromForm(type as 'fd' | 'rd', depositForm)
@@ -163,7 +177,7 @@ export default function AddAccount() {
         maturityDate: depositTerms.maturityDate,
       });
       toast.success('Account updated');
-      navigate(-1);
+      leave();
       return;
     }
     addDeposit({
@@ -183,7 +197,7 @@ export default function AddAccount() {
       }
     }
     toast.success('Account added');
-    navigate(-1);
+    leave();
   };
 
   const handleSubmit = () => {
@@ -247,11 +261,11 @@ export default function AddAccount() {
       addAccount(data);
       toast.success('Account added');
     }
-    navigate(-1);
+    leave();
   };
 
   const handleDelete = async () => {
-    if (existing && (await deleteAccount(existing))) navigate(-1);
+    if (existing && (await deleteAccount(existing))) leave();
   };
 
   return (

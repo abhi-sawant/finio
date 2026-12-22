@@ -1,11 +1,28 @@
 import { useState, useMemo, useRef, useCallback, useId } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, LayoutTemplate, Trash2, Split, Plus, X } from 'lucide-react';
-import { CategoryIcon } from '@/components/categories/CategoryIcon';
-import { CategoryGrid } from '@/components/categories/CategoryGrid';
+import {
+  ArrowLeft,
+  BookmarkPlus,
+  Copy,
+  LayoutTemplate,
+  Trash2,
+  Split,
+  Plus,
+  X,
+} from 'lucide-react';
+import { CategoryPicker } from '@/components/categories/CategoryPicker';
+import { LabelPicker } from '@/components/labels/LabelPicker';
 import { toast } from 'sonner';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { withUndo } from '@/store/withUndo';
+import { useUnsavedGuard } from '@/hooks/useUnsavedGuard';
+import {
+  duplicateOf,
+  frequentCategoryIds,
+  frequentLabelIds,
+  lastUsedAccounts,
+  templateFieldsOf,
+} from '@/utils/entryDefaults';
 import { roundMoney } from '@/store/balance';
 import {
   activeAccounts,
@@ -98,8 +115,22 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     };
   };
   const usedTemplate = templates.find((t) => t.id === usedTemplateId);
+  // `/add-template?from=` starts a template from a transaction ("Save as template" on its screen).
+  const templateSource =
+    asTemplate && !id ? transactions.find((t) => t.id === searchParams.get('from')) : undefined;
   const seed =
-    existing ?? editingTemplate ?? (usedTemplate ? openAccountsOnly(usedTemplate) : null);
+    existing ??
+    editingTemplate ??
+    (templateSource ? templateFieldsOf(templateSource) : null) ??
+    (usedTemplate ? openAccountsOnly(usedTemplate) : null);
+
+  /** The account the last entry of this type used, so nobody has to change it every time. */
+  const lastUsed = (forType: TransactionType) =>
+    lastUsedAccounts(
+      transactions,
+      forType,
+      new Set(accounts.filter(takesNewMoney).map((a) => a.id)),
+    );
 
   /**
    * A draft handed to us by the OS: the Web Share Target (`/share-target?title=&text=&url=`) or
@@ -120,15 +151,20 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     [existing, searchParams],
   );
 
-  const [name, setName] = useState(editingTemplate?.name ?? '');
+  const [name, setName] = useState(
+    editingTemplate?.name ?? templateSource?.merchant ?? templateSource?.note ?? '',
+  );
   const [type, setType] = useState<TransactionType>(seed?.type ?? shared?.type ?? 'expense');
   const [amount, setAmount] = useState(seed?.amount?.toString() ?? shared?.amount ?? '');
   const [accountId, setAccountId] = useState(
     seed?.accountId ??
       matchAccountEnding(shared?.accountEnding, activeAccounts(accounts))?.id ??
+      lastUsed(shared?.type ?? 'expense')?.accountId ??
       accounts.find(takesNewMoney)?.id ??
       '',
   );
+  // Until the user picks an account, changing the type moves on to that type's last-used one.
+  const [accountPicked, setAccountPicked] = useState(!!seed?.accountId || !!shared?.accountEnding);
   const [toAccountId, setToAccountId] = useState(seed?.toAccountId ?? '');
   const [categoryId, setCategoryId] = useState(seed?.categoryId ?? '');
   const [date, setDate] = useState(
@@ -153,7 +189,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     const template = openAccountsOnly(saved);
     setType(template.type);
     setAmount(template.amount.toString());
-    if (template.accountId) setAccountId(template.accountId);
+    if (template.accountId) {
+      setAccountId(template.accountId);
+      setAccountPicked(true);
+    }
     setToAccountId(template.toAccountId ?? '');
     setCategoryId(template.categoryId);
     setMerchant(template.merchant ?? '');
@@ -178,6 +217,11 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
   const handleTypeChange = (next: TransactionType) => {
     if (next === type) return;
     setType(next);
+    if (!accountPicked) {
+      const last = lastUsed(next);
+      if (last) setAccountId(last.accountId);
+      if (next === 'transfer') setToAccountId(last?.toAccountId ?? '');
+    }
 
     // The picker hides categories of the other type, but state would still hold the old id and
     // save it. Clear anything the new type can't take.
@@ -214,6 +258,22 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     () => miscLast(categories.filter((c) => isCategoryValidForType(c, type))),
     [categories, type],
   );
+
+  const frequentCategories = useMemo(
+    () => frequentCategoryIds(transactions, type),
+    [transactions, type],
+  );
+  const frequentLabels = useMemo(() => frequentLabelIds(transactions), [transactions]);
+
+  // Type and account on a new entry are choices the form made itself, so on their own they are not
+  // something to lose.
+  const entered = JSON.stringify([
+    [name, amount, categoryId, date, note, merchant, selectedLabels, splitMode, splitRows],
+    edited ? [type, accountId, toAccountId] : null,
+  ]);
+  const [untouched, setUntouched] = useState(entered);
+  const dirty = entered !== untouched;
+  const allowLeaving = useUnsavedGuard(dirty);
 
   const useSplits = type === 'expense' && splitMode;
   const splitTotal = splitRows.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
@@ -271,7 +331,22 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
 
   const submitting = useRef(false);
 
-  const handleSubmit = () => {
+  /** Clear the form for the next entry. The type, account and date stay as they are. */
+  const startNextEntry = () => {
+    setAmount('');
+    setCategoryId('');
+    setMerchant('');
+    setNote('');
+    setSelectedLabels([]);
+    setSplitMode(false);
+    setSplitRows(BLANK_SPLITS);
+    setAccountPicked(true);
+    setUntouched(JSON.stringify([['', '', '', date, '', '', [], false, BLANK_SPLITS], null]));
+    submitting.current = false;
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleSubmit = (addAnother = false) => {
     if (submitting.current) return;
     const parsedAmount = parseFloat(amount);
     if (!parsedAmount || parsedAmount <= 0) {
@@ -354,13 +429,19 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     } else {
       addTransaction({ ...txData, date: new Date(date).toISOString() });
       toast.success('Transaction added');
+      if (addAnother) {
+        startNextEntry();
+        return;
+      }
     }
+    allowLeaving();
     goBack();
   };
 
   const handleDelete = () => {
     if (editingTemplate) {
       const undo = withUndo(() => deleteTemplate(editingTemplate.id));
+      allowLeaving();
       goBack();
       if (undo) toast.success('Template deleted', { action: { label: 'Undo', onClick: undo } });
       return;
@@ -369,10 +450,20 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
     // Cheap and fully reversible, so undo beats a confirm prompt here.
     const removed = deleteTransaction(existing.id);
     if (!removed) return;
+    allowLeaving();
     goBack();
     toast.success('Transaction deleted', {
       action: { label: 'Undo', onClick: () => restoreTransaction(removed) },
     });
+  };
+
+  const handleDuplicate = () => {
+    if (!existing) return;
+    const newId = addTransaction(duplicateOf(existing, new Date()));
+    toast.success('Copy added for today', {
+      action: { label: 'Undo', onClick: () => deleteTransaction(newId) },
+    });
+    goBack();
   };
 
   const toggleLabel = (labelId: string) => {
@@ -475,7 +566,13 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
           <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">
             {type === 'transfer' ? 'From account' : 'Account'}
           </Label>
-          <Select value={accountId} onValueChange={(v) => setAccountId(v ?? '')}>
+          <Select
+            value={accountId}
+            onValueChange={(v) => {
+              setAccountId(v ?? '');
+              setAccountPicked(true);
+            }}
+          >
             <SelectTrigger className="w-full">
               <SelectValue placeholder="Select account">
                 {accountOption(accounts.find((a) => a.id === accountId))}
@@ -615,32 +712,13 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
                 </p>
               </div>
             ) : (
-              <CategoryGrid>
-                {filteredCategories.map((cat) => {
-                  const selected = categoryId === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      data-selected={selected}
-                      onClick={() => setCategoryId(cat.id)}
-                      className={`flex flex-col items-center gap-1 rounded-sm border p-2 text-center transition-all ${
-                        selected
-                          ? 'ring-grad-primary border-transparent'
-                          : 'border-border bg-card hover:bg-muted'
-                      }`}
-                      style={selected ? { backgroundColor: `${cat.color}22` } : undefined}
-                    >
-                      <div
-                        className="flex h-8 w-8 items-center justify-center rounded-full"
-                        style={{ backgroundColor: cat.color }}
-                      >
-                        <CategoryIcon icon={cat.icon} size={16} color="white" />
-                      </div>
-                      <span className="line-clamp-2 text-[10px] leading-tight">{cat.name}</span>
-                    </button>
-                  );
-                })}
-              </CategoryGrid>
+              <CategoryPicker
+                key={type}
+                categories={filteredCategories}
+                selectedId={categoryId}
+                onSelect={setCategoryId}
+                frequentIds={frequentCategories}
+              />
             )}
           </div>
         )}
@@ -683,41 +761,34 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         {labels.length > 0 && (
           <div>
             <Label className="text-muted-foreground mb-1.5 block text-xs font-medium">Labels</Label>
-            <div className="flex flex-wrap gap-2">
-              {labels.map((label) => {
-                const active = selectedLabels.includes(label.id);
-                return (
-                  <button
-                    key={label.id}
-                    type="button"
-                    onClick={() => toggleLabel(label.id)}
-                    aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
-                      active
-                        ? 'text-foreground'
-                        : 'bg-muted text-muted-foreground border-transparent'
-                    }`}
-                    // Selected: a soft tint of the label's own colour with ink text, so a light
-                    // user colour (yellow, mint) stays readable.
-                    style={
-                      active
-                        ? {
-                            backgroundColor: `color-mix(in srgb, ${label.color} 18%, transparent)`,
-                            borderColor: label.color,
-                          }
-                        : undefined
-                    }
-                  >
-                    <span
-                      className="size-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: label.color }}
-                      aria-hidden="true"
-                    />
-                    {label.name}
-                  </button>
-                );
-              })}
-            </div>
+            <LabelPicker
+              labels={labels}
+              selectedIds={selectedLabels}
+              onToggle={toggleLabel}
+              frequentIds={frequentLabels}
+            />
+          </div>
+        )}
+
+        {existing && (
+          <div className="flex gap-2">
+            {/* Both work from the saved transaction, so not while there are changes to save. */}
+            <Button
+              variant="secondary"
+              onClick={handleDuplicate}
+              disabled={dirty}
+              className="flex-1"
+            >
+              <Copy /> Duplicate
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => navigate(`/add-template?from=${existing.id}`)}
+              disabled={dirty}
+              className="flex-1"
+            >
+              <BookmarkPlus /> Save as template
+            </Button>
           </div>
         )}
 
@@ -725,15 +796,31 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         {/* Glass bar spans the content column (after the desktop sidebar); the button keeps
             to the form's own width. */}
         <div className="glass-chrome fixed right-0 bottom-0 left-0 z-50 border-t border-[var(--glass-border)] px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] lg:left-60">
-          <Button onClick={handleSubmit} className="mx-auto flex w-full max-w-lg" size="lg">
-            {asTemplate
-              ? editingTemplate
-                ? 'Update template'
-                : 'Save template'
-              : existing
-                ? 'Update transaction'
-                : 'Add transaction'}
-          </Button>
+          <div className="mx-auto flex w-full max-w-lg gap-2">
+            {!asTemplate && !existing && (
+              <Button
+                variant="secondary"
+                onClick={() => handleSubmit(true)}
+                className="min-w-0 flex-auto px-3 max-[374px]:text-sm"
+                size="lg"
+              >
+                Save and add another
+              </Button>
+            )}
+            <Button
+              onClick={() => handleSubmit()}
+              className="min-w-0 flex-auto px-3 max-[374px]:text-sm"
+              size="lg"
+            >
+              {asTemplate
+                ? editingTemplate
+                  ? 'Update template'
+                  : 'Save template'
+                : existing
+                  ? 'Update transaction'
+                  : 'Add transaction'}
+            </Button>
+          </div>
         </div>
       </Main>
     </>

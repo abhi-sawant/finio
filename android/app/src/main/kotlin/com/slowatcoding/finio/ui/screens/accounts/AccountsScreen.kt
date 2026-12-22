@@ -170,7 +170,7 @@ fun AccountsScreen(nav: FinioNavigator) {
                 money,
                 compact,
                 transactionCount = { if (withCount) txCountByAccount[it.id] ?: 0 else 0 },
-                onClick = { nav.navigate(Routes.EditAccount(it.id)) },
+                onClick = { nav.navigate(Routes.Account(it.id)) },
                 onDelete = handleDelete,
                 onToggleArchive = handleToggleArchive,
             )

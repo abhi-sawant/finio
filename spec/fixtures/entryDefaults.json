@@ -1,0 +1,4982 @@
+{
+  "module": "entryDefaults",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "expense",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "bank"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "expense",
+        [
+          "closed"
+        ]
+      ],
+      "out": {
+        "accountId": "closed"
+      }
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "expense"
+      ],
+      "out": [
+        "food",
+        "fuel",
+        "gifts"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "income",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "savings"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "income",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "income"
+      ],
+      "out": [
+        "salary"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "transfer",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "bank",
+        "toAccountId": "cash"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "transfer",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ],
+        "transfer"
+      ],
+      "out": [
+        "xfer"
+      ]
+    },
+    {
+      "fn": "frequentLabelIds",
+      "name": "rows",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          }
+        ]
+      ],
+      "out": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "expense",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "bank"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "expense",
+        [
+          "closed"
+        ]
+      ],
+      "out": {
+        "accountId": "closed"
+      }
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "expense"
+      ],
+      "out": [
+        "food",
+        "fuel",
+        "gifts"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "income",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "savings"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "income",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "income"
+      ],
+      "out": [
+        "salary"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "transfer",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": {
+        "accountId": "bank",
+        "toAccountId": "cash"
+      }
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "transfer",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ],
+        "transfer"
+      ],
+      "out": [
+        "xfer"
+      ]
+    },
+    {
+      "fn": "frequentLabelIds",
+      "name": "reversed",
+      "args": [
+        [
+          {
+            "id": "t9",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "rent",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "c"
+            ],
+            "createdAt": "2026-06-01T06:00:09.000Z",
+            "recurringId": "r1"
+          },
+          {
+            "id": "t8",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:08.000Z",
+            "toAccountId": "closed"
+          },
+          {
+            "id": "t7",
+            "type": "transfer",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "xfer",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "n",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:07.000Z",
+            "toAccountId": "cash",
+            "merchant": "ATM"
+          },
+          {
+            "id": "t6",
+            "type": "income",
+            "amount": 100,
+            "accountId": "savings",
+            "categoryId": "salary",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "splits": [
+              {
+                "categoryId": "food",
+                "amount": 60
+              },
+              {
+                "categoryId": "gifts",
+                "amount": 40
+              }
+            ]
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "closed",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b",
+              "a"
+            ],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "fuel",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [
+              "b"
+            ],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          }
+        ]
+      ],
+      "out": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "expense",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "expense",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "empty",
+      "args": [
+        [],
+        "expense"
+      ],
+      "out": []
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "income",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "income",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "empty",
+      "args": [
+        [],
+        "income"
+      ],
+      "out": []
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "transfer",
+        [
+          "bank",
+          "savings",
+          "cash"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "lastUsedAccounts",
+      "name": "empty",
+      "args": [
+        [],
+        "transfer",
+        [
+          "closed"
+        ]
+      ],
+      "out": null
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "empty",
+      "args": [
+        [],
+        "transfer"
+      ],
+      "out": []
+    },
+    {
+      "fn": "frequentLabelIds",
+      "name": "empty",
+      "args": [
+        []
+      ],
+      "out": []
+    },
+    {
+      "fn": "frequentCategoryIds",
+      "name": "many",
+      "args": [
+        [
+          {
+            "id": "t10",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:10.000Z"
+          },
+          {
+            "id": "t11",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:11.000Z"
+          },
+          {
+            "id": "t12",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:12.000Z"
+          },
+          {
+            "id": "t13",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:13.000Z"
+          },
+          {
+            "id": "t14",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:14.000Z"
+          },
+          {
+            "id": "t15",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:15.000Z"
+          },
+          {
+            "id": "t16",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:16.000Z"
+          },
+          {
+            "id": "t17",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:17.000Z"
+          },
+          {
+            "id": "t18",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:18.000Z"
+          },
+          {
+            "id": "t19",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:19.000Z"
+          },
+          {
+            "id": "t20",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:20.000Z"
+          },
+          {
+            "id": "t21",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:21.000Z"
+          },
+          {
+            "id": "t22",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:22.000Z"
+          },
+          {
+            "id": "t23",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:23.000Z"
+          },
+          {
+            "id": "t24",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:24.000Z"
+          },
+          {
+            "id": "t25",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:25.000Z"
+          },
+          {
+            "id": "t26",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:26.000Z"
+          },
+          {
+            "id": "t27",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:27.000Z"
+          },
+          {
+            "id": "t28",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:28.000Z"
+          },
+          {
+            "id": "t29",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:29.000Z"
+          },
+          {
+            "id": "t30",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:30.000Z"
+          },
+          {
+            "id": "t31",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:31.000Z"
+          },
+          {
+            "id": "t32",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:32.000Z"
+          },
+          {
+            "id": "t33",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:33.000Z"
+          },
+          {
+            "id": "t34",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:34.000Z"
+          },
+          {
+            "id": "t35",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:35.000Z"
+          },
+          {
+            "id": "t36",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:36.000Z"
+          },
+          {
+            "id": "t37",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:37.000Z"
+          },
+          {
+            "id": "t38",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:38.000Z"
+          },
+          {
+            "id": "t39",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:39.000Z"
+          },
+          {
+            "id": "t40",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:40.000Z"
+          },
+          {
+            "id": "t41",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:41.000Z"
+          },
+          {
+            "id": "t42",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:42.000Z"
+          },
+          {
+            "id": "t43",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:43.000Z"
+          },
+          {
+            "id": "t44",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:44.000Z"
+          },
+          {
+            "id": "t45",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:45.000Z"
+          },
+          {
+            "id": "t46",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:46.000Z"
+          },
+          {
+            "id": "t47",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:47.000Z"
+          },
+          {
+            "id": "t48",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:48.000Z"
+          },
+          {
+            "id": "t49",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:49.000Z"
+          },
+          {
+            "id": "t50",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:50.000Z"
+          },
+          {
+            "id": "t51",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:51.000Z"
+          },
+          {
+            "id": "t52",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:52.000Z"
+          },
+          {
+            "id": "t53",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:53.000Z"
+          },
+          {
+            "id": "t54",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:54.000Z"
+          },
+          {
+            "id": "t55",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:55.000Z"
+          },
+          {
+            "id": "t56",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:56.000Z"
+          },
+          {
+            "id": "t57",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:57.000Z"
+          },
+          {
+            "id": "t58",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:58.000Z"
+          },
+          {
+            "id": "t59",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:59.000Z"
+          },
+          {
+            "id": "t60",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:60.000Z"
+          },
+          {
+            "id": "t61",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:61.000Z"
+          },
+          {
+            "id": "t62",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:62.000Z"
+          },
+          {
+            "id": "t63",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:63.000Z"
+          },
+          {
+            "id": "t64",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:64.000Z"
+          },
+          {
+            "id": "t65",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:65.000Z"
+          },
+          {
+            "id": "t66",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:66.000Z"
+          },
+          {
+            "id": "t67",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:67.000Z"
+          },
+          {
+            "id": "t68",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:68.000Z"
+          },
+          {
+            "id": "t69",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "old",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:69.000Z"
+          },
+          {
+            "id": "t70",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.000Z"
+          },
+          {
+            "id": "t71",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.001Z"
+          },
+          {
+            "id": "t72",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.002Z"
+          },
+          {
+            "id": "t73",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.003Z"
+          },
+          {
+            "id": "t74",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.004Z"
+          },
+          {
+            "id": "t75",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.005Z"
+          },
+          {
+            "id": "t76",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.006Z"
+          },
+          {
+            "id": "t77",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.007Z"
+          },
+          {
+            "id": "t78",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.008Z"
+          },
+          {
+            "id": "t79",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.009Z"
+          },
+          {
+            "id": "t80",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.010Z"
+          },
+          {
+            "id": "t81",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.011Z"
+          },
+          {
+            "id": "t82",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.012Z"
+          },
+          {
+            "id": "t83",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.013Z"
+          },
+          {
+            "id": "t84",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.014Z"
+          },
+          {
+            "id": "t85",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.015Z"
+          },
+          {
+            "id": "t86",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.016Z"
+          },
+          {
+            "id": "t87",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.017Z"
+          },
+          {
+            "id": "t88",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.018Z"
+          },
+          {
+            "id": "t89",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.019Z"
+          },
+          {
+            "id": "t90",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.020Z"
+          },
+          {
+            "id": "t91",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.021Z"
+          },
+          {
+            "id": "t92",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.022Z"
+          },
+          {
+            "id": "t93",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.023Z"
+          },
+          {
+            "id": "t94",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.024Z"
+          },
+          {
+            "id": "t95",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.025Z"
+          },
+          {
+            "id": "t96",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.026Z"
+          },
+          {
+            "id": "t97",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.027Z"
+          },
+          {
+            "id": "t98",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.028Z"
+          },
+          {
+            "id": "t99",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.029Z"
+          },
+          {
+            "id": "t100",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.030Z"
+          },
+          {
+            "id": "t101",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.031Z"
+          },
+          {
+            "id": "t102",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.032Z"
+          },
+          {
+            "id": "t103",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.033Z"
+          },
+          {
+            "id": "t104",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.034Z"
+          },
+          {
+            "id": "t105",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.035Z"
+          },
+          {
+            "id": "t106",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.036Z"
+          },
+          {
+            "id": "t107",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.037Z"
+          },
+          {
+            "id": "t108",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.038Z"
+          },
+          {
+            "id": "t109",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.039Z"
+          },
+          {
+            "id": "t110",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.040Z"
+          },
+          {
+            "id": "t111",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.041Z"
+          },
+          {
+            "id": "t112",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.042Z"
+          },
+          {
+            "id": "t113",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.043Z"
+          },
+          {
+            "id": "t114",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.044Z"
+          },
+          {
+            "id": "t115",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.045Z"
+          },
+          {
+            "id": "t116",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.046Z"
+          },
+          {
+            "id": "t117",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.047Z"
+          },
+          {
+            "id": "t118",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.048Z"
+          },
+          {
+            "id": "t119",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.049Z"
+          },
+          {
+            "id": "t120",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.050Z"
+          },
+          {
+            "id": "t121",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.051Z"
+          },
+          {
+            "id": "t122",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.052Z"
+          },
+          {
+            "id": "t123",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.053Z"
+          },
+          {
+            "id": "t124",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.054Z"
+          },
+          {
+            "id": "t125",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.055Z"
+          },
+          {
+            "id": "t126",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.056Z"
+          },
+          {
+            "id": "t127",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.057Z"
+          },
+          {
+            "id": "t128",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.058Z"
+          },
+          {
+            "id": "t129",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.059Z"
+          },
+          {
+            "id": "t130",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.060Z"
+          },
+          {
+            "id": "t131",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.061Z"
+          },
+          {
+            "id": "t132",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.062Z"
+          },
+          {
+            "id": "t133",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.063Z"
+          },
+          {
+            "id": "t134",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.064Z"
+          },
+          {
+            "id": "t135",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.065Z"
+          },
+          {
+            "id": "t136",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.066Z"
+          },
+          {
+            "id": "t137",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.067Z"
+          },
+          {
+            "id": "t138",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.068Z"
+          },
+          {
+            "id": "t139",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.069Z"
+          },
+          {
+            "id": "t140",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.070Z"
+          },
+          {
+            "id": "t141",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.071Z"
+          },
+          {
+            "id": "t142",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.072Z"
+          },
+          {
+            "id": "t143",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.073Z"
+          },
+          {
+            "id": "t144",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.074Z"
+          },
+          {
+            "id": "t145",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.075Z"
+          },
+          {
+            "id": "t146",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.076Z"
+          },
+          {
+            "id": "t147",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.077Z"
+          },
+          {
+            "id": "t148",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.078Z"
+          },
+          {
+            "id": "t149",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.079Z"
+          },
+          {
+            "id": "t150",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.080Z"
+          },
+          {
+            "id": "t151",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.081Z"
+          },
+          {
+            "id": "t152",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.082Z"
+          },
+          {
+            "id": "t153",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.083Z"
+          },
+          {
+            "id": "t154",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.084Z"
+          },
+          {
+            "id": "t155",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.085Z"
+          },
+          {
+            "id": "t156",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.086Z"
+          },
+          {
+            "id": "t157",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.087Z"
+          },
+          {
+            "id": "t158",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.088Z"
+          },
+          {
+            "id": "t159",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.089Z"
+          },
+          {
+            "id": "t160",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.090Z"
+          },
+          {
+            "id": "t161",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.091Z"
+          },
+          {
+            "id": "t162",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.092Z"
+          },
+          {
+            "id": "t163",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.093Z"
+          },
+          {
+            "id": "t164",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.094Z"
+          },
+          {
+            "id": "t165",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.095Z"
+          },
+          {
+            "id": "t166",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.096Z"
+          },
+          {
+            "id": "t167",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.097Z"
+          },
+          {
+            "id": "t168",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "y",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.098Z"
+          },
+          {
+            "id": "t169",
+            "type": "expense",
+            "amount": 100,
+            "accountId": "bank",
+            "categoryId": "x",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-07-01T06:00:00.099Z"
+          }
+        ],
+        "expense"
+      ],
+      "out": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [],
+        [],
+        3
+      ],
+      "out": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "e",
+          "zzz",
+          "b"
+        ],
+        [],
+        3
+      ],
+      "out": [
+        "e",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "e",
+          "b"
+        ],
+        [
+          "f",
+          "e"
+        ],
+        3
+      ],
+      "out": [
+        "e",
+        "b",
+        "f"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "e",
+          "b"
+        ],
+        [
+          "f"
+        ],
+        5
+      ],
+      "out": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "e",
+          "b"
+        ],
+        [
+          "f"
+        ],
+        4
+      ],
+      "out": [
+        "e",
+        "b",
+        "a",
+        "f"
+      ]
+    },
+    {
+      "fn": "shortList",
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ],
+        [
+          "f",
+          "e",
+          "d",
+          "c"
+        ],
+        [
+          "a"
+        ],
+        2
+      ],
+      "out": [
+        "f",
+        "a"
+      ]
+    },
+    {
+      "fn": "duplicateOf",
+      "args": [
+        {
+          "id": "t5",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T06:00:05.000Z",
+          "splits": [
+            {
+              "categoryId": "food",
+              "amount": 60
+            },
+            {
+              "categoryId": "gifts",
+              "amount": 40
+            }
+          ]
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "",
+        "note": "",
+        "labels": [],
+        "splits": [
+          {
+            "categoryId": "food",
+            "amount": 60
+          },
+          {
+            "categoryId": "gifts",
+            "amount": 40
+          }
+        ],
+        "date": "2026-06-15T12:00:00.000Z"
+      }
+    },
+    {
+      "fn": "templateFieldsOf",
+      "args": [
+        {
+          "id": "t5",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [],
+          "createdAt": "2026-06-01T06:00:05.000Z",
+          "splits": [
+            {
+              "categoryId": "food",
+              "amount": 60
+            },
+            {
+              "categoryId": "gifts",
+              "amount": 40
+            }
+          ]
+        }
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "bank",
+        "categoryId": "",
+        "note": "",
+        "labels": [],
+        "splits": [
+          {
+            "categoryId": "food",
+            "amount": 60
+          },
+          {
+            "categoryId": "gifts",
+            "amount": 40
+          }
+        ]
+      }
+    },
+    {
+      "fn": "duplicateOf",
+      "args": [
+        {
+          "id": "t7",
+          "type": "transfer",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "xfer",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "n",
+          "labels": [],
+          "createdAt": "2026-06-01T06:00:07.000Z",
+          "toAccountId": "cash",
+          "merchant": "ATM"
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "type": "transfer",
+        "amount": 100,
+        "accountId": "bank",
+        "toAccountId": "cash",
+        "categoryId": "xfer",
+        "note": "n",
+        "merchant": "ATM",
+        "labels": [],
+        "date": "2026-06-15T12:00:00.000Z"
+      }
+    },
+    {
+      "fn": "templateFieldsOf",
+      "args": [
+        {
+          "id": "t7",
+          "type": "transfer",
+          "amount": 100,
+          "accountId": "bank",
+          "categoryId": "xfer",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "n",
+          "labels": [],
+          "createdAt": "2026-06-01T06:00:07.000Z",
+          "toAccountId": "cash",
+          "merchant": "ATM"
+        }
+      ],
+      "out": {
+        "type": "transfer",
+        "amount": 100,
+        "accountId": "bank",
+        "toAccountId": "cash",
+        "categoryId": "xfer",
+        "note": "n",
+        "merchant": "ATM",
+        "labels": []
+      }
+    },
+    {
+      "fn": "duplicateOf",
+      "args": [
+        {
+          "id": "t9",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "savings",
+          "categoryId": "rent",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [
+            "c"
+          ],
+          "createdAt": "2026-06-01T06:00:09.000Z",
+          "recurringId": "r1"
+        },
+        "2026-06-15T12:00:00.000Z"
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "savings",
+        "categoryId": "rent",
+        "note": "",
+        "labels": [
+          "c"
+        ],
+        "date": "2026-06-15T12:00:00.000Z"
+      }
+    },
+    {
+      "fn": "templateFieldsOf",
+      "args": [
+        {
+          "id": "t9",
+          "type": "expense",
+          "amount": 100,
+          "accountId": "savings",
+          "categoryId": "rent",
+          "date": "2026-06-01T06:00:00.000Z",
+          "note": "",
+          "labels": [
+            "c"
+          ],
+          "createdAt": "2026-06-01T06:00:09.000Z",
+          "recurringId": "r1"
+        }
+      ],
+      "out": {
+        "type": "expense",
+        "amount": 100,
+        "accountId": "savings",
+        "categoryId": "rent",
+        "note": "",
+        "labels": [
+          "c"
+        ]
+      }
+    }
+  ]
+}

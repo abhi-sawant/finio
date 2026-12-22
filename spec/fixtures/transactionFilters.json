@@ -1,0 +1,743 @@
+{
+  "module": "transactionFilters",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "sortTransactions",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 500.5,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-05-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 9,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T08:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z"
+          }
+        ],
+        "newest"
+      ],
+      "out": [
+        "t5",
+        "t3",
+        "t4",
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "fn": "isAmountSort",
+      "args": [
+        "newest"
+      ],
+      "out": false
+    },
+    {
+      "fn": "TRANSACTION_SORT_LABELS",
+      "args": [
+        "newest"
+      ],
+      "out": "Newest first"
+    },
+    {
+      "fn": "sortTransactions",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 500.5,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-05-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 9,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T08:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z"
+          }
+        ],
+        "oldest"
+      ],
+      "out": [
+        "t2",
+        "t1",
+        "t4",
+        "t3",
+        "t5"
+      ]
+    },
+    {
+      "fn": "isAmountSort",
+      "args": [
+        "oldest"
+      ],
+      "out": false
+    },
+    {
+      "fn": "TRANSACTION_SORT_LABELS",
+      "args": [
+        "oldest"
+      ],
+      "out": "Oldest first"
+    },
+    {
+      "fn": "sortTransactions",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 500.5,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-05-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 9,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T08:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z"
+          }
+        ],
+        "highest"
+      ],
+      "out": [
+        "t2",
+        "t3",
+        "t4",
+        "t1",
+        "t5"
+      ]
+    },
+    {
+      "fn": "isAmountSort",
+      "args": [
+        "highest"
+      ],
+      "out": true
+    },
+    {
+      "fn": "TRANSACTION_SORT_LABELS",
+      "args": [
+        "highest"
+      ],
+      "out": "Highest amount"
+    },
+    {
+      "fn": "sortTransactions",
+      "args": [
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 500.5,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-05-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "expense",
+            "amount": 50,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z"
+          },
+          {
+            "id": "t5",
+            "type": "expense",
+            "amount": 9,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T08:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z"
+          }
+        ],
+        "lowest"
+      ],
+      "out": [
+        "t5",
+        "t3",
+        "t4",
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "fn": "isAmountSort",
+      "args": [
+        "lowest"
+      ],
+      "out": true
+    },
+    {
+      "fn": "TRANSACTION_SORT_LABELS",
+      "args": [
+        "lowest"
+      ],
+      "out": "Lowest amount"
+    },
+    {
+      "fn": "isAmountInRange",
+      "args": [
+        100,
+        null,
+        null
+      ],
+      "out": true
+    },
+    {
+      "fn": "isAmountInRange",
+      "args": [
+        100,
+        100,
+        100
+      ],
+      "out": true
+    },
+    {
+      "fn": "isAmountInRange",
+      "args": [
+        100,
+        100.01,
+        null
+      ],
+      "out": false
+    },
+    {
+      "fn": "isAmountInRange",
+      "args": [
+        100,
+        null,
+        99.99
+      ],
+      "out": false
+    },
+    {
+      "fn": "isAmountInRange",
+      "args": [
+        100,
+        200,
+        50
+      ],
+      "out": false
+    },
+    {
+      "fn": "QUICK_RANGES",
+      "args": [
+        "this-month"
+      ],
+      "out": "This month"
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2026-06-15T06:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-06-01",
+        "to": "2026-06-30"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2026-06-15T06:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2026-05-25",
+        "to": "2026-06-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2026-01-02T19:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-01-01",
+        "to": "2026-01-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2026-01-02T19:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2025-12-25",
+        "to": "2026-01-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2024-03-31T18:29:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2024-03-01",
+        "to": "2024-03-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-month",
+        "2024-03-31T18:29:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2024-03-25",
+        "to": "2024-04-24"
+      }
+    },
+    {
+      "fn": "QUICK_RANGES",
+      "args": [
+        "last-month"
+      ],
+      "out": "Last month"
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2026-06-15T06:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-05-01",
+        "to": "2026-05-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2026-06-15T06:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2026-04-25",
+        "to": "2026-05-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2026-01-02T19:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2025-12-01",
+        "to": "2025-12-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2026-01-02T19:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2025-11-25",
+        "to": "2025-12-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2024-03-31T18:29:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2024-02-01",
+        "to": "2024-02-29"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-month",
+        "2024-03-31T18:29:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2024-02-25",
+        "to": "2024-03-24"
+      }
+    },
+    {
+      "fn": "QUICK_RANGES",
+      "args": [
+        "last-90-days"
+      ],
+      "out": "Last 90 days"
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2026-06-15T06:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-03-18",
+        "to": "2026-06-15"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2026-06-15T06:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2026-03-18",
+        "to": "2026-06-15"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2026-01-02T19:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2025-10-06",
+        "to": "2026-01-03"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2026-01-02T19:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2025-10-06",
+        "to": "2026-01-03"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2024-03-31T18:29:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2024-01-02",
+        "to": "2024-03-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "last-90-days",
+        "2024-03-31T18:29:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2024-01-02",
+        "to": "2024-03-31"
+      }
+    },
+    {
+      "fn": "QUICK_RANGES",
+      "args": [
+        "this-year"
+      ],
+      "out": "This year"
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2026-06-15T06:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2026-06-15T06:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2026-01-25",
+        "to": "2027-01-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2026-01-02T19:30:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2026-01-02T19:30:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2025-01-25",
+        "to": "2026-01-24"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2024-03-31T18:29:00.000Z",
+        1
+      ],
+      "out": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      }
+    },
+    {
+      "fn": "quickRangeDays",
+      "args": [
+        "this-year",
+        "2024-03-31T18:29:00.000Z",
+        25
+      ],
+      "out": {
+        "from": "2024-01-25",
+        "to": "2025-01-24"
+      }
+    },
+    {
+      "fn": "dateRangeLabel",
+      "args": [
+        "",
+        ""
+      ],
+      "out": "All time"
+    },
+    {
+      "fn": "dateRangeLabel",
+      "args": [
+        "2026-06-01",
+        ""
+      ],
+      "out": "Since 1 Jun 2026"
+    },
+    {
+      "fn": "dateRangeLabel",
+      "args": [
+        "",
+        "2026-06-30"
+      ],
+      "out": "Until 30 Jun 2026"
+    },
+    {
+      "fn": "dateRangeLabel",
+      "args": [
+        "2026-06-01",
+        "2026-06-30"
+      ],
+      "out": "1 Jun 2026 – 30 Jun 2026"
+    },
+    {
+      "fn": "dateRangeLabel",
+      "args": [
+        "2026-06-01",
+        "2026-06-01"
+      ],
+      "out": "1 Jun 2026"
+    }
+  ]
+}

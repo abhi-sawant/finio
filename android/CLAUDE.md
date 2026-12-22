@@ -44,7 +44,8 @@ android/
 │       ├── model/      Model.kt (every domain type, wire names), FinioJson
 │       ├── store/      FinanceStore (all actions, atomic), Persistence (encode/decodePersisted, v1→v19
 │       │               migrations), Balance, Recurring, AppLockState, UnhidePinState, AuthState, BackupCryptoState
-│       ├── calc/       Calculations, Analytics, Forecast, Insights, Merchants, NetWorth
+│       ├── calc/       Calculations, Analytics, Forecast, Insights, Merchants, NetWorth,
+│       │               EntryDefaults, TransactionFilters, AccountHistory
 │       ├── period/     Period (financial months, monthStartDay), DateExtras
 │       ├── loan/ deposit/ rules/ (JsRegex) importing/ (ImportValidation)
 │       ├── notify/     Notifications (selection), NotificationSchedule (pure builder)
@@ -199,6 +200,12 @@ entry) — a screen that deletes its own entity just calls `nav.back()`.
 — never a hand-rolled AlertDialog. Long-press row menus: `Modifier.longPressable(onClick, onLongClick)`
 + `ActionMenu(onDismissRequest, listOf(MenuAction(…)))` from `ui/common/LongPress.kt`.
 
+A form with something to lose uses `rememberUnsavedGuard(dirty, leave)` (`ui/common/UnsavedGuard.kt`):
+it catches the system back, and its result goes to `BackButton(nav, onBack = …)`.
+
+**Pickers.** `CategoryPicker` (`ui/components`) and `LabelPicker` (`ui/screens/labels`) show the most
+used first with the rest behind "More"; pass them core `frequentCategoryIds` / `frequentLabelIds`.
+
 **Chrome hooks.** Transactions' bulk-selection mode: `SuppressFab(active = selecting)` (ui/shell).
 
 **Loading / empty.** `PageLoader()`, `SectionLoader()`, `Spinner()` (ui/common/Loading.kt);
@@ -323,6 +330,9 @@ ported from `web/src/themes/*.css`
 - **Hold the `LaunchTarget` until the gates lift.** Never navigate from `MainActivity`, the lock
   screen or onboarding; `AppShell` consumes `pendingLaunch`. Parse intents only when
   `savedInstanceState == null` (and in `onNewIntent`) or a rotation replays the share.
+- **Onboarding has a small NavHost of its own** (`OnboardingScreen.kt`): "I have a backup" may need the
+  sign-in screens before `AppShell` exists. The wizard sits at `Routes.Dashboard` there, so the auth
+  screens' "go Home" returns to it, and a signed-in wizard opens on its restore step.
 - **The NavGraph is built once** (`remember(navController)` in FinioRoot). Rebuilding it inside the gated
   branch would hand `NavController.setGraph` a fresh graph on every unlock, which can reset the
   back stack; building it above the gates is what makes lock → unlock land on the same screen.

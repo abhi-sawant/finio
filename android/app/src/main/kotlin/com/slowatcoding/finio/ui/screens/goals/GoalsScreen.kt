@@ -30,10 +30,10 @@ import com.slowatcoding.finio.core.calc.GoalStatus
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.computeGoalStatus
 import com.slowatcoding.finio.core.data.COLOR_PALETTE
-import com.slowatcoding.finio.core.format.formatDayMonth
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.core.format.localDayKey
 import com.slowatcoding.finio.core.format.todayKey
+import com.slowatcoding.finio.core.js.finioZone
 import com.slowatcoding.finio.core.js.localDate
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
@@ -71,6 +71,7 @@ import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.mudra.ThreadProgressBar
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
+import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.screens.budgets.CardIconAction
 import com.slowatcoding.finio.ui.screens.budgets.ColorSwatches
 import com.slowatcoding.finio.ui.screens.budgets.DisclosurePanel
@@ -97,7 +98,8 @@ private const val NO_ACCOUNT = "__none__"
 
 private enum class ContributionMode { Add, Withdraw }
 
-private data class ContributionTarget(val goal: Goal, val mode: ContributionMode)
+/** [entry] is the contribution being changed, or null for a new one. */
+private data class ContributionTarget(val goal: Goal, val mode: ContributionMode, val entry: GoalContribution? = null)
 
 private fun LocalDate.toIsoStartOfDay(): String = localDate(year, monthValue - 1, dayOfMonth).toIso()
 
@@ -132,11 +134,16 @@ fun GoalsScreen(nav: FinioNavigator) {
     // Rebuilt from ids after a rotation, so it always shows the goal as it is now.
     var contributionGoal by rememberSaveable(
         stateSaver = Saver<ContributionTarget?, ArrayList<String>>(
-            save = { t -> t?.let { arrayListOf(it.goal.id, it.mode.name) } },
-            restore = { (id, mode) -> goals.find { it.id == id }?.let { ContributionTarget(it, ContributionMode.valueOf(mode)) } },
+            save = { t -> t?.let { arrayListOf(it.goal.id, it.mode.name, it.entry?.id ?: "") } },
+            restore = { (id, mode, entryId) ->
+                goals.find { it.id == id }?.let { goal ->
+                    ContributionTarget(goal, ContributionMode.valueOf(mode), contributions.find { it.id == entryId })
+                }
+            },
         ),
     ) { mutableStateOf(null) }
     var contributionAmount by rememberSaveable { mutableStateOf("") }
+    var contributionDate by rememberSaveable { mutableStateOf(LocalDate.parse(todayKey())) }
     var contributionNote by rememberSaveable { mutableStateOf("") }
 
     val openAccounts = remember(accounts) { activeAccounts(accounts) }
@@ -213,10 +220,26 @@ fun GoalsScreen(nav: FinioNavigator) {
     fun openContribution(goal: Goal, mode: ContributionMode) {
         contributionGoal = ContributionTarget(goal, mode)
         contributionAmount = ""
+        contributionDate = LocalDate.parse(todayKey())
         contributionNote = ""
     }
 
-    val withdrawLimit = contributionGoal?.let { t -> max(0.0, statuses.find { it.goal.id == t.goal.id }?.current ?: 0.0) } ?: 0.0
+    fun openContributionEdit(goal: Goal, entry: GoalContribution) {
+        // Posted by a rule: the money is a transaction, and changing that one changes this too.
+        val transactionId = entry.transactionId
+        if (!transactionId.isNullOrEmpty()) {
+            nav.navigate(Routes.EditTransaction(transactionId))
+            return
+        }
+        contributionGoal = ContributionTarget(goal, if (entry.amount < 0) ContributionMode.Withdraw else ContributionMode.Add, entry)
+        contributionAmount = jsNumberString(abs(entry.amount))
+        contributionDate = LocalDate.parse(localDayKey(entry.date))
+        contributionNote = entry.note
+    }
+
+    val withdrawLimit = contributionGoal?.let { t ->
+        max(0.0, (statuses.find { it.goal.id == t.goal.id }?.current ?: 0.0) - (t.entry?.amount ?: 0.0))
+    } ?: 0.0
 
     fun handleContributionSubmit() {
         val target = contributionGoal ?: return
@@ -232,14 +255,30 @@ fun GoalsScreen(nav: FinioNavigator) {
             )
             return
         }
-        store.addContribution(
-            NewContribution(
-                goalId = target.goal.id,
-                amount = if (target.mode == ContributionMode.Withdraw) -parsed else parsed,
-                date = nowInstant().toIso(),
-                note = cleanText(contributionNote, MAX_NOTE_LENGTH),
-            ),
-        )
+        val entry = target.entry
+        val signed = if (target.mode == ContributionMode.Withdraw) -parsed else parsed
+        val now = nowInstant().toIso()
+        val dayKey = contributionDate.toString()
+        // Keep the time of day of an entry whose date didn't change, and today's for a new one.
+        val date = when (dayKey) {
+            entry?.let { localDayKey(it.date) } -> entry!!.date
+            localDayKey(now) -> now
+            else -> contributionDate.atTime(12, 0).atZone(finioZone).toInstant().toIso()
+        }
+        val cleanNote = cleanText(contributionNote, MAX_NOTE_LENGTH)
+        if (entry != null) {
+            // What the goal would hold without this entry. Negative when later withdrawals rely on it.
+            val others = contributions.filter { it.goalId == target.goal.id && it.id != entry.id }.sumOf { it.amount }
+            if (others + signed < -0.005) {
+                toast.error("More has been withdrawn since. Enter at least ${money(-others)}")
+                return
+            }
+            store.updateContribution(entry.id, amount = signed, date = date, note = cleanNote)
+            toast.success(if (target.mode == ContributionMode.Withdraw) "Withdrawal updated" else "Contribution updated")
+            contributionGoal = null
+            return
+        }
+        store.addContribution(NewContribution(goalId = target.goal.id, amount = signed, date = date, note = cleanNote))
         toast.success(if (target.mode == ContributionMode.Withdraw) "Withdrawal logged" else "Contribution added")
         contributionGoal = null
     }
@@ -321,7 +360,8 @@ fun GoalsScreen(nav: FinioNavigator) {
                     GoalCard(
                         status = status,
                         linkedAccountName = goal.linkedAccountId?.let { id -> accounts.find { it.id == id }?.name },
-                        contributions = contributions.filter { it.goalId == goal.id },
+                        contributions = contributions.filter { it.goalId == goal.id }.sortedByDescending { it.date },
+                        onEditContribution = { openContributionEdit(goal, it) },
                         money = money,
                         expanded = expandedId == goal.id,
                         onToggleHistory = { expandedId = if (expandedId == goal.id) null else goal.id },
@@ -353,7 +393,10 @@ fun GoalsScreen(nav: FinioNavigator) {
         val withdraw = target.mode == ContributionMode.Withdraw
         FinioDialog(
             onDismissRequest = { contributionGoal = null },
-            title = "${if (withdraw) "Withdraw from" else "Add funds to"} ${target.goal.name}",
+            title = when {
+                target.entry != null -> if (withdraw) "Edit withdrawal from" else "Edit contribution to"
+                else -> if (withdraw) "Withdraw from" else "Add funds to"
+            } + " ${target.goal.name}",
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 NumberPad(contributionAmount, { contributionAmount = it })
@@ -364,6 +407,12 @@ fun GoalsScreen(nav: FinioNavigator) {
                         color = colors.mutedForeground,
                     )
                 }
+                FinioDatePicker(
+                    contributionDate,
+                    { contributionDate = it },
+                    Modifier.fillMaxWidth(),
+                    maxDate = LocalDate.parse(todayKey()),
+                )
                 FinioTextField(
                     contributionNote,
                     { contributionNote = stripLeading(it).take(MAX_NOTE_LENGTH) },
@@ -371,7 +420,11 @@ fun GoalsScreen(nav: FinioNavigator) {
                     placeholder = "Note (optional)",
                 )
                 FormActions(
-                    if (withdraw) "Withdraw" else "Add",
+                    when {
+                        target.entry != null -> "Save changes"
+                        withdraw -> "Withdraw"
+                        else -> "Add"
+                    },
                     ::handleContributionSubmit,
                     { contributionGoal = null },
                     cancelVariant = ButtonVariant.Secondary,
@@ -394,6 +447,7 @@ private fun GoalCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onDeleteContribution: (String) -> Unit,
+    onEditContribution: (GoalContribution) -> Unit,
 ) {
     val colors = FinioTheme.colors
     val goal = status.goal
@@ -444,7 +498,10 @@ private fun GoalCard(
                 } else {
                     contributions.forEach { c ->
                         LedgerRow(
-                            date = formatDayMonth(c.date),
+                            date = formatShortDate(c.date),
+                            dateWidth = 72.dp,
+                            onEdit = { onEditContribution(c) },
+                            editLabel = if (c.transactionId.isNullOrEmpty()) "Edit contribution" else "Edit the transaction behind this",
                             label = c.note.ifEmpty { if (c.amount < 0) "Withdrawal" else "Contribution" },
                             amount = (if (c.amount < 0) "-" else "+") + money(abs(c.amount), compact = true),
                             negative = c.amount < 0,

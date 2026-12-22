@@ -1,7 +1,7 @@
 import { useUnhidePinStore } from '@/store/useUnhidePinStore';
 import { useAppLockStore } from '@/store/useAppLockStore';
 import { isUnhideProtected } from '@/utils/unhidePin';
-import { startOfDay } from 'date-fns';
+import { parseISO, startOfDay } from 'date-fns';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import {
@@ -38,9 +38,11 @@ import {
 } from '@/utils/deposit';
 import { isUpcoming } from '@/utils/ledger';
 import {
-  calculateEmi,
+  buildAmortizationSchedule,
   loanInstallmentAmount,
+  loanRuleAmount,
   loanScheduleInput,
+  loanTermsOn,
   maxPrepayment,
   syncLoanRules,
 } from '@/utils/loan';
@@ -1230,6 +1232,29 @@ export const useFinanceStore = create<FinanceStore>()(
         return contribution.id;
       },
 
+      updateContribution: (id, updates) => {
+        set((state) => {
+          const entry = state.goalContributions.find((c) => c.id === id);
+          if (!entry) return state;
+          const next = { ...entry };
+          if (updates.note !== undefined) next.note = cleanText(updates.note, MAX_NOTE_LENGTH);
+          // One a rule posted takes its amount and date from its transaction.
+          const own = !entry.transactionId;
+          if (own && updates.date) next.date = updates.date;
+          if (own && updates.amount !== undefined && Number.isFinite(updates.amount)) {
+            const others = state.goalContributions
+              .filter((c) => c.goalId === entry.goalId && c.id !== id)
+              .reduce((sum, c) => sum + c.amount, 0);
+            // Neither a withdrawal nor a smaller contribution may leave the goal below zero.
+            const amount = roundMoney(Math.max(updates.amount, -others));
+            if (amount !== 0) next.amount = amount;
+          }
+          return {
+            goalContributions: state.goalContributions.map((c) => (c.id === id ? next : c)),
+          };
+        });
+      },
+
       deleteContribution: (id) => {
         const contribution = get().goalContributions.find((c) => c.id === id);
         if (!contribution) return null;
@@ -1392,11 +1417,11 @@ export const useFinanceStore = create<FinanceStore>()(
       addLoan: (loanData, { logPastEmis = false } = {}) => {
         const now = new Date();
         const createdAt = now.toISOString();
-        const emi = calculateEmi(loanData.principal, loanData.interestRate, loanData.tenureMonths);
+        const schedule = buildAmortizationSchedule({ ...loanData, prepayments: [] });
         const recurring: RecurringTransaction = {
           id: generateUUID(),
           type: 'expense',
-          amount: emi,
+          amount: loanTermsOn(loanData, parseISO(loanData.startDate)).emi,
           accountId: loanData.accountId,
           categoryId: loanData.categoryId,
           note: `EMI — ${loanData.name}`,
@@ -1405,7 +1430,7 @@ export const useFinanceStore = create<FinanceStore>()(
           startDate: loanData.startDate,
           // The term itself caps the EMI at origination; early payoff instead pauses it via
           // `setLoanClosed`, since prepayments aren't something a recurring rule knows about.
-          maxOccurrences: loanData.tenureMonths,
+          maxOccurrences: schedule.length || loanData.tenureMonths,
           occurrenceCount: 0,
           lastRunDate: null,
           createdAt,
@@ -1429,7 +1454,8 @@ export const useFinanceStore = create<FinanceStore>()(
         };
         set((state) => ({
           loans: [...state.loans, loan],
-          recurring: [...state.recurring, recurring],
+          // Charges the EMI in force now, which a rate change may already have moved.
+          recurring: [...state.recurring, ...syncLoanRules([recurring], [loan], [])],
         }));
         return loan.id;
       },
@@ -1447,7 +1473,7 @@ export const useFinanceStore = create<FinanceStore>()(
                 r.id === next.recurringId
                   ? {
                       ...r,
-                      amount: calculateEmi(next.principal, next.interestRate, next.tenureMonths),
+                      amount: loanRuleAmount(next, r.occurrenceCount + 1),
                       accountId: next.accountId,
                       categoryId: next.categoryId,
                       startDate: next.startDate,

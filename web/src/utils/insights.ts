@@ -97,7 +97,7 @@ const AMOUNT_TOLERANCE = 0.05;
 /** Absolute slack for small amounts, where 5% is less than a rupee or two. */
 const AMOUNT_TOLERANCE_FLOOR = 2;
 
-/** Day gaps that read as a given cadence. Fortnightly and quarterly have no rule frequency. */
+/** Day gaps that read as a given cadence. Fortnightly and quarterly ones aren't suggested. */
 const CADENCE_WINDOWS: Array<{ frequency: RecurrenceFrequency; min: number; max: number }> = [
   { frequency: 'weekly', min: 6, max: 8 },
   { frequency: 'monthly', min: 26, max: 35 },

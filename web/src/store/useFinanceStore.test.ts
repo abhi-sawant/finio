@@ -2319,3 +2319,71 @@ describe('linked pairs stay together', () => {
     expect(store().processRecurring()).toHaveLength(1);
   });
 });
+
+describe('updateContribution', () => {
+  const setup = () => {
+    const s = useFinanceStore.getState();
+    const goalId = s.addGoal({ name: 'Trip', icon: 'plane', color: '#000', targetAmount: 1000 });
+    const date = '2026-01-05T06:00:00.000Z';
+    const inId = s.addContribution({ goalId, amount: 500, date, note: '' });
+    const outId = s.addContribution({ goalId, amount: -300, date, note: '' });
+    const find = (id: string) =>
+      useFinanceStore.getState().goalContributions.find((c) => c.id === id)!;
+    return { goalId, inId, outId, find };
+  };
+
+  it('changes the amount, date and note', () => {
+    const { inId, find } = setup();
+    const date = '2025-12-01T06:00:00.000Z';
+    useFinanceStore.getState().updateContribution(inId, { amount: 700, date, note: ' gift ' });
+    expect(find(inId)).toMatchObject({ amount: 700, date, note: 'gift' });
+  });
+
+  it('never leaves the goal below zero', () => {
+    const { inId, outId, find } = setup();
+    useFinanceStore.getState().updateContribution(outId, { amount: -900 });
+    expect(find(outId).amount).toBe(-500);
+    useFinanceStore.getState().updateContribution(inId, { amount: 100 });
+    expect(find(inId).amount).toBe(500);
+  });
+
+  it('leaves the amount and date of one a rule posted alone', () => {
+    const { goalId, find } = setup();
+    const s = useFinanceStore.getState();
+    const date = '2026-01-06T06:00:00.000Z';
+    const id = s.addContribution({ goalId, amount: 50, date, note: '', transactionId: 't' });
+    s.updateContribution(id, { amount: 60, date: '2026-01-01T06:00:00.000Z', note: 'x' });
+    expect(find(id)).toMatchObject({ amount: 50, date, note: 'x' });
+  });
+});
+
+describe('a loan on the bank’s own terms', () => {
+  it('charges the EMI in force on each date', () => {
+    const now = new Date();
+    const month = (offset: number) =>
+      new Date(now.getFullYear(), now.getMonth() + offset, 1).toISOString();
+    const accountId = useFinanceStore.getState().addAccount({
+      name: 'Bank',
+      type: 'savings',
+      color: '#000',
+      icon: 'landmark',
+      balance: 500000,
+    });
+    useFinanceStore.getState().addLoan(
+      {
+        name: 'Home',
+        principal: 100000,
+        interestRate: 12,
+        tenureMonths: 24,
+        startDate: month(-3),
+        emi: 4750,
+        rateChanges: [{ date: month(-1), interestRate: 13, emi: 5000 }],
+        accountId,
+        categoryId: 'cat-27',
+      },
+      { logPastEmis: true },
+    );
+    const posted = useFinanceStore.getState().processRecurring();
+    expect(posted.map((t) => t.amount)).toEqual([4750, 4750, 5000, 5000]);
+  });
+});

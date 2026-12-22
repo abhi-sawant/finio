@@ -366,6 +366,12 @@ const variants: Record<string, Row[]> = {
   ],
   recurring: [
     recurring,
+    { ...recurring, interval: 3 },
+    { ...recurring, interval: 1 },
+    { ...recurring, interval: 2.7 },
+    { ...recurring, interval: 0 },
+    { ...recurring, interval: '3' },
+    { ...recurring, interval: 500 },
     {
       ...recurring,
       type: 'transfer',
@@ -494,6 +500,21 @@ const variants: Record<string, Row[]> = {
     without(loan, 'categoryId'),
     without(loan, 'name'),
     { ...loan, closedAt: 'x' },
+    { ...loan, emi: 5000, rateChanges: [] },
+    { ...loan, emi: 0, rateChanges: 'x' },
+    {
+      ...loan,
+      emi: '5000',
+      rateChanges: [
+        { date: T1, interestRate: 9, emi: 5200 },
+        { date: T0, interestRate: 8.5 },
+        { date: 'x', interestRate: 9 },
+        { date: T1, interestRate: -1 },
+        { date: T1 },
+        { date: T1, interestRate: 0, emi: -4 },
+        null,
+      ],
+    },
   ],
   loanPrepayments: [
     prepayment,

@@ -20,6 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +32,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.slowatcoding.finio.core.calc.activeAccounts
 import com.slowatcoding.finio.core.calc.findTransferCategory
+import com.slowatcoding.finio.core.calc.frequentLabelIds
 import com.slowatcoding.finio.core.calc.isCategoryValidForType
 import com.slowatcoding.finio.core.calc.miscLast
 import com.slowatcoding.finio.core.format.formatShortDate
@@ -45,11 +48,17 @@ import com.slowatcoding.finio.core.model.RecurringTransaction
 import com.slowatcoding.finio.core.model.Transaction
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.store.BackfillPreview
+import com.slowatcoding.finio.core.store.FREQUENCY_PRESETS
+import com.slowatcoding.finio.core.store.FREQUENCY_UNITS
+import com.slowatcoding.finio.core.store.FrequencyPreset
+import com.slowatcoding.finio.core.store.MAX_RULE_INTERVAL
 import com.slowatcoding.finio.core.store.NewRecurring
+import com.slowatcoding.finio.core.store.frequencyLabel
 import com.slowatcoding.finio.core.store.isRulePaused
 import com.slowatcoding.finio.core.store.lastOccurrenceOnOrBefore
 import com.slowatcoding.finio.core.store.nextDueDate
 import com.slowatcoding.finio.core.store.previewBackfill
+import com.slowatcoding.finio.core.store.ruleInterval
 import com.slowatcoding.finio.core.store.withUndo
 import com.slowatcoding.finio.core.store.withoutPause
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
@@ -88,6 +97,7 @@ import com.slowatcoding.finio.ui.screens.budgets.FormPills
 import com.slowatcoding.finio.ui.screens.budgets.Micro
 import com.slowatcoding.finio.ui.screens.budgets.PlanningEmpty
 import com.slowatcoding.finio.ui.screens.budgets.jsNumberString
+import com.slowatcoding.finio.ui.screens.labels.LabelPicker
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
 import java.time.LocalDate
@@ -95,12 +105,7 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.launch
 
-private val FREQ_LABEL = linkedMapOf(
-    RecurrenceFrequency.Daily to "Daily",
-    RecurrenceFrequency.Weekly to "Weekly",
-    RecurrenceFrequency.Monthly to "Monthly",
-    RecurrenceFrequency.Yearly to "Yearly",
-)
+private fun isPreset(frequency: RecurrenceFrequency, interval: Int) = FrequencyPreset(frequency, interval) in FREQUENCY_PRESETS
 
 private enum class EndMode { Never, On, After }
 
@@ -151,6 +156,11 @@ fun RecurringScreen(nav: FinioNavigator) {
     var note by rememberSaveable { mutableStateOf("") }
     var merchant by rememberSaveable { mutableStateOf("") }
     var frequency by rememberSaveable { mutableStateOf(RecurrenceFrequency.Monthly) }
+    var interval by rememberSaveable { mutableStateOf("1") }
+    var customFrequency by rememberSaveable { mutableStateOf(false) }
+    val parsedInterval = interval.toIntOrNull() ?: 0
+    var selectedLabels by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val frequentLabels = remember(state.transactions) { frequentLabelIds(state.transactions) }
     var startDate by rememberSaveable { mutableStateOf<LocalDateTime?>(nowMinute()) }
     var endMode by rememberSaveable { mutableStateOf(EndMode.Never) }
     var endDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
@@ -177,6 +187,9 @@ fun RecurringScreen(nav: FinioNavigator) {
         note = ""
         merchant = ""
         frequency = RecurrenceFrequency.Monthly
+        interval = "1"
+        customFrequency = false
+        selectedLabels = emptyList()
         startDate = nowMinute()
         endMode = EndMode.Never
         endDate = null
@@ -199,6 +212,9 @@ fun RecurringScreen(nav: FinioNavigator) {
         note = rule.note
         merchant = rule.merchant ?: ""
         frequency = rule.frequency
+        interval = ruleInterval(rule).toString()
+        customFrequency = !isPreset(rule.frequency, ruleInterval(rule))
+        selectedLabels = rule.labels
         startDate = LocalDateTime.parse(toLocalDateTimeInputValue(rule.startDate))
         endMode = when {
             !rule.endDate.isNullOrEmpty() -> EndMode.On
@@ -222,6 +238,7 @@ fun RecurringScreen(nav: FinioNavigator) {
         } else if (categoryId.isEmpty()) {
             return "Select a category"
         }
+        if (parsedInterval !in 1..MAX_RULE_INTERVAL) return "Enter a number from 1 to $MAX_RULE_INTERVAL for how often it repeats"
         val start = startDate?.toInstantLocal() ?: return "Pick a valid start date"
 
         var resolvedEndDate: String? = null
@@ -253,8 +270,9 @@ fun RecurringScreen(nav: FinioNavigator) {
             categoryId = if (type == TransactionType.Transfer) (transferCategory?.id ?: categoryId) else categoryId,
             note = cleanText(note, MAX_NOTE_LENGTH),
             merchant = cleanText(merchant, MAX_NAME_LENGTH).ifEmpty { null },
-            labels = existing?.labels ?: emptyList(),
+            labels = selectedLabels,
             frequency = frequency,
+            interval = parsedInterval.takeIf { it > 1 },
             startDate = start.toIso(),
             endDate = resolvedEndDate,
             maxOccurrences = resolvedMax,
@@ -287,7 +305,7 @@ fun RecurringScreen(nav: FinioNavigator) {
             store.updateRecurring(ruleEditingId) {
                 it.copy(
                     type = rule.type, amount = rule.amount, accountId = rule.accountId, toAccountId = rule.toAccountId,
-                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency,
+                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency, interval = rule.interval,
                     startDate = rule.startDate, endDate = rule.endDate, maxOccurrences = rule.maxOccurrences,
                     lastRunDate = lastRunDate, goalId = rule.goalId,
                 )
@@ -296,7 +314,7 @@ fun RecurringScreen(nav: FinioNavigator) {
             store.addRecurring(
                 NewRecurring(
                     type = rule.type, amount = rule.amount, accountId = rule.accountId, toAccountId = rule.toAccountId,
-                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency,
+                    categoryId = rule.categoryId, note = rule.note, merchant = rule.merchant, labels = rule.labels, frequency = rule.frequency, interval = rule.interval,
                     startDate = rule.startDate, endDate = rule.endDate, maxOccurrences = rule.maxOccurrences,
                     lastRunDate = lastRunDate, goalId = rule.goalId,
                 ),
@@ -425,15 +443,50 @@ fun RecurringScreen(nav: FinioNavigator) {
                             placeholder = "e.g. Netflix",
                         )
                     }
+                    if (state.labels.isNotEmpty()) {
+                        FormField("Labels") {
+                            LabelPicker(
+                                labels = state.labels,
+                                selectedIds = selectedLabels,
+                                onToggle = { id -> selectedLabels = if (id in selectedLabels) selectedLabels - id else selectedLabels + id },
+                                frequentIds = frequentLabels,
+                            )
+                        }
+                    }
                     FormField("Frequency") {
+                        // The index of a preset, or the last entry for "Every…".
+                        val custom = FREQUENCY_PRESETS.size
                         FinioSelect(
-                            frequency,
-                            FREQ_LABEL.map { (f, label) -> SelectOption(f, label) },
-                            { frequency = it },
+                            if (customFrequency) custom else FREQUENCY_PRESETS.indexOf(FrequencyPreset(frequency, parsedInterval)),
+                            FREQUENCY_PRESETS.mapIndexed { i, p -> SelectOption(i, frequencyLabel(p.frequency, p.interval)) } + SelectOption(custom, "Every…"),
+                            { i ->
+                                val preset = FREQUENCY_PRESETS.getOrNull(i)
+                                customFrequency = preset == null
+                                if (preset != null) frequency = preset.frequency
+                                interval = (preset?.interval ?: 2).toString()
+                            },
                             Modifier.fillMaxWidth(),
                             placeholder = "Frequency",
                             title = "Frequency",
                         )
+                        if (customFrequency) {
+                            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FinioTextField(
+                                    interval,
+                                    { v -> interval = v.filter { it.isDigit() }.take(2) },
+                                    Modifier.weight(1f).semantics { contentDescription = "Repeat every" },
+                                    placeholder = "2",
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                )
+                                FinioSelect(
+                                    frequency,
+                                    FREQUENCY_UNITS.map { (f, unit) -> SelectOption(f, unit) },
+                                    { frequency = it },
+                                    Modifier.weight(1f),
+                                    title = "Unit",
+                                )
+                            }
+                        }
                     }
                     FormField("Starts") {
                         FinioDateTimePicker(startDate, { startDate = it.truncatedTo(ChronoUnit.MINUTES) }, Modifier.fillMaxWidth())
@@ -612,7 +665,7 @@ private fun RuleRow(
             Column(Modifier.weight(1f)) {
                 Text(title, style = FinioType.bodyMedium, color = colors.foreground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    "${FREQ_LABEL.getValue(rule.frequency)} · $accountsText",
+                    "${frequencyLabel(rule.frequency, ruleInterval(rule))} · $accountsText",
                     style = FinioType.caption, color = colors.mutedForeground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }

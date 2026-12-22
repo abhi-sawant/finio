@@ -158,14 +158,14 @@ Defined in [src/types/index.ts](web/src/types/index.ts):
 | `Category`              | id, name, icon, color, type                                                                                                                                                   |
 | `Label`                 | id, name, color                                                                                                                                                               |
 | `Budget`                | id, categoryId ('' = overall budget), labelId?, amount, period, rollover                                                                                                      |
-| `RecurringTransaction`  | id, type, amount, accountId, toAccountId?, categoryId, frequency, startDate, endDate?, maxOccurrences?, occurrenceCount, pausedAt?, lastRunDate, goalId?                      |
+| `RecurringTransaction`  | id, type, amount, accountId, toAccountId?, categoryId, frequency, interval? (every N), startDate, endDate?, maxOccurrences?, occurrenceCount, pausedAt?, lastRunDate, goalId?                      |
 | `TransactionTemplate`   | id, name + every `Transaction` field except the date                                                                                                                          |
 | `Goal`                  | id, name, icon, color, targetAmount, targetDate?, linkedAccountId? (informational only)                                                                                       |
 | `GoalContribution`      | id, goalId, amount (signed), date, note — the goal's own ledger, not a transaction                                                                                            |
 | `Person`                | id, name, icon, color                                                                                                                                                         |
 | `DebtEntry`             | id, personId, amount (+ = they owe you), date, note, settledTransactionId?                                                                                                    |
 | `DepositTerms`          | amount, interestRate, startDate, maturityDate? (FD), tenureMonths? (RD), compounding? (FD), linkedAccountId, recurringId? (RD), maturedAt? — see deposit gotcha               |
-| `Loan`                  | id, name, principal, interestRate, tenureMonths, startDate, accountId, categoryId, recurringId? (auto-generated EMI rule), closedAt? — see loan gotcha                        |
+| `Loan`                  | id, name, principal, interestRate, tenureMonths, startDate, emi? (the bank's own), rateChanges? (`{date, interestRate, emi?}[]`), accountId, categoryId, recurringId? (auto-generated EMI rule), closedAt? — see loan gotcha                        |
 | `LoanPrepayment`        | id, loanId, amount, date, note, transactionId? (the real expense it created)                                                                                                  |
 | `NetWorthSnapshot`      | id, periodKey (`yyyy-MM`), date, assets, liabilities                                                                                                                          |
 | `Settings`              | theme, amoledDark, userName, autoLocalBackup, monthStartDay, onboardedAt?, hideAmounts, notificationsEnabled, notifyBills, notifyBudgets, notifyCreditDue, notifyLeadDays, notifyDailyLog |
@@ -214,6 +214,17 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   `previewBackfill()` — "start from today" is expressed as `lastRunDate = lastOccurrenceOnOrBefore(rule,
   now)`. Resuming a paused rule asks before posting what it missed; skipping is
   `setRecurringPaused(id, false, { skipMissed: true })`.
+- **A rule can run every N periods.** `RecurringTransaction.interval` (absent = 1, max 99) multiplies
+  `frequency`, so quarterly is monthly with 3. Always go through `ruleInterval(rule)` and pass it on to
+  `occurrenceAt`/`lastOccurrenceOnOrBefore`; anything that turns a rule into a monthly figure has to
+  divide by it. `frequencyLabel()` is the only wording.
+- **What a new entry starts with is read from the ledger, never stored.**
+  [`entryDefaults.ts`](web/src/utils/entryDefaults.ts) works out the last account used per type and the
+  most used categories and labels, from rows entered by hand. `duplicateOf()` and `templateFieldsOf()`
+  are the one place that says which fields a copy keeps: add a new `Transaction` field there too.
+- **An account's page reads the ledger forwards.** `accountHistory()` starts from `openingBalance` and
+  gives every row the balance after it, so its newest row equals `Account.balance` (upcoming rows
+  included), while the header shows today's balance.
 - **Linked rows are one event.** A settled `DebtEntry`, the `GoalContribution` a goal-funding rule
   posts (`transactionId`) and a `LoanPrepayment` each belong to a transaction. Deleting either side of
   a settlement or prepayment deletes both, deleting a recurring transaction deletes its contribution,
@@ -236,7 +247,13 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   run-once marker. While a deposit is open its linked account can't be deleted: `deleteAccount`
   returns `false` (`accountDeleteBlockers`). Deposits are not liquid: `isLiquidAccount()` keeps
   them out of "Total balance" and the forecast, so an RD installment counts as a cash outflow.
-- **A loan's EMI is derived, never stored** — same spirit as `Account.balance`. `principal`,
+- **A loan's EMI is derived unless the bank's differs.** `Loan.emi` holds the bank's own figure and
+  `rateChanges` a floating rate's history: from each change's date the new rate applies, with the same
+  EMI (the loan gets longer or shorter) or the change's own `emi`. Ask `loanTermsOn(loan, date)` for the
+  rate and EMI in force; never read `interestRate` as "the current rate". `loanScheduleInput()` builds
+  the schedule's input, so a new loan field only has to be added there. "I already have it" on Add Loan
+  stores what is left as a loan starting at the next EMI (`tenureForEmi`). The rest is still
+  derived, in the same spirit as `Account.balance`: `principal`,
   `interestRate` and `tenureMonths` are the source of truth in [`web/src/utils/loan.ts`](web/src/utils/loan.ts),
   and `calculateEmi()`/`loanStatus()` recompute from them every time, so editing any of those
   fields (via `updateLoan`) can never leave the EMI out of sync. `addLoan` also creates a linked

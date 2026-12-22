@@ -620,7 +620,13 @@ internal fun jsNumberString(x: Double): String {
 private val FORMULA_START = Regex("^[=+\\-@\t\r]")
 
 /** Convert transactions to a CSV string, neutralising spreadsheet formulas (OWASP CSV injection). */
-fun transactionsToCsv(transactions: List<Transaction>, categories: List<Category>, accounts: List<Account>): String {
+fun transactionsToCsv(
+    transactions: List<Transaction>,
+    categories: List<Category>,
+    accounts: List<Account>,
+    labels: List<Label>,
+): String {
+    val labelMap = labels.associate { it.id to it.name }
     val catMap = categories.associate { it.id to it.name }
     val accMap = accounts.associate { it.id to it.name }
     // A cell opening with = + - @ tab or CR is run as a formula by Excel/Sheets; a leading `'`
@@ -629,7 +635,7 @@ fun transactionsToCsv(transactions: List<Transaction>, categories: List<Category
         val safe = if (FORMULA_START.containsMatchIn(v)) "'$v" else v
         return "\"${safe.replace("\"", "\"\"")}\""
     }
-    val header = listOf("Date", "Type", "Amount", "Account", "To Account", "Category", "Note", "Split Detail", "Merchant").joinToString(",")
+    val header = listOf("Date", "Type", "Amount", "Account", "To Account", "Category", "Note", "Split Detail", "Merchant", "Labels").joinToString(",")
     val rows = transactions.map { t ->
         val splits = t.splits
         val isSplit = !splits.isNullOrEmpty()
@@ -647,6 +653,7 @@ fun transactionsToCsv(transactions: List<Transaction>, categories: List<Category
             escape(t.note),
             escape(splitDetail),
             escape(t.merchant ?: ""),
+            escape(t.labels.mapNotNull { labelMap[it] }.joinToString(" | ")),
         ).joinToString(",")
     }
     return (listOf(header) + rows).joinToString("\n")

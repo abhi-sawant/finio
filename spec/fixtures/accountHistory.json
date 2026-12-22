@@ -1,0 +1,286 @@
+{
+  "module": "accountHistory",
+  "tz": "Asia/Kolkata",
+  "cases": [
+    {
+      "fn": "accountHistory",
+      "name": "bank",
+      "args": [
+        {
+          "id": "bank",
+          "openingBalance": 250.5
+        },
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 0.1,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 0.2,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "income",
+            "amount": 1000,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "transfer",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "t5",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "t6",
+            "type": "expense",
+            "amount": 5,
+            "accountId": "other",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          }
+        ]
+      ],
+      "out": [
+        {
+          "id": "t2",
+          "delta": -0.2,
+          "balanceAfter": 990.2
+        },
+        {
+          "id": "t1",
+          "delta": -0.1,
+          "balanceAfter": 990.4
+        },
+        {
+          "id": "t4",
+          "delta": -300,
+          "balanceAfter": 990.5
+        },
+        {
+          "id": "t5",
+          "delta": 40,
+          "balanceAfter": 1290.5
+        },
+        {
+          "id": "t3",
+          "delta": 1000,
+          "balanceAfter": 1250.5
+        }
+      ]
+    },
+    {
+      "fn": "accountHistory",
+      "name": "cash",
+      "args": [
+        {
+          "id": "cash",
+          "openingBalance": 0
+        },
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 0.1,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 0.2,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "income",
+            "amount": 1000,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "transfer",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "t5",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "t6",
+            "type": "expense",
+            "amount": 5,
+            "accountId": "other",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          }
+        ]
+      ],
+      "out": [
+        {
+          "id": "t4",
+          "delta": 300,
+          "balanceAfter": 260
+        },
+        {
+          "id": "t5",
+          "delta": -40,
+          "balanceAfter": -40
+        }
+      ]
+    },
+    {
+      "fn": "accountHistory",
+      "name": "idle",
+      "args": [
+        {
+          "id": "idle",
+          "openingBalance": 9
+        },
+        [
+          {
+            "id": "t1",
+            "type": "expense",
+            "amount": 0.1,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:01.000Z"
+          },
+          {
+            "id": "t2",
+            "type": "expense",
+            "amount": 0.2,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-05T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:02.000Z"
+          },
+          {
+            "id": "t3",
+            "type": "income",
+            "amount": 1000,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:03.000Z"
+          },
+          {
+            "id": "t4",
+            "type": "transfer",
+            "amount": 300,
+            "accountId": "bank",
+            "categoryId": "food",
+            "date": "2026-06-03T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:04.000Z",
+            "toAccountId": "cash"
+          },
+          {
+            "id": "t5",
+            "type": "transfer",
+            "amount": 40,
+            "accountId": "cash",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:05.000Z",
+            "toAccountId": "bank"
+          },
+          {
+            "id": "t6",
+            "type": "expense",
+            "amount": 5,
+            "accountId": "other",
+            "categoryId": "food",
+            "date": "2026-06-01T06:00:00.000Z",
+            "note": "",
+            "labels": [],
+            "createdAt": "2026-06-01T06:00:06.000Z"
+          }
+        ]
+      ],
+      "out": []
+    }
+  ]
+}

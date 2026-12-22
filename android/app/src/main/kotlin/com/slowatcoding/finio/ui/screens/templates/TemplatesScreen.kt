@@ -67,7 +67,7 @@ fun TemplatesScreen(nav: FinioNavigator) {
     FinioScreen(header = {
         BackButton(nav)
         ScreenTitle("Templates")
-        HeaderIconButton(LucideIcons.Plus, "Add template", onClick = { nav.navigate(Routes.AddTemplate) }, tone = HeaderIconTone.Primary)
+        HeaderIconButton(LucideIcons.Plus, "Add template", onClick = { nav.navigate(Routes.AddTemplate()) }, tone = HeaderIconTone.Primary)
     }) {
         if (state.templates.isNotEmpty()) {
             FinioCard(contentPadding = PaddingValues(horizontal = 16.dp)) {

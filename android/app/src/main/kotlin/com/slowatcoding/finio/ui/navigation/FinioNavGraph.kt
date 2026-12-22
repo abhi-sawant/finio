@@ -8,6 +8,7 @@ import androidx.navigation.toRoute
 import com.slowatcoding.finio.core.model.FinanceState
 import com.slowatcoding.finio.debugGallery
 import com.slowatcoding.finio.ui.common.EditGuard
+import com.slowatcoding.finio.ui.screens.accounts.AccountDetailScreen
 import com.slowatcoding.finio.ui.screens.accounts.AccountsScreen
 import com.slowatcoding.finio.ui.screens.accounts.AddAccountScreen
 import com.slowatcoding.finio.ui.screens.analytics.AnalyticsScreen
@@ -70,7 +71,9 @@ fun buildFinioNavGraph(
         }
     }
     composable<Routes.Templates> { TemplatesScreen(nav) }
-    composable<Routes.AddTemplate> { AddTransactionScreen(nav, transactionId = null, draft = null, asTemplate = true) }
+    composable<Routes.AddTemplate> {
+        AddTransactionScreen(nav, transactionId = null, draft = null, asTemplate = true, templateSourceId = it.toRoute<Routes.AddTemplate>().from)
+    }
     composable<Routes.EditTemplate> { entry ->
         val id = entry.toRoute<Routes.EditTemplate>().id
         EditGuard(exists = { current().templates.any { it.id == id } }, fallback = Routes.Templates, nav = nav) {
@@ -78,6 +81,12 @@ fun buildFinioNavGraph(
         }
     }
     composable<Routes.AddAccount> { AddAccountScreen(nav, accountId = null) }
+    composable<Routes.Account> { entry ->
+        val id = entry.toRoute<Routes.Account>().id
+        EditGuard(exists = { current().accounts.any { it.id == id } }, fallback = Routes.Accounts, nav = nav) {
+            AccountDetailScreen(nav, accountId = id)
+        }
+    }
     composable<Routes.EditAccount> { entry ->
         val id = entry.toRoute<Routes.EditAccount>().id
         EditGuard(exists = { current().accounts.any { it.id == id } }, fallback = Routes.Accounts, nav = nav) {

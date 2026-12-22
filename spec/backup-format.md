@@ -23,14 +23,14 @@ A JSON object with these 16 keys, in this order:
 | `categories`        | `Category[]`             |                                                          |
 | `labels`            | `Label[]`                |                                                          |
 | `budgets`           | `Budget[]`               |                                                          |
-| `recurring`         | `RecurringTransaction[]` | `lastRunDate` is written as `null` when never run         |
+| `recurring`         | `RecurringTransaction[]` | `lastRunDate` is written as `null` when never run; optional `interval`, see §4 |
 | `templates`         | `TransactionTemplate[]`  |                                                          |
 | `goals`             | `Goal[]`                 |                                                          |
 | `goalContributions` | `GoalContribution[]`     | optional `transactionId`: the recurring transaction it was posted with |
 | `people`            | `Person[]`               |                                                          |
 | `debtEntries`       | `DebtEntry[]`            |                                                          |
 | `netWorthSnapshots` | `NetWorthSnapshot[]`     | identity is `periodKey`, not `id`                        |
-| `loans`             | `Loan[]`                 |                                                          |
+| `loans`             | `Loan[]`                 | optional `emi` and `rateChanges`, see §4                 |
 | `loanPrepayments`   | `LoanPrepayment[]`       |                                                          |
 | `settings`          | `Settings`               |                                                          |
 
@@ -147,12 +147,20 @@ These rules apply to every import, whether it comes from a file or the cloud.
 - **Recurring:**
   - `maxOccurrences` is truncated and must be ≥ 1.
   - `toAccountId` is kept only on transfers.
+  - `interval` is optional: the rule runs every `interval` units of `frequency` (monthly with 3 is
+    quarterly). It is truncated and capped at 99, and omitted when it is 1, below 1 or not a number.
+    A reader from before it existed treats the rule as running every period.
 - **Rule:** an invalid regex rejects the rule. `enabled` is true unless the file says exactly
   `false`.
 - **Goal:** `targetAmount` > 0.
 - **Contribution and debt entry:** amount ≠ 0.
 - **Snapshot:** `periodKey` must match `^\d{4}-(0[1-9]|1[0-2])$`.
-- **Loan:** principal > 0, rate ≥ 0, tenure > 0 (truncated).
+- **Loan:**
+  - principal > 0, rate ≥ 0, tenure > 0 (truncated).
+  - `emi` is optional: the bank's own EMI where it isn't the formula's. Kept only when > 0.
+  - `rateChanges` is optional: `{ date, interestRate, emi? }[]` for a floating rate, sorted oldest
+    first. An entry without a valid date or a rate ≥ 0 is left out, its `emi` is kept only when > 0,
+    and an empty list is omitted.
 - **Prepayment:** amount > 0.
 - **Settings:**
   - Only known keys are kept; an invalid value falls back to its default.
