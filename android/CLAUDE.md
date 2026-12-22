@@ -6,6 +6,9 @@ Product rules, parity rules and every domain gotcha live in the [root CLAUDE.md]
 [web/CLAUDE.md](../web/CLAUDE.md); they all apply here. The visual system is [design.md](../design.md)
 ("Mudra"). This file covers only what is Android-specific.
 
+**Keep this file true:** update it in the same change that makes any of it wrong (see "Keep these docs
+current" in the root file).
+
 ---
 
 ## Build, test, install
@@ -13,7 +16,8 @@ Product rules, parity rules and every domain gotcha live in the [root CLAUDE.md]
 JDK = Android Studio's JBR. Run from `android/`:
 
 ```bash
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"   # macOS
+export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"                    # Windows, Git Bash
 
 ./gradlew :core:test                        # pure domain logic + golden fixtures (spec/fixtures)
 ./gradlew :core:test :app:testDebugUnitTest # + app-layer JVM tests (platform seams, routes)
@@ -48,10 +52,10 @@ android/
 │   └── com.slowatcoding.finio.core
 │       ├── model/      Model.kt (every domain type, wire names), FinioJson
 │       ├── store/      FinanceStore (all actions, atomic), Persistence (encode/decodePersisted, v1→v19
-│       │               migrations), Balance, Recurring, AppLockState, UnhidePinState, AuthState, BackupCryptoState
+│       │               migrations), Balance, Recurring, AppLockState, UnhidePinState, AuthState, BackupCryptoState, Undo
 │       ├── calc/       Calculations, Analytics, Forecast, Insights, Merchants, NetWorth,
 │       │               EntryDefaults, TransactionFilters, AccountHistory, BillCalendar, Investment,
-│       │               Refunds, StatementMatch
+│       │               Refunds, StatementMatch, Ledger, AccountDeletion
 │       ├── period/     Period (financial months, monthStartDay, weekStartsOn), DateExtras
 │       ├── statement/  StatementFile (CSV, .xls, .xlsx reader), StatementImport
 │       ├── loan/ deposit/ rules/ (JsRegex) importing/ (ImportValidation)
@@ -60,16 +64,19 @@ android/
 │       ├── crypto/     PinCrypto, BackupCrypto (AES-GCM envelope), JsJson
 │       ├── applock/    AppLock (shouldLockOnResume, penalty ladder, countdown)
 │       ├── share/      ShareTarget (parseSharePayload), BankAlert (payment notifications), WhatwgUrl
+│       ├── update/     AppUpdate (is a newer release out)
 │       ├── format/     Formatters (formatCurrency, formatShortDate…)
 │       ├── data/       DefaultData, ColorPalette, SampleData (deterministic onboarding dataset)
-│       └── js/ money/ id/ util/   JS-faithful dates/numbers, roundMoney, ids, Validation, Errors
+│       └── js/ money/ id/ util/   JS-faithful dates/numbers, roundMoney, ids, Validation, Errors, ChartTable
 └── app/
     └── com.slowatcoding.finio
         ├── FinioApp.kt          Application: builds the AppContainer, implements AutoBackupHost
         ├── MainActivity.kt      FragmentActivity: parses intents → LaunchTarget, setContent { FinioRoot }
         ├── di/AppContainer.kt   Manual DI + hydration, persistence, auto-lock, the foreground pass
         ├── platform/            Android I/O behind small seams (all written before the UI)
-        │   ├── storage/   JsonFileStore (atomic JSON files = web localStorage keys), DebouncedJsonWriter
+        │   ├── storage/   JsonFileStore (atomic JSON files = web localStorage keys), DebouncedJsonWriter,
+        │   │              VisualThemeStore, RecentsPrivacyStore
+        │   ├── update/    UpdateChecker (GitHub releases)
         │   ├── api/       FinioApi (OkHttp, typed endpoints)
         │   ├── backup/    AutoBackup (+ policy, workers, scheduler, host contracts)
         │   ├── files/     BackupFolder (SAF), Documents, ShareExport, BackupRotation
@@ -79,7 +86,7 @@ android/
         │   ├── widget/    SafeToSpendWidget (RemoteViews), its content, AddTransactionTile
         │   └── share/     LaunchTarget, DeepLinks, IncomingIntent
         └── ui/
-            ├── theme/ mudra/ components/ icons/   The Mudra design system (see below)
+            ├── theme/ mudra/ components/ icons/ charts/   The Mudra design system (see below)
             ├── shell/       FinioRoot (gates), AppShell (NavHost + chrome), FinioTabBar, SideRail, TemplatesFab, ShellState
             ├── navigation/  Routes, FinioNavigator, FinioNavGraph, NavItems (tabs + Tools list)
             ├── common/      Screen helpers (store access, money, header parts, guards, loaders, menus)
@@ -95,7 +102,7 @@ android/
   before the first frame — the web's `onRehydrateStorage`). The finance store decodes on IO;
   `FinanceStore.isHydrated` flips when it lands.
 - **Persistence**: every store change goes through a `DebouncedJsonWriter` (finance 300ms; lock,
-  auth and backup-crypto immediately — a failed-PIN count must survive the app being killed), and
+  unhide PIN, auth, backup-crypto and the payment inbox immediately — a failed-PIN count must survive the app being killed), and
   all writers are `flushBlocking()`ed when the process goes to the background.
 - **Gates** (`ui/shell/FinioRoot.kt`), each rendered *instead of* the app and none ever navigating,
   in App.tsx's order: hydration → lock → onboarding → `AppShell`. The NavController, its graph and
@@ -122,8 +129,8 @@ android/
   expired login, a missing backup folder and seven days without a finished backup. It only speaks up
   for kinds of backup the user turned on.
 - **The foreground pass** (web `Layout.tsx` effects, same order): `processRecurring` (Undo toast) →
-  `processMaturities` (toast) → `captureNetWorthSnapshots` → `refreshReminders()` → cloud + local
-  auto backups. Runs on cold start **and** on every return to the foreground, but only once the
+  `processMaturities` (toast) → `captureNetWorthSnapshots` → `refreshReminders()` → update check →
+  cloud + local auto backups → the daily unlock prompt. Runs on cold start **and** on every return to the foreground, but only once the
   gates are down (hydrated, unlocked, onboarded) — on the web it lives in `Layout`, which only
   mounts behind them. It also runs when the day changes while the app is open (`AppContainer.today`,
   driven by a clock receiver registered only in the foreground).
@@ -245,8 +252,6 @@ used first with the rest behind "More"; pass them core `frequentCategoryIds` / `
 **Loading / empty.** `PageLoader()`, `SectionLoader()`, `Spinner()` (ui/common/Loading.kt);
 `EmptyState(title, description, icon, action)` (ui/components).
 
-**Placeholders.** Unported screens render `PlaceholderScreen(title, nav)` — replace the whole body.
-
 ---
 
 ## Platform mapping (PWA → Android)
@@ -294,8 +299,8 @@ ported from `web/src/themes/*.css`
   plain callback can't — make it a `@Composable @ReadOnlyComposable get()` like `PadDigitStyle`.
 - **Branching on the theme** (`FinioTheme.visual`) is for signature pieces only (tab bar, coin, hero,
   tiles). Everything else must come from the palette/spec/scales so a new theme is data, not `if`s.
-  The pieces that belong to one theme (`BurstBadge`, `MonthLine`, `SunArc`, `GoalPlant`, `HeroFigure`
-  in `mudra/ThemeExtras.kt`) draw nothing in the others, so call sites place them unconditionally.
+  In `mudra/ThemeExtras.kt`, `MonthLine` (Shunya's) draws nothing in the other themes and `HeroFigure`
+  hands over to the theme's kit, so call sites place both unconditionally.
 - **Bidri, Khilona, Dabba and Patang are kits.** Each lives in `ui/theme/kits/<Name>Kit.kt` implementing
   `ThemeKit` (palette, type and shape scales, coin, FAB lift, progress track, hero surface/figure/scene/footer,
   tab bar); `kits/KitSupport.kt` holds their shared helpers (`KitTones` → `ThemePalette`, font-family and

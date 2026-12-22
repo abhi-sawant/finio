@@ -14,7 +14,29 @@ backup only. The repo is a monorepo with one product shipped on two clients:
 | `spec/`    | The contract between the clients: backup format + golden test fixtures                 | [spec/backup-format.md](spec/backup-format.md) |
 
 Shared docs stay at the root: [README.md](README.md) (user/self-hoster facing),
-[design.md](design.md) (the "Mudra" visual system — both clients implement it), PRODUCT.md.
+[design.md](design.md) (the "Mudra" visual system — both clients implement it),
+[PRODUCT.md](PRODUCT.md) (who it is for and why), [CHANGELOG.md](CHANGELOG.md). `docs/` holds plans for
+work that isn't built; `design-prototypes/` holds the static theme prototypes.
+
+## Keep these docs current
+
+**A change isn't finished until the docs that describe it are true again.** Update them in the same change,
+without being asked, and before saying the work is done:
+
+| What changed | Update |
+| ------------ | ------ |
+| Domain types, money rules, a gotcha, backend routes or config, releasing, the repo layout | this file |
+| Web files, routes, stores, hooks, styling, PWA, build | [web/CLAUDE.md](web/CLAUDE.md) |
+| Android files, routes, platform behaviour, build | [android/CLAUDE.md](android/CLAUDE.md) |
+| What the product does, who it is for, its limits or brand commitments | [PRODUCT.md](PRODUCT.md) |
+| Features users see, self-hosting steps | [README.md](README.md) (and `backend/SETUP_GUIDE.txt`) |
+| Persisted fields or import rules | [spec/backup-format.md](spec/backup-format.md) |
+| Colours, type, components | [design.md](design.md) |
+
+- Search all of them for the old name, number or behaviour: the same fact is often in more than one.
+- Correct or delete what is no longer true; don't add a note beside it. Removing a feature removes its text.
+- Check a name, path or count against the code before writing it. Leave out what the code already makes plain.
+- If nothing needed updating, say so when reporting the change.
 
 ## Two clients, one product — parity rules
 
@@ -33,7 +55,7 @@ Shared docs stay at the root: [README.md](README.md) (user/self-hoster facing),
   per-device preference outside `Settings`, so it is not in the backup contract. A change to a
   theme's palette, type, shape or signature piece goes into both clients. **Retiring a theme**
   means migrating its wearers: both stores fall back to Mudra for any id they no longer know
-  (web `useVisualThemeStore` `migrate`, bumped to v2; Android `VisualThemeStore.load()`), and the
+  (web `useVisualThemeStore` `migrate`, now at v3: bump it each time; Android `VisualThemeStore.load()`), and the
   `index.html` pre-paint regex lists only live ids — update all three together.
 - **Every gotcha below applies to both clients** unless it says otherwise. Paths point at the web
   implementation; the Android equivalents are listed in [android/CLAUDE.md](android/CLAUDE.md).
@@ -44,6 +66,7 @@ Shared docs stay at the root: [README.md](README.md) (user/self-hoster facing),
 # Web (from web/)
 npm run dev | build | preview | test | lint | format
 npm run gen:fixtures     # regenerate spec/fixtures from the TS logic
+                         # (Windows: in Git Bash, UPDATE_FIXTURES=1 npx vitest run src/spec)
 
 # Android (from android/; JDK = Android Studio's JBR)
 ./gradlew :core:test           # pure domain logic + golden fixtures (35 modules)
@@ -69,6 +92,11 @@ together.
    existing tag makes it a no-op, so it never releases a version twice.
 
 The `release` skill (`.claude/skills/release/`) does steps 1–2 and the local checks.
+
+**Pushing to `main` also deploys the live web app.** [`deploy.yml`](.github/workflows/deploy.yml) tests,
+builds and uploads `web/dist` to the host over FTPS on any push that touches `web/`, `spec/` or `VERSION`,
+released or not. The backend is never deployed from here: it is uploaded by hand, after any SQL in
+`schema.sql`'s upgrade notes.
 
 **Signing.** Locally the APK is signed only when `android/keystore.properties` (gitignored) points
 at the release keystore in `android/keystore/` (also gitignored). CI rebuilds both from the
@@ -107,7 +135,7 @@ backend/
 │       └── BackupController.php  # upload (size-capped), list, latest, get-by-date, delete
 ├── composer.json             # firebase/php-jwt + phpmailer/phpmailer
 ├── config.example.php        # Template — copy to config.php and fill in
-├── schema.sql                # MySQL schema (users + backups tables, users.token_version)
+├── schema.sql                # MySQL schema (users + backups tables) + upgrade SQL in its comments
 └── SETUP_GUIDE.txt           # Plain-text self-hosting guide
 ```
 
@@ -152,28 +180,29 @@ Defined in [src/types/index.ts](web/src/types/index.ts):
 
 | Type                    | Key fields                                                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Account`               | id, name, type, color, icon, balance, openingBalance, creditLimit?, statementCloseDay?, paymentDueDays?, minimumDuePercent?, archivedAt?, deposit? (FD/RD terms), investment? ({kind, valuations}) |
-| `Transaction`           | id, type, amount, accountId, toAccountId?, categoryId, date, note, labels[], createdAt, recurringId?, splits?, refundOf?, clearedFor?                                                            |
+| `Account`               | id, name, type, color, icon, balance, openingBalance, creditLimit?, statementCloseDay?, paymentDueDays?, minimumDuePercent?, archivedAt?, deposit? (FD/RD terms), investment? (`InvestmentTerms`: kind, valuations) |
+| `Transaction`           | id, type, amount, accountId, toAccountId?, categoryId, date, note, merchant?, labels[], createdAt, recurringId?, splits?, refundOf?, clearedFor?                                                            |
 | `TransactionSplit`      | categoryId, amount — ≥2 entries summing exactly to `Transaction.amount`; `categoryId` on the parent is `''`                                                                   |
 | `Category`              | id, name, icon, color, type                                                                                                                                                   |
 | `Label`                 | id, name, color                                                                                                                                                               |
 | `Budget`                | id, categoryId ('' = overall budget), labelId?, amount, period, rollover                                                                                                      |
-| `RecurringTransaction`  | id, type, amount, accountId, toAccountId?, categoryId, frequency, interval? (every N), startDate, endDate?, maxOccurrences?, occurrenceCount, pausedAt?, lastRunDate, goalId?                      |
+| `RecurringTransaction`  | id, type, amount, accountId, toAccountId?, categoryId, note, merchant?, labels[], frequency, interval? (every N), startDate, endDate?, maxOccurrences?, occurrenceCount, pausedAt?, lastRunDate, goalId?                      |
 | `TransactionTemplate`   | id, name + every `Transaction` field except the date                                                                                                                          |
 | `Goal`                  | id, name, icon, color, targetAmount, targetDate?, linkedAccountId? (informational only)                                                                                       |
-| `GoalContribution`      | id, goalId, amount (signed), date, note — the goal's own ledger, not a transaction                                                                                            |
+| `GoalContribution`      | id, goalId, amount (signed), date, note, transactionId? (the recurring row it was posted with) — the goal's own ledger                                                                                            |
 | `Person`                | id, name, icon, color                                                                                                                                                         |
 | `DebtEntry`             | id, personId, amount (+ = they owe you), date, note, settledTransactionId?                                                                                                    |
 | `DepositTerms`          | amount, interestRate, startDate, maturityDate? (FD), tenureMonths? (RD), compounding? (FD), linkedAccountId, recurringId? (RD), maturedAt? — see deposit gotcha               |
 | `Loan`                  | id, name, principal, interestRate, tenureMonths, startDate, emi? (the bank's own), rateChanges? (`{date, interestRate, emi?}[]`), accountId, categoryId, recurringId? (auto-generated EMI rule), closedAt? — see loan gotcha                        |
 | `LoanPrepayment`        | id, loanId, amount, date, note, transactionId? (the real expense it created)                                                                                                  |
 | `NetWorthSnapshot`      | id, periodKey (`yyyy-MM`), date, assets, liabilities                                                                                                                          |
-| `Settings`              | theme, amoledDark, userName, autoLocalBackup, monthStartDay, weekStartsOn, onboardedAt?, hideAmounts, notificationsEnabled, notifyBills, notifyBudgets, notifyCreditDue, notifyLeadDays, notifyDailyLog |
+| `Settings`              | theme, trackingMode (`full`/`transactions`), amoledDark, userName, autoLocalBackup, monthStartDay, weekStartsOn, onboardedAt?, hideAmounts, notificationsEnabled, notifyBills, notifyBudgets, notifyCreditDue, notifyLeadDays, notifyDailyLog |
 | `AppLockConfig`         | enabled, salt, hash, iterations, pinLength, autoLockMinutes, webauthnCredentialId — **not** in `Settings`, see gotchas                                                        |
+| `UnhidePinConfig`       | source (`own`/`applock`), salt, hash, iterations, pinLength, autoHideOnExit, biometricCredentialId? — **not** in `Settings`, same reason |
 | `BackupCryptoConfig`    | enabled, salt, iterations, verifierIv, verifierCiphertext — **not** in `Settings`, same reason                                                                                |
 | `ScheduledNotification` | id (`kind:subject:occurrence`), kind, fireAt, expiresAt, title, body, url                                                                                                     |
 
-Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFrequency` (daily/weekly/monthly/yearly), `BudgetPeriod` (weekly/monthly/yearly), `Theme` (dark/light/system).
+Enums: `AccountType` (savings/cash/credit/fd/rd/investment), `TransactionType` (expense/income/transfer), `RecurrenceFrequency` (daily/weekly/monthly/yearly), `BudgetPeriod` (weekly/monthly/yearly), `Theme` (dark/light/system).
 
 ---
 
@@ -221,7 +250,13 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
 - **The payment inbox (Android only) is not part of the product's data.** It lives in
   `finio-payment-alerts.json`, never in `Settings`, the finance store or a backup, and nothing in it is a
   transaction until the user saves it.
-- **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
+- **Budget scope and period:** a `Budget` is scoped by `labelId` if set, otherwise by `categoryId` (`''` = overall across all expenses) — `budgetScopeKey()` is the identity, and `addBudget` replaces any budget sharing it. Each budget carries its own `period`, so `computeBudgetStatuses(budgets, transactions, { monthStartDay, weekStartsOn })` takes the _full_ transaction list and slices per budget. With `rollover`, `status.limit` is `amount + carryover` (carryover is signed — an overspend carries forward as a debt) and the chain never reaches back past the budget's `createdAt` period, capped at `MAX_ROLLOVER_LOOKBACK`.
+- **Transactions-only mode keeps no balances.** With `Settings.trackingMode === 'transactions'` every
+  balance write in the store stands down, no net-worth snapshot is taken, and screens hide whatever rests
+  on a balance (net worth, forecast, card dues). The stored balances are stale then, so don't read them:
+  ask `useTrackerMode()` (Android `rememberTrackerMode()`). `switchToFullMode()` rebuilds them from the balances
+  the user enters. A new store action must use the store's own guarded `applyBalanceDelta`, not the plain
+  one it wraps in `balance.ts`.
 - **What counts today:** `Account.balance` includes every recorded transaction, whatever its date.
   Screens show less than that, through [`ledger.ts`](web/src/utils/ledger.ts) (`useLedger` on web,
   `rememberLedger` on Android): a transaction dated after today is *upcoming* and isn't in any
@@ -301,7 +336,7 @@ Enums: `AccountType`, `TransactionType` (expense/income/transfer), `RecurrenceFr
   through `normalizeNote()`, which only strips digits and punctuation — "Swiggy/9921" and "Swiggy
   449" collapse together, but "UPI/Swiggy/9921" and a hand-typed "Swiggy" land in separate buckets.
   There is no `Merchant` id anywhere in the schema. `merchant` also sits on recurring rules (copied
-  to what they post) and templates, and is the last column of the CSV export. Subscription detection
+  to what they post) and templates, and has its own CSV column. Subscription detection
   and the forecast's regular-income detection still group by note alone (`insights.ts`).
 - **Undo covers whole actions.** `withUndo(() => action())` ([`withUndo.ts`](web/src/store/withUndo.ts),
   Android `store.withUndo { … }`) returns the function that puts back what the action removed or

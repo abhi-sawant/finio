@@ -4,6 +4,9 @@ The React PWA. Run every command below from `web/`. Repo-wide context — the do
 cross-app gotchas, the backend and the backup contract both apps share — is in the
 [root CLAUDE.md](../CLAUDE.md); read it first. Visual system: [design.md](../design.md).
 
+**Keep this file true:** update it in the same change that makes any of it wrong (see "Keep these docs
+current" in the root file).
+
 ## Key Commands
 
 ```bash
@@ -22,10 +25,11 @@ npm run format:check # Prettier, check only
 # Tests
 npm test             # Vitest (unit suite, run once)
 npm run test:watch   # Vitest watch mode
+npm run gen:fixtures # Regenerate ../spec/fixtures (Windows: UPDATE_FIXTURES=1 npx vitest run src/spec, in Git Bash)
 ```
 
 Tests live next to their subject as `*.test.ts` — 719 of them across 39 files — and cover the
-pure money logic (`src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
+pure money logic (among others `src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
 `src/utils/period.ts`, `src/utils/importValidation.ts`,
 `src/utils/analytics.ts`, `src/utils/forecast.ts`,
 `src/utils/netWorth.ts`, `src/utils/insights.ts`, `src/utils/loan.ts`, `src/utils/deposit.ts`, `src/utils/merchants.ts`,
@@ -66,8 +70,12 @@ If `VITE_API_URL` is not set, the API client defaults to `https://api.finio.slow
 
 ```
 src/
-├── main.tsx                  # React root, wraps in ThemeProvider
+├── main.tsx                  # Landing page or app (landing/mode.ts); the app is a separate chunk
+├── index.css                 # Every design token and Mudra utility
 ├── App.tsx                   # Data router (createBrowserRouter), gates (lock → onboarding), lazy routes, Sonner
+├── landing/                  # Marketing page at `/`, prerendered at build time (entry-server.tsx)
+├── themes/                   # base.css + one CSS file per visual theme
+├── spec/                     # Golden-fixture generators and the test that keeps them fresh
 ├── pages/                    # Route-level components (all lazy-loaded)
 │   ├── legal/                # PrivacyPolicy, TermsOfService — static, linked from Settings' footer
 │   └── auth/                 # Login, Register, VerifyOtp, ForgotPassword, ResetPassword
@@ -77,11 +85,12 @@ src/
 │   ├── analytics/             # Analytics-page cards (forecast, net worth, heatmap, insights, top merchants)
 │   ├── applock/               # LockScreen + PinPad (rendered instead of the app while locked)
 │   ├── onboarding/             # First-run wizard (name → account → opening balance → sample data)
-│   ├── accounts/ budgets/ categories/ goals/ people/ transactions/   # Per-domain cards & icons
+│   ├── accounts/ budgets/ categories/ goals/ labels/ loans/ people/ transactions/   # Per-domain cards & icons
 │   │   └── accounts/ReconcileAccountDialog.tsx  # Per-account statement reconciliation (see gotchas)
-│   ├── layout/                # Layout.tsx (bottom tabs + FAB), Sidebar.tsx (rail/full), navItems.ts
-│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, CloudAccount, Backup, SecretDialogShell
-│   ├── ErrorBoundary.tsx      # Top-level crash boundary, above BrowserRouter
+│   ├── layout/                # Layout.tsx (bottom tabs + FAB), DesktopShell.tsx, Sidebar.tsx (rail/full), navItems.ts
+│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, UnhidePin, CloudAccount, Backup, ImportPreviewDialog, VisualThemePicker, SwitchToFullDialog
+│   ├── ErrorBoundary.tsx      # Top-level crash boundary, above RouterProvider
+│   ├── BackupUnlockPrompt.tsx CloudConflictDialog.tsx StorageFullDialog.tsx UnhidePinDialogs.tsx  # Mounted once in App.tsx
 │   ├── HideAmountsToggle.tsx  # Eye/eye-off button in every data-bearing page header
 │   └── ThemeProvider.tsx      # dark/light/system theme context
 ├── sw/sw.ts                  # Hand-written service worker (own TS project — see PWA below)
@@ -89,6 +98,9 @@ src/
 │   ├── useToday.ts           # The current day; changes at midnight and on return to the app
 │   ├── useLedger.ts          # What screens show figures from: current balances, posted / reportable / upcoming
 │   ├── useReminderSync.ts    # Rebuilds the reminder schedule after every relevant change
+│   ├── useStoreSync.ts       # Reloads when another window saves
+│   ├── useUpdatePrompt.ts    # Offers Reload when a new version takes over
+│   ├── useTrackerMode.ts     # True in transactions-only mode
 │   ├── useUnsavedGuard.ts    # Asks before leaving a form with something typed in it
 │   ├── useAutoLock.ts        # visibilitychange/pagehide → re-lock after the grace window
 │   ├── useAutoHide.ts        # hide amounts on page hide / cold start when the unhide PIN opts in
@@ -99,16 +111,23 @@ src/
 ├── store/
 │   ├── useFinanceStore.ts    # All finance data + actions (Zustand + localStorage)
 │   ├── balance.ts            # Pure balance math: deltas, opening-balance backfill, recompute
+│   ├── financeStorage.ts     # Its storage: merges with other windows, reports a full disk (useStorageStatus)
+│   ├── undo.ts withUndo.ts   # planUndo/applyUndo (UNDO_KEYS) and the wrapper actions use
 │   ├── recurring.ts          # Pure recurring planner (planRecurring, nextDueDate, previewBackfill)
 │   ├── useAuthStore.ts       # Token, user profile, lastBackupAt (Zustand + localStorage)
 │   ├── useAppLockStore.ts    # PIN hash, auto-lock delay, isLocked (key `finio-lock`)
 │   ├── useUnhidePinStore.ts  # PIN guarding "show amounts" + auto-hide-on-exit (key `finio-unhide-pin`)
+│   ├── useVisualThemeStore.ts # The chosen look (key `finio-visual-theme`)
+│   ├── useCloudConflictStore.ts # What CloudConflictDialog is asking about (memory only)
 │   └── useBackupCryptoStore.ts # Backup passphrase config + in-memory session key
 ├── services/
 │   ├── api.ts                # Typed fetch wrapper, Bearer token injection
 │   ├── backup.ts             # Cloud upload/download (E2EE) + local JSON export/import
 │   ├── backupFolder.ts       # File System Access API folder handle for local auto-backups
 │   ├── pickBackupFile.ts     # File picker → validateBackup, shared by Settings and onboarding
+│   ├── safetyCopy.ts         # The one copy behind "Undo last import" (own IndexedDB database)
+│   ├── hideAmounts.ts        # requestToggleHideAmounts() — hiding is free, revealing may need the PIN
+│   ├── chunkReload.ts        # Reloads once when an update removed a page chunk
 │   ├── download.ts           # downloadBlob() — object-URL file download, shared by backup/CSV export
 │   ├── notifications.ts      # DOM-side: permission, schedule refresh, periodic sync
 │   ├── notificationDb.ts     # IndexedDB schedule + fired ledger (shared with the SW)
@@ -118,6 +137,8 @@ src/
 ├── types/index.ts            # All domain interfaces (Account, Transaction, Budget, Loan, etc.)
 ├── utils/
 │   ├── calculations.ts       # Financial aggregations, budget status/history, CSV export
+│   ├── ledger.ts             # What counts today: posted, reportable and upcoming (behind useLedger)
+│   ├── accountDeletion.ts    # describeAccountDeletion() — what deleting an account takes with it
 │   ├── entryDefaults.ts      # Last-used accounts, frequent categories/labels, shortList, duplicateOf
 │   ├── transactionFilters.ts # Sorting, amount range, quick date ranges, the period's label
 │   ├── accountHistory.ts     # One account's rows with the balance after each
@@ -141,6 +162,8 @@ src/
 │   ├── shareTarget.ts        # Share Target / shortcut param parsing (SMS amount extraction)
 │   ├── pinCrypto.ts          # PBKDF2 PIN hashing, salt, base64url
 │   ├── appLock.ts            # shouldLockOnResume + failed-attempt backoff ladder
+│   ├── unhidePin.ts          # isUnhideProtected and the rules of the unhide PIN
+│   ├── backupPrompt.ts       # shouldPromptForBackupUnlock
 │   ├── backupCrypto.ts       # AES-GCM envelope + PBKDF2 key derivation for cloud backups
 │   ├── chartTable.ts         # sampleForTable() — thins a long series for the data table
 │   ├── validation.ts         # Input caps (MAX_NAME/NOTE/PATTERN_LENGTH), cleanText, isValidEmail, date-range/scope helpers
@@ -149,7 +172,7 @@ src/
 │   └── formatters.ts         # Currency (INR), date, number formatting
 ├── lib/utils.ts              # shadcn cn() helper
 └── data/
-    ├── defaultData.ts        # Default categories (35), labels (9), and settings
+    ├── defaultData.ts        # Default categories (22), labels (14), and settings
     ├── colorPalette.ts       # COLOR_PALETTE — the single 18-swatch list every color picker offers
     └── sampleData.ts         # Deterministic demo dataset offered in onboarding (also a QA fixture)
 ```
@@ -158,6 +181,8 @@ Outside `src/`:
 
 ```
 scripts/gen-dummydata.mjs     # Regenerates dummydata.json (seeded PRNG — reruns are reproducible)
+scripts/gen-android-icons.mjs # Writes Android's icons, page rosette and launcher mark; rerun after using a new lucide icon
+vite-plugins/landingPrerender.ts # Prerenders the landing page into index.html at build time
 scripts/gen-icons.mjs         # Renders the Mudra favicon/PWA/maskable/apple icons into public/ from one vector source
 dummydata.json                # ~1000-transaction import fixture for load/QA testing; not used by the app
 public/.htaccess              # SPA rewrite to index.html for Apache/cPanel
@@ -166,12 +191,16 @@ public/guilloche.svg          # Procedural rosette, masked behind every screen (
 
 ### State Management
 
-Four Zustand stores, all persisted to localStorage:
+Six Zustand stores persisted to localStorage:
 
 - **`useFinanceStore`** (`finio-storage`) — accounts, transactions, categories, labels, budgets, recurring rules, templates, goals + contributions, people + debt entries, net-worth snapshots, loans + prepayments, settings. Exposes granular selector hooks (`useAccounts()`, `useTransactions()`, etc.) to avoid re-renders. Includes `processRecurring()` for generating due recurring transactions, `importData(payload, { mode })` for merge/replace restore, `captureNetWorthSnapshots()` for the monthly net-worth ledger, `recomputeBalances()` to reconcile drift globally, and the loan lifecycle (`addLoan`/`updateLoan`/`setLoanClosed`/`deleteLoan`/`addLoanPrepayment`) which keeps a linked `RecurringTransaction` in sync with the recalculated EMI. Has migration support (currently v19).
 - **`useAuthStore`** (`finio-auth`) — JWT token, user object, `lastBackupAt`. Use `loadAuth()` on app start to hydrate from storage.
-- **`useAppLockStore`** (`finio-lock`) — PIN hash + salt, auto-lock delay, WebAuthn credential id, failed-attempt count, and the transient `isLocked`/`isReady` flags. **Separate from the finance store on purpose** — see the app-lock gotcha below. Uses `partialize` so the transient flags are never written, and decides the cold-start lock in `onRehydrateStorage` rather than an effect.
-- **`useBackupCryptoStore`** (`finio-backup-crypto`) — `BackupCryptoConfig` (salt, iterations, passphrase verifier) plus the derived `CryptoKey`, which is **in-memory only** and never persisted. Separate from `Settings` for the same reason as the lock store — see the encrypted-backup gotcha below.
+- **`useAppLockStore`** (`finio-lock`) — PIN hash + salt, auto-lock delay, WebAuthn credential id, failed-attempt count, and the transient `isLocked`/`isReady` flags. **Separate from the finance store on purpose** — see the app-lock gotcha in the root file. Uses `partialize` so the transient flags are never written, and decides the cold-start lock in `onRehydrateStorage` rather than an effect.
+- **`useBackupCryptoStore`** (`finio-backup-crypto`) — `BackupCryptoConfig` (salt, iterations, passphrase verifier) plus the derived `CryptoKey`, which is **in-memory only** and never persisted. Separate from `Settings` for the same reason as the lock store — see the encrypted-backup gotcha in the root file.
+- **`useUnhidePinStore`** (`finio-unhide-pin`) — the PIN that guards showing amounts, and auto-hide. Also kept out of `Settings`.
+- **`useVisualThemeStore`** (`finio-visual-theme`) — the chosen look; a per-device preference, so not in `Settings` either.
+
+Two more are in memory only: `useCloudConflictStore` and `useStorageStatus` (in `financeStorage.ts`).
 
 ### Routing
 
@@ -182,12 +211,12 @@ app is rendered above the routes in `App.tsx` — hydration → app lock → onb
 before onboarding, because "I have a backup" may need a sign-in first.
 
 - `/` — Dashboard (index)
-- `/accounts`, `/transactions`, `/analytics`, `/settings`, `/budgets`, `/recurring`
+- `/accounts`, `/transactions`, `/analytics`, `/tools`, `/settings`, `/settings/:category`, `/budgets`, `/recurring`
 - `/add-transaction`, `/edit-transaction/:id`, `/add-account`, `/edit-account/:id`
 - `/account/:id` — one account's history with a running balance; tapping an account anywhere lands here, and its pencil opens `/edit-account/:id`
 - `/manage-categories`, `/manage-labels`
 - `/goals`, `/debts`
-- `/loans`, `/add-loan`, `/edit-loan/:id`
+- `/loans`, `/add-loan`, `/edit-loan/:id`, `/loan-schedule/:id`
 - `/templates`, `/add-template`, `/edit-template/:id` — saved templates; the forms are `AddTransaction` with `asTemplate`. `/add-transaction?template=<id>` starts a transaction from one, `/add-template?from=<transaction id>` a template from a transaction
 - `/transactions` keeps its search and filters in the address (`q`, `type`, `account`, `category`, `label`, `from`, `to`, `min`, `max`, `sort`), always written with `replace`, so Back from a transaction finds them again
 - `/merchants` — grouped view of who transactions went to/came from
@@ -200,7 +229,7 @@ before onboarding, because "I have a backup" may need a sign-in first.
 - `/privacy`, `/terms` — static legal pages, linked from Settings' footer
 - `*` → redirects to `/`
 
-Routes under the `<Layout>` element (Dashboard, Accounts, Transactions, Analytics, Settings) get
+Routes under the `<Layout>` element (Dashboard, Accounts, Transactions, Analytics, Tools, Settings and its categories) get
 the bottom tab bar + FAB below 700px and the `Sidebar` above it: a slim 80px rail from the custom
 `rail:` breakpoint (700px, `index.css`), the full 240px one from `lg`. Everything else is a full-screen
 page.
@@ -227,7 +256,7 @@ page.
     spend", Accounts "total balance"): guilloche, pointer-driven thread hue shift, microprint privacy
     band, UV fibres in dark. Don't nest cards inside it.
   - An account's tint is its **type's** rupee denomination ([`note.ts`](src/components/accounts/note.ts):
-    bank ₹100 lavender, savings ₹500 stone, card ₹2000 magenta, FD/RD ₹200 yellow, investment ₹50 blue…), never its
+    savings ₹500 stone, card ₹2000 magenta, FD/RD ₹200 yellow, cash ₹10 chocolate, investment ₹50 blue), never its
     user colour — `noteStyle(type)` for tiles, `.note-chip` for list rows.
   - No uppercase tracked micro-labels or eyebrows above headings; labels are sentence-case
     `text-xs font-medium` muted.
@@ -271,7 +300,7 @@ page.
     and would ignore an override.
   - Keep `--grad-primary` deep enough for white text in **every** theme and mode — call sites
     hardcode `text-white` on `bg-grad-primary`.
-  - Theme-only pieces (`BurstBadge`, `MonthLine`, `SunArc`, `GoalPlant` in
+  - Theme-only pieces (Shunya's `MonthLine` in
     [`ui/theme-extras.tsx`](src/components/ui/theme-extras.tsx)) are always in the DOM and hidden by
     `.only-<theme>`; add a new one there rather than checking the theme in a page. The hero figure
     carries `hero-fig` (+ `data-whole` when it is whole rupees) and the budget bar `hero-bar` so a
@@ -387,6 +416,7 @@ All page components are lazy-loaded. This keeps the initial bundle small.
    `utils/importValidation.ts`, or it silently drops out of every backup
 9. **Changed persisted data or money logic?** → update `../spec/backup-format.md`, run
    `npm run gen:fixtures`, and port the change to `../android/` (see the root CLAUDE.md parity rules)
+10. **Always** → update this file and the others listed under "Keep these docs current" in the root CLAUDE.md
 
 ---
 

@@ -238,7 +238,7 @@ fall, with what is still to pay and still to come in.
 
 ### Categories and Labels
 
-**32 built-in categories** and **9 built-in labels** ship with the app, and you can add, edit, or
+**22 built-in categories** and **14 built-in labels** ship with the app, and you can add, edit, or
 delete any of them. Categories have an icon, a colour, and a type (expense, income, or both);
 labels are free-form tags you can stack on any transaction.
 

@@ -3,6 +3,97 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 4.0.0 — 2026-12-22
+
+The biggest update so far: investments, a bill calendar, bank statement import, and steadier figures
+throughout.
+
+**Update every device before moving data between them.** Finio 3.5.0 and earlier can open a backup from
+this version, but leaves out investment accounts. **Running your own server?** See the note at the end
+first.
+
+### Added
+
+- **Investments and property.** Track mutual funds, stocks, PPF, EPF, NPS, gold or property: the money
+  you put in, and a value you update whenever you like. Finio shows the gain, and net worth uses the
+  value.
+- **Bill calendar.** Card dues, loan EMIs, recurring bills and income, and deposit maturities, each on
+  the day it falls, with what is still to pay and still to come in.
+- **Bank statement import.** Open a CSV or Excel file from your bank. It is read on your device, leaves
+  out what you already recorded, and shows every row before anything is added.
+- **Match statement.** Tick transactions off against the bank's statement to find out why a balance
+  drifted.
+- **Refunds.** Link money you got back to the original expense, and it comes off that spending instead
+  of counting as income.
+- **On Android:** a home-screen widget showing what is safe to spend, a Quick Settings tile for adding a
+  transaction, and "Hide in recent apps".
+- **Payment inbox on Android,** off until you turn it on. Finio lists payment notifications from your
+  bank, UPI and SMS apps for you to add or dismiss. They stay on the phone and never enter a backup.
+- **A page for every account,** with everything that moved it and the balance after each transaction.
+- **Faster entry.** Each type remembers its last account, your most used categories and labels come
+  first, and "Save and add another" keeps the account and date. Finio warns you before you leave a
+  half-filled form.
+- **Templates page** under Tools, to edit and delete saved templates.
+- **More ways to find a transaction:** filter by amount, quick dates such as "Last month", and closed
+  accounts, and sort by date or amount.
+- **Recurring rules every N days, weeks, months or years,** including quarterly and half-yearly, with
+  labels.
+- **Loans that match your bank.** Enter the bank's own EMI, add dated rate changes for a floating rate,
+  or add a loan you are already part-way through.
+- **"Week starts on" setting,** used by calendars, weekly budgets and comparisons.
+- **Undo last import,** and Undo for deleting an account, budget, rule or template and for bulk edits.
+- **Restore a backup during setup,** with "I have a backup" on the first step.
+- **April–March view** in Year in review, dated and editable goal contributions, and a labels column in
+  the CSV export.
+- **Keyboard shortcuts on the web:** N adds a transaction, / jumps to search.
+
+### Changed
+
+- **Upcoming transactions wait for their day.** One dated in the future no longer changes today's
+  balance or totals.
+- **Settled debts are not income or spending,** and no longer count towards budgets.
+- **Net worth subtracts what you still owe on loans.**
+- **A card's due comes from its last statement,** less what you paid since. Later purchases belong to
+  the next bill.
+- **"Safe to spend" holds back every known bill** due before the budget period ends, and the forecast
+  includes regular income it recognises.
+- **Merging a backup only adds what is missing.** Rows and settings already on the device stay as they
+  are, and every restore is previewed first.
+- **Finio asks before replacing a cloud backup** when a device uploads to an account for the first time,
+  or would upload readable data over encrypted backups.
+- **Better on tablets and wide screens,** with a side menu and two-column Home and Analytics. Menus and
+  wording are more consistent everywhere.
+
+### Fixed
+
+- **Recurring rules on the 29th, 30th or 31st no longer drift** to an earlier day after a short month,
+  and resuming a paused rule asks before posting what it missed.
+- **EMIs stop when prepayments finish a loan,** and the loan closes itself.
+- **Linked entries stay together.** Editing, deleting or undoing a settled debt, a prepayment or a goal
+  contribution posted by a rule now updates both sides.
+- **Reminders say the right day** and follow your latest changes.
+- **Two open windows on the web no longer overwrite each other,** and Finio tells you when the browser's
+  storage is full instead of losing the change.
+- **On Android,** forms survive turning the phone, the app lock no longer interrupts choosing a file,
+  shared bank messages fill in more details correctly, and Home warns you when backups stop.
+
+### For self-hosted servers
+
+- **Run this SQL before uploading the new PHP files,** or sign-up and password reset will fail:
+
+  ```sql
+  ALTER TABLE users
+    ADD COLUMN otp_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER otp_expires,
+    ADD COLUMN reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER reset_token_expires;
+  ```
+
+- Emailed codes now allow five wrong tries, and a sign-up code only works with the password it was
+  requested with.
+- The newest 10 backups are always kept, however old they are (`backup_min_keep`).
+
+The backup format is now version 2 ([spec/backup-format.md](spec/backup-format.md)). Backups from
+earlier versions import as before.
+
 ## 3.5.0 — 2026-12-19
 
 ### Added
