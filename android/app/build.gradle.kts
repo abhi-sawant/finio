@@ -34,6 +34,7 @@ android {
         versionName = finioVersion
 
         // Mirrors web's VITE_API_URL: override with -PfinioApiUrl=https://api.example.com.
+        // This is what `release` uses; `debug` and `fast` have their own below.
         val apiUrl = (project.findProperty("finioApiUrl") as String?) ?: "https://api.finio.slowatcoding.com"
         buildConfigField("String", "API_URL", "\"$apiUrl\"")
     }
@@ -59,6 +60,12 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        // Development builds talk to the backend on this PC (backend/local/setup.ps1), never the live
+        // one. The device reaches it through `adb reverse tcp:8080 tcp:80`.
+        getByName("debug") {
+            val devApiUrl = (project.findProperty("finioApiUrl") as String?) ?: "http://localhost:8080/finio-api"
+            buildConfigField("String", "API_URL", "\"$devApiUrl\"")
+        }
         // For trying the app on a phone. Android runs a debuggable app several times slower, so `debug`
         // says nothing about real speed. Same id and key as `debug`: it installs over it, data kept.
         create("fast") {
@@ -68,8 +75,12 @@ android {
         }
     }
 
-    // `fast` is `debug` without the flag, component gallery included.
-    sourceSets.getByName("fast").kotlin.directories.add("src/debug/kotlin")
+    // `fast` is `debug` without the flag, component gallery and local backend included.
+    sourceSets.getByName("fast") {
+        kotlin.directories.add("src/debug/kotlin")
+        res.directories.add("src/debug/res")
+        manifest.srcFile("src/debug/AndroidManifest.xml")
+    }
 
     buildFeatures {
         compose = true

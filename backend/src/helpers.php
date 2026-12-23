@@ -95,6 +95,13 @@ function send_mail(string $toEmail, string $toName, string $subject, string $htm
 {
     $cfg = Config::get('mail');
 
+    // Local development: with 'log_file' set, nothing is sent and the message is appended there.
+    if (!empty($cfg['log_file'])) {
+        $text  = trim(preg_replace('/\s*\n\s*/', "\n", strip_tags($htmlBody)));
+        $entry = sprintf("[%s] To: %s <%s>\nSubject: %s\n%s\n\n", date('Y-m-d H:i:s'), $toName, $toEmail, $subject, $text);
+        return file_put_contents($cfg['log_file'], $entry, FILE_APPEND | LOCK_EX) !== false;
+    }
+
     $mail = new PHPMailer(true);
     try {
         $mail->isSMTP();

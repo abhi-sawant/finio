@@ -47,3 +47,7 @@ android/keystore/
 
 # Local release artifacts (uploaded to GitHub Releases, never committed)
 releases/
+
+# PHP dependencies (composer install)
+backend/vendor/
+backend/composer.lock

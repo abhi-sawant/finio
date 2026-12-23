@@ -135,6 +135,7 @@ backend/
 │       └── BackupController.php  # upload (size-capped), list, latest, get-by-date, delete
 ├── composer.json             # firebase/php-jwt + phpmailer/phpmailer
 ├── config.example.php        # Template — copy to config.php and fill in
+├── local/setup.ps1           # Development setup on XAMPP (never served; see "Local backend")
 ├── schema.sql                # MySQL schema (users + backups tables) + upgrade SQL in its comments
 └── SETUP_GUIDE.txt           # Plain-text self-hosting guide
 ```
@@ -170,6 +171,21 @@ tighter on OTP/reset endpoints than on reads), `by: 'user'` for JWT routes, keye
 `rate_limit_dir`, the same storage pattern as backups, because shared cPanel hosting has no
 guaranteed Redis/APCu) and **fails open** on any storage error — a full disk must not take the
 API down. Exceeding the limit ends the request with `429` and a `Retry-After` header.
+
+### Local backend: the only one to test against
+
+**Never test against the live API** (`api.finio.slowatcoding.com`): a test restore, delete or reset there
+acts on real data. [`backend/local/setup.ps1`](backend/local/setup.ps1) sets the backend up on XAMPP
+(Apache and MySQL running; run it again after moving the repo):
+
+- API at `http://localhost/finio-api`, database `finio_local`, data in `C:\xampp\finio-local`. Apache
+  answers this machine only.
+- **No mail is sent.** With `mail.log_file` set, `send_mail()` appends each message to
+  `C:\xampp\finio-local\mail.log`; read the OTP there. Production config must not set it.
+- Web `npm run dev` uses it through `web/.env.development`. `build` and `preview` read `web/.env`, so set
+  the same URL there.
+- Android `debug` and `fast` use `http://localhost:8080/finio-api`: run `adb reverse tcp:8080 tcp:80` each
+  time the device is connected. `release` uses the live API.
 
 ---
 
@@ -517,7 +533,8 @@ See [README.md](README.md#self-hosting-the-backend) (or `backend/SETUP_GUIDE.txt
 1. Copy `backend/config.example.php` → `backend/config.php` (or the path your host prefers) and fill in DB credentials, JWT secret (32+ chars), SMTP settings, `backup_dir`, and `rate_limit_dir`.
 2. Run `composer install` inside `backend/`.
 3. Import `backend/schema.sql` into your MySQL database.
-4. Point your web server's document root to `backend/public/`.
+4. Point your web server's document root to `backend/public/`. (For development use
+   `backend/local/setup.ps1` instead of steps 1, 3 and 4.)
 5. Set `VITE_API_URL` in `web/.env` to your backend URL.
 
 

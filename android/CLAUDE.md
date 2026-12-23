@@ -30,7 +30,10 @@ adb shell am start -n com.slowatcoding.finio/.MainActivity
 adb shell am start -a android.intent.action.VIEW -d "finio://open?path=%2Fbudgets" com.slowatcoding.finio
 ```
 
-`-PfinioApiUrl=https://api.example.com` overrides the backend (web: `VITE_API_URL`). Tests run in
+`debug` and `fast` talk to the local backend (root CLAUDE.md, "Local backend"), so after connecting a device
+run `adb reverse tcp:8080 tcp:80`. Plain HTTP is allowed to `localhost` only, by
+`src/debug/res/xml/network_security_config.xml`; `release` has no such file and uses the live API.
+`-PfinioApiUrl=https://api.example.com` overrides the backend in any build (web: `VITE_API_URL`). Tests run in
 `Asia/Kolkata`, like vitest. `core` tests read `../spec/fixtures` — regenerate with
 `cd web && npm run gen:fixtures` when the TS logic changes, then make the Kotlin port pass.
 

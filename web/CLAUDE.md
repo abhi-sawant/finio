@@ -57,6 +57,10 @@ Copy `.env.example` to `.env` and set:
 VITE_API_URL=https://api.yourdomain.com
 ```
 
+`npm run dev` reads the committed `.env.development`, which points at the local backend (root CLAUDE.md,
+"Local backend") and wins over `.env`; override it in `.env.development.local`. Don't test against the
+live API.
+
 If `VITE_API_URL` is not set, the API client defaults to `https://api.finio.slowatcoding.com`. All `VITE_*` variables are inlined at build time by Vite.
 
 ---

@@ -480,6 +480,24 @@ their equivalent.
 
 ---
 
+## Local Backend for Development
+
+`npm run dev` and Android `debug` builds use a backend on your own PC, so testing never touches the live
+data. On Windows with XAMPP, start Apache and MySQL, then from the repo root:
+
+```powershell
+composer install -d backend
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File backend/local/setup.ps1
+```
+
+The API is then at `http://localhost/finio-api`. No email is sent: read sign-up and reset codes in
+`C:\xampp\finio-local\mail.log`. For an Android device, also run `adb reverse tcp:8080 tcp:80`.
+
+---
+
 ## Self-Hosting the Backend
 
 > **Optional.** The live app at [finio.slowatcoding.com](https://finio.slowatcoding.com) already
