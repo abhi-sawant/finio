@@ -550,8 +550,8 @@ private fun FieldCaption(text: String) {
 private fun ModeCard(option: ModeOption, selected: Boolean, onClick: () -> Unit) {
     val colors = FinioTheme.colors
     val shape = FinioShapes.md
-    val title = if (selected) Color.White else colors.foreground
-    val body = if (selected) Color.White.copy(alpha = 0.9f) else colors.mutedForeground
+    val title = if (selected) FinioTheme.colors.onPrimaryFill else colors.foreground
+    val body = if (selected) FinioTheme.colors.onPrimaryFill.copy(alpha = 0.9f) else colors.mutedForeground
     Column(
         Modifier
             .fillMaxWidth()
@@ -576,7 +576,7 @@ private fun ModeCard(option: ModeOption, selected: Boolean, onClick: () -> Unit)
 private fun TypeTile(option: AccountTypeOption, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val colors = FinioTheme.colors
     val shape = FinioShapes.sm
-    val content = if (selected) Color.White else colors.mutedForeground
+    val content = if (selected) FinioTheme.colors.onPrimaryFill else colors.mutedForeground
     Column(
         modifier
             .then(if (selected) Modifier.cssShadow(shape, FinioTheme.shadows.sm) else Modifier)

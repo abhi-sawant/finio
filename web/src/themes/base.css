@@ -1,5 +1,6 @@
 /*
- * Shared plumbing for the alternative visual themes (shunya, bidri, khilona, dabba, patang).
+ * Shared plumbing for the alternative visual themes (shunya, bidri, khilona, dabba, patang,
+ * sphatik).
  *
  * Mudra is the default and lives in src/index.css with no attribute. A theme is active when
  * <html data-visual-theme="…"> is set (ThemeProvider; index.html does it before first paint).

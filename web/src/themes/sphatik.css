@@ -1,0 +1,363 @@
+/*
+ * Sphatik (स्फटिक, rock crystal) — ink on paper with frosted panels, after slowatcoding.com. No colour
+ * in the chrome: controls are ink on paper (paper on ink in dark), and green, rose and amber appear only
+ * where money needs them. The header and tab bar float as frosted pills that the page scrolls under.
+ *
+ * Grenze Gotisch is only the wordmark and the hero figure: its capital L reads as £. Everything else
+ * is Bricolage Grotesque.
+ */
+html[data-visual-theme='sphatik'] {
+  --ff-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --ff-money: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --ff-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --sp-black: 'Grenze Gotisch Variable', 'Bricolage Grotesque Variable', serif;
+
+  --background: #edecf2;
+  --foreground: #16151a;
+  --card: #f8f8fb;
+  --card-foreground: #16151a;
+  --popover: #fbfbfd;
+  --popover-foreground: #16151a;
+  --primary: #16151a;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e1e9;
+  --secondary-foreground: #16151a;
+  --muted: #e2e1e9;
+  --muted-foreground: #45424f;
+  --accent: #e2e1e9;
+  --accent-foreground: #16151a;
+  --destructive: #a81650;
+  --destructive-foreground: #ffffff;
+  --positive: #126a41;
+  --warning: #8a5000;
+  --border: rgb(22 21 26 / 0.13);
+  --input: rgb(22 21 26 / 0.22);
+  --ring: #16151a;
+  --chart-1: #16151a;
+  --chart-2: #126a41;
+  --chart-3: #a81650;
+  --chart-4: #8a5000;
+  --chart-5: #6b6877;
+  --radius: 1.375rem;
+  --sidebar: #f8f8fb;
+  --sidebar-foreground: #16151a;
+  --sidebar-primary: #16151a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #16151a;
+  --sidebar-border: rgb(22 21 26 / 0.13);
+  --sidebar-ring: #16151a;
+
+  --warning-band: rgb(255 255 255 / 0.66);
+  --warning-band-foreground: #16151a;
+  --warning-band-accent: #8a5000;
+
+  --paper: none;
+  --engraving: transparent;
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.78);
+  --glass-border: rgb(255 255 255 / 0.95);
+  --glass-highlight: transparent;
+
+  --grad-primary: linear-gradient(#16151a, #16151a);
+  --grad-primary-soft: linear-gradient(#e2e1e9, #e2e1e9);
+  --grad-success: linear-gradient(#126a41, #126a41);
+  --grad-success-soft: linear-gradient(#dfede5, #dfede5);
+  --grad-danger: linear-gradient(#a81650, #a81650);
+  --grad-danger-soft: linear-gradient(#f4e0e8, #f4e0e8);
+  --grad-info: linear-gradient(#45424f, #45424f);
+  --grad-warning: linear-gradient(#8a5000, #8a5000);
+  --grad-surface: linear-gradient(#f8f8fb, #f8f8fb);
+  --coin: linear-gradient(#16151a, #16151a);
+  --coin-ink: #edecf2;
+  --register: linear-gradient(#16151a, #16151a);
+  --thread: linear-gradient(90deg, #16151a, #16151a);
+
+  --shadow-tint: 40 32 70;
+  --scrim: rgb(22 21 26 / 0.3);
+  --shadow-card: 0 18px 38px -24px rgb(40 32 70 / 0.34);
+  --shadow-float: 0 26px 48px -24px rgb(40 32 70 / 0.45);
+  --shadow-primary: 0 14px 26px -14px rgb(40 32 70 / 0.5);
+  --shadow-danger: 0 14px 26px -14px rgb(168 22 80 / 0.45);
+  --shadow-success: 0 14px 26px -14px rgb(18 106 65 / 0.45);
+
+  /* Accounts are told apart by name and icon, not by a tint. */
+  --note-100: linear-gradient(var(--glass), var(--glass));
+  --note-100-ink: #16151a;
+  --note-500: linear-gradient(var(--glass), var(--glass));
+  --note-500-ink: #16151a;
+  --note-2000: linear-gradient(var(--glass), var(--glass));
+  --note-2000-ink: #16151a;
+  --note-200: linear-gradient(var(--glass), var(--glass));
+  --note-200-ink: #16151a;
+  --note-10: linear-gradient(var(--glass), var(--glass));
+  --note-10-ink: #16151a;
+  --note-50: linear-gradient(var(--glass), var(--glass));
+  --note-50-ink: #16151a;
+  --note-20: linear-gradient(var(--glass), var(--glass));
+  --note-20-ink: #16151a;
+}
+
+html.dark[data-visual-theme='sphatik'] {
+  --background: #0e0d12;
+  --foreground: #edecf2;
+  --card: #1b1a23;
+  --card-foreground: #edecf2;
+  --popover: #1f1d28;
+  --popover-foreground: #edecf2;
+  --primary: #edecf2;
+  --primary-foreground: #0e0d12;
+  --secondary: #2a2835;
+  --secondary-foreground: #edecf2;
+  --muted: #2a2835;
+  --muted-foreground: #c0bdcb;
+  --accent: #2a2835;
+  --accent-foreground: #edecf2;
+  --destructive: #ff8db4;
+  --destructive-foreground: #0e0d12;
+  --positive: #72d8a5;
+  --warning: #f4bc62;
+  --border: rgb(237 236 242 / 0.15);
+  --input: rgb(237 236 242 / 0.24);
+  --ring: #edecf2;
+  --chart-1: #edecf2;
+  --chart-2: #72d8a5;
+  --chart-3: #ff8db4;
+  --chart-4: #f4bc62;
+  --chart-5: #9b98a8;
+  --sidebar: #1b1a23;
+  --sidebar-foreground: #edecf2;
+  --sidebar-primary: #edecf2;
+  --sidebar-primary-foreground: #0e0d12;
+  --sidebar-accent: #2a2835;
+  --sidebar-accent-foreground: #edecf2;
+  --sidebar-border: rgb(237 236 242 / 0.15);
+  --sidebar-ring: #edecf2;
+
+  --warning-band: rgb(34 32 44 / 0.7);
+  --warning-band-foreground: #edecf2;
+  --warning-band-accent: #f4bc62;
+
+  --paper: none;
+  --glass: rgb(34 32 44 / 0.58);
+  --glass-strong: rgb(34 32 44 / 0.82);
+  --glass-border: rgb(255 255 255 / 0.19);
+
+  /* Filled controls turn to paper; their text turns to ink below. */
+  --grad-primary: linear-gradient(#edecf2, #edecf2);
+  --grad-primary-soft: linear-gradient(#2a2835, #2a2835);
+  --grad-success: linear-gradient(#126a41, #126a41);
+  --grad-success-soft: linear-gradient(#152a22, #152a22);
+  --grad-danger: linear-gradient(#a81650, #a81650);
+  --grad-danger-soft: linear-gradient(#32182a, #32182a);
+  --grad-info: linear-gradient(#45424f, #45424f);
+  --grad-warning: linear-gradient(#8a5000, #8a5000);
+  --grad-surface: linear-gradient(#1b1a23, #1b1a23);
+  --coin: linear-gradient(#edecf2, #edecf2);
+  --coin-ink: #0e0d12;
+  --register: linear-gradient(#edecf2, #edecf2);
+  --thread: linear-gradient(90deg, #edecf2, #edecf2);
+
+  --shadow-tint: 0 0 0;
+  --scrim: rgb(0 0 0 / 0.6);
+  --shadow-card: 0 18px 38px -24px rgb(0 0 0 / 0.75);
+  --shadow-float: 0 26px 48px -22px rgb(0 0 0 / 0.8);
+  --shadow-primary: 0 14px 26px -14px rgb(0 0 0 / 0.7);
+  --shadow-danger: 0 14px 26px -14px rgb(0 0 0 / 0.7);
+  --shadow-success: 0 14px 26px -14px rgb(0 0 0 / 0.7);
+
+  --note-100-ink: #edecf2;
+  --note-500-ink: #edecf2;
+  --note-2000-ink: #edecf2;
+  --note-200-ink: #edecf2;
+  --note-10-ink: #edecf2;
+  --note-50-ink: #edecf2;
+  --note-20-ink: #edecf2;
+}
+
+/* Call sites put white text on the filled gradient; here that fill is paper in dark mode. The variant
+   spellings only count while their state is on. */
+html.dark[data-visual-theme='sphatik']
+  :is(
+    .bg-grad-primary,
+    .heat-deep,
+    [data-selected-single='true'],
+    [data-selected='true'][class*='data-[selected=true]:bg-grad-primary']
+  ) {
+  color: #0e0d12;
+}
+
+html.dark.amoled[data-visual-theme='sphatik'] {
+  --card: #0d0c11;
+  --glass: rgb(24 22 32 / 0.62);
+  --glass-strong: rgb(18 17 24 / 0.86);
+  --sidebar: #0d0c11;
+  --popover: #15141c;
+  --grad-surface: linear-gradient(#0d0c11, #0d0c11);
+}
+
+/* ── Browser surfaces ── */
+html[data-visual-theme='sphatik'] {
+  caret-color: var(--foreground);
+  accent-color: var(--primary);
+  scrollbar-color: color-mix(in srgb, var(--foreground) 30%, transparent) transparent;
+}
+html[data-visual-theme='sphatik'] ::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* ── Blackletter: the wordmark and the hero figure only ── */
+html[data-visual-theme='sphatik'] .hero-fig,
+html[data-visual-theme='sphatik'] .note-card .font-money,
+html[data-visual-theme='sphatik'] [data-slot='brand-name'],
+html[data-visual-theme='sphatik'] [data-slot='brand-mark'] {
+  font-family: var(--sp-black);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html[data-visual-theme='sphatik'] .hero-fig {
+  font-size: clamp(3.25rem, 17vw, 4.25rem);
+}
+
+/* ── Panels ── */
+html[data-visual-theme='sphatik'] .note-card {
+  background-image: none;
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+}
+html[data-visual-theme='sphatik'] .note-card-body {
+  padding-right: 0;
+}
+html[data-visual-theme='sphatik'] .note-tile {
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+html[data-visual-theme='sphatik'] .bg-warning-band {
+  border: 1px solid var(--glass-border);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-card);
+}
+html[data-visual-theme='sphatik'] [role='progressbar'] {
+  border-radius: 9999px;
+  background: var(--border);
+}
+html[data-visual-theme='sphatik'] .thread-fill {
+  -webkit-mask: none;
+  mask: none;
+}
+html[data-visual-theme='sphatik'] .bg-coin {
+  color: var(--coin-ink);
+  box-shadow: var(--shadow-float);
+}
+html[data-visual-theme='sphatik'] [role='switch'] > span {
+  background: #fff;
+}
+html.dark[data-visual-theme='sphatik'] [role='switch'] > span {
+  background: #edecf2;
+}
+html.dark[data-visual-theme='sphatik'] [role='switch'][aria-checked='true'] > span {
+  background: #0e0d12;
+}
+
+/* ── Chrome: floating pills ── */
+html[data-visual-theme='sphatik'] [data-slot='page-header'] {
+  background: none;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-top: 0.5rem;
+}
+html[data-visual-theme='sphatik'] [data-slot='page-header'] > div {
+  width: calc(100% - 1.5rem);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.875rem;
+  background: var(--glass);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+html[data-visual-theme='sphatik'] [data-slot='tab-bar'] {
+  left: 0.75rem;
+  right: 0.75rem;
+  width: auto;
+  margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.625rem);
+  padding: 0.375rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  background: var(--glass);
+  box-shadow: var(--shadow-card);
+}
+html[data-visual-theme='sphatik'] [data-slot='tab'] {
+  gap: 0.125rem;
+  border-radius: 9999px;
+}
+html[data-visual-theme='sphatik'] [data-slot='tab'][aria-current='page'] {
+  background: var(--foreground);
+  color: var(--background);
+}
+html[data-visual-theme='sphatik'] [data-slot='fab'] {
+  margin-bottom: 0.5rem;
+}
+
+html[data-visual-theme='sphatik'] [data-slot='sidebar'] {
+  background: var(--glass);
+  border-right: 1px solid var(--glass-border);
+}
+html[data-visual-theme='sphatik'] [data-slot='sidebar'] [data-slot='nav-item'] {
+  border-radius: 9999px;
+}
+html[data-visual-theme='sphatik']
+  [data-slot='sidebar']
+  [data-slot='nav-item'][aria-current='page'] {
+  background: var(--sidebar-accent);
+  color: var(--foreground);
+  font-weight: 700;
+}
+html[data-visual-theme='sphatik'] [data-slot='brand-mark'] {
+  box-shadow: none;
+  font-size: 1.25rem;
+}
+@media (min-width: 1024px) {
+  html[data-visual-theme='sphatik'] [data-slot='brand-mark'] {
+    display: none;
+  }
+  html[data-visual-theme='sphatik'] [data-slot='brand-name'] {
+    font-size: 2.125rem;
+    line-height: 1;
+  }
+}
+
+/* ── Toasts ── */
+html[data-visual-theme='sphatik'] [data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-border: var(--border);
+  --border-radius: 1.125rem;
+}
+
+/* List chips carry no tint, so they need an edge of their own to be seen. */
+html[data-visual-theme='sphatik'] .note-chip {
+  background-image: none;
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+}
+html.dark[data-visual-theme='sphatik'] [data-sonner-toast] [data-button] {
+  color: #0e0d12 !important;
+}
+
+/* The header pill lines up with the content column under it. */
+@media (min-width: 43.75rem) {
+  html[data-visual-theme='sphatik'] [data-slot='page-header'] > div {
+    width: min(calc(100% - 3rem), 61rem);
+  }
+}
+@media (min-width: 1024px) {
+  html[data-visual-theme='sphatik'] [data-slot='page-header'] > div {
+    width: min(calc(100% - 4rem), 60rem);
+  }
+}

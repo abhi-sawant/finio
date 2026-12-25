@@ -85,7 +85,7 @@ internal fun buttonPaint(
     gradPrimary: Brush,
     shadows: FinioShadows,
 ): ButtonPaint = when (variant) {
-    ButtonVariant.Default -> ButtonPaint(gradPrimary, Color.White, null, shadows.glowPrimary)
+    ButtonVariant.Default -> ButtonPaint(gradPrimary, colors.onPrimaryFill, null, shadows.glowPrimary)
     ButtonVariant.Outline -> ButtonPaint(
         SolidColor(if (pressed) colors.muted else colors.glassStrong),
         colors.foreground,

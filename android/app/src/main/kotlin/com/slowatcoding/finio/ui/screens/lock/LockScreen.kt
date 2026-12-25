@@ -178,7 +178,7 @@ fun LockScreen() {
                         .background(FinioTheme.brushes.gradPrimary),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(LucideIcons.Lock, null, Modifier.size(24.dp), tint = Color.White)
+                    Icon(LucideIcons.Lock, null, Modifier.size(24.dp), tint = FinioTheme.colors.onPrimaryFill)
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(

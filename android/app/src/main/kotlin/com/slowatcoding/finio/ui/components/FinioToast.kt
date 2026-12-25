@@ -326,7 +326,7 @@ private fun ToastActionPill(action: ToastAction, onClick: () -> Unit) {
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(action.label, style = FinioType.label.copy(fontWeight = FontWeight.SemiBold), color = Color.White, maxLines = 1)
+        Text(action.label, style = FinioType.label.copy(fontWeight = FontWeight.SemiBold), color = FinioTheme.colors.onPrimaryFill, maxLines = 1)
     }
 }
 

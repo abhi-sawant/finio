@@ -85,7 +85,7 @@ fun <T> SegmentedPills(
     ) {
         options.forEach { (value, label) ->
             val active = value == selected
-            val text by animateColorAsState(if (active) Color.White else colors.mutedForeground, tween(150), label = "pill")
+            val text by animateColorAsState(if (active) FinioTheme.colors.onPrimaryFill else colors.mutedForeground, tween(150), label = "pill")
             Box(
                 Modifier
                     .weight(1f)

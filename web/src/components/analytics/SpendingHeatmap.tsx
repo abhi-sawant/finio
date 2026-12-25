@@ -22,7 +22,7 @@ function dayClasses(day: CalendarDay): string {
   if (!day.inRange) return 'opacity-0';
   if (day.isFuture) return 'bg-muted/30 text-muted-foreground/40';
   if (day.total === 0) return 'bg-muted/50 text-muted-foreground';
-  return day.intensity >= LIGHT_TEXT_INTENSITY ? 'text-white' : 'text-foreground';
+  return day.intensity >= LIGHT_TEXT_INTENSITY ? 'heat-deep text-white' : 'text-foreground';
 }
 
 export function SpendingHeatmap() {

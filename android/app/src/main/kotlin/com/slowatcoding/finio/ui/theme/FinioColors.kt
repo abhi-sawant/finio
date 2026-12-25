@@ -67,6 +67,8 @@ data class FinioColors(
     val shadowTint: Color,
     /** Modal scrim — always dims, never lightens. */
     val scrim: Color,
+    /** Text and icons on a filled primary control (`brushes.gradPrimary`). */
+    val onPrimaryFill: Color = Color.White,
 ) {
     val chart: List<Color> get() = listOf(chart1, chart2, chart3, chart4, chart5)
 }

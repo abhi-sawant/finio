@@ -33,7 +33,10 @@ export function Sidebar() {
         >
           F
         </div>
-        <span className="font-heading hidden text-lg font-bold tracking-tight lg:inline">
+        <span
+          data-slot="brand-name"
+          className="font-heading hidden text-lg font-bold tracking-tight lg:inline"
+        >
           Finio
         </span>
       </div>

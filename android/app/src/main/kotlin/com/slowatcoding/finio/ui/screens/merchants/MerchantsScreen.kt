@@ -96,7 +96,7 @@ fun MerchantsScreen(nav: FinioNavigator) {
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                     modifier = Modifier.semantics { stateDescription = if (selected) "Selected" else "Not selected" },
                 ) {
-                    Text(label, style = FinioType.label, color = if (selected) Color.White else colors.mutedForeground)
+                    Text(label, style = FinioType.label, color = if (selected) FinioTheme.colors.onPrimaryFill else colors.mutedForeground)
                 }
             }
         }

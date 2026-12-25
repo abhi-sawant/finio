@@ -49,6 +49,11 @@ enum class VisualTheme(
         "patang", "Patang", "Kite day. Translucent tissue colour on a winter sky; the budget pays out as string from a firki.",
         listOf(Color(0xFFEEF5FA), Color(0xFF14204A), Color(0xFFE0287A), Color(0xFF19A7D9)),
         listOf(Color(0xFF0B0E24), Color(0xFFF1F3FF), Color(0xFFFF5EA8), Color(0xFF4CC9F0)),
+    ),
+    Sphatik(
+        "sphatik", "Sphatik", "Rock crystal. Frosted panels in ink and paper; colour only where money needs it.",
+        listOf(Color(0xFFEDECF2), Color(0xFF16151A), Color(0xFFFFFFFF), Color(0xFF126A41)),
+        listOf(Color(0xFF0E0D12), Color(0xFFEDECF2), Color(0xFF22202C), Color(0xFF72D8A5)),
     );
 
     companion object {

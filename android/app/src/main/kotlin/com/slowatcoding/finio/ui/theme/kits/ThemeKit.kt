@@ -15,7 +15,7 @@ import com.slowatcoding.finio.ui.theme.ThemePalette
 import com.slowatcoding.finio.ui.theme.VisualTheme
 
 /**
- * Everything one kit theme (Bidri, Khilona, Dabba, Patang) brings, in one place. Mudra and Shunya
+ * Everything one kit theme (Bidri, Khilona, Dabba, Patang, Sphatik) brings, in one place. Mudra and Shunya
  * are threaded through the shared files with `when (visual)`; every other theme is a single
  * [ThemeKit] in this package and the shared files ask [kitFor] — so adding a theme never means
  * editing ten `when`s. Mirrors `web/src/themes/<id>.css`. Shared helpers live in KitSupport.kt.
@@ -69,6 +69,9 @@ interface ThemeKit {
     val replacesHeroBar: Boolean get() = false
 
     // ── chrome ──
+    /** The page header floats as an outlined pill instead of a bar across the top. */
+    val floatingHeader: Boolean get() = false
+
     @Composable fun TabBar(active: FinioTab?, onSelect: (FinioTab) -> Unit, modifier: Modifier)
 }
 
@@ -78,5 +81,6 @@ fun kitFor(visual: VisualTheme): ThemeKit? = when (visual) {
     VisualTheme.Khilona -> KhilonaKit
     VisualTheme.Dabba -> DabbaKit
     VisualTheme.Patang -> PatangKit
+    VisualTheme.Sphatik -> SphatikKit
     else -> null
 }

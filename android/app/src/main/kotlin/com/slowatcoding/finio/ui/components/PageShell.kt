@@ -1,5 +1,6 @@
 package com.slowatcoding.finio.ui.components
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -110,6 +111,27 @@ fun FinioHeader(
     val fill by animateColorAsState(if (scrolled) colors.chromeGlass else Color.Transparent, tween(200), label = "header")
     val hairline by animateColorAsState(if (scrolled) colors.glassBorder else Color.Transparent, tween(200), label = "hairline")
     val wide = isWideLayout()
+    if (com.slowatcoding.finio.ui.theme.kits.kitFor(FinioTheme.visual)?.floatingHeader == true) {
+        Box(
+            modifier.fillMaxWidth().stopTouches().windowInsetsPadding(topEdge()),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            CompositionLocalProvider(LocalContentColor provides colors.foreground) {
+                Row(
+                    Modifier
+                        .widthIn(max = maxWidth)
+                        .fillMaxWidth()
+                        .padding(horizontal = if (wide) 24.dp else 12.dp, vertical = 6.dp)
+                        .glassSurface(CircleShape, colors.glassStrong, FinioTheme.shadows.card)
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    content = content,
+                )
+            }
+        }
+        return
+    }
     Box(
         modifier
             .fillMaxWidth()
@@ -313,7 +335,7 @@ fun HeaderIconButton(
             contentDescription,
             Modifier.size(18.dp),
             tint = when {
-                pressed -> Color.White
+                pressed -> FinioTheme.colors.onPrimaryFill
                 tone == HeaderIconTone.Primary -> colors.primary
                 tone == HeaderIconTone.Destructive -> colors.destructive
                 else -> colors.foreground

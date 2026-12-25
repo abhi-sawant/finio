@@ -313,7 +313,7 @@ page.
   - Fonts: Instrument Sans for everything people read or type; **Familjen Grotesk** (the banknote
     numeral) for `h1` page titles, dialog titles (`font-heading`) and headline money (`.font-money`).
     Row amounts stay Instrument Sans.
-- **Visual themes** (Mudra default + Shunya, Bidri, Khilona, Dabba, Patang) — chosen in Settings → Profile &
+- **Visual themes** (Mudra default + Shunya, Bidri, Khilona, Dabba, Patang, Sphatik) — chosen in Settings → Profile &
   preferences → Style. The choice lives in [`useVisualThemeStore`](src/store/useVisualThemeStore.ts)
   (`finio-visual-theme`), **not** in `Settings`: settings travel in every backup, so a field there
   would change the backup contract, and a look is a per-device preference anyway. `ThemeProvider`
@@ -328,7 +328,9 @@ page.
     `--ff-heading/--ff-money/--ff-sans` because `@theme inline` bakes a font name into the utility
     and would ignore an override.
   - Keep `--grad-primary` deep enough for white text in **every** theme and mode — call sites
-    hardcode `text-white` on `bg-grad-primary`.
+    hardcode `text-white` on `bg-grad-primary`. Sphatik is the one exception: its dark fill is paper, so
+    `sphatik.css` turns that text to ink (`.bg-grad-primary`, selected calendar days, `.heat-deep`). A new
+    white-on-primary spot needs one of those hooks.
   - Theme-only pieces (Shunya's `MonthLine` in
     [`ui/theme-extras.tsx`](src/components/ui/theme-extras.tsx)) are always in the DOM and hidden by
     `.only-<theme>`; add a new one there rather than checking the theme in a page. The hero figure

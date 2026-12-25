@@ -15,7 +15,7 @@ if (only) {
   process.exit(0);
 }
 const KEEP = ['shunya'];
-const ROUND4 = ['bidri', 'khilona', 'dabba', 'patang'];
+const ROUND4 = ['bidri', 'khilona', 'dabba', 'patang', 'sphatik'];
 const load = async (list) => {
   const r = [];
   for (const s of list) if (existsSync(join(here, `${s}.mjs`))) r.push(await import(`./${s}.mjs`));
@@ -55,7 +55,7 @@ p{color:#a9a9b6;font-size:14px;line-height:1.55;margin-top:8px}
 h2.rd{font-size:13px;font-weight:600;color:#9a9aa8;margin:44px 0 14px}
 </style></head><body><div class="w">
 <h1>Finio themes</h1>
-<p class="lead">Mudra stays the default and Shunya stays alongside it; Gulal, Bagh and Naksha retire. Four new concepts follow — each prototype has a light/dark toggle and shows Home, Transactions, Add, Budgets and the desktop layout on identical data. Bidri goes to near-black in dark mode.</p>
+<p class="lead">Mudra stays the default and Shunya stays alongside it; Gulal, Bagh and Naksha retire. Five concepts follow — each prototype has a light/dark toggle and shows Home, Transactions, Add, Budgets and the desktop layout on identical data. Bidri goes to near-black in dark mode.</p>
 <div class="grid">
 <a class="card def" href="../../web/public/landing/desktop-light.webp"><img src="../../web/public/landing/desktop-light.webp" alt="Mudra desktop home"><div><div class="cn"><span class="n">1</span><h2>Mudra</h2><em>Default · shipped</em></div><p>Banknote security printing. Frosted glass over lavender-mint-peach note paper, guilloche engraving, a colour-shift thread, denomination-tinted accounts.</p></div></a>
 ${kept.map((t) => card(2, t.meta.name, 'Zero. No cards, no fills, almost no colour. Light-weight numerals, hairlines, air — and a month line that shows pace.', t.meta.swatch, t.meta.swatchDark, `${t.meta.slug}.html`, 'Shipped')).join('')}

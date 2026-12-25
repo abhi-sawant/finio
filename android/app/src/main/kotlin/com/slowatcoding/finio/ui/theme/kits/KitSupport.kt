@@ -83,6 +83,8 @@ internal class KitTones(
     val warningBandAccent: Long,
     /** Filled primary actions; call sites put white text on it, so keep it deep. */
     val gradPrimary: Brush,
+    /** Text and icons on [gradPrimary]; only a theme whose fill turns light in dark mode changes it. */
+    val onPrimaryFill: Color = Color.White,
     val gradPrimarySoft: Brush = solidBrush(muted),
     val gradSuccess: Brush = solidBrush(positive),
     val gradSuccessSoft: Brush = solidBrush(muted),
@@ -134,6 +136,7 @@ internal class KitTones(
             engraving = Color.Transparent,
             glass = glass, glassStrong = glassStrong, glassBorder = glassBorder, glassHighlight = Color.Transparent,
             shadowTint = shadowTint, scrim = scrim,
+            onPrimaryFill = onPrimaryFill,
         )
         val brushes = FinioBrushes(
             gradPrimary = gradPrimary, gradPrimarySoft = gradPrimarySoft,

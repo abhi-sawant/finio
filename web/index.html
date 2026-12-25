@@ -52,7 +52,7 @@
           try {
             var vt = JSON.parse(localStorage.getItem('finio-visual-theme') || 'null');
             vt = vt && vt.state && vt.state.visualTheme;
-            if (/^(shunya|bidri|khilona|dabba|patang)$/.test(vt)) d.dataset.visualTheme = vt;
+            if (/^(shunya|bidri|khilona|dabba|patang|sphatik)$/.test(vt)) d.dataset.visualTheme = vt;
           } catch (e) {}
           var standalone =
             navigator.standalone === true ||

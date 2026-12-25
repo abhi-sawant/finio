@@ -27,8 +27,8 @@ class ThemePalettesTest {
     }
 
     @Test
-    fun `only the six live themes exist and retired ids fall back to Mudra`() {
-        assertEquals(listOf("mudra", "shunya", "bidri", "khilona", "dabba", "patang"), VisualTheme.entries.map { it.id })
+    fun `only the seven live themes exist and retired ids fall back to Mudra`() {
+        assertEquals(listOf("mudra", "shunya", "bidri", "khilona", "dabba", "patang", "sphatik"), VisualTheme.entries.map { it.id })
         for (id in listOf(
             "khata", "parchi", "mahal", "ganak", "akhbaar", "khel", "tareekh", "safar", "ajrakh", "kolam", "maidan",
             "sector", "daak", "sargam", "takhti", "gulal", "bagh", "naksha",
@@ -72,6 +72,14 @@ class ThemePalettesTest {
         for ((v, dark) in combos) {
             val c = finioPalette(v, dark, amoled = false).colors
             assertTrue(contrast(c.primaryForeground, c.primary) >= 3f, "$v dark=$dark primaryForeground/primary")
+        }
+    }
+
+    @Test
+    fun `text on Sphatik's filled controls follows the fill`() {
+        for (dark in listOf(false, true)) {
+            val c = finioPalette(VisualTheme.Sphatik, dark, amoled = false).colors
+            assertTrue(contrast(c.onPrimaryFill, c.primary) >= 7f, "dark=$dark")
         }
     }
 

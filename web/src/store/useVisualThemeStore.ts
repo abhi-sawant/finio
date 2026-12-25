@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-export type VisualTheme = 'mudra' | 'shunya' | 'bidri' | 'khilona' | 'dabba' | 'patang';
+export type VisualTheme = 'mudra' | 'shunya' | 'bidri' | 'khilona' | 'dabba' | 'patang' | 'sphatik';
 
 export const DEFAULT_VISUAL_THEME: VisualTheme = 'mudra';
 
@@ -60,6 +60,13 @@ export const VISUAL_THEMES: readonly {
     swatch: ['#eef5fa', '#14204a', '#e0287a', '#19a7d9'],
     swatchDark: ['#0b0e24', '#f1f3ff', '#ff5ea8', '#4cc9f0'],
   },
+  {
+    value: 'sphatik',
+    label: 'Sphatik',
+    tagline: 'Rock crystal. Frosted panels in ink and paper; colour only where money needs it.',
+    swatch: ['#edecf2', '#16151a', '#ffffff', '#126a41'],
+    swatchDark: ['#0e0d12', '#edecf2', '#22202c', '#72d8a5'],
+  },
 ];
 
 const VALID = new Set<string>(VISUAL_THEMES.map((t) => t.value));
@@ -76,6 +83,7 @@ export const THEME_COLORS: Record<VisualTheme, { light: string; dark: string }> 
   khilona: { light: '#f6efe2', dark: '#170d09' },
   dabba: { light: '#e6e8e9', dark: '#111416' },
   patang: { light: '#e8f1f8', dark: '#0b0e24' },
+  sphatik: { light: '#edecf2', dark: '#0e0d12' },
 };
 
 interface VisualThemeStore {

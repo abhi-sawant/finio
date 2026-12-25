@@ -454,7 +454,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
 private fun TypeTile(option: AccountTypeOption, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val colors = FinioTheme.colors
     val shape = FinioShapes.md
-    val content = if (selected) Color.White else colors.foreground
+    val content = if (selected) FinioTheme.colors.onPrimaryFill else colors.foreground
     Column(
         modifier
             .semantics { this.selected = selected }
@@ -549,7 +549,7 @@ private fun AmountFieldToggle(
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                val ink = if (active) Color.White else colors.mutedForeground
+                val ink = if (active) FinioTheme.colors.onPrimaryFill else colors.mutedForeground
                 Text(label, style = FinioType.label, color = ink)
                 Text(formatInputAmount(value).ifEmpty { "0" }, style = FinioType.rowValue, color = ink)
             }

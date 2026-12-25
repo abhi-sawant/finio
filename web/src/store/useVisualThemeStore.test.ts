@@ -23,7 +23,7 @@ describe('visual themes', () => {
     expect(VISUAL_THEMES[0].value).toBe('mudra');
   });
 
-  it('offers exactly Mudra, Shunya, Bidri, Khilona, Dabba and Patang', () => {
+  it('offers exactly Mudra, Shunya, Bidri, Khilona, Dabba, Patang and Sphatik', () => {
     expect(VISUAL_THEMES.map((t) => t.value)).toEqual([
       'mudra',
       'shunya',
@@ -31,6 +31,7 @@ describe('visual themes', () => {
       'khilona',
       'dabba',
       'patang',
+      'sphatik',
     ]);
   });
 

@@ -3,6 +3,17 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 5.0.1 — 2026-12-25
+
+A new look, Sphatik. The backup format is unchanged ([spec/backup-format.md](spec/backup-format.md)),
+and there is nothing to update on your own server.
+
+### Added
+
+- **Sphatik, a new style.** Frosted panels in ink and paper, with a floating header and tab bar; colour
+  appears only where money needs it. Light and dark, on the web and Android. Pick it under Settings,
+  Profile & preferences, Style.
+
 ## 5.0.0 — 2026-12-25
 
 Sync between your own devices, and sign-ins that last while you use Finio. The backup format is

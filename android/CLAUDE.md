@@ -330,7 +330,7 @@ used first with the rest behind "More"; pass them core `frequentCategoryIds` / `
 
 ## Visual themes
 
-Six worlds — Mudra (default), Shunya, Bidri, Khilona, Dabba, Patang —
+Seven worlds — Mudra (default), Shunya, Bidri, Khilona, Dabba, Patang, Sphatik —
 ported from `web/src/themes/*.css`
 (see [web/CLAUDE.md](../web/CLAUDE.md) for what each one is). Picker: Settings → Profile & preferences
 → Style (`VisualThemePicker`); Light/dark/system is the separate **Mode** row.
@@ -348,9 +348,9 @@ ported from `web/src/themes/*.css`
   tiles). Everything else must come from the palette/spec/scales so a new theme is data, not `if`s.
   In `mudra/ThemeExtras.kt`, `MonthLine` (Shunya's) draws nothing in the other themes and `HeroFigure`
   hands over to the theme's kit, so call sites place both unconditionally.
-- **Bidri, Khilona, Dabba and Patang are kits.** Each lives in `ui/theme/kits/<Name>Kit.kt` implementing
+- **Bidri, Khilona, Dabba, Patang and Sphatik are kits.** Each lives in `ui/theme/kits/<Name>Kit.kt` implementing
   `ThemeKit` (palette, type and shape scales, coin, FAB lift, progress track, hero surface/figure/scene/footer,
-  tab bar); `kits/KitSupport.kt` holds their shared helpers (`KitTones` → `ThemePalette`, font-family and
+  tab bar, and `floatingHeader` for a pill-shaped page header); `kits/KitSupport.kt` holds their shared helpers (`KitTones` → `ThemePalette`, font-family and
   brush builders). The shared files ask `kitFor(visual)` in their `else` branch, so a new theme is a new kit
   plus an enum entry — no new `when` arms. Prefer this pattern for any future theme; only Shunya still uses
   the `when`s. A kit whose `HeroFooter` stands in for the bar sets `replacesHeroBar`; the Dashboard then
@@ -365,12 +365,13 @@ ported from `web/src/themes/*.css`
   `periodDay`) around the hero card; a kit that draws "Day n of N" or a mark per day reads it, with the
   elapsed/daysLeft estimate only as the fallback when it is null.
 - **Outlines** go through `Modifier.themeBorder(shape)` (`FinioSpec.borderWidth`, 1dp unless a kit sets otherwise) — not a hand-written `border(1.dp, glassBorder)`.
-- **Keep `gradPrimary` deep enough for white text** in every theme and mode (the palette test checks
-  the primary pair); call sites hardcode white on it.
+- **Text on a filled primary control is `colors.onPrimaryFill`,** never `Color.White`. It is white in every
+  theme but Sphatik's dark mode, whose fill is paper (`KitTones.onPrimaryFill`). Elsewhere keep
+  `gradPrimary` deep enough for white.
 - **Fonts** are TTFs in `res/font/` (Familjen Grotesk, Instrument Sans, Geist, plus each kit's own, prefixed with
   its id: `bidri_marcellus`/`bidri_albert_sans`, `khilona_baloo_bhai`/`khilona_hanken_grotesk`, `dabba_archivo`/
-  `dabba_saira_stencil`, `patang_yatra_one`/`patang_onest`); the weight axis is driven by `FontVariation`
-  (Dabba also sets Archivo's width). A `FontFamily` cannot fall back per glyph, so where a face has no ₹
+  `dabba_saira_stencil`, `patang_yatra_one`/`patang_onest`, `sphatik_grenze`/`sphatik_bricolage`); the weight axis is driven by `FontVariation`
+  (Dabba also sets Archivo's width, Sphatik Bricolage's optical size). A `FontFamily` cannot fall back per glyph, so where a face has no ₹
   (Marcellus, Hanken Grotesk, Onest, Instrument Sans) the rupee sign resolves through the system font — Bidri's
   `HeroFigure` sets the ₹ in Albert Sans instead; the web falls back to Albert Sans. A subsetted font would
   shrink the APK.

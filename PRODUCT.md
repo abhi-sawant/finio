@@ -38,7 +38,7 @@ Used in short, frequent sessions (quick add of an expense, often via the FAB, sh
 
 ## Brand Commitments
 
-Name: Finio. The visual world is **Mudra** (adopted 2026-10-04, replacing the earlier "Focus" ledger look): the app is printed the way a rupee note is, with guilloche linework, microprint, a windowed colour-shift thread, denomination tints, frosted glass and soft gradients. design.md is the authority on how it is built. Mudra is the default; Shunya, Bidri, Khilona, Dabba and Patang are optional looks the user can pick on either app.
+Name: Finio. The visual world is **Mudra** (adopted 2026-10-04, replacing the earlier "Focus" ledger look): the app is printed the way a rupee note is, with guilloche linework, microprint, a windowed colour-shift thread, denomination tints, frosted glass and soft gradients. design.md is the authority on how it is built. Mudra is the default; Shunya, Bidri, Khilona, Dabba, Patang and Sphatik are optional looks the user can pick on either app.
 
 - Chosen by the owner from three prototyped directions (Kaanch, Mudra, Gulal), in both light ("note paper in daylight") and dark ("the note under a UV lamp"); both modes are first-class.
 - Familjen Grotesk (the banknote numeral) sets page titles, dialog titles and headline money; Instrument Sans sets everything people read or type.

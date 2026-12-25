@@ -186,7 +186,7 @@ fun ChoicePill(
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         contentAlignment = if (alignStart) Alignment.CenterStart else Alignment.Center,
     ) {
-        Text(text, style = FinioType.bodyMedium, color = if (selected) Color.White else colors.foreground, maxLines = 1)
+        Text(text, style = FinioType.bodyMedium, color = if (selected) FinioTheme.colors.onPrimaryFill else colors.foreground, maxLines = 1)
     }
 }
 

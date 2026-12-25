@@ -14,6 +14,8 @@
 @import '@fontsource/saira-stencil-one';
 @import '@fontsource/yatra-one';
 @import '@fontsource-variable/onest';
+@import '@fontsource-variable/grenze-gotisch';
+@import '@fontsource-variable/bricolage-grotesque';
 
 /* Alternative visual themes — each file overrides the tokens below and restyles the shared
    utilities for html[data-visual-theme='…']. Mudra (no attribute) is this file. Unlayered, so they
@@ -24,6 +26,7 @@
 @import './themes/khilona.css';
 @import './themes/dabba.css';
 @import './themes/patang.css';
+@import './themes/sphatik.css';
 
 @custom-variant dark (&:is(.dark *));
 

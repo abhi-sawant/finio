@@ -213,7 +213,7 @@ private fun DayCell(
             day.dayOfMonth.toString(),
             style = FinioType.body,
             color = when {
-                isSelected -> Color.White
+                isSelected -> FinioTheme.colors.onPrimaryFill
                 outside || disabled -> colors.mutedForeground
                 else -> colors.foreground
             },
@@ -385,7 +385,7 @@ fun FinioDateTimePicker(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 colors = TimePickerDefaults.colors(
                     clockDialColor = colors.muted,
-                    clockDialSelectedContentColor = Color.White,
+                    clockDialSelectedContentColor = FinioTheme.colors.onPrimaryFill,
                     clockDialUnselectedContentColor = colors.foreground,
                     selectorColor = colors.primary,
                     containerColor = colors.popover,

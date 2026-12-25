@@ -210,7 +210,7 @@ fun FinioChip(
         size = ButtonSize.Sm,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
     ) {
-        val color = if (selected) Color.White else FinioTheme.colors.mutedForeground
+        val color = if (selected) FinioTheme.colors.onPrimaryFill else FinioTheme.colors.mutedForeground
         if (leadingIcon != null) Icon(leadingIcon, null, Modifier.size(12.dp), tint = color)
         Text(text, style = FinioType.label, color = color, maxLines = 1)
     }

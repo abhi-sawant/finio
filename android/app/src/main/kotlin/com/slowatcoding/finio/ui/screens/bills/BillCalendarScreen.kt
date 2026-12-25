@@ -277,7 +277,7 @@ private fun DayCell(day: BillDay, isSelected: Boolean, modifier: Modifier, onCli
             day.date.atZone(finioZone).dayOfMonth.toString(),
             style = FinioType.label,
             color = when {
-                isSelected -> Color.White
+                isSelected -> FinioTheme.colors.onPrimaryFill
                 hasEvents -> colors.foreground
                 else -> colors.mutedForeground
             },
@@ -288,7 +288,7 @@ private fun DayCell(day: BillDay, isSelected: Boolean, modifier: Modifier, onCli
                     Modifier
                         .size(6.dp)
                         .alpha(if (e.state == BillState.Done) 0.4f else 1f)
-                        .background(if (isSelected) Color.White else e.kind.dot(), CircleShape),
+                        .background(if (isSelected) FinioTheme.colors.onPrimaryFill else e.kind.dot(), CircleShape),
                 )
             }
         }

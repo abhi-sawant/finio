@@ -94,7 +94,7 @@ fun SpendingHeatmapCard(modifier: Modifier = Modifier) {
                 day.isFuture -> colors.muted.mix(0.3f) to colors.mutedForeground.mix(0.4f)
                 day.total == 0.0 -> colors.muted.mix(0.5f) to colors.mutedForeground
                 else -> colors.primary.mix(day.intensity.toFloat()) to
-                    (if (day.intensity >= LIGHT_TEXT_INTENSITY) Color.White else colors.foreground)
+                    (if (day.intensity >= LIGHT_TEXT_INTENSITY) FinioTheme.colors.onPrimaryFill else colors.foreground)
             }
             DaySquare(format(day.date, "d"), bg, fg, day.isToday, title)
         }
