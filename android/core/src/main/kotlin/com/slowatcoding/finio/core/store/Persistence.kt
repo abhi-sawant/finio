@@ -9,6 +9,7 @@ import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.FinanceState
 import com.slowatcoding.finio.core.model.FinioJson
 import com.slowatcoding.finio.core.model.Settings
+import com.slowatcoding.finio.core.model.SyncLink
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.period.normalizeMonthStartDay
@@ -273,6 +274,9 @@ fun financeStateFromJson(raw: JsonObject): FinanceState {
             runCatching { FinioJson.decodeFromJsonElement(Settings.serializer(), it) }.getOrNull()
         } ?: initial.settings,
         lastLocalBackupAt = (raw["lastLocalBackupAt"] as? JsonPrimitive)?.takeIf { it.isString }?.content,
+        syncLink = (raw["syncLink"] as? JsonObject)?.let {
+            runCatching { FinioJson.decodeFromJsonElement(SyncLink.serializer(), it) }.getOrNull()
+        },
     )
 }
 

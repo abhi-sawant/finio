@@ -62,6 +62,15 @@ fun isValidEmail(value: String): Boolean {
     return false
 }
 
+const val DELETED_ELSEWHERE = "This was deleted elsewhere, so nothing was saved"
+
+/** An edit form whose row has gone since it opened (a sync). Saving it as new would bring back what was deleted. */
+fun isEditOfDeleted(routeId: String?, row: Any?): Boolean = !routeId.isNullOrEmpty() && row == null
+
+/** What the app calls the user: what they typed, else their cloud account's name, else "there". */
+fun greetingName(typed: String, accountName: String?): String =
+    cleanText(typed, MAX_NAME_LENGTH).ifEmpty { cleanText(accountName ?: "", MAX_NAME_LENGTH) }.ifEmpty { "there" }
+
 /** Whether a `yyyy-MM-dd` day is before `today` (also `yyyy-MM-dd`). Plain string compare is safe. */
 fun isPastDay(dayKey: String, today: String): Boolean = dayKey < today
 

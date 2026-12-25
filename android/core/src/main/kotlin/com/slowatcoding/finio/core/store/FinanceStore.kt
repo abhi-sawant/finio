@@ -28,7 +28,19 @@ import com.slowatcoding.finio.core.deposit.depositMaturityAmount
 import com.slowatcoding.finio.core.deposit.depositMaturityDate
 import com.slowatcoding.finio.core.deposit.planMaturities
 import com.slowatcoding.finio.core.deposit.rdInstallmentsOnOrBefore
+import com.slowatcoding.finio.core.id.indiaDate
 import com.slowatcoding.finio.core.id.newId
+import com.slowatcoding.finio.core.id.sharedId
+import com.slowatcoding.finio.core.sync.PulledRecord
+import com.slowatcoding.finio.core.sync.SyncApplied
+import com.slowatcoding.finio.core.sync.SyncBase
+import com.slowatcoding.finio.core.sync.applyToLedger
+import com.slowatcoding.finio.core.sync.arrangeByPosition
+import com.slowatcoding.finio.core.sync.positionOf
+import com.slowatcoding.finio.core.sync.ledgerToRecords
+import com.slowatcoding.finio.core.sync.mergeSync
+import com.slowatcoding.finio.core.calc.reassignTransactionCategory
+import com.slowatcoding.finio.core.model.SyncLink
 import com.slowatcoding.finio.core.importing.importedAccounts
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.parseJsDate
@@ -101,7 +113,7 @@ import kotlin.math.sign
 //  - The undo stashes for linked rows are per store instance rather than module-level.
 
 /** Default category for interest a deposit pays out — the built-in "Interest". */
-private const val INTEREST_CATEGORY_ID = "cat-23"
+internal const val INTEREST_CATEGORY_ID = "cat-23"
 
 /** The store state of a fresh install: default categories, labels and settings, no data. */
 fun initialFinanceState(): FinanceState =
@@ -114,41 +126,17 @@ fun initialFinanceState(): FinanceState =
 fun isProtectedCategory(id: String): Boolean = id == TRANSFER_CATEGORY_ID || id == MISC_CATEGORY_ID
 
 /** The category a system-posted transfer carries — the same pick `AddTransaction` makes. */
-private fun transferCategoryId(categories: List<Category>): String =
+internal fun transferCategoryId(categories: List<Category>): String =
     categories.find { it.type == CategoryType.Both }?.id ?: MISC_CATEGORY_ID
 
-private fun interestCategoryId(categories: List<Category>): String {
+internal fun interestCategoryId(categories: List<Category>): String {
     if (categories.any { it.id == INTEREST_CATEGORY_ID }) return INTEREST_CATEGORY_ID
     return categories.find { it.type == CategoryType.Income }?.id ?: MISC_CATEGORY_ID
 }
 
-/**
- * Reassign a transaction off a deleted category to [fallbackId] — including inside `splits`,
- * where two entries landing on the same category merge (summing their amounts). A merge that
- * collapses to a single entry folds back into a plain `categoryId`.
- */
 private fun reassignTransactionCategory(t: Transaction, deletedId: String, fallbackId: String): Transaction {
-    val (categoryId, splits) = reassignCategory(t.categoryId, t.splits, deletedId, fallbackId)
+    val (categoryId, splits) = reassignTransactionCategory(t.categoryId, t.splits, deletedId, fallbackId)
     return t.copy(categoryId = categoryId, splits = splits)
-}
-
-/** The same move on a bare category + splits pair, which transactions and templates share. */
-private fun reassignCategory(
-    current: String,
-    splits: List<TransactionSplit>?,
-    deletedId: String,
-    fallbackId: String,
-): Pair<String, List<TransactionSplit>?> {
-    if (!splits.isNullOrEmpty()) {
-        val merged = LinkedHashMap<String, Double>()
-        for (split in splits) {
-            val categoryId = if (split.categoryId == deletedId) fallbackId else split.categoryId
-            merged[categoryId] = (merged[categoryId] ?: 0.0) + split.amount
-        }
-        val next = merged.map { (categoryId, amount) -> TransactionSplit(categoryId, amount) }
-        return if (next.size == 1) next[0].categoryId to null else current to next
-    }
-    return (if (current == deletedId) fallbackId else current) to splits
 }
 
 /**
@@ -741,28 +729,37 @@ class FinanceStore(
         val posted = mutableListOf<Transaction>()
         val matured = LinkedHashMap<String, Account>()
         val pausedRuleIds = HashSet<String>()
+        // Another device may have posted these already (sync, or a merged backup).
+        val existingIds = s.transactions.mapTo(HashSet()) { it.id }
 
         for (account in due) {
             val terms = account.deposit!!
             val maturedAt = depositMaturityDate(account)!!.toIso()
-            val interest = roundMoney(depositMaturityAmount(account) - depositInvested(account))
-            if (interest > 0) {
-                posted += Transaction(
-                    id = idGen(), type = TransactionType.Income, amount = interest, accountId = account.id,
-                    categoryId = interestCat, date = maturedAt, note = "Interest — ${account.name}",
-                    labels = emptyList(), createdAt = createdAt,
-                )
-            }
+            val interestId = sharedId("maturity:${account.id}:interest")
+            val payoutId = sharedId("maturity:${account.id}:payout")
             // Pay out whatever the deposit holds once interest lands.
             // The book balance isn't maintained in transactions-only mode, so derive what the deposit
             // holds from its opening balance and transactions — the same figure, by definition.
             val held = if (isTransactionsOnly) {
                 roundMoney(account.openingBalance + (sumTransactionDeltas(s.transactions.balanceTxs())[account.id] ?: 0.0))
             } else account.balance
-            val payout = roundMoney(held + max(0.0, interest))
-            if (payout > 0) {
+            // With sync on, archived with nothing left in it was closed by hand: nothing to earn or pay,
+            // or a device that had not heard would pay it again. A ledger that never syncs is as before.
+            // Interest already in the ledger is already part of what the deposit holds.
+            val closed = s.syncLink != null && !account.archivedAt.isNullOrEmpty() && held <= 0
+            val interest = if (interestId in existingIds || closed) 0.0
+            else roundMoney(depositMaturityAmount(account) - depositInvested(account))
+            if (interest > 0) {
                 posted += Transaction(
-                    id = idGen(), type = TransactionType.Transfer, amount = payout, accountId = account.id,
+                    id = interestId, type = TransactionType.Income, amount = interest, accountId = account.id,
+                    categoryId = interestCat, date = maturedAt, note = "Interest — ${account.name}",
+                    labels = emptyList(), createdAt = createdAt,
+                )
+            }
+            val payout = roundMoney(held + max(0.0, interest))
+            if (payout > 0 && payoutId !in existingIds) {
+                posted += Transaction(
+                    id = payoutId, type = TransactionType.Transfer, amount = payout, accountId = account.id,
                     toAccountId = terms.linkedAccountId, categoryId = transferCat, date = maturedAt,
                     note = "Maturity — ${account.name}", labels = emptyList(), createdAt = createdAt,
                 )
@@ -1002,7 +999,7 @@ class FinanceStore(
                 transactions = s.transactions.map { reassignTransactionCategory(it, id, fallbackId) },
                 recurring = s.recurring.map { if (it.categoryId == id) it.copy(categoryId = fallbackId) else it },
                 templates = s.templates.map { t ->
-                    val (categoryId, splits) = reassignCategory(t.categoryId, t.splits, id, fallbackId)
+                    val (categoryId, splits) = reassignTransactionCategory(t.categoryId, t.splits, id, fallbackId)
                     t.copy(categoryId = categoryId, splits = splits)
                 },
                 loans = s.loans.map { if (it.categoryId == id) it.copy(categoryId = fallbackId) else it },
@@ -1114,27 +1111,33 @@ class FinanceStore(
         }
 
         val createdAt = now.toIso()
-        val newTxns = plan.occurrences.map { (rule, date) ->
+        val planned = plan.occurrences.map { (rule, date) ->
             Transaction(
-                id = idGen(), type = rule.type, amount = amountOf(rule), accountId = rule.accountId,
+                id = sharedId("rule:${rule.id}:${indiaDate(date)}"), type = rule.type, amount = amountOf(rule), accountId = rule.accountId,
                 toAccountId = if (rule.type == TransactionType.Transfer && !rule.toAccountId.isNullOrEmpty()) rule.toAccountId else null,
                 categoryId = rule.categoryId, date = date.toIso(), note = rule.note, merchant = rule.merchant, labels = rule.labels.toList(),
                 createdAt = createdAt, recurringId = rule.id,
             )
         }
+        // An occurrence another device already posted is not posted again; the rule still advances.
+        val existingIds = s.transactions.mapTo(HashSet()) { it.id }
+        val added = planned.map { existingIds.add(it.id) }
+        val newTxns = planned.filterIndexed { i, _ -> added[i] }
         var accounts = s.accounts
         for (tx in newTxns) accounts = applyBalanceDelta(accounts, tx, 1)
 
         val goalIds = s.goals.map { it.id }.toSet()
-        val newContributions = plan.occurrences
-            .zip(newTxns)
-            .filter { (planned) -> !planned.rule.goalId.isNullOrEmpty() && planned.rule.goalId in goalIds }
-            .map { (planned, tx) ->
-                GoalContribution(
-                    id = idGen(), goalId = planned.rule.goalId!!, amount = planned.rule.amount, date = tx.date,
-                    note = planned.rule.note, createdAt = createdAt, transactionId = tx.id,
-                )
-            }
+        val contributionIds = s.goalContributions.mapTo(HashSet()) { it.id }
+        val newContributions = plan.occurrences.mapIndexedNotNull { i, (rule, date) ->
+            val goalId = rule.goalId
+            if (goalId.isNullOrEmpty() || goalId !in goalIds || !added[i]) return@mapIndexedNotNull null
+            val id = sharedId("rule-contribution:${rule.id}:${indiaDate(date)}")
+            if (id in contributionIds) return@mapIndexedNotNull null
+            GoalContribution(
+                id = id, goalId = goalId, amount = rule.amount, date = planned[i].date,
+                note = rule.note, createdAt = createdAt, transactionId = planned[i].id,
+            )
+        }
 
         var next = s.copy(
             transactions = newTxns + s.transactions,
@@ -1395,9 +1398,10 @@ class FinanceStore(
         )
         if (planned.isEmpty()) return@atomically 0
         val createdAt = now.toIso()
-        val snapshots = planned.map {
-            NetWorthSnapshot(idGen(), it.periodKey, it.date, it.assets, it.liabilities, createdAt)
-        }
+        val existingIds = s.netWorthSnapshots.mapTo(HashSet()) { it.id }
+        val snapshots = planned
+            .map { NetWorthSnapshot(sharedId("snapshot:${it.periodKey}"), it.periodKey, it.date, it.assets, it.liabilities, createdAt) }
+            .filter { it.id !in existingIds }
         publish(s.copy(netWorthSnapshots = dedupeSnapshotsByPeriod(s.netWorthSnapshots + snapshots)))
         snapshots.size
     }
@@ -1577,10 +1581,63 @@ class FinanceStore(
         )
     }
 
-    /** Finance data only — settings (incl. `onboardedAt`) and `lastLocalBackupAt` survive. */
-    fun resetToDefaults() = atomically { s ->
-        publish(initialFinanceState().copy(settings = s.settings, lastLocalBackupAt = s.lastLocalBackupAt))
+    // ---- Sync (spec/sync.md) ----------------------------------------------------------------
+
+    fun setSyncLink(link: SyncLink?) = atomically { publish(it.copy(syncLink = link)) }
+
+    /** Records that a push was accepted. */
+    fun bumpSyncGen() = atomically { s ->
+        val link = s.syncLink ?: return@atomically
+        publish(s.copy(syncLink = link.copy(gen = link.gen + 1)))
     }
+
+    /** Merges pulled records into the ledger as it is now, in one step. [joining]: the first pull of a link. */
+    fun applySync(pulled: List<PulledRecord>, base: SyncBase, joining: Boolean = false): SyncApplied =
+        atomically { s -> applyMerged(s, pulled, base, joining) }
+
+    /**
+     * "Use the synced data": empties the ledger and applies what was pulled, as one step. Null, and
+     * nothing changed, when [unchanged] says the ledger is no longer the one the safety copy holds:
+     * unlike the web, another thread can record something in between.
+     */
+    fun replaceWithSync(pulled: List<PulledRecord>, unchanged: (FinanceState) -> Boolean): SyncApplied? = atomically { s ->
+        if (!unchanged(s)) return@atomically null
+        applyMerged(reset(s), pulled, emptyMap(), joining = true)
+    }
+
+    private fun applyMerged(s: FinanceState, pulled: List<PulledRecord>, base: SyncBase, joining: Boolean): SyncApplied {
+        val merged = mergeSync(ledgerToRecords(s), base, pulled)
+        var patched = applyToLedger(s, merged.upserts, merged.removals)
+        // A device joining shows categories and labels as the ledger they came from does.
+        if (joining) {
+            val next = patched ?: s
+            val at = { key: String -> positionOf(merged.base[key]?.data) }
+            val categories = arrangeByPosition("categories", next.categories, { it.id }, at)
+            val labels = arrangeByPosition("labels", next.labels, { it.id }, at)
+            if (categories != next.categories || labels != next.labels) patched = next.copy(categories = categories, labels = labels)
+        }
+        if (patched == null) {
+            publish(s)
+            return SyncApplied(merged.base, merged.conflicts, changed = false)
+        }
+        publish(
+            patched.copy(
+                recurring = syncLoanRules(patched.recurring, patched.loans, patched.loanPrepayments),
+                accounts = if (patched.settings.trackingMode == TrackingMode.Transactions) patched.accounts
+                else recomputeAccountBalances(patched.accounts, patched.transactions.balanceTxs()),
+                syncLink = s.syncLink?.let { it.copy(gen = it.gen + 1) },
+            ),
+        )
+        return SyncApplied(merged.base, merged.conflicts, changed = true)
+    }
+
+    // `syncLink` stays: with sync on, a reset is a change like any other. "This device only" turns
+    // sync off first.
+    private fun reset(s: FinanceState): FinanceState =
+        initialFinanceState().copy(settings = s.settings, lastLocalBackupAt = s.lastLocalBackupAt, syncLink = s.syncLink)
+
+    /** Finance data only — settings (incl. `onboardedAt`) and `lastLocalBackupAt` survive. */
+    fun resetToDefaults() = atomically { s -> publish(reset(s)) }
 
     /**
      * Restore a validated backup (spec/backup-format.md §5). merge = union by id, incoming wins;

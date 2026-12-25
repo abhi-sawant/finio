@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { Navigate, useNavigate, useLocation } from 'react-router';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useIsMounted } from '@/hooks/useIsMounted';
 import { getErrorMessage } from '@/utils/errors';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ export default function VerifyOtp() {
   const navigate = useNavigate();
   const location = useLocation();
   const setAuth = useAuthStore((s) => s.setAuth);
+  const isMounted = useIsMounted();
 
   const email = (location.state as { email?: string })?.email || '';
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -68,6 +70,8 @@ export default function VerifyOtp() {
     try {
       const result = await api.verifyOtp(email, code, password);
       clearPendingSignup();
+      // Verified either way, but leaving the screen gave up on signing in.
+      if (!isMounted()) return;
       setAuth(result.token, result.user);
       toast.success('Email verified successfully!');
       navigate('/', { replace: true });

@@ -63,9 +63,7 @@ return [
         'password' => '$DbPassword',
     ],
     'jwt' => [
-        'secret'         => '$secret',
-        'access_expiry'  => 365 * 24 * 60 * 60,
-        'refresh_expiry' => 90 * 24 * 60 * 60,
+        'secret' => '$secret',
     ],
     // No mail is sent: every message is appended to this file.
     'mail' => [

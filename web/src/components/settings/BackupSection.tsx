@@ -48,6 +48,13 @@ import {
   isFolderPickerSupported,
 } from '@/services/backupFolder';
 import { resetNotificationData } from '@/services/notifications';
+import { checkSyncPassphrase, fetchSyncState } from '@/services/sync';
+import { withSyncScope } from '@/services/syncScope';
+import { openPassphraseEntry } from '@/services/passphraseEntry';
+import { setBackupPassphrase } from '@/services/backupPassphrase';
+import { useSyncStore } from '@/store/useSyncStore';
+import { syncErrorMessage } from '@/sync/errors';
+import { WrongPassphraseError } from '@/sync/engine';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -70,7 +77,8 @@ import {
   formatTime,
 } from '@/utils/formatters';
 
-type CryptoDialogKind = 'set' | 'change' | 'disable' | 'unlock' | 'restore';
+/** `sync`: turning encryption on while sync is on, with its passphrase. */
+type CryptoDialogKind = 'set' | 'sync' | 'change' | 'disable' | 'unlock' | 'restore';
 type CryptoPhase = 'current' | 'enter' | 'confirm';
 
 type BackupListEntry = { backup_date: string; file_size: number; created_at: string };
@@ -108,7 +116,12 @@ export function BackupSection() {
   const cryptoEnabled = cryptoConfig?.enabled === true;
   // True once enabled but the in-memory key hasn't been (re-)entered this session — a fresh
   // launch, or a rotated passphrase whose salt no longer matches whatever is cached.
-  const cryptoLocked = cryptoEnabled && sessionKeySalt !== cryptoConfig?.salt;
+  const passphraseStale = useBackupCryptoStore((s) => s.passphraseStale) && cryptoEnabled;
+  const cryptoLocked = cryptoEnabled && (sessionKeySalt !== cryptoConfig?.salt || passphraseStale);
+
+  const linked = useSyncStore((s) => s.linked);
+  const syncLink = useFinanceStore((s) => s.syncLink);
+  const syncOn = linked || syncLink !== null;
 
   const [cryptoDialog, setCryptoDialog] = useState<CryptoDialogKind | null>(null);
   const [cryptoPhase, setCryptoPhase] = useState<CryptoPhase>('enter');
@@ -142,7 +155,7 @@ export function BackupSection() {
     });
     if (!confirmed) return;
     try {
-      await undoLastImport();
+      if (!(await withSyncScope(undoLastImport))) return;
       toast.success('Import undone');
     } catch (err) {
       toast.error(getErrorMessage(err, "Couldn't undo the import"));
@@ -200,19 +213,27 @@ export function BackupSection() {
         'Accounts, transactions, budgets, recurring rules, loans, savings goals, people/debts, templates and net-worth history will be erased, and categories and labels restored to defaults. Your name and settings are kept. This cannot be undone.',
       confirmLabel: 'Reset everything',
     });
-    if (confirmed) {
-      resetToDefaults();
-      // Schedule and fired-ledger live in IndexedDB, which a store reset does not touch —
-      // without this, a reminder would fire for a budget that no longer exists.
-      resetNotificationData();
-      // "Erased" has to include the copy kept for undoing an import.
-      void clearSafetyCopy().catch(() => {});
-      setUndoFrom(null);
-      toast.success('Reset complete');
+    if (!confirmed) return;
+    try {
+      if (!(await withSyncScope(resetToDefaults))) return;
+    } catch (err) {
+      toast.error(syncErrorMessage(err));
+      return;
     }
+    // Schedule and fired-ledger live in IndexedDB, which a store reset does not touch —
+    // without this, a reminder would fire for a budget that no longer exists.
+    resetNotificationData();
+    // "Erased" has to include the copy kept for undoing an import.
+    void clearSafetyCopy().catch(() => {});
+    setUndoFrom(null);
+    toast.success('Reset complete');
   };
 
   const handleCloudBackup = async () => {
+    if (passphraseStale) {
+      void openPassphraseEntry();
+      return;
+    }
     if (cryptoLocked) {
       openCryptoDialog('unlock');
       return;
@@ -305,7 +326,7 @@ export function BackupSection() {
     setPassphraseEntry('');
     setFirstPassphrase('');
     setPassphraseError(null);
-    setCryptoPhase(which === 'set' ? 'enter' : 'current');
+    setCryptoPhase(which === 'set' || which === 'sync' ? 'enter' : 'current');
     setCryptoDialog(which);
   };
 
@@ -318,8 +339,41 @@ export function BackupSection() {
 
   /** Same reasoning as the app lock's toggle: both directions need input, so the switch opens
    *  a dialog rather than writing state optimistically. */
-  const handleToggleBackupEncryption = (next: boolean) =>
-    openCryptoDialog(next ? 'set' : 'disable');
+  const handleToggleBackupEncryption = async (next: boolean) => {
+    if (passphraseStale) return openPassphraseEntry();
+    if (!next) return openCryptoDialog('disable');
+    if (!syncOn) return openCryptoDialog('set');
+    try {
+      openCryptoDialog((await fetchSyncState()) ? 'sync' : 'set');
+    } catch (err) {
+      toast.error(syncErrorMessage(err));
+    }
+  };
+
+  const handleChangePassphrase = () => {
+    if (passphraseStale) void openPassphraseEntry();
+    else if (syncOn) useSyncStore.getState().open({ kind: 'change' });
+    else openCryptoDialog('change');
+  };
+
+  /** One passphrase: checked against the synced data, then used for backups. */
+  const submitSyncPassphrase = async () => {
+    setPassphraseBusy(true);
+    try {
+      if (!(await checkSyncPassphrase(passphraseEntry))) {
+        openCryptoDialog('set');
+        return;
+      }
+      await setBackupPassphrase(passphraseEntry);
+      closeCryptoDialog();
+      toast.success('Cloud backups are now encrypted');
+    } catch (err) {
+      setPassphraseError(syncErrorMessage(err));
+      if (err instanceof WrongPassphraseError) setPassphraseEntry('');
+    } finally {
+      setPassphraseBusy(false);
+    }
+  };
 
   const saveBackupPassphrase = async (passphrase: string) => {
     setPassphraseBusy(true);
@@ -347,6 +401,8 @@ export function BackupSection() {
   const handleCryptoPassphraseSubmit = async () => {
     if (passphraseBusy || passphraseEntry.length === 0) return;
     setPassphraseError(null);
+
+    if (cryptoDialog === 'sync') return submitSyncPassphrase();
 
     if (cryptoDialog === 'unlock' || cryptoPhase === 'current') {
       if (!cryptoConfig) return;
@@ -498,20 +554,24 @@ export function BackupSection() {
             <>
               {cryptoLocked && (
                 <button
-                  onClick={() => openCryptoDialog('unlock')}
+                  onClick={() =>
+                    passphraseStale ? void openPassphraseEntry() : openCryptoDialog('unlock')
+                  }
                   className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
                 >
                   <LockKeyhole size={18} className="text-warning shrink-0" />
                   <div className="flex-1 text-left">
                     <p className="text-sm font-medium">Cloud backup locked</p>
                     <p className="text-muted-foreground text-xs">
-                      Tap to enter your passphrase and resume automatic backups
+                      {passphraseStale
+                        ? 'Your passphrase was changed on another device. Enter the new one.'
+                        : 'Tap to enter your passphrase and resume automatic backups'}
                     </p>
                   </div>
                 </button>
               )}
               <button
-                onClick={() => openCryptoDialog('change')}
+                onClick={handleChangePassphrase}
                 className="hover:bg-muted/50 flex w-full items-center justify-between p-4 transition-colors"
               >
                 <div className="flex items-center gap-3">
@@ -541,14 +601,16 @@ export function BackupSection() {
         }
         description={
           cryptoDialog === 'disable'
-            ? 'Enter your current passphrase to turn off encryption. Future backups will be plaintext; existing encrypted backups still need this passphrase to restore.'
-            : cryptoDialog === 'unlock'
-              ? 'Enter your backup passphrase to resume automatic cloud backups for this session.'
-              : cryptoPhase === 'current'
-                ? 'Enter your current passphrase first.'
-                : cryptoPhase === 'confirm'
-                  ? 'Enter it once more to confirm.'
-                  : "Choose a passphrase you'll remember — it's separate from your account password and can't be recovered if lost."
+            ? `Enter your current passphrase to turn off encryption. Future backups will be plaintext; existing encrypted backups still need this passphrase to restore.${syncOn ? ' Sync stays encrypted.' : ''}`
+            : cryptoDialog === 'sync'
+              ? 'Backups use the same passphrase as sync.'
+              : cryptoDialog === 'unlock'
+                ? 'Enter your backup passphrase to resume automatic cloud backups for this session.'
+                : cryptoPhase === 'current'
+                  ? 'Enter your current passphrase first.'
+                  : cryptoPhase === 'confirm'
+                    ? 'Enter it once more to confirm.'
+                    : "Choose a passphrase you'll remember — it's separate from your account password and can't be recovered if lost."
         }
       >
         <div className="space-y-4">
@@ -560,7 +622,14 @@ export function BackupSection() {
               if (passphraseError) setPassphraseError(null);
               setPassphraseEntry(e.target.value);
             }}
-            placeholder={cryptoPhase === 'confirm' ? 'Confirm passphrase' : 'Passphrase'}
+            placeholder={
+              cryptoDialog === 'sync'
+                ? 'Sync passphrase'
+                : cryptoPhase === 'confirm'
+                  ? 'Confirm passphrase'
+                  : 'Passphrase'
+            }
+            aria-label={cryptoDialog === 'sync' ? 'Sync passphrase' : 'Passphrase'}
             onKeyDown={(e) => e.key === 'Enter' && handleCryptoPassphraseSubmit()}
             disabled={passphraseBusy}
             aria-invalid={!!passphraseError}

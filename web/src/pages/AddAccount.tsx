@@ -26,7 +26,13 @@ import { COLOR_PALETTE } from '@/data/colorPalette';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { MAX_NAME_LENGTH, cleanText, stripLeading } from '@/utils/validation';
+import {
+  DELETED_ELSEWHERE,
+  MAX_NAME_LENGTH,
+  cleanText,
+  isEditOfDeleted,
+  stripLeading,
+} from '@/utils/validation';
 import { NumberPad } from '@/components/ui/number-pad';
 import { ReconcileAccountDialog } from '@/components/accounts/ReconcileAccountDialog';
 import { DepositFields } from '@/components/accounts/DepositFields';
@@ -210,6 +216,11 @@ export default function AddAccount() {
 
   const handleSubmit = () => {
     if (submitting.current) return;
+    if (isEditOfDeleted(id, existing)) {
+      toast.error(DELETED_ELSEWHERE);
+      leave();
+      return;
+    }
     if (!name.trim()) {
       showNameError('Enter a name');
       return;
@@ -293,7 +304,7 @@ export default function AddAccount() {
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
-        <h1 className="text-base font-semibold">{existing ? 'Edit account' : 'Add account'}</h1>
+        <h1 className="text-base font-semibold">{id ? 'Edit account' : 'Add account'}</h1>
         {existing ? (
           <HeaderIconButton onClick={handleDelete} aria-label="Delete" tone="destructive">
             <Trash2 />

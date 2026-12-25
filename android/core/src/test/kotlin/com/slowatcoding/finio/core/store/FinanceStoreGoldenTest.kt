@@ -1,5 +1,8 @@
 package com.slowatcoding.finio.core.store
 
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
+import com.slowatcoding.finio.core.model.SyncLink
 import com.slowatcoding.finio.core.backup.collectBackupPayload
 import com.slowatcoding.finio.core.backup.withBackupMeta
 import com.slowatcoding.finio.core.data.loadSampleData
@@ -109,6 +112,10 @@ class FinanceStoreGoldenTest {
             "deleteAccount" -> JsonPrimitive(store.deleteAccount(a[0].s))
             "addDeposit" -> str(store.addDeposit(dec(a[0])))
             "updateDeposit" -> JsonNull.also { store.updateDeposit(a[0].s, dec(a[1])) }
+            "setSyncLink" -> JsonNull.also {
+                val link = a[0] as? JsonObject
+                store.setSyncLink(link?.let { SyncLink(it.getValue("linkId").s, it.getValue("gen").jsonPrimitive.long) })
+            }
             "processMaturities" -> encode(store.processMaturities(), ListSerializer(Transaction.serializer()))
             "recomputeBalances" -> store.recomputeBalances().let {
                 buildJsonObject { put("changed", it.changed); put("totalDrift", it.totalDrift) }

@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Plus, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -9,10 +9,10 @@ import { syncFromOtherWindows } from '@/store/financeStorage';
 import { useLongPress } from '@/hooks/useLongPress';
 import { useToday } from '@/hooks/useToday';
 import { useScrollingDown } from '@/hooks/useScrollingDown';
-import { formatCurrency } from '@/utils/formatters';
 import { isSessionExpiredError } from '@/services/api';
 import { autoBackupIfNeeded, autoLocalBackupIfNeeded } from '@/services/backup';
-import { refreshNotificationSchedule, runDueNotifications } from '@/services/notifications';
+import { runDueNotifications } from '@/services/notifications';
+import { runDueWork } from '@/services/dueWork';
 import { Popover, PopoverContent } from '@/components/ui/popover';
 import { TemplateList } from '@/components/transactions/TemplateList';
 import type { TransactionTemplate } from '@/types';
@@ -23,13 +23,9 @@ export function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
   const isHydrated = useFinanceStore((s) => s.isHydrated);
-  const processRecurring = useFinanceStore((s) => s.processRecurring);
-  const processMaturities = useFinanceStore((s) => s.processMaturities);
-  const captureNetWorthSnapshots = useFinanceStore((s) => s.captureNetWorthSnapshots);
   const isAuthLoaded = useAuthStore((s) => s.isLoaded);
   const addTransaction = useFinanceStore((s) => s.addTransaction);
   const deleteTransaction = useFinanceStore((s) => s.deleteTransaction);
-  const bulkDeleteTransactions = useFinanceStore((s) => s.bulkDeleteTransactions);
 
   const fabRef = useRef<HTMLButtonElement>(null);
   // The FAB would cover the primary action on these screens (Accounts has its own add button).
@@ -73,42 +69,9 @@ export function Layout() {
     });
   };
 
-  /**
-   * Everything that falls due with time: recurring charges, then deposit maturities (so an RD's last
-   * installment is in before its payout), then the snapshot of any month that has closed, then the
-   * reminders (so a bill just posted isn't announced as upcoming). Safe to repeat; it does nothing
-   * when nothing is due.
-   */
-  const runDueWork = useCallback(() => {
-    // Posts silently, so the toast doubles as the "recurring inbox" — a lightweight review step
-    // that lets a wrong amount or a stale rule be undone before it's noticed anywhere else.
-    const generated = processRecurring();
-    if (generated.length > 0) {
-      const ids = generated.map((t) => t.id);
-      toast.success(
-        `Added ${generated.length} recurring transaction${generated.length === 1 ? '' : 's'}`,
-        { action: { label: 'Undo', onClick: () => bulkDeleteTransactions(ids) } },
-      );
-    }
-
-    // No Undo: maturity is a fact, not a guess.
-    const { accounts, settings } = useFinanceStore.getState();
-    for (const tx of processMaturities()) {
-      if (tx.type !== 'transfer') continue;
-      const deposit = accounts.find((a) => a.id === tx.accountId);
-      const target = accounts.find((a) => a.id === tx.toAccountId);
-      toast.success(
-        `${deposit?.type === 'rd' ? 'RD' : 'FD'} "${deposit?.name ?? ''}" matured — ${formatCurrency(tx.amount, false, settings.hideAmounts)} credited to ${target?.name ?? 'its account'}`,
-      );
-    }
-
-    captureNetWorthSnapshots();
-    void refreshNotificationSchedule();
-  }, [processRecurring, processMaturities, captureNetWorthSnapshots, bulkDeleteTransactions]);
-
   useEffect(() => {
     if (isHydrated) runDueWork();
-  }, [isHydrated, runDueWork]);
+  }, [isHydrated]);
 
   // An installed app can stay open for days, so look again when the day changes and whenever the
   // user comes back. Only the focused window does it: two open at midnight would both post the rent.
@@ -127,7 +90,7 @@ export function Layout() {
       window.removeEventListener('focus', onReturn);
       document.removeEventListener('visibilitychange', onReturn);
     };
-  }, [isHydrated, today, runDueWork]);
+  }, [isHydrated, today]);
 
   // Trigger an auto cloud backup (24h cadence) once both stores are ready.
   useEffect(() => {

@@ -751,3 +751,43 @@ export function transactionsToCsv(
   });
   return [header, ...rows].join('\n');
 }
+
+/**
+ * Reassign a transaction off a deleted category to `fallbackId` — including inside `splits`,
+ * where reassigning two entries onto the same fallback category merges them (summing their
+ * amounts) so a split never lists the same category twice. If the merge collapses `splits`
+ * down to a single entry, drop it entirely and fold back into a plain `categoryId` — a
+ * length-1 "split" is just a normal category.
+ */
+export function reassignTransactionCategory<T extends Pick<Transaction, 'categoryId' | 'splits'>>(
+  t: T,
+  deletedId: string,
+  fallbackId: string,
+): T {
+  if (t.splits && t.splits.length > 0) {
+    const merged = new Map<string, number>();
+    for (const split of t.splits) {
+      const categoryId = split.categoryId === deletedId ? fallbackId : split.categoryId;
+      merged.set(categoryId, (merged.get(categoryId) ?? 0) + split.amount);
+    }
+    const splits = Array.from(merged, ([categoryId, amount]) => ({ categoryId, amount }));
+    if (splits.length === 1) {
+      return { ...t, categoryId: splits[0].categoryId, splits: undefined };
+    }
+    return { ...t, splits };
+  }
+  return t.categoryId === deletedId ? { ...t, categoryId: fallbackId } : t;
+}
+
+/** Where the app files the interest a deposit earns. */
+export const INTEREST_CATEGORY_ID = 'cat-23';
+
+/** The category a transfer the app posts carries. */
+export function transferCategoryId(categories: Category[]): string {
+  return categories.find((c) => c.type === 'both')?.id ?? MISC_CATEGORY_ID;
+}
+
+export function interestCategoryId(categories: Category[]): string {
+  if (categories.some((c) => c.id === INTEREST_CATEGORY_ID)) return INTEREST_CATEGORY_ID;
+  return categories.find((c) => c.type === 'income')?.id ?? MISC_CATEGORY_ID;
+}

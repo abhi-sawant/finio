@@ -15,7 +15,7 @@ fun TermsScreen(nav: FinioNavigator) {
         nav,
         "Terms of Service",
         buildAnnotatedString {
-            append("Last updated: 13 August 2026. These terms cover the hosted Finio app and its optional cloud backup service. See the ")
+            append("Last updated: 24 December 2026. These terms cover the hosted Finio app and its optional cloud backup and sync services. See the ")
             appendLink("Privacy Policy", primary, onClick = openPrivacy)
             append(" for how your data is handled.")
         },
@@ -30,7 +30,7 @@ fun TermsScreen(nav: FinioNavigator) {
         LegalSection("2. The service") {
             LegalParagraph(
                 "Finio is a personal finance tracker. Cloud backup is an optional add-on that stores a copy of your " +
-                    "data on a server so you can restore it on another device; it is not required for the app to work. " +
+                    "data on a server so you can restore it on another device. Sync, also optional, keeps your devices up to date through end-to-end encrypted records on the server. Neither is required for the app to work. " +
                     "Finio does not connect to your bank, does not initiate or process payments, and does not provide " +
                     "investment or financial advice — it is a record-keeping tool, and any totals, forecasts, or " +
                     "insights it shows are informational estimates based only on the data you entered.",
@@ -42,7 +42,7 @@ fun TermsScreen(nav: FinioNavigator) {
             LegalList(
                 "Providing a working email address and keeping your password confidential.",
                 "Everything entered under your account, and for setting a passphrase you can remember if you enable " +
-                    "encrypted backups — it cannot be recovered if lost.",
+                    "encrypted backups or sync — it cannot be recovered if lost.",
                 "Notifying us if you believe your account has been compromised.",
             )
         }
@@ -52,7 +52,7 @@ fun TermsScreen(nav: FinioNavigator) {
                 buildAnnotatedString {
                     append(
                         "You own the data you put into Finio. We don't claim any rights over it, we don't use it for " +
-                            "anything other than providing the backup/restore feature you asked for, and you can export " +
+                            "anything other than providing the backup, restore and sync features you asked for, and you can export " +
                             "or delete it at any time (see the ",
                     )
                     appendLink("Privacy Policy", primary, onClick = openPrivacy)
@@ -73,7 +73,7 @@ fun TermsScreen(nav: FinioNavigator) {
 
         LegalSection("6. Availability and no warranty") {
             LegalParagraph(
-                "The hosted service, including cloud backup, is provided free of charge, \"as is\" and \"as " +
+                "The hosted service, including cloud backup and sync, is provided free of charge, \"as is\" and \"as " +
                     "available,\" without warranties of any kind. We don't guarantee uninterrupted availability, and " +
                     "while backups are retained on a rolling basis, they are a convenience feature, not a guaranteed " +
                     "archival service — keep your own local export of anything you can't afford to lose.",
@@ -92,7 +92,7 @@ fun TermsScreen(nav: FinioNavigator) {
         LegalSection("8. Termination") {
             LegalParagraph(
                 "You may stop using the service and delete your account at any time from Settings, which permanently " +
-                    "removes your account and all associated backups. We may suspend or terminate accounts used in " +
+                    "removes your account, all associated backups and all synced data. We may suspend or terminate accounts used in " +
                     "violation of section 5.",
             )
         }

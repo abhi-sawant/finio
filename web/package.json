@@ -1,7 +1,7 @@
 {
   "name": "finio-web",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:sync-e2e": "vitest run --config vitest.e2e.config.ts",
     "gen:fixtures": "UPDATE_FIXTURES=1 vitest run src/spec"
   },
   "dependencies": {

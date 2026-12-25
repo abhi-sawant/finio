@@ -1,5 +1,10 @@
 package com.slowatcoding.finio.platform
 
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import com.slowatcoding.finio.platform.api.ApiException
 import com.slowatcoding.finio.platform.api.FinioApi
 import kotlinx.serialization.json.JsonObject
@@ -37,5 +42,23 @@ class FinioApiTest {
     @Test fun encodeUriComponentMatchesJs() {
         assertEquals("2026-10-05", FinioApi.encodeURIComponent("2026-10-05"))
         assertEquals("a%20b%2Fc!~'()*", FinioApi.encodeURIComponent("a b/c!~'()*"))
+    }
+
+    @Test
+    fun a401TellsWhichTokenWasTurnedDown() = runBlocking {
+        var status = 401
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(status).message("")
+                .body("{}".toResponseBody()).build()
+        }.build()
+        val turnedDown = mutableListOf<String>()
+        val api = FinioApi("http://localhost", client) { turnedDown += it }
+
+        runCatching { api.listBackups("sent") }
+        // Signing in carries no token, and a 403 is a wrong password.
+        runCatching { api.login("a@example.test", "password") }
+        status = 403
+        runCatching { api.deleteAccount("other", "password") }
+        assertEquals(listOf("sent"), turnedDown)
     }
 }

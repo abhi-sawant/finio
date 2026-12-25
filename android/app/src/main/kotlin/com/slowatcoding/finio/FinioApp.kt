@@ -5,6 +5,7 @@ import com.slowatcoding.finio.di.AppContainer
 import com.slowatcoding.finio.platform.backup.AutoBackupHost
 import com.slowatcoding.finio.platform.backup.BackupDataSource
 import com.slowatcoding.finio.platform.backup.CloudBackupSession
+import com.slowatcoding.finio.platform.sync.SyncHost
 
 /**
  * The process. Builds the one [AppContainer] (manual DI), hydrates every store from its JSON file
@@ -14,7 +15,7 @@ import com.slowatcoding.finio.platform.backup.CloudBackupSession
  * the one place they can reach the live stores from. The sources wait for hydration internally,
  * so a worker that starts the process in the background still sees the real data.
  */
-class FinioApp : Application(), AutoBackupHost {
+class FinioApp : Application(), AutoBackupHost, SyncHost {
 
     lateinit var container: AppContainer
         private set
@@ -30,4 +31,8 @@ class FinioApp : Application(), AutoBackupHost {
 
     override fun cloudBackupSession(): CloudBackupSession? =
         if (::container.isInitialized) container.cloudBackupSession else null
+
+    override suspend fun backgroundSync() {
+        if (::container.isInitialized) container.sync.backgroundRun()
+    }
 }

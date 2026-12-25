@@ -24,7 +24,26 @@ data class PersistedBackupCrypto(
      * it means another device has set encryption up since.
      */
     val plaintextOverSalt: String? = null,
+    /**
+     * Sync reported that the passphrase was changed on another device, so [config] is out of date:
+     * nothing is uploaded until the new one is entered (spec/sync-ui.md section 6).
+     */
+    val passphraseChanged: Boolean = false,
 )
+
+/**
+ * Whether a key that just opened a backup becomes this device's backup key. With sync on there is one
+ * passphrase and an old backup may still be under an earlier one, so restoring it must not switch the
+ * backups back to that; [adopt] is the user asking for exactly this.
+ */
+fun takesOnBackupKey(
+    cached: Boolean,
+    adopt: Boolean,
+    configSalt: String?,
+    envelopeSalt: String,
+    syncLinked: Boolean,
+    passphraseChanged: Boolean,
+): Boolean = !cached && (adopt || configSalt == envelopeSalt || (!syncLinked && !passphraseChanged))
 
 data class BackupCryptoUiState(
     /** Null when backup encryption has never been set up, or has been disabled. */
@@ -37,8 +56,10 @@ data class BackupCryptoUiState(
     val lastUnlockPromptDate: String? = null,
     /** See [PersistedBackupCrypto.plaintextOverSalt]. */
     val plaintextOverSalt: String? = null,
+    /** See [PersistedBackupCrypto.passphraseChanged]. */
+    val passphraseChanged: Boolean = false,
 ) {
-    fun persisted() = PersistedBackupCrypto(config, lastUnlockPromptDate, plaintextOverSalt)
+    fun persisted() = PersistedBackupCrypto(config, lastUnlockPromptDate, plaintextOverSalt, passphraseChanged)
 }
 
 class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {}) {
@@ -60,10 +81,15 @@ class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {
             config = persisted?.config,
             lastUnlockPromptDate = persisted?.lastUnlockPromptDate,
             plaintextOverSalt = persisted?.plaintextOverSalt,
+            passphraseChanged = persisted?.passphraseChanged == true,
         )
     }
 
-    fun setConfig(config: BackupCryptoConfig) = update { it.copy(config = config, plaintextOverSalt = null) }
+    fun setConfig(config: BackupCryptoConfig) =
+        update { it.copy(config = config, plaintextOverSalt = null, passphraseChanged = false) }
+
+    /** Only while encryption is on: with it off there is no passphrase to be out of date. */
+    fun markPassphraseChanged() = update { if (it.config?.enabled == true) it.copy(passphraseChanged = true) else it }
 
     /** Turning encryption off drops the config and key but keeps the prompt date — it is a
      *  once-a-day throttle, not part of the encryption setup. */
@@ -81,7 +107,8 @@ class BackupCryptoState(private val persist: (PersistedBackupCrypto) -> Unit = {
     fun setSessionKey(key: SecretKey?, salt: String?) = update { it.copy(sessionKey = key, sessionKeySalt = salt) }
 
     /** The cached key, if it was derived from [salt] — `getCachedKey` in web/src/services/backup.ts. */
-    fun cachedKey(salt: String): SecretKey? = current.let { if (it.sessionKey != null && it.sessionKeySalt == salt) it.sessionKey else null }
+    fun cachedKey(salt: String): SecretKey? =
+        current.let { if (!it.passphraseChanged && it.sessionKey != null && it.sessionKeySalt == salt) it.sessionKey else null }
 
     /** Encryption is on but this session holds no usable key ("Cloud backup locked"). */
     val isLocked: Boolean

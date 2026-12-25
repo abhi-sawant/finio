@@ -1,6 +1,7 @@
 package com.slowatcoding.finio.platform.storage
 
 import android.content.Context
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -182,9 +183,13 @@ class DebouncedJsonWriter(
     private var job: Job? = null
     private val writeMutex = Mutex()
 
+    /** The value [writeCurrent] last put on disk; null once anything else has been queued or written. */
+    private var onDisk: Any? = null
+
     /** Queue a write of whatever [producer] returns when the debounce window closes. */
     fun schedule(producer: () -> String) {
         synchronized(stateLock) {
+            onDisk = null
             pending = producer
             job?.cancel()
             job = scope.launch(Dispatchers.IO) {
@@ -200,6 +205,43 @@ class DebouncedJsonWriter(
         withContext(Dispatchers.IO) { writePending() }
     }
 
+    /**
+     * As [writeNow] for [current] encoded, but writes nothing when that same instance is what the last
+     * call here put on disk and nothing has been queued since.
+     */
+    suspend fun <T : Any> writeCurrent(current: () -> T, encode: (T) -> String): Boolean {
+        if (synchronized(stateLock) { pending == null && onDisk === current() }) return true
+        var value: T? = null
+        val written = writeNow { current().let { value = it; encode(it) } }
+        if (written) synchronized(stateLock) { onDisk = value }
+        return written
+    }
+
+    /**
+     * Writes what [producer] returns, now, and says whether it reached the disk. It replaces any
+     * queued write, so [producer] must return the latest state. A failed write is queued again.
+     */
+    suspend fun writeNow(producer: () -> String): Boolean = withContext(Dispatchers.IO) {
+        val written = writeMutex.withLock {
+            synchronized(stateLock) {
+                job?.cancel()
+                job = null
+                pending = null
+            }
+            try {
+                store.writeText(producer())
+                true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                onError(t)
+                false
+            }
+        }
+        if (!written) schedule(producer)
+        written
+    }
+
     /** Write any pending change now, blocking the caller. For lifecycle callbacks. */
     fun flushBlocking() {
         if (!hasPending()) return
@@ -210,7 +252,10 @@ class DebouncedJsonWriter(
 
     private suspend fun writePending() {
         writeMutex.withLock {
-            val producer = synchronized(stateLock) { pending.also { pending = null } } ?: return
+            val producer = synchronized(stateLock) {
+                onDisk = null
+                pending.also { pending = null }
+            } ?: return
             try {
                 store.writeText(producer())
             } catch (t: Throwable) {

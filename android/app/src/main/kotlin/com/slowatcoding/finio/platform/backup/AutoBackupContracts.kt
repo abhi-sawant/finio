@@ -36,10 +36,14 @@ interface CloudBackupSession {
     /** JWT, or null when signed out. */
     suspend fun token(): String?
 
+    /** The signed-in account's id, or null when signed out. */
+    suspend fun userId(): Int?
+
     /** ISO timestamp of the last successful upload (`useAuthStore.lastBackupAt`). */
     suspend fun lastBackupAt(): String?
 
-    suspend fun setLastBackupAt(iso: String)
+    /** Ignored unless [userId] is still the signed-in account. */
+    suspend fun setLastBackupAt(userId: Int?, iso: String)
 
     /** `useAuthStore.cloudLinked`: this device has already synced with the account's backup. */
     suspend fun isCloudLinked(): Boolean
@@ -53,8 +57,8 @@ interface CloudBackupSession {
     /** True once the server has rejected the stored token (401) and the user hasn't signed in again. */
     suspend fun isSessionExpired(): Boolean
 
-    /** Flag the login as expired so the UI can ask the user to sign in again. */
-    suspend fun markSessionExpired()
+    /** [token] was rejected: flag the login as expired, unless another token has replaced it. */
+    suspend fun markSessionExpired(token: String)
 
     /**
      * E2EE state. [CloudEncryption.Ready] only when a session key is cached in memory AND was

@@ -14,12 +14,12 @@ Individuals in India tracking personal money day to day on their phone (the inst
 
 ## Product Purpose
 
-Finio is a privacy-first personal finance app: a web app (PWA) and a native Android app with the same features, sharing one backup format. The web app is the reference, which is why the platform above is web. It lets someone record and understand their money without handing data to a server or linking a bank. Success is a user who logs transactions habitually and trusts the numbers (balances, budgets, net worth, forecast) without friction.
+Finio is a privacy-first personal finance app: a web app (PWA) and a native Android app with the same features, sharing one backup format. The web app is the reference, which is why the platform above is web. It lets someone record and understand their money without having to hand data to a server or link a bank. Success is a user who logs transactions habitually and trusts the numbers (balances, budgets, net worth, forecast) without friction.
 
 ## Positioning
 
 - Offline-first: finance data lives on the device; the app works fully signed-out with no auth gate on any route.
-- Self-hostable: the optional PHP/MySQL backend (cloud backup only, optionally end-to-end encrypted) can be run by anyone on ordinary shared hosting.
+- Self-hostable: the optional PHP/MySQL backend (cloud backup, optionally end-to-end encrypted, and always-encrypted sync between one person's devices) can be run by anyone on ordinary shared hosting.
 
 ## Operating Context
 
@@ -31,7 +31,8 @@ Used in short, frequent sessions (quick add of an expense, often via the FAB, sh
 - INR only; financial months honour a user-set start day; transfers, splits, refunds, templates, recurring rules, loans, deposits, investments and property, goals, debts, merchants, bill calendar, net worth snapshots, forecast, insights, year in review. A transactions-only mode keeps no balances.
 - No bank connection or aggregation. Entries are typed in, shared from a bank message, or imported from a statement file (CSV, .xls, .xlsx) read on the device. Finio does not read notifications or SMS: Play Protect blocks a downloaded APK that can (docs/payment-inbox.md).
 - Investment values are entered by hand; there are no live prices.
-- Cloud backup is a daily copy, not sync between devices. Households, receipt photos and subcategories are not built (docs/sync-receipts-subcategories.md).
+- Sync is optional, per device, needs a cloud account and is always encrypted. It keeps one person's own devices the same; households and shared ledgers are not planned. There is no push: another device catches up when it next syncs, and the web app cannot sync while closed. Cloud backup is separate, a daily copy.
+- Receipt photos and subcategories are not built (docs/sync-receipts-subcategories.md).
 - Terminology: accounts, transactions, categories, labels, budgets, recurring, templates, goals, debts, loans, merchants, investments, bill calendar, refunds, statements.
 - The lock is a screen gate, not encryption; the UI says so.
 
@@ -51,7 +52,7 @@ Real in-repo assets only: README.md, design.md, a deterministic sample dataset (
 
 ## Product Principles
 
-1. The user's data stays theirs: local by default, cloud strictly optional, with end-to-end encryption the user can turn on.
+1. The user's data stays theirs: local by default, cloud strictly optional. Sync is always end-to-end encrypted, and the user can turn the same on for backups.
 2. Numbers must be trustworthy and legible before they are attractive.
 3. Logging a transaction should take seconds, one-handed on a phone.
 4. Indian money reality (INR, UPI, EMIs, FD/RD, salary-cycle months) is native, not a localisation afterthought.

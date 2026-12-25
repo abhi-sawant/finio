@@ -9,6 +9,7 @@ use Finio\Config;
 use Finio\Router;
 use Finio\Controllers\AuthController;
 use Finio\Controllers\BackupController;
+use Finio\Controllers\SyncController;
 use Finio\Controllers\UserController;
 use Finio\Middleware\AuthMiddleware;
 use Finio\Middleware\RateLimitMiddleware;
@@ -57,6 +58,9 @@ $router->post('/auth/login',           [AuthController::class, 'login'],        
 $router->post('/auth/forgot-password', [AuthController::class, 'forgotPassword'], [$rl('auth_forgot_password', 5, 3600)]);
 $router->post('/auth/reset-password',  [AuthController::class, 'resetPassword'],  [$rl('auth_reset_password', 10, 900)]);
 
+// Renews a signed-in session (see AuthController::refresh). The apps ask at most once a day each.
+$router->post('/auth/refresh', [AuthController::class, 'refresh'], [AuthMiddleware::class, $rl('auth_refresh', 30, 3600, 'user')]);
+
 // Protected backup routes (JWT required, then rate-limited per user)
 $router->post  ('/backup/upload', [BackupController::class, 'upload'],   [AuthMiddleware::class, $rl('backup_upload', 30, 60, 'user')]);
 $router->get   ('/backup/latest', [BackupController::class, 'latest'],   [AuthMiddleware::class, $rl('backup_read', 60, 60, 'user')]);
@@ -68,6 +72,15 @@ $router->delete('/backup/{date}', [BackupController::class, 'delete'],   [AuthMi
 $router->get   ('/user/me', [UserController::class, 'me'],     [AuthMiddleware::class, $rl('user_read', 60, 60, 'user')]);
 $router->put   ('/user/me', [UserController::class, 'update'], [AuthMiddleware::class, $rl('user_update', 10, 60, 'user')]);
 $router->delete('/user/me', [UserController::class, 'delete'], [AuthMiddleware::class, $rl('user_delete', 5, 60, 'user')]);
+
+// Sync between one person's devices (spec/sync.md). /capabilities is public: apps ask it before
+// offering sync.
+$router->get('/capabilities', [SyncController::class, 'capabilities'], [$rl('sync_capabilities', 60, 60)]);
+$router->get   ('/sync',      [SyncController::class, 'state'],  [AuthMiddleware::class, $rl('sync_get', 30, 60, 'user')]);
+$router->put   ('/sync',      [SyncController::class, 'save'],   [AuthMiddleware::class, $rl('sync_put', 30, 60, 'user')]);
+$router->delete('/sync',      [SyncController::class, 'delete'], [AuthMiddleware::class, $rl('sync_delete', 5, 3600, 'user')]);
+$router->get   ('/sync/rows', [SyncController::class, 'pull'],   [AuthMiddleware::class, $rl('sync_pull', 600, 60, 'user')]);
+$router->post  ('/sync/rows', [SyncController::class, 'push'],   [AuthMiddleware::class, $rl('sync_push', 60, 60, 'user')]);
 
 // Dispatch
 $router->dispatch();

@@ -25,10 +25,11 @@ npm run format:check # Prettier, check only
 # Tests
 npm test             # Vitest (unit suite, run once)
 npm run test:watch   # Vitest watch mode
+npm run test:sync-e2e # Sync engine + HTTP transport against the local backend (e2e/, Apache + MySQL running)
 npm run gen:fixtures # Regenerate ../spec/fixtures (Windows: UPDATE_FIXTURES=1 npx vitest run src/spec, in Git Bash)
 ```
 
-Tests live next to their subject as `*.test.ts` — 719 of them across 39 files — and cover the
+Tests live next to their subject as `*.test.ts` — 892 of them across 51 files — and cover the
 pure money logic (among others `src/store/balance.ts`, `src/store/recurring.ts`, `src/utils/calculations.ts`,
 `src/utils/period.ts`, `src/utils/importValidation.ts`,
 `src/utils/analytics.ts`, `src/utils/forecast.ts`,
@@ -36,9 +37,16 @@ pure money logic (among others `src/store/balance.ts`, `src/store/recurring.ts`,
 `src/utils/notifications.ts`, `src/utils/notificationSchedule.ts`, `src/utils/shareTarget.ts`,
 `src/utils/pinCrypto.ts`, `src/utils/appLock.ts`, `src/utils/backupCrypto.ts`,
 `src/utils/chartTable.ts`, `src/utils/formatters.ts`, `src/utils/errors.ts`) plus the finance,
-app-lock and backup-crypto stores, and the deterministic onboarding sample dataset
+app-lock and backup-crypto stores, device sync (engine, merge, crypto, triggers, status line, HTTP
+transport, the scope and passphrase dialog choices), and the deterministic onboarding sample dataset
 (`src/data/sampleData.ts`). Config is in `vitest.config.ts` — separate from `vite.config.ts` and
 running in the `node` environment, so no browser plugins are loaded.
+
+`npm run test:sync-e2e` (`vitest.e2e.config.ts`, not part of `npm test` or `tsc -b`) drives several
+simulated devices through the real engine and transport against the local backend. It registers a
+throwaway account, reads the code from the local mail log, deletes the account after, and refuses any
+server that isn't this machine. Ledgers and sync files are in memory, so IndexedDB, the Web Lock and
+the screens are not covered.
 
 That `node` environment is a real constraint: `include` matches **`.test.ts` only**, there is no
 jsdom and no setup file, so `window`, `Notification` and IndexedDB do not exist. Anything
@@ -70,7 +78,7 @@ If `VITE_API_URL` is not set, the API client defaults to `https://api.finio.slow
 
 ### Frontend (src/)
 
-**Offline-first.** The app stores all finance data in localStorage. Cloud backup is an optional feature, not a requirement for the app to function.
+**Offline-first.** The app stores all finance data in localStorage. Cloud backup and device sync are optional features, not requirements for the app to function.
 
 ```
 src/
@@ -80,6 +88,7 @@ src/
 ├── landing/                  # Marketing page at `/`, prerendered at build time (entry-server.tsx)
 ├── themes/                   # base.css + one CSS file per visual theme
 ├── spec/                     # Golden-fixture generators and the test that keeps them fresh
+├── sync/                     # Device sync (../spec/sync.md): records.ts merge.ts crypto.ts status.ts describe.ts errors.ts changes.ts (pure), engine.ts and controller.ts (ports), storeLedger.ts
 ├── pages/                    # Route-level components (all lazy-loaded)
 │   ├── legal/                # PrivacyPolicy, TermsOfService — static, linked from Settings' footer
 │   └── auth/                 # Login, Register, VerifyOtp, ForgotPassword, ResetPassword
@@ -92,17 +101,22 @@ src/
 │   ├── accounts/ budgets/ categories/ goals/ labels/ loans/ people/ transactions/   # Per-domain cards & icons
 │   │   └── accounts/ReconcileAccountDialog.tsx  # Per-account statement reconciliation (see gotchas)
 │   ├── layout/                # Layout.tsx (bottom tabs + FAB), DesktopShell.tsx, Sidebar.tsx (rail/full), navItems.ts
-│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, UnhidePin, CloudAccount, Backup, ImportPreviewDialog, VisualThemePicker, SwitchToFullDialog
+│   ├── sync/                  # Every sync dialog (../spec/sync-ui.md), mounted once by SyncDialogs.tsx
+│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, UnhidePin, CloudAccount, Sync, Backup, ImportPreviewDialog, VisualThemePicker, SwitchToFullDialog
 │   ├── ErrorBoundary.tsx      # Top-level crash boundary, above RouterProvider
 │   ├── BackupUnlockPrompt.tsx CloudConflictDialog.tsx StorageFullDialog.tsx UnhidePinDialogs.tsx  # Mounted once in App.tsx
 │   ├── HideAmountsToggle.tsx  # Eye/eye-off button in every data-bearing page header
 │   └── ThemeProvider.tsx      # dark/light/system theme context
 ├── sw/sw.ts                  # Hand-written service worker (own TS project — see PWA below)
 ├── hooks/
+│   ├── useIsMounted.ts       # Lets Login and Verify OTP drop a reply that arrives after they are left
 │   ├── useToday.ts           # The current day; changes at midnight and on return to the app
 │   ├── useLedger.ts          # What screens show figures from: current balances, posted / reportable / upcoming
 │   ├── useReminderSync.ts    # Rebuilds the reminder schedule after every relevant change
 │   ├── useStoreSync.ts       # Reloads when another window saves
+│   ├── useSync.ts            # Feeds the sync controller its triggers (mounted in App())
+│   ├── useSyncStatus.ts      # The sync status line, refreshed each minute
+│   ├── useSessionRefresh.ts  # Renews the cloud session on open, return and reconnect (mounted in App())
 │   ├── useUpdatePrompt.ts    # Offers Reload when a new version takes over
 │   ├── useTrackerMode.ts     # True in transactions-only mode
 │   ├── useUnsavedGuard.ts    # Asks before leaving a form with something typed in it
@@ -123,10 +137,19 @@ src/
 │   ├── useUnhidePinStore.ts  # PIN guarding "show amounts" + auto-hide-on-exit (key `finio-unhide-pin`)
 │   ├── useVisualThemeStore.ts # The chosen look (key `finio-visual-theme`)
 │   ├── useCloudConflictStore.ts # What CloudConflictDialog is asking about (memory only)
+│   ├── useSyncStore.ts       # What the sync screens show and which dialog is open (memory only)
 │   └── useBackupCryptoStore.ts # Backup passphrase config + in-memory session key
 ├── services/
 │   ├── api.ts                # Typed fetch wrapper, Bearer token injection
+│   ├── session.ts            # refreshSessionIfDue()
 │   ├── backup.ts             # Cloud upload/download (E2EE) + local JSON export/import
+│   ├── backupPassphrase.ts   # Sets the backup passphrase (shared with sync: one passphrase)
+│   ├── sync.ts               # The tab's sync engine + controller, and the actions screens call
+│   ├── syncTransport.ts      # The sync routes and /capabilities over HTTP (30 s, answers validated)
+│   ├── syncDb.ts             # IndexedDB `finio-sync`: the sync file and non-extractable keys
+│   ├── syncScope.ts          # "This device only or every device?" before reset, replace, undo
+│   ├── passphraseEntry.ts    # What opens after the passphrase was changed elsewhere
+│   ├── dueWork.ts            # Recurring, maturities, snapshots, reminders (Layout and sync)
 │   ├── backupFolder.ts       # File System Access API folder handle for local auto-backups
 │   ├── pickBackupFile.ts     # File picker → validateBackup, shared by Settings and onboarding
 │   ├── safetyCopy.ts         # The one copy behind "Undo last import" (own IndexedDB database)
@@ -173,6 +196,8 @@ src/
 │   ├── validation.ts         # Input caps (MAX_NAME/NOTE/PATTERN_LENGTH), cleanText, isValidEmail, date-range/scope helpers
 │   ├── backupMeta.ts         # BACKUP_SCHEMA_VERSION + withBackupMeta() — version/exportedAt on file exports only
 │   ├── errors.ts             # getErrorMessage() — narrows a catch block's `unknown` to a message
+│   ├── session.ts            # shouldRefreshSession, isRenewedToken
+│   ├── sharedId.ts           # UUIDv5 ids for rows the app posts itself, so two devices agree
 │   └── formatters.ts         # Currency (INR), date, number formatting
 ├── lib/utils.ts              # shadcn cn() helper
 └── data/
@@ -197,14 +222,14 @@ public/guilloche.svg          # Procedural rosette, masked behind every screen (
 
 Six Zustand stores persisted to localStorage:
 
-- **`useFinanceStore`** (`finio-storage`) — accounts, transactions, categories, labels, budgets, recurring rules, templates, goals + contributions, people + debt entries, net-worth snapshots, loans + prepayments, settings. Exposes granular selector hooks (`useAccounts()`, `useTransactions()`, etc.) to avoid re-renders. Includes `processRecurring()` for generating due recurring transactions, `importData(payload, { mode })` for merge/replace restore, `captureNetWorthSnapshots()` for the monthly net-worth ledger, `recomputeBalances()` to reconcile drift globally, and the loan lifecycle (`addLoan`/`updateLoan`/`setLoanClosed`/`deleteLoan`/`addLoanPrepayment`) which keeps a linked `RecurringTransaction` in sync with the recalculated EMI. Has migration support (currently v19).
-- **`useAuthStore`** (`finio-auth`) — JWT token, user object, `lastBackupAt`. Use `loadAuth()` on app start to hydrate from storage.
+- **`useFinanceStore`** (`finio-storage`) — accounts, transactions, categories, labels, budgets, recurring rules, templates, goals + contributions, people + debt entries, net-worth snapshots, loans + prepayments, settings. Exposes granular selector hooks (`useAccounts()`, `useTransactions()`, etc.) to avoid re-renders. Includes `processRecurring()` for generating due recurring transactions, `importData(payload, { mode })` for merge/replace restore, `captureNetWorthSnapshots()` for the monthly net-worth ledger, `recomputeBalances()` to reconcile drift globally, and the loan lifecycle (`addLoan`/`updateLoan`/`setLoanClosed`/`deleteLoan`/`addLoanPrepayment`) which keeps a linked `RecurringTransaction` in sync with the recalculated EMI. `applySync()` merges pulled records in one step; `syncLink` (persisted, never in a backup) ties the ledger to its sync base. Has migration support (currently v19).
+- **`useAuthStore`** (`finio-auth`) — JWT token, user object, `lastBackupAt`. Use `loadAuth()` on app start to hydrate from storage. `renewToken()` and `applyProfileUpdate()` store what a late reply brought only while it still fits the session; see the session gotcha in the root file. `rereadStoredSession()` (same file) takes up another window's sign-in; `apiFetch` calls it before a 401 marks the session expired.
 - **`useAppLockStore`** (`finio-lock`) — PIN hash + salt, auto-lock delay, WebAuthn credential id, failed-attempt count, and the transient `isLocked`/`isReady` flags. **Separate from the finance store on purpose** — see the app-lock gotcha in the root file. Uses `partialize` so the transient flags are never written, and decides the cold-start lock in `onRehydrateStorage` rather than an effect.
 - **`useBackupCryptoStore`** (`finio-backup-crypto`) — `BackupCryptoConfig` (salt, iterations, passphrase verifier) plus the derived `CryptoKey`, which is **in-memory only** and never persisted. Separate from `Settings` for the same reason as the lock store — see the encrypted-backup gotcha in the root file.
 - **`useUnhidePinStore`** (`finio-unhide-pin`) — the PIN that guards showing amounts, and auto-hide. Also kept out of `Settings`.
 - **`useVisualThemeStore`** (`finio-visual-theme`) — the chosen look; a per-device preference, so not in `Settings` either.
 
-Two more are in memory only: `useCloudConflictStore` and `useStorageStatus` (in `financeStorage.ts`).
+Three more are in memory only: `useCloudConflictStore`, `useSyncStore` and `useStorageStatus` (in `financeStorage.ts`).
 
 ### Routing
 
@@ -426,6 +451,24 @@ All page components are lazy-loaded. This keeps the initial bundle small.
 
 
 ## Web-only gotchas
+
+- **Sync state stays out of `Settings` and backups.** The file and keys are in IndexedDB `finio-sync`,
+  the screens' state in memory, the "server has sync" answer in `localStorage` (`finio-sync-server`). Only
+  `syncLink` sits in the finance store, and it is never exported.
+- **A device that never turns sync on must behave as before.** The sync section and the onboarding button
+  appear only when `/capabilities` said yes; with no stored file or keys a run makes no request; scope,
+  sign-out and profile wording change only while sync is on (`isSyncOn()`).
+- **One engine and one controller per tab** ([`services/sync.ts`](src/services/sync.ts)). Screens call its
+  actions, never the engine, so the status line follows. Runs take the `finio-sync` Web Lock and re-read
+  `finio-auth` and the ledger under it. Automatic runs never open a dialog.
+- **One passphrase for sync and backups.** `useBackupCryptoStore.passphraseStale` (changed on another
+  device) stops every upload until the new one is entered. With sync on, restoring an old backup does not
+  switch this device's backup key to that backup's passphrase.
+- **Anything new that replaces the ledger** must go through `withSyncScope()`.
+- **An edit screen's row can vanish under it** (a sync, another window). Decide edit or add from the route
+  id (`isEditOfDeleted()`), never from whether the row is found, or saving brings the deleted row back.
+- **Sync posts nothing back.** `mergeSync` also takes out what this device's generators did before they heard
+  from the others (../spec/sync.md 4.1). A new generator needs its case there.
 
 - **Tailwind v4:** There is no `tailwind.config.js`. All customizations go in CSS files using `@theme`, `@layer`, etc.
 - **The service worker cannot read localStorage,** where all the finance data lives — see the root

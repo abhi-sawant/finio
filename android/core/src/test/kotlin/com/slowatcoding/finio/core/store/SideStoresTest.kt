@@ -186,8 +186,23 @@ class SideStoresTest {
         crypto.setConfig(cryptoConfig())
         crypto.setSessionKey(key, cryptoConfig().salt)
         val json = FinioJson.encodeToJsonElement(cryptoWritten.last()).jsonObject
-        assertEquals(setOf("config"), json.keys)
+        assertEquals(setOf("config", "passphraseChanged"), json.keys)
         assertEquals(1, cryptoWritten.size)
+    }
+
+    @Test fun aPassphraseChangedElsewhereHoldsTheKeyBackUntilTheNewOne() {
+        crypto.markPassphraseChanged()
+        assertFalse("nothing to go stale without encryption", crypto.current.passphraseChanged)
+        crypto.setConfig(cryptoConfig())
+        crypto.setSessionKey(key, cryptoConfig().salt)
+        crypto.markPassphraseChanged()
+        assertTrue(cryptoWritten.last().passphraseChanged)
+        assertNull(crypto.cachedKey(cryptoConfig().salt))
+        crypto.setConfig(cryptoConfig())
+        assertFalse(crypto.current.passphraseChanged)
+        crypto.markPassphraseChanged()
+        crypto.clearConfig()
+        assertFalse(crypto.current.passphraseChanged)
     }
 
     @Test fun persistsTheDailyPromptDateAndKeepsItWhenEncryptionIsTurnedOff() {
@@ -231,7 +246,7 @@ class SideStoresTest {
         assertTrue(auth.current.isLoaded)
         assertFalse(auth.current.isSignedIn)
         auth.setAuth("jwt", AuthUser(1, "Asha", "asha@example.com"))
-        auth.setLastBackupAt("2026-06-15T12:00:00.000Z")
+        auth.setLastBackupAt(1, "2026-06-15T12:00:00.000Z")
         assertTrue(auth.current.isSignedIn)
         assertEquals(PersistedAuth("jwt", AuthUser(1, "Asha", "asha@example.com"), "2026-06-15T12:00:00.000Z", cloudLinked = true), writes.last())
         // Signing in again as the same person keeps the link; as someone else drops it.

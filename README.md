@@ -2,8 +2,9 @@
 
 **Your money, on your device.** Finio is a privacy-first personal finance app that runs entirely
 in your browser. Every rupee you record stays in local storage on your phone or laptop — there is
-no account to create, no server watching, and no analytics of any kind. Cloud backup exists, it is
-opt-in, and it can be end-to-end encrypted so even the backup server can't read it.
+no account to create, no server watching, and no analytics of any kind. Cloud backup and sync between
+your own devices are opt-in. Sync is always end-to-end encrypted, and backup can be, so even the server
+can't read them.
 
 **Try it now: [finio.slowatcoding.com](https://finio.slowatcoding.com)** — nothing to install, no
 sign-up, works offline the moment it loads.
@@ -29,7 +30,7 @@ takes the opposite approach: it is a plain web app that keeps a ledger for you, 
 | **No account required**       | You can use every feature — accounts, budgets, goals, loans, analytics, reminders — without ever signing up.                     |
 | **Zero tracking**             | No analytics, no telemetry, no third-party scripts.                                                                              |
 | **Installable**               | Add it to your home screen on Android or iOS, or install it on desktop. It opens like a native app, no browser bars.             |
-| **Optional encrypted backup** | If you want your data on more than one device, turn on cloud backup — and optionally encrypt it with a passphrase only you know. |
+| **Optional sync and backup**  | Keep your own devices up to date with sync (always encrypted), and keep daily cloud backups, which you can encrypt too.          |
 | **Rupee-native**              | Amounts are in INR, formatted the Indian way (₹1,22,999, and ₹1.2L / ₹1.2Cr where space is tight).                               |
 
 ---
@@ -38,7 +39,8 @@ takes the opposite approach: it is a plain web app that keeps a ledger for you, 
 
 The first time you open Finio, a short wizard asks for your name, your first account, and its
 current balance. Reinstalling? Tap **I have a backup** on the first step and restore a file or your
-cloud backup right there. If you'd rather look around before entering real
+cloud backup right there. Already using sync on another device? Tap **I use Finio on another device**,
+sign in and enter your passphrase. If you'd rather look around before entering real
 numbers, the wizard also offers to load a **sample dataset** — a small, realistic set of accounts,
 transactions, budgets and goals you can explore or delete at any time.
 
@@ -283,6 +285,24 @@ Finio gives you four ways to not lose your data, and you can use any combination
    your browser before it ever leaves. The server stores an opaque blob. Nobody who has the server
    can read your finances. There's no passphrase recovery, because that's the whole point.
 
+### Sync Between Your Devices
+
+Use Finio on your phone and laptop and keep them the same. Sync is optional, needs a free cloud account,
+and is turned on under **Settings → Cloud account**. Every record is encrypted on your device before
+it is sent, with a key protected by your passphrase.
+
+- A change is sent a few seconds after you make it, and another device that is open picks it up within
+  about a minute. The Android app also syncs every 15 minutes or so in the background; the web app syncs
+  only while it is open.
+- Everything you record is synced, with your month start day, week start day and tracking mode. Theme, app
+  lock, hidden amounts, reminders and your name stay on each device.
+- A device that already has its own data asks whether to use the synced data or combine both.
+- Daily cloud backups carry on as before, and are how you undo a mistake that has synced everywhere.
+- The passphrase can't be recovered. If you forget it, **Reset sync** on a device that is still syncing
+  sets a new one.
+
+Sync is for one person's devices. It is not for sharing a ledger with someone else.
+
 ### Settings
 
 Everything above is configured from one screen: display name, theme (light / dark / follow
@@ -302,13 +322,16 @@ The footer links to Finio's **Privacy Policy** and **Terms of Service**.
 
 ## Frequently Asked
 
-**Do I need an account?** No. Every feature works signed out. An account only adds cloud backup.
+**Do I need an account?** No. Every feature works signed out. An account only adds cloud backup and sync.
 
 **Where is my data?** In your browser's local storage on that device. Clearing your browser data
 for the site deletes it — which is why the backup options above are worth setting up.
 
-**Can I use it on two devices?** Yes, via cloud backup: back up on one, restore on the other. Finio
-doesn't do live sync between devices.
+**Can I use it on two devices?** Yes. Turn on sync and both stay up to date. Without sync you can still
+back up on one and restore on the other.
+
+**Can two people share one ledger?** No. Sync is for your own devices, and shared or household accounts
+are not planned.
 
 **Does it connect to my bank?** No. You add transactions manually.
 
@@ -324,7 +347,7 @@ Finio is a React 19 + TypeScript PWA. The optional backend is a small PHP 8 app 
 ordinary cPanel shared hosting.
 
 **You do not need the backend.** The frontend is a complete application on its own; the backend
-only adds user accounts and cloud backup storage.
+only adds user accounts, cloud backup storage and sync.
 
 ## Tech Stack
 
@@ -333,8 +356,8 @@ only adds user accounts and cloud backup storage.
 | Framework         | React 19                                                                                           |
 | Language          | TypeScript 6                                                                                       |
 | Build tool        | Vite 8                                                                                             |
-| Styling           | Tailwind CSS v4 (no config file — `@theme` in CSS), "Focus" design system ([design.md](design.md)) |
-| Font              | Instrument Sans (`@fontsource-variable/instrument-sans`)                                                      |
+| Styling           | Tailwind CSS v4 (no config file — `@theme` in CSS), "Mudra" design system ([design.md](design.md))  |
+| Fonts             | Instrument Sans and Familjen Grotesk (`@fontsource-variable`)                                      |
 | UI components     | shadcn/ui (`base-nova`) on Base UI                                                                 |
 | State             | Zustand 5, persisted to `localStorage`                                                             |
 | Routing           | React Router 7 (`react-router`)                                                                    |
@@ -345,7 +368,7 @@ only adds user accounts and cloud backup storage.
 | Tests             | Vitest (node environment)                                                                          |
 | PWA               | vite-plugin-pwa with `injectManifest` + a hand-written Workbox service worker                      |
 | Backend           | PHP 8 + Composer                                                                                   |
-| Auth              | firebase/php-jwt (1-year tokens, revocable via a `token_version` counter)                          |
+| Auth              | firebase/php-jwt (renewed while in use, revocable via a `token_version` counter)                   |
 | Rate limiting     | Custom file-based fixed-window limiter (no Redis/APCu dependency)                                  |
 | Email             | PHPMailer over SMTP                                                                                |
 | Database          | MySQL                                                                                              |
@@ -361,8 +384,8 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:5173`. With no `.env`, the API client points at the hosted
-backend — irrelevant unless you sign in.
+The app runs at `http://localhost:5173`. `npm run dev` points at a
+[local backend](#local-backend-for-development), which matters only if you sign in.
 
 ### Android app
 
@@ -376,7 +399,7 @@ sheet, launcher shortcuts).
 
 ```bash
 cd android
-./gradlew :core:test           # domain logic + 10,700 golden cases generated from the web code
+./gradlew :core:test           # domain logic + golden cases generated from the web code
 ./gradlew :app:installDebug    # build and install on a connected device
 ```
 
@@ -394,6 +417,7 @@ npm run build        # tsc -b && vite build → dist/
 npm run preview      # Serve the production build (required to exercise the PWA)
 npm test             # Vitest, single run
 npm run test:watch   # Vitest watch mode
+npm run test:sync-e2e # Sync against the local backend (not part of npm test)
 npm run lint         # ESLint
 npm run format       # Prettier (with the Tailwind class-sorting plugin)
 npm run format:check # Check formatting without writing
@@ -401,10 +425,11 @@ npm run format:check # Check formatting without writing
 
 ### Tests
 
-719 tests across 39 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
+892 tests across 51 files (in `web/`), living next to their subjects as `*.test.ts`. They cover the pure money
 logic — balance deltas and reconciliation, the recurring planner, budget status and rollover,
 period math, backup validation, forecasting, net worth,
-insights, loan amortization, merchant grouping, the notification schedule, PIN and backup crypto —
+insights, loan amortization, merchant grouping, the notification schedule, PIN and backup crypto,
+device sync —
 plus the finance, app-lock, and backup-crypto stores, and the deterministic onboarding sample
 dataset.
 
@@ -437,7 +462,8 @@ Read [CLAUDE.md](CLAUDE.md) for the full set. The short version:
 - **Never put secrets in `Settings`.** It's serialized into every export and cloud upload. The PIN
   hash and backup-encryption config live in their own stores for exactly this reason.
 - **New entity?** Wire it into `services/backup.ts` and `utils/importValidation.ts` too, or it
-  silently drops out of every backup.
+  silently drops out of every backup. A new entity or field also has to be added to sync
+  (`web/src/sync/`, [spec/sync.md](spec/sync.md)).
 - **New backend route?** Register it in `backend/public/index.php` with a rate-limit bucket
   (`$rl(...)`) — nothing applies a limit automatically.
 
@@ -452,6 +478,7 @@ finio/
 │   │   ├── components/      # ui/ charts/ analytics/ applock/ onboarding/ layout/ …
 │   │   ├── sw/sw.ts         # Hand-written service worker (its own TS project)
 │   │   ├── store/           # Zustand stores + pure balance/recurring modules
+│   │   ├── sync/            # Device sync: merge, crypto, engine
 │   │   ├── services/        # API client, backup, notifications, app lock, downloads
 │   │   ├── utils/           # All the pure logic (and all the tests)
 │   │   ├── types/index.ts   # Every domain interface
@@ -463,7 +490,7 @@ finio/
 │   └── tsconfig.sw.json     # Separate TS project for the service worker
 ├── android/                 # Native Android app (Kotlin + Jetpack Compose)
 ├── backend/                 # Optional PHP API (see below)
-├── spec/                    # Shared contract: backup format + golden test fixtures
+├── spec/                    # Shared contract: backup format, sync, golden test fixtures
 └── design.md                # The visual system: tokens, layout shell, component rules
 ```
 
@@ -495,6 +522,7 @@ powershell -ExecutionPolicy Bypass -File backend/local/setup.ps1
 
 The API is then at `http://localhost/finio-api`. No email is sent: read sign-up and reset codes in
 `C:\xampp\finio-local\mail.log`. For an Android device, also run `adb reverse tcp:8080 tcp:80`.
+`node backend/local/sync-test.mjs` checks the sync routes; it refuses any server but your own machine.
 
 ---
 
@@ -504,12 +532,14 @@ The API is then at `http://localhost/finio-api`. No email is sent: read sign-up 
 > runs a working backend — create a free account and you're done. Self-host only if you want your
 > backup data on infrastructure you control.
 >
-> Worth knowing: with **encrypted cloud backup** turned on, the server only ever holds an opaque
-> encrypted blob, so self-hosting isn't the only way to keep the operator out of your data.
+> Worth knowing: synced data is always encrypted. With **encrypted cloud backup** turned on, and no
+> older readable backups left on the server, the operator can't read your finance data there (your name,
+> email, and the size and timing of what you upload stay visible), so self-hosting isn't the only way to
+> keep the operator out of your data.
 
 The backend is a single-entry-point PHP app designed for **cPanel shared hosting** (MilesWeb,
 Hostinger, SiteGround, and similar). It provides JWT auth, email OTP verification, per-route rate
-limiting, and JSON backup storage. No prior PHP or server experience is required.
+limiting, JSON backup storage and sync. No prior PHP or server experience is required.
 
 **Estimated time: ~45 minutes.** `backend/SETUP_GUIDE.txt` has the same steps in plain text.
 
@@ -540,15 +570,27 @@ limiting, and JSON backup storage. No prior PHP or server experience is required
 >   ADD COLUMN reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER reset_token_expires;
 > ```
 
+> **Upgrading a server from 4.0.0 or earlier (adds sync)?** Skip the import. _Before_ uploading the new
+> PHP files, run the two statements at the end of `backend/schema.sql` that create `sync_state` and
+> `sync_rows` in the **SQL** tab, then upload `public/index.php` and `src/controllers/SyncController.php`.
+> Without the tables the apps don't offer sync, and backups work as before. `config.php` needs no change.
+
+> **Upgrading a server from 4.0.0 or earlier (sessions no longer expire while in use)?** Upload
+> `public/index.php`, `src/helpers.php`, `src/controllers/AuthController.php` and
+> `src/middleware/AuthMiddleware.php` (`index.php` also needs the sync controller, above). No SQL and no
+> `config.php` change: `access_expiry` and `refresh_expiry` are no longer read.
+
 1. **Databases → phpMyAdmin**, click your database in the sidebar.
 2. **Import** tab → **Choose File** → select `backend/schema.sql` → **Go**.
-3. You should now have two tables:
+3. You should now have four tables:
 
 ```sql
 users   — id, name, email, password_hash, is_verified, otp_hash, otp_expires, otp_attempts,
           reset_token_hash, reset_token_expires, reset_attempts, token_version, created_at
 backups — id, user_id, backup_date, file_size, created_at
           (unique constraint: one backup per user per day)
+sync_state — one row per synced user: sequence number, wrapped key, space used
+sync_rows  — one encrypted row per record
 ```
 
 `token_version` is what makes a JWT revocable — see "JWT sessions" in the API Reference below.
@@ -624,6 +666,7 @@ Two more knobs worth knowing about, both with sane defaults:
 'backup_retention_days' => 30,   // daily backups older than this are purged automatically
 'backup_min_keep' => 10,         // ...except this many of the newest, which are always kept
 'backup_max_size_mb'    => 10,   // uploads larger than this are rejected with 413
+'sync_quota_mb'         => 50,   // synced data per user; a push past it is rejected with 413
 ```
 
 ### Step 7 — Upload the backend
@@ -743,6 +786,7 @@ origin is in the backend's `allowed_origins`.
 | `POST /auth/verify-otp`      | —    | 10 / 15 min                      | → `{ token, user }`                                                   |
 | `POST /auth/resend-otp`      | —    | 3 / 15 min                       | Re-send the verification OTP                                          |
 | `POST /auth/login`           | —    | 10 / 15 min                      | → `{ token, user }`                                                   |
+| `POST /auth/refresh`         | JWT  | 30 / hour, per user              | New token for a session in use → `{ token, user }`                    |
 | `POST /auth/forgot-password` | —    | 5 / hour                         | Email a reset OTP                                                     |
 | `POST /auth/reset-password`  | —    | 10 / 15 min                      | Set a new password with the OTP                                       |
 | `POST /backup/upload`        | JWT  | 30 / min, per user               | Store a backup (one per user per day, capped at `backup_max_size_mb`) |
@@ -752,17 +796,26 @@ origin is in the backend's `allowed_origins`.
 | `DELETE /backup/{date}`      | JWT  | 30 / min, per user               | Delete one backup                                                     |
 | `GET /user/me`               | JWT  | 60 / min, per user               | Profile                                                               |
 | `PUT /user/me`               | JWT  | 10 / min, per user               | Change password → returns a fresh token                               |
-| `DELETE /user/me`            | JWT  | 5 / min, per user                | Delete the account and all its backups                                |
+| `DELETE /user/me`            | JWT  | 5 / min, per user                | Delete the account, its backups and synced data                       |
+| `GET /capabilities`          | —    | 60 / min                         | `{ sync: 1 }`; 404 means this server has no sync                      |
+| `GET /sync`                  | JWT  | 30 / min, per user               | Sync state and wrapped key                                            |
+| `PUT /sync`                  | JWT  | 30 / min, per user               | Set up sync or change the wrapped key                                 |
+| `DELETE /sync`               | JWT  | 5 / hour, per user               | Delete the server copy                                                |
+| `GET /sync/rows`             | JWT  | 600 / min, per user              | Pull encrypted rows                                                   |
+| `POST /sync/rows`            | JWT  | 60 / min, per user               | Push encrypted rows                                                   |
 
 The backup body is opaque to the server. With encryption enabled the client uploads an
 `{v, enc, kdf, iterations, salt, iv, ciphertext}` envelope instead of the finance payload — no
-backend change was needed, and older plaintext backups remain restorable.
+backend change was needed, and older plaintext backups remain restorable. Sync rows are always encrypted
+on the device; the protocol is in [spec/sync.md](spec/sync.md).
 
-**JWT sessions.** Access tokens are valid for 1 year, but a stateless JWT can't be revoked on its
+**JWT sessions.** A token lasts 185 days (`session_idle_days` in `config.php`), and the apps renew it
+through `POST /auth/refresh` while they are used, so a session ends only after about six months without
+use. A stateless JWT can't be revoked on its
 own — so every token also carries a `tv` (token version) claim, checked against the user's
 `token_version` column on every authenticated request. Changing your password (via `PUT /user/me`)
 or completing a password reset bumps that column, which instantly invalidates every session issued
-before it, independent of the 1-year expiry.
+before it, however long it had left.
 
 **Rate limiting.** Every route above enforces a fixed-window limit via a small file-based counter
 (no Redis/APCu required, which matters on shared hosting) — exceeding it returns `429` with a

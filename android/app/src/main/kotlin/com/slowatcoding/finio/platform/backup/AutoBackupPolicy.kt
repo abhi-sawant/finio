@@ -4,6 +4,9 @@ import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.js.parseJsDate
 import java.time.Duration
 import java.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 /*
  * The pure decisions from web/src/services/backup.ts, separated so they are unit-tested.
@@ -35,6 +38,21 @@ fun shouldPromptForBackupUnlock(
     if (last != null && todayKey(last) == today) return false
     return true
 }
+
+/** Whether the foreground pass (web `Layout.tsx` effects) may run now. */
+fun foregroundPassDue(hydrated: Boolean, unlocked: Boolean, onboarded: Boolean, screenReady: Boolean, pending: Boolean): Boolean =
+    hydrated && unlocked && onboarded && screenReady && pending
+
+/**
+ * Whether the pass need not wait for a screen. A worker starts the process without one: with sync on,
+ * rows posted there would come before anything had been heard from the other devices. With sync off
+ * there is nothing to wait for.
+ */
+fun screenReady(onScreen: Boolean, syncOn: Boolean): Boolean = onScreen || !syncOn
+
+/** [screenReady] as it changes. With sync off it says so once, whatever the screen does. */
+fun screenReadiness(onScreen: Flow<Boolean>, syncOn: Flow<Boolean>): Flow<Boolean> =
+    combine(onScreen, syncOn, ::screenReady).distinctUntilChanged()
 
 /** Why automatic backup needs the user, worst first. */
 enum class BackupWarning { SessionExpired, NoFolder, Stale }

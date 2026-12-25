@@ -37,8 +37,8 @@ A JSON object with these 15 keys, in this order:
 Field-level shapes are the interfaces in `web/src/types/index.ts`, mirrored 1:1 by
 `android/core/.../model/Model.kt`. Conventions:
 
-- **Ids** are opaque strings (v4 UUIDs for anything minted at runtime; `cat-N` / `lbl-N` for
-  defaults). Never re-mint an id on import or undo.
+- **Ids** are opaque strings (v4 UUIDs for anything made by hand; v5 for rows the app posts itself,
+  see [sync.md](sync.md) section 2; `cat-N` / `lbl-N` for defaults). Never re-mint an id on import or undo.
 - **Dates** are ISO-8601 strings. Timestamps are UTC with milliseconds
   (`2026-10-05T14:30:00.000Z`, i.e. `Date.prototype.toISOString()`). Date-only values are never
   stored. All period, day and month logic interprets them in the device's local zone.
@@ -50,8 +50,9 @@ Field-level shapes are the interfaces in `web/src/types/index.ts`, mirrored 1:1 
 - **Split transactions** have `categoryId: ""` and a `splits` array of at least 2 entries that
   sum to `amount` within 0.01.
 - **Never in the payload:** app-lock config (PIN hash), backup-encryption config, the cloud auth
-  token, or `lastLocalBackupAt`. They live in their own per-device stores, so restoring someone
-  else's backup can't install their PIN or key.
+  token, `lastLocalBackupAt`, or `syncLink` (what ties a ledger to its sync base, see
+  [sync.md](sync.md)). They are per-device, so restoring someone else's backup can't install their PIN
+  or key. An import keeps the device's own `syncLink`.
 
 ## 2. Local file export
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +27,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.slowatcoding.finio.core.util.getErrorMessage
 import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.platform.api.UpdateProfileRequest
+import com.slowatcoding.finio.platform.api.changePassword
+import com.slowatcoding.finio.platform.api.deleteCloudAccount
 import com.slowatcoding.finio.ui.components.ButtonSize
 import com.slowatcoding.finio.ui.components.ButtonVariant
 import com.slowatcoding.finio.ui.components.FinioButton
@@ -38,9 +41,9 @@ import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
-import com.slowatcoding.finio.ui.screens.auth.toStoreUser
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -65,6 +68,24 @@ fun CloudAccountSection(nav: FinioNavigator) {
     var showDeleteAccount by remember { mutableStateOf(false) }
     var deleteAccountPassword by remember { mutableStateOf("") }
     var deletingAccount by remember { mutableStateOf(false) }
+    // The account holds synced data, so deleting it takes that too.
+    var hasSyncedData by remember { mutableStateOf(false) }
+    val sync = container.sync
+
+    LaunchedEffect(showDeleteAccount) {
+        if (!showDeleteAccount) return@LaunchedEffect
+        sync.coordinator.refresh()
+        hasSyncedData = sync.coordinator.state.value.on
+        if (!hasSyncedData && sync.availability.state.value == true) {
+            hasSyncedData = try {
+                sync.transport.getState() != null
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
 
     val token = auth.token?.takeIf { it.isNotEmpty() }
     val user = auth.user
@@ -89,11 +110,12 @@ fun CloudAccountSection(nav: FinioNavigator) {
         changingPassword = true
         scope.launch {
             try {
-                val res = container.api.updateProfile(
-                    t,
-                    UpdateProfileRequest(currentPassword = currentPassword, newPassword = newPassword),
-                )
-                authState.setAuth(res.token, res.user.toStoreUser())
+                changePassword(authState, t) {
+                    container.api.updateProfile(
+                        it,
+                        UpdateProfileRequest(currentPassword = currentPassword, newPassword = newPassword),
+                    )
+                }
                 toast.success("Password changed")
                 closeChangePassword()
             } catch (e: Exception) {
@@ -106,31 +128,55 @@ fun CloudAccountSection(nav: FinioNavigator) {
 
     fun handleDeleteCloudAccount() {
         val t = token ?: return
+        val userId = user?.id ?: return
         if (deleteAccountPassword.isEmpty()) return
         deletingAccount = true
         scope.launch {
+            // A run in the middle of this would only find its session gone.
+            sync.coordinator.hold(true)
             try {
-                container.api.deleteAccount(t, deleteAccountPassword)
-                authState.clearAuth()
+                val synced = hasSyncedData
+                deleteCloudAccount(
+                    authState,
+                    userId,
+                    delete = { container.api.deleteAccount(t, deleteAccountPassword) },
+                    stopSync = { runCatching { sync.coordinator.turnOff() } },
+                )
                 showDeleteAccount = false
                 deleteAccountPassword = ""
-                toast.success("Cloud account and backups permanently deleted")
+                toast.success(
+                    if (synced) "Cloud account, backups and synced data permanently deleted"
+                    else "Cloud account and backups permanently deleted",
+                )
             } catch (e: Exception) {
                 toast.error(getErrorMessage(e, "Failed to delete account"))
             } finally {
                 deletingAccount = false
+                sync.coordinator.hold(false)
             }
         }
     }
 
     fun handleLogout() {
         scope.launch {
+            sync.coordinator.refresh()
+            val state = sync.coordinator.state.value
             val confirmed = confirm.confirm(
                 title = "Sign out?",
-                description = "Your finance data stays on this device — only cloud backup is disconnected.",
+                description = if (!state.on) {
+                    "Your finance data stays on this device — only cloud backup is disconnected."
+                } else {
+                    "Your finance data stays on this device. Cloud backup and sync stop here." + when (state.pending) {
+                        0 -> ""
+                        1 -> " 1 change hasn't synced yet."
+                        else -> " ${state.pending} changes haven't synced yet."
+                    }
+                },
                 confirmLabel = "Sign out",
             )
             if (confirmed) {
+                // Before the sign-in goes. Never a reason to stay signed in.
+                runCatching { sync.coordinator.turnOff() }
                 authState.clearAuth()
                 toast.success("Signed out")
             }
@@ -195,8 +241,10 @@ fun CloudAccountSection(nav: FinioNavigator) {
                 deleteAccountPassword = ""
             },
             title = "Delete cloud account?",
-            description = "Your account and every backup on the server will be permanently deleted. " +
-                "This cannot be undone. Finance data on this device is not affected.",
+            description = (
+                if (hasSyncedData) "Your account, every backup and the synced data on the server will be permanently deleted. "
+                else "Your account and every backup on the server will be permanently deleted. "
+                ) + "This cannot be undone. Finance data on this device is not affected.",
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PasswordField("Confirm password", deleteAccountPassword, { deleteAccountPassword = it })

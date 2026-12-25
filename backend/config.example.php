@@ -23,10 +23,12 @@ return [
     //   openssl rand -hex 32
     // in the cPanel Terminal.
     'jwt' => [
-        'secret'         => 'CHANGE_THIS_TO_A_VERY_LONG_RANDOM_STRING',
-        'access_expiry'  => 365 * 24 * 60 * 60,  // 1 year in seconds
-        'refresh_expiry' => 90 * 24 * 60 * 60,   // 90 days in seconds (not used yet)
+        'secret' => 'CHANGE_THIS_TO_A_VERY_LONG_RANDOM_STRING',
     ],
+
+    // Days a signed-in session lasts without use. The apps renew it while they are used, so an
+    // active session does not expire. Optional.
+    'session_idle_days' => 185,
 
     // ── Email (PHPMailer via your domain SMTP) ───────────────
     // In cPanel > Email Accounts, create:  noreply@yourdomain.com
@@ -70,4 +72,8 @@ return [
 
     // Maximum size (in MB) of a single backup upload. Requests over this are rejected with 413.
     'backup_max_size_mb' => 10,
+
+    // Maximum size (in MB) of one user's synced data: the encrypted rows plus 150 bytes for each.
+    // A push that would pass it is rejected with 413.
+    'sync_quota_mb' => 50,
 ];

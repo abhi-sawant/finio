@@ -1,9 +1,9 @@
-import { useAuthStore } from '@/store/useAuthStore';
+import { rereadStoredSession, useAuthStore } from '@/store/useAuthStore';
 
 // `||`, not `??`: CI passes `VITE_API_URL: ${{ vars.VITE_API_URL }}`, which is an empty string
 // (not undefined) when the repo variable is unset. `??` would keep "" and send every request to
 // the web host's own origin, where the SPA rewrite answers with index.html and a 200.
-const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.finio.slowatcoding.com';
+export const BASE_URL = import.meta.env.VITE_API_URL || 'https://api.finio.slowatcoding.com';
 
 interface ApiFetchOptions extends Omit<RequestInit, 'headers'> {
   token?: string;
@@ -54,8 +54,10 @@ async function apiFetch<T = unknown>(path: string, options?: ApiFetchOptions): P
         : `Request failed (${res.status})`;
     // A 401 on a request that carried our token means the session is gone (expired, or revoked by
     // a password change elsewhere). Flag it so background backups stop failing silently.
-    if (res.status === 401 && token && useAuthStore.getState().token === token) {
-      useAuthStore.getState().markSessionExpired();
+    if (res.status === 401 && token) {
+      // Another window may have replaced this sign-in before this one heard of it.
+      rereadStoredSession();
+      if (useAuthStore.getState().token === token) useAuthStore.getState().markSessionExpired();
     }
     throw new ApiError(message, res.status);
   }
@@ -101,6 +103,10 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, otp, password }),
     }),
+
+  /** A new token for a session in use. 404 on a server from before it. */
+  refreshSession: (token: string, signal?: AbortSignal) =>
+    apiFetch<Partial<LoginResult>>('/auth/refresh', { method: 'POST', token, signal }),
 
   uploadBackup: (token: string, data: object) =>
     apiFetch('/backup/upload', { method: 'POST', token, body: JSON.stringify(data) }),

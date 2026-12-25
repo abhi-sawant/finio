@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Cloud backup (optional) is the only network use. -->
+    <!-- Cloud backup and sync (both optional), and the update check. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sync runs again when the network returns. WorkManager already brings this permission in. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Bill, budget and card-due reminders. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Convenience unlock for the app lock. -->

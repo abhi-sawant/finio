@@ -27,7 +27,17 @@ import {
   withoutPause,
 } from './recurring';
 import { FINANCE_STORAGE_KEY, financeStorage, setFinanceRehydrator } from './financeStorage';
-import { TRANSFER_CATEGORY_ID, budgetScopeKey, isCategoryValidForType } from '@/utils/calculations';
+import {
+  TRANSFER_CATEGORY_ID,
+  budgetScopeKey,
+  interestCategoryId,
+  isCategoryValidForType,
+  reassignTransactionCategory,
+  transferCategoryId,
+} from '@/utils/calculations';
+import { indiaDate, sharedId } from '@/utils/sharedId';
+import { mergeSync, type MergeResult } from '@/sync/merge';
+import { applyToLedger, arrangeByPosition, ledgerToRecords, positionOf } from '@/sync/records';
 import {
   accountDeleteBlockers,
   depositMaturityAmount,
@@ -72,18 +82,8 @@ import type {
 } from '@/types';
 
 /** Default category for interest a deposit pays out — the built-in "Interest". */
-const INTEREST_CATEGORY_ID = 'cat-23';
 
 /** The category a system-posted transfer carries — the same pick `AddTransaction` makes. */
-function transferCategoryId(categories: Category[]): string {
-  return categories.find((c) => c.type === 'both')?.id ?? MISC_CATEGORY_ID;
-}
-
-function interestCategoryId(categories: Category[]): string {
-  if (categories.some((c) => c.id === INTEREST_CATEGORY_ID)) return INTEREST_CATEGORY_ID;
-  return categories.find((c) => c.type === 'income')?.id ?? MISC_CATEGORY_ID;
-}
-
 /**
  * Multi-currency was removed in v4 (the app is INR-only). Persisted state and older
  * backup files still carry `currency` on settings and accounts — drop it on the way in
@@ -96,32 +96,23 @@ function dropLegacyCurrency<T extends object>(value: T): T {
   return next as T;
 }
 
-/**
- * Reassign a transaction off a deleted category to `fallbackId` — including inside `splits`,
- * where reassigning two entries onto the same fallback category merges them (summing their
- * amounts) so a split never lists the same category twice. If the merge collapses `splits`
- * down to a single entry, drop it entirely and fold back into a plain `categoryId` — a
- * length-1 "split" is just a normal category.
- */
-function reassignTransactionCategory<T extends Pick<Transaction, 'categoryId' | 'splits'>>(
-  t: T,
-  deletedId: string,
-  fallbackId: string,
-): T {
-  if (t.splits && t.splits.length > 0) {
-    const merged = new Map<string, number>();
-    for (const split of t.splits) {
-      const categoryId = split.categoryId === deletedId ? fallbackId : split.categoryId;
-      merged.set(categoryId, (merged.get(categoryId) ?? 0) + split.amount);
-    }
-    const splits = Array.from(merged, ([categoryId, amount]) => ({ categoryId, amount }));
-    if (splits.length === 1) {
-      return { ...t, categoryId: splits[0].categoryId, splits: undefined };
-    }
-    return { ...t, splits };
-  }
-  return t.categoryId === deletedId ? { ...t, categoryId: fallbackId } : t;
-}
+/** Every collection as it is in a new ledger. */
+const emptyCollections = () => ({
+  accounts: [],
+  transactions: [],
+  categories: defaultCategories,
+  labels: defaultLabels,
+  budgets: [],
+  recurring: [],
+  templates: [],
+  goals: [],
+  goalContributions: [],
+  people: [],
+  debtEntries: [],
+  netWorthSnapshots: [],
+  loans: [],
+  loanPrepayments: [],
+});
 
 /**
  * Categories the app cannot work without: Transfer (what every transfer is filed under) and
@@ -437,6 +428,8 @@ const defaultState = {
   settings: defaultSettings,
   isHydrated: false,
   lastLocalBackupAt: null as string | null,
+  // `null`, not absent: the merge between two windows only looks at keys that are there.
+  syncLink: null as FinanceStore['syncLink'],
 };
 
 export const useFinanceStore = create<FinanceStore>()(
@@ -683,24 +676,14 @@ export const useFinanceStore = create<FinanceStore>()(
         const posted: Transaction[] = [];
         const matured = new Map<string, Account>();
         const pausedRuleIds = new Set<string>();
+        // Another device may have posted these already (sync, or a merged backup).
+        const existingIds = new Set(state.transactions.map((t) => t.id));
 
         for (const account of due) {
           const terms = account.deposit!;
           const maturedAt = depositMaturityDate(account)!.toISOString();
-          const interest = roundMoney(depositMaturityAmount(account) - depositInvested(account));
-          if (interest > 0) {
-            posted.push({
-              id: generateUUID(),
-              type: 'income',
-              amount: interest,
-              accountId: account.id,
-              categoryId: interestCat,
-              date: maturedAt,
-              note: `Interest — ${account.name}`,
-              labels: [],
-              createdAt,
-            });
-          }
+          const interestId = sharedId(`maturity:${account.id}:interest`);
+          const payoutId = sharedId(`maturity:${account.id}:payout`);
           // Pay out whatever the deposit holds once interest lands — the maturity amount when
           // every installment was made, and never leaving a stray balance behind if not.
           // The book balance isn't maintained in transactions-only mode, so derive what the deposit
@@ -711,10 +694,31 @@ export const useFinanceStore = create<FinanceStore>()(
                   (sumTransactionDeltas(state.transactions).get(account.id) ?? 0),
               )
             : account.balance;
-          const payout = roundMoney(held + Math.max(0, interest));
-          if (payout > 0) {
+          // With sync on, archived with nothing left in it was closed by hand: nothing to earn or pay,
+          // or a device that had not heard would pay it again. A ledger that never syncs is as before.
+          // Interest already in the ledger is already part of what the deposit holds.
+          const closed = !!state.syncLink && !!account.archivedAt && held <= 0;
+          const interest =
+            existingIds.has(interestId) || closed
+              ? 0
+              : roundMoney(depositMaturityAmount(account) - depositInvested(account));
+          if (interest > 0) {
             posted.push({
-              id: generateUUID(),
+              id: interestId,
+              type: 'income',
+              amount: interest,
+              accountId: account.id,
+              categoryId: interestCat,
+              date: maturedAt,
+              note: `Interest — ${account.name}`,
+              labels: [],
+              createdAt,
+            });
+          }
+          const payout = roundMoney(held + Math.max(0, interest));
+          if (payout > 0 && !existingIds.has(payoutId)) {
+            posted.push({
+              id: payoutId,
               type: 'transfer',
               amount: payout,
               accountId: account.id,
@@ -1151,8 +1155,8 @@ export const useFinanceStore = create<FinanceStore>()(
         };
 
         const createdAt = new Date().toISOString();
-        const newTxns: Transaction[] = plan.occurrences.map(({ rule, date }) => ({
-          id: generateUUID(),
+        const planned: Transaction[] = plan.occurrences.map(({ rule, date }) => ({
+          id: sharedId(`rule:${rule.id}:${indiaDate(date)}`),
           type: rule.type,
           amount: amountOf(rule),
           accountId: rule.accountId,
@@ -1167,6 +1171,14 @@ export const useFinanceStore = create<FinanceStore>()(
             ? { toAccountId: rule.toAccountId }
             : {}),
         }));
+        // An occurrence another device already posted is not posted again; the rule still advances.
+        const existingIds = new Set(state.transactions.map((t) => t.id));
+        const newTxns = planned.filter((t) => {
+          if (existingIds.has(t.id)) return false;
+          existingIds.add(t.id);
+          return true;
+        });
+        const added = new Set(newTxns);
 
         set((s) => {
           let accounts = s.accounts;
@@ -1177,21 +1189,24 @@ export const useFinanceStore = create<FinanceStore>()(
           // time. Skipped if the goal has since been deleted — `deleteGoal` clears the link,
           // but a stale one from a backup restore must not resurrect a contribution to nothing.
           const goalIds = new Set(s.goals.map((g) => g.id));
+          const contributionIds = new Set(s.goalContributions.map((c) => c.id));
           const newContributions: GoalContribution[] = plan.occurrences.flatMap(
-            ({ rule, date }, i) =>
-              rule.goalId && goalIds.has(rule.goalId)
-                ? [
-                    {
-                      id: generateUUID(),
-                      goalId: rule.goalId,
-                      amount: rule.amount,
-                      date: date.toISOString(),
-                      note: rule.note,
-                      transactionId: newTxns[i].id,
-                      createdAt,
-                    },
-                  ]
-                : [],
+            ({ rule, date }, i) => {
+              const id = sharedId(`rule-contribution:${rule.id}:${indiaDate(date)}`);
+              if (!rule.goalId || !goalIds.has(rule.goalId)) return [];
+              if (!added.has(planned[i]) || contributionIds.has(id)) return [];
+              return [
+                {
+                  id,
+                  goalId: rule.goalId,
+                  amount: rule.amount,
+                  date: date.toISOString(),
+                  note: rule.note,
+                  transactionId: planned[i].id,
+                  createdAt,
+                },
+              ];
+            },
           );
 
           // A loan whose last installment was just posted is paid off.
@@ -1368,11 +1383,14 @@ export const useFinanceStore = create<FinanceStore>()(
         if (planned.length === 0) return 0;
 
         const createdAt = new Date().toISOString();
-        const snapshots: NetWorthSnapshot[] = planned.map((snapshot) => ({
-          ...snapshot,
-          id: generateUUID(),
-          createdAt,
-        }));
+        const existingIds = new Set(state.netWorthSnapshots.map((s) => s.id));
+        const snapshots: NetWorthSnapshot[] = planned
+          .map((snapshot) => ({
+            ...snapshot,
+            id: sharedId(`snapshot:${snapshot.periodKey}`),
+            createdAt,
+          }))
+          .filter((snapshot) => !existingIds.has(snapshot.id));
         set((s) => ({
           netWorthSnapshots: dedupeSnapshotsByPeriod([...s.netWorthSnapshots, ...snapshots]),
         }));
@@ -1678,25 +1696,57 @@ export const useFinanceStore = create<FinanceStore>()(
         });
       },
 
+      setSyncLink: (syncLink) => set({ syncLink }),
+
+      bumpSyncGen: () =>
+        set((state) =>
+          state.syncLink ? { syncLink: { ...state.syncLink, gen: state.syncLink.gen + 1 } } : state,
+        ),
+
+      applySync: (pulled, base, options) => {
+        let merged!: MergeResult;
+        let changed = false;
+        // One `set`, so nothing can be recorded between reading the ledger and writing it.
+        set((state) => {
+          // Emptied and refilled in one write: if it can't be saved, the old ledger is still
+          // the one on disk.
+          const emptied = options?.replace ? emptyCollections() : null;
+          const from = { ...state, ...emptied };
+          merged = mergeSync(ledgerToRecords(from), base, pulled);
+          let patch = applyToLedger(from, merged.upserts, merged.removals);
+          // A device joining shows categories and labels as the ledger they came from does.
+          if (options?.joining) {
+            const next = { ...from, ...patch };
+            const at = (key: string) => positionOf(merged.base[key]?.data);
+            const categories = arrangeByPosition('categories', next.categories, at);
+            const labels = arrangeByPosition('labels', next.labels, at);
+            const moved = <T>(a: T[], b: T[]) => a.some((row, i) => row !== b[i]);
+            if (moved(categories, next.categories)) patch = { ...patch, categories };
+            if (moved(labels, next.labels)) patch = { ...patch, labels };
+          }
+          if (!patch && !emptied) return state;
+          changed = true;
+          const next = { ...from, ...patch };
+          return {
+            ...emptied,
+            ...patch,
+            recurring: syncLoanRules(next.recurring, next.loans, next.loanPrepayments),
+            accounts:
+              next.settings.trackingMode === 'transactions'
+                ? next.accounts
+                : recomputeAccountBalances(next.accounts, next.transactions),
+            syncLink: state.syncLink && { ...state.syncLink, gen: state.syncLink.gen + 1 },
+          };
+        });
+        return { base: merged.base, conflicts: merged.conflicts, changed };
+      },
+
       resetToDefaults: () => {
+        // `syncLink` stays: with sync on, a reset is a change like any other. "This device only"
+        // turns sync off first.
         // Finance data only. Settings are preferences, not data — and wiping `onboardedAt`
         // would throw an existing user back into the first-run wizard with a blank name.
-        set({
-          accounts: [],
-          transactions: [],
-          categories: defaultCategories,
-          labels: defaultLabels,
-          budgets: [],
-          recurring: [],
-          templates: [],
-          goals: [],
-          goalContributions: [],
-          people: [],
-          debtEntries: [],
-          netWorthSnapshots: [],
-          loans: [],
-          loanPrepayments: [],
-        });
+        set(emptyCollections());
       },
 
       importData: (data, options) => {

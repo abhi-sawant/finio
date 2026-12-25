@@ -6,11 +6,11 @@ import com.slowatcoding.finio.core.backup.jsDateParses
 import com.slowatcoding.finio.core.backup.readBackupMeta
 import com.slowatcoding.finio.core.calc.withValuation
 import com.slowatcoding.finio.core.data.defaultSettings
-import com.slowatcoding.finio.core.js.iso
 import com.slowatcoding.finio.core.js.jsNumberToString
 import com.slowatcoding.finio.core.js.jsRound
 import com.slowatcoding.finio.core.js.jsTrunc
 import com.slowatcoding.finio.core.js.nowInstant
+import com.slowatcoding.finio.core.js.parseJsDate
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.Account
 import com.slowatcoding.finio.core.model.AccountType
@@ -21,6 +21,7 @@ import com.slowatcoding.finio.core.model.CategoryType
 import com.slowatcoding.finio.core.model.DebtEntry
 import com.slowatcoding.finio.core.model.DepositCompounding
 import com.slowatcoding.finio.core.model.DepositTerms
+import com.slowatcoding.finio.core.model.FinioJson
 import com.slowatcoding.finio.core.model.Goal
 import com.slowatcoding.finio.core.model.GoalContribution
 import com.slowatcoding.finio.core.model.ImportPayload
@@ -58,6 +59,7 @@ import java.time.Instant
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlinx.serialization.KSerializer
 
 // Port of web/src/utils/importValidation.ts. Backup files are user-supplied and completely
 // replace (or merge into) every row of a money app, so nothing goes in unchecked. Rows that fail
@@ -334,7 +336,7 @@ private fun parseTransaction(row: JsonObject): Transaction {
         toAccountId = toAccountId,
         recurringId = asId(row["recurringId"]),
         splits = splits,
-        merchant = asString(row["merchant"], "").trim().ifEmpty { null },
+        merchant = jsTrim(asString(row["merchant"], "")).ifEmpty { null },
         refundOf = if (type == TransactionType.Income) asId(row["refundOf"])?.takeIf { it != id } else null,
         clearedFor = clearedFor.ifEmpty { null },
     )
@@ -397,7 +399,7 @@ private fun parseRecurring(row: JsonObject): RecurringTransaction {
         accountId = accountId,
         categoryId = asString(row["categoryId"], ""),
         note = asString(row["note"], ""),
-        merchant = asString(row["merchant"], "").trim().ifEmpty { null },
+        merchant = jsTrim(asString(row["merchant"], "")).ifEmpty { null },
         labels = asStringArray(row["labels"]),
         frequency = frequency,
         interval = ruleInterval(asFiniteNumber(row["interval"])?.truncInt()).takeIf { it > 1 },
@@ -434,7 +436,7 @@ private fun parseTemplate(row: JsonObject, nowIso: String): TransactionTemplate 
         accountId = accountId,
         categoryId = if (splits != null) "" else asString(row["categoryId"], ""),
         note = asString(row["note"], ""),
-        merchant = asString(row["merchant"], "").trim().ifEmpty { null },
+        merchant = jsTrim(asString(row["merchant"], "")).ifEmpty { null },
         labels = asStringArray(row["labels"]),
         createdAt = asIsoDate(row["createdAt"]) ?: nowIso,
         toAccountId = if (type == TransactionType.Transfer) toAccountId else null,
@@ -529,7 +531,7 @@ private fun parseRateChanges(value: JsonElement?): List<LoanRateChange> =
         val date = asIsoDate(row["date"]) ?: return@mapNotNull null
         val interestRate = asFiniteNumber(row["interestRate"])?.takeIf { it >= 0 } ?: return@mapNotNull null
         LoanRateChange(date, interestRate, asFiniteNumber(row["emi"])?.takeIf { it > 0 })
-    }.sortedBy { iso(it.date) }
+    }.sortedBy { parseJsDate(it.date) ?: Instant.EPOCH }
 
 private fun parseLoan(row: JsonObject): Loan {
     val id = asId(row["id"]) ?: reject("missing id")
@@ -602,6 +604,33 @@ private fun parseSettings(value: JsonElement?): Settings? {
             ?: d.notifyLeadDays,
         notifyDailyLog = flag("notifyDailyLog", d.notifyDailyLog),
     )
+}
+
+/**
+ * The row rules of each collection, also used for rows pulled by sync: the row as this app holds it,
+ * or null when an import would reject it (or [collection] is not one).
+ */
+internal fun parseRow(collection: String, row: JsonObject, nowIso: String): JsonObject? = try {
+    fun <T> encode(serializer: KSerializer<T>, value: T) = FinioJson.encodeToJsonElement(serializer, value) as JsonObject
+    when (collection) {
+        "accounts" -> encode(Account.serializer(), parseAccount(row, nowIso).account)
+        "transactions" -> encode(Transaction.serializer(), parseTransaction(row))
+        "categories" -> encode(Category.serializer(), parseCategory(row))
+        "labels" -> encode(Label.serializer(), parseLabel(row))
+        "budgets" -> encode(Budget.serializer(), parseBudget(row, nowIso))
+        "recurring" -> encode(RecurringTransaction.serializer(), parseRecurring(row))
+        "templates" -> encode(TransactionTemplate.serializer(), parseTemplate(row, nowIso))
+        "goals" -> encode(Goal.serializer(), parseGoal(row, nowIso))
+        "goalContributions" -> encode(GoalContribution.serializer(), parseGoalContribution(row))
+        "people" -> encode(Person.serializer(), parsePerson(row, nowIso))
+        "debtEntries" -> encode(DebtEntry.serializer(), parseDebtEntry(row))
+        "netWorthSnapshots" -> encode(NetWorthSnapshot.serializer(), parseNetWorthSnapshot(row))
+        "loans" -> encode(Loan.serializer(), parseLoan(row))
+        "loanPrepayments" -> encode(LoanPrepayment.serializer(), parseLoanPrepayment(row))
+        else -> null
+    }
+} catch (_: Reject) {
+    null
 }
 
 // ---- Collection ------------------------------------------------------------------------------

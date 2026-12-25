@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,6 +6,7 @@ import {
   CreditCard,
   History,
   PiggyBank,
+  RefreshCw,
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
@@ -13,6 +14,10 @@ import { useFinanceStore } from '@/store/useFinanceStore';
 import { loadSampleData } from '@/data/sampleData';
 import { useAuthStore } from '@/store/useAuthStore';
 import { RestoreStep } from './RestoreStep';
+import { DeviceStep } from './DeviceStep';
+import { rememberedDeviceStep } from './deviceStepFlag';
+import { checkSyncAvailability } from '@/services/sync';
+import { useSyncStore } from '@/store/useSyncStore';
 import { COLOR_PALETTE } from '@/data/colorPalette';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +46,7 @@ const MODES: { value: TrackingMode; title: string; description: string }[] = [
   },
 ];
 
-type Step = 'name' | 'mode' | 'account' | 'balance' | 'restore';
+type Step = 'name' | 'mode' | 'account' | 'balance' | 'restore' | 'device';
 
 // Transactions-only mode keeps no balances, so it never asks for one.
 const STEPS: Step[] = ['name', 'mode', 'account', 'balance'];
@@ -70,12 +75,14 @@ export function Onboarding() {
   const addTemplate = useFinanceStore((s) => s.addTemplate);
   const processRecurring = useFinanceStore((s) => s.processRecurring);
 
-  // Signed in before setting up: they went to get their cloud backup.
-  const [step, setStep] = useState<Step>(() =>
-    useAuthStore.getState().token ? 'restore' : 'name',
-  );
+  // Signed in before setting up: they went to get their data, or their cloud backup.
+  const [step, setStep] = useState<Step>(() => {
+    if (rememberedDeviceStep() !== null) return 'device';
+    return useAuthStore.getState().token ? 'restore' : 'name';
+  });
   const [trackingMode, setTrackingMode] = useState<TrackingMode>('full');
-  const [name, setName] = useState('');
+  const [name, setName] = useState(() => rememberedDeviceStep() ?? '');
+  const syncAvailable = useSyncStore((s) => s.available === 'yes');
   const [accountName, setAccountName] = useState('');
   const [accountType, setAccountType] = useState<AccountType>('savings');
   // The account's tint comes from its type; the stored colour is just a default.
@@ -86,6 +93,10 @@ export function Onboarding() {
   const trimmedAccountName = cleanText(accountName, MAX_NAME_LENGTH);
   const steps = trackingMode === 'transactions' ? TRACKER_STEPS : STEPS;
   const stepIndex = steps.indexOf(step);
+
+  useEffect(() => {
+    if (step === 'name') void checkSyncAvailability();
+  }, [step]);
 
   const finish = (withAccount: boolean) => {
     if (withAccount && trimmedAccountName) {
@@ -135,7 +146,10 @@ export function Onboarding() {
     <div className="flex min-h-dvh w-full items-center justify-center p-6">
       <div className="w-full max-w-sm space-y-6">
         {/* Progress */}
-        <div className={step === 'restore' ? 'hidden' : 'flex gap-1.5'} role="presentation">
+        <div
+          className={step === 'restore' || step === 'device' ? 'hidden' : 'flex gap-1.5'}
+          role="presentation"
+        >
           {steps.map((s, i) => (
             <span
               key={s}
@@ -147,6 +161,7 @@ export function Onboarding() {
         </div>
 
         {step === 'restore' && <RestoreStep onBack={() => setStep('name')} />}
+        {step === 'device' && <DeviceStep name={trimmedName} onBack={() => setStep('name')} />}
 
         {step === 'name' && (
           <div className="space-y-5">
@@ -189,6 +204,16 @@ export function Onboarding() {
             >
               <History size={14} /> I have a backup
             </Button>
+            {syncAvailable && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-primary min-h-11 w-full"
+                onClick={() => setStep('device')}
+              >
+                <RefreshCw size={14} /> I use Finio on another device
+              </Button>
+            )}
           </div>
         )}
 

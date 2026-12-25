@@ -23,6 +23,11 @@ interface BackupCryptoStore {
    * it means another device has set encryption up since.
    */
   plaintextOverSalt: string | null;
+  /**
+   * The sync passphrase was changed on another device, so `config` belongs to the old one. No
+   * backup is uploaded until the new one has been entered (spec/sync-ui.md section 6).
+   */
+  passphraseStale: boolean;
   /** Transient — whether the daily unlock prompt is on screen. Excluded by `partialize`. */
   unlockPromptOpen: boolean;
 
@@ -32,6 +37,8 @@ interface BackupCryptoStore {
   setSessionKey: (key: CryptoKey | null, salt: string | null) => void;
   setLastUnlockPromptDate: (date: string) => void;
   allowPlaintextOver: (salt: string) => void;
+  /** Only while encryption is on. */
+  markPassphraseStale: () => void;
 }
 
 /**
@@ -50,17 +57,20 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       sessionKeySalt: null,
       lastUnlockPromptDate: null,
       plaintextOverSalt: null,
+      passphraseStale: false,
       unlockPromptOpen: false,
 
       setUnlockPromptOpen: (open) => set({ unlockPromptOpen: open }),
 
-      setConfig: (config) => set({ config, plaintextOverSalt: null }),
+      // A new configuration is always a passphrase entered now.
+      setConfig: (config) => set({ config, plaintextOverSalt: null, passphraseStale: false }),
 
       clearConfig: () =>
         set((state) => ({
           config: null,
           sessionKey: null,
           sessionKeySalt: null,
+          passphraseStale: false,
           plaintextOverSalt: state.config?.salt ?? state.plaintextOverSalt,
         })),
 
@@ -69,6 +79,8 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
       setLastUnlockPromptDate: (date) => set({ lastUnlockPromptDate: date }),
 
       allowPlaintextOver: (salt) => set({ plaintextOverSalt: salt }),
+
+      markPassphraseStale: () => set((s) => (s.config?.enabled ? { passphraseStale: true } : s)),
     }),
     {
       name: 'finio-backup-crypto',
@@ -82,6 +94,7 @@ export const useBackupCryptoStore = create<BackupCryptoStore>()(
         config: state.config,
         lastUnlockPromptDate: state.lastUnlockPromptDate,
         plaintextOverSalt: state.plaintextOverSalt,
+        passphraseStale: state.passphraseStale,
       }),
     },
   ),

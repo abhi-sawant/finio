@@ -9,7 +9,7 @@ use function Finio\json_error;
 
 /**
  * Validates the JWT from the Authorization header.
- * Injects 'auth_user_id', 'auth_email', 'auth_name' into the $params array
+ * Injects 'auth_user_id', 'auth_email', 'auth_name' and 'auth_token_version' into the $params array
  * that is forwarded to the controller action.
  */
 class AuthMiddleware
@@ -39,6 +39,7 @@ class AuthMiddleware
         $params['auth_user_id'] = $userId;
         $params['auth_email']   = $payload->email;
         $params['auth_name']    = $payload->name;
+        $params['auth_token_version'] = (int)($payload->tv ?? 0);
 
         return $params;
     }

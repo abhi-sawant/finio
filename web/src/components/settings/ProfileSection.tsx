@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useSyncStore } from '@/store/useSyncStore';
 import { SwitchToFullDialog } from './SwitchToFullDialog';
 import { VisualThemePicker } from './VisualThemePicker';
 import { formatOrdinal } from '@/utils/formatters';
@@ -51,7 +52,11 @@ export function ProfileSection() {
   const [switchOpen, setSwitchOpen] = useState(false);
   const updateSettings = useFinanceStore((s) => s.updateSettings);
   const token = useAuthStore((s) => s.token);
-  const setAuth = useAuthStore((s) => s.setAuth);
+  const linked = useSyncStore((s) => s.linked);
+  const syncLink = useFinanceStore((s) => s.syncLink);
+  const synced = linked || syncLink !== null;
+  const everyDevice = 'Applies to every synced device.';
+  const applyProfileUpdate = useAuthStore((s) => s.applyProfileUpdate);
 
   const [editingName, setEditingName] = useState(false);
   const [nameValue, setNameValue] = useState(settings.userName);
@@ -71,7 +76,7 @@ export function ProfileSection() {
     if (token) {
       try {
         const res = await api.updateProfile(token, { name: trimmed });
-        setAuth(res.token, res.user);
+        applyProfileUpdate(token, res.token, res.user, false);
       } catch {
         // local save succeeded; backend sync failed silently
       }
@@ -141,7 +146,13 @@ export function ProfileSection() {
           className="p-4"
           icon={<Receipt size={18} className="text-muted-foreground shrink-0" />}
           title="Transactions only"
-          description="Record income and spending without tracking account balances. Turning it off asks for your current balances"
+          description={
+            <>
+              Record income and spending without tracking account balances. Turning it off asks for
+              your current balances
+              {synced && <span className="block">{everyDevice}</span>}
+            </>
+          }
           checked={settings.trackingMode === 'transactions'}
           onCheckedChange={(on) => {
             if (on) updateSettings({ trackingMode: 'transactions' });
@@ -158,6 +169,7 @@ export function ProfileSection() {
               <p className="text-muted-foreground truncate text-xs">
                 Current cycle: {currentCycleLabel}
               </p>
+              {synced && <p className="text-muted-foreground text-xs">{everyDevice}</p>}
             </div>
           </div>
           {/* A grid beats a 28-item dropdown here — every day is one tap away. */}
@@ -176,6 +188,7 @@ export function ProfileSection() {
             <div className="min-w-0">
               <p className="text-sm font-medium">Week starts on</p>
               <p className="text-muted-foreground text-xs">Used by calendars and weekly budgets</p>
+              {synced && <p className="text-muted-foreground text-xs">{everyDevice}</p>}
             </div>
           </div>
           <Select

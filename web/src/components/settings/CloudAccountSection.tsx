@@ -4,7 +4,7 @@ import { AlertTriangle, ChevronRight, User, LogIn, LogOut, KeyRound, UserX } fro
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/errors';
 import { useAuthStore } from '@/store/useAuthStore';
-import { api } from '@/services/api';
+import { changePassword, deleteCloudAccount } from '@/services/session';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,9 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useConfirm } from '@/components/ui/use-confirm';
+import { fetchSyncState, isSyncOn, syncStatus, turnOffSync } from '@/services/sync';
+import { count } from '@/sync/status';
+import { SyncSection } from './SyncSection';
 
 export function CloudAccountSection() {
   const navigate = useNavigate();
@@ -24,7 +27,6 @@ export function CloudAccountSection() {
   const token = useAuthStore((s) => s.token);
   const user = useAuthStore((s) => s.user);
   const clearAuth = useAuthStore((s) => s.clearAuth);
-  const setAuth = useAuthStore((s) => s.setAuth);
   const sessionExpired = useAuthStore((s) => s.sessionExpired);
 
   const [showChangePassword, setShowChangePassword] = useState(false);
@@ -36,6 +38,22 @@ export function CloudAccountSection() {
   const [showDeleteAccount, setShowDeleteAccount] = useState(false);
   const [deleteAccountPassword, setDeleteAccountPassword] = useState('');
   const [deletingAccount, setDeletingAccount] = useState(false);
+  // Whether the account has synced data, so the dialog says what goes with it.
+  const [hasSynced, setHasSynced] = useState(false);
+
+  const openDeleteAccount = () => {
+    setShowDeleteAccount(true);
+    setHasSynced(isSyncOn());
+    if (isSyncOn()) return;
+    fetchSyncState()
+      .then((state) => setHasSynced(!!state))
+      .catch(() => {});
+  };
+
+  /** Before the sign-in goes. Whatever it leaves behind is filed under this account only. */
+  const stopSync = async () => {
+    if (isSyncOn()) await turnOffSync().catch(() => {});
+  };
 
   const handleChangePassword = async () => {
     if (newPassword.length < 8) {
@@ -49,11 +67,7 @@ export function CloudAccountSection() {
     if (!token) return;
     setChangingPassword(true);
     try {
-      const res = await api.updateProfile(token, {
-        current_password: currentPassword,
-        new_password: newPassword,
-      });
-      setAuth(res.token, res.user);
+      await changePassword(token, currentPassword, newPassword);
       toast.success('Password changed');
       setShowChangePassword(false);
       setCurrentPassword('');
@@ -67,14 +81,17 @@ export function CloudAccountSection() {
   };
 
   const handleDeleteCloudAccount = async () => {
-    if (!token || !deleteAccountPassword) return;
+    if (!token || !user || !deleteAccountPassword) return;
     setDeletingAccount(true);
     try {
-      await api.deleteAccount(token, deleteAccountPassword);
-      clearAuth();
+      await deleteCloudAccount(token, user.id, deleteAccountPassword, stopSync);
       setShowDeleteAccount(false);
       setDeleteAccountPassword('');
-      toast.success('Cloud account and backups permanently deleted');
+      toast.success(
+        hasSynced
+          ? 'Cloud account, backups and synced data permanently deleted'
+          : 'Cloud account and backups permanently deleted',
+      );
     } catch (err) {
       toast.error(getErrorMessage(err, 'Failed to delete account'));
     } finally {
@@ -83,12 +100,17 @@ export function CloudAccountSection() {
   };
 
   const handleLogout = async () => {
-    const confirmed = await confirm({
-      title: 'Sign out?',
-      description: 'Your finance data stays on this device — only cloud backup is disconnected.',
-      confirmLabel: 'Sign out',
-    });
+    let description = 'Your finance data stays on this device — only cloud backup is disconnected.';
+    if (isSyncOn()) {
+      const pending = (await syncStatus().catch(() => null))?.pending ?? 0;
+      description = 'Your finance data stays on this device. Cloud backup and sync stop here.';
+      if (pending) {
+        description += ` ${count(pending, 'change')} ${pending === 1 ? "hasn't" : "haven't"} synced yet.`;
+      }
+    }
+    const confirmed = await confirm({ title: 'Sign out?', description, confirmLabel: 'Sign out' });
     if (confirmed) {
+      await stopSync();
       clearAuth();
       toast.success('Signed out');
     }
@@ -136,7 +158,7 @@ export function CloudAccountSection() {
               <span className="text-destructive text-sm font-medium">Sign out</span>
             </button>
             <button
-              onClick={() => setShowDeleteAccount(true)}
+              onClick={openDeleteAccount}
               className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
             >
               <UserX size={18} className="text-destructive" />
@@ -159,6 +181,8 @@ export function CloudAccountSection() {
           </button>
         )}
       </div>
+
+      <SyncSection />
 
       {/* Change password */}
       <Dialog
@@ -230,8 +254,9 @@ export function CloudAccountSection() {
           <DialogHeader>
             <DialogTitle>Delete cloud account?</DialogTitle>
             <DialogDescription>
-              Your account and every backup on the server will be permanently deleted. This cannot
-              be undone. Finance data on this device is not affected.
+              {hasSynced
+                ? 'Your account, every backup and the synced data on the server will be permanently deleted. This cannot be undone. Finance data on this device is not affected.'
+                : 'Your account and every backup on the server will be permanently deleted. This cannot be undone. Finance data on this device is not affected.'}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">

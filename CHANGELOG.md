@@ -3,6 +3,45 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 5.0.0 — 2026-12-25
+
+Sync between your own devices, and sign-ins that last while you use Finio. The backup format is
+unchanged ([spec/backup-format.md](spec/backup-format.md)), so backups move between 4.0.0 and 5.0.0.
+
+**Running your own server?** Sync needs two new database tables: create them first (see the upgrade
+note in `backend/SETUP_GUIDE.txt`), then upload `src/helpers.php`,
+`src/controllers/AuthController.php`, `src/controllers/UserController.php`,
+`src/middleware/AuthMiddleware.php`, `src/controllers/SyncController.php` and `public/index.php`.
+`access_expiry` in `config.php` is no longer read.
+
+### Added
+
+- **Sync between your devices.** Keep your phone and computer up to date. It is optional, needs a cloud
+  account, and everything is encrypted on your device, with a key protected by your passphrase, before it
+  is sent. Turn it on under Settings, Cloud account. Daily cloud backups carry on as before.
+- **"I use Finio on another device"** during setup, to download your synced data onto a new device.
+
+### Changed
+
+- You stay signed in to your cloud account while you use Finio. You are signed out only after about
+  six months without opening it. Changing or resetting your password still signs out other devices at
+  once. If your sign-in runs out before the app can renew it, sign in once more.
+- With sync on, your month start day, week start day and tracking mode are the same on every device, and
+  encrypted backups use the same passphrase as sync.
+- With sync on, resetting, replacing your data from a backup or undoing an import asks whether it applies
+  to this device only or every device.
+- The privacy policy and terms cover sync.
+
+### Fixed
+
+- The Add transaction screen on the web no longer crashes in newer versions of Chrome.
+- Saving an edit to something that had been deleted in the meantime no longer brings it back.
+- Signing out or switching accounts while something is still being sent or downloaded no longer signs you
+  back in, signs the next account out, or lets its backup be replaced without asking.
+- Leaving the sign-in screen before the answer arrives no longer signs you in.
+- Changing your password no longer flashes "session expired", and the Android app now notices an ended
+  sign-in from any screen.
+
 ## 4.0.0 — 2026-12-22
 
 The biggest update so far: investments, a bill calendar, bank statement import, and steadier figures

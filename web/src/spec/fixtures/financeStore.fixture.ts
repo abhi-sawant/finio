@@ -800,6 +800,69 @@ export default async function cases(): Promise<GoldenCase[]> {
     run('updateTransaction', T6, moved, { date: T6 });
     run('deleteTransaction', T6, bought);
     run('resetToDefaults', T6);
+
+    // ---- A deposit closed by hand: with sync on it earns and pays nothing at maturity ----------
+    const payTo = run('addAccount', T0, {
+      name: 'Bank',
+      type: 'savings',
+      color: '#4b36c7',
+      icon: 'landmark',
+      balance: 1000,
+    });
+    const closedFd = run('addDeposit', T0, {
+      type: 'fd',
+      name: 'Closed early',
+      color: '#eab308',
+      terms: {
+        amount: 500,
+        interestRate: 7,
+        startDate: T0,
+        maturityDate: T5,
+        linkedAccountId: payTo,
+      },
+      deductPast: true,
+    });
+    run('addTransaction', T0, {
+      type: 'transfer',
+      amount: 500,
+      accountId: closedFd,
+      toAccountId: payTo,
+      categoryId: 'cat-22',
+      date: T0,
+      note: 'Closed',
+      labels: [],
+    });
+    run('setAccountArchived', T0, closedFd, true);
+    run('setSyncLink', T0, { linkId: 'link', gen: 0 });
+    run('processMaturities', T6);
+    // Without sync the same deposit matures as it always did.
+    run('setSyncLink', T6, null);
+    const unsynced = run('addDeposit', T0, {
+      type: 'fd',
+      name: 'Closed, never synced',
+      color: '#eab308',
+      terms: {
+        amount: 500,
+        interestRate: 7,
+        startDate: T0,
+        maturityDate: T5,
+        linkedAccountId: payTo,
+      },
+      deductPast: true,
+    });
+    run('addTransaction', T0, {
+      type: 'transfer',
+      amount: 500,
+      accountId: unsynced,
+      toAccountId: payTo,
+      categoryId: 'cat-22',
+      date: T0,
+      note: 'Closed',
+      labels: [],
+    });
+    run('setAccountArchived', T0, unsynced, true);
+    run('processMaturities', T6);
+    run('resetToDefaults', T6);
   } finally {
     vi.useRealTimers();
     uuid.mockRestore();

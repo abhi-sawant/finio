@@ -38,7 +38,9 @@ import kotlinx.coroutines.withContext
 fun BackupUnlockDialog() {
     val container = appContainer()
     val open by container.backupUnlockPrompt.collectAsStateWithLifecycle()
-    if (!open) return
+    val syncDialog by container.sync.flows.dialog.collectAsStateWithLifecycle()
+    // Never over a sync dialog.
+    if (!open || syncDialog != null) return
 
     val scope = rememberCoroutineScope()
     var passphrase by remember { mutableStateOf("") }

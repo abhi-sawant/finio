@@ -223,6 +223,35 @@ class AuthController
         ]);
     }
 
+    // ── POST /auth/refresh ────────────────────────────────────────────────────
+    /**
+     * A new token for a session that is still good, so one in use never runs out. AuthMiddleware has
+     * already refused an expired or revoked token.
+     */
+    public function refresh(array $params): void
+    {
+        $stmt = Database::connect()->prepare('SELECT id, name, email, token_version FROM users WHERE id = ?');
+        $stmt->execute([$params['auth_user_id']]);
+        $user = $stmt->fetch();
+
+        // Asked again: a password change or deletion that landed since the middleware looked must not
+        // hand the old session a token that works.
+        if (!$user || (int)$user['token_version'] !== $params['auth_token_version']) {
+            json_error('Session expired. Please log in again.', 401);
+        }
+
+        $token = jwt_create((int)$user['id'], $user['email'], $user['name'], (int)$user['token_version']);
+
+        json_ok([
+            'token' => $token,
+            'user'  => [
+                'id'    => (int)$user['id'],
+                'name'  => $user['name'],
+                'email' => $user['email'],
+            ],
+        ]);
+    }
+
     // ── POST /auth/forgot-password ────────────────────────────────────────────
     public function forgotPassword(array $params): void
     {

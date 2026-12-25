@@ -116,7 +116,7 @@ describe('first upload from a new device', () => {
   });
 
   it('forgets the link when someone else signs in', () => {
-    useAuthStore.getState().setLastBackupAt('2026-01-01T00:00:00.000Z');
+    useAuthStore.getState().setLastBackupAt(1, '2026-01-01T00:00:00.000Z');
     useAuthStore.getState().setAuth('jwt2', { id: 1, name: 'T', email: 't@example.test' });
     expect(useAuthStore.getState().cloudLinked).toBe(true);
     useAuthStore.getState().setAuth('jwt3', { id: 2, name: 'U', email: 'u@example.test' });
@@ -126,7 +126,7 @@ describe('first upload from a new device', () => {
 
 describe('uploading to an account with encrypted backups', () => {
   beforeEach(async () => {
-    useAuthStore.getState().markCloudLinked();
+    useAuthStore.getState().markCloudLinked(1);
     stored = await encrypted('correct horse', { accounts: [account('cloud')] });
   });
 
@@ -164,6 +164,62 @@ describe('uploading to an account with encrypted backups', () => {
     useBackupCryptoStore.getState().clearConfig();
     await backup.uploadBackup();
     expect(upload).toHaveBeenCalledOnce();
+  });
+});
+
+describe('a reply that outlives its sign-in', () => {
+  const other = { id: 2, name: 'U', email: 'u@example.test' };
+  const signOut = () => useAuthStore.getState().clearAuth();
+  const switchAccount = () => useAuthStore.getState().setAuth('theirs', other);
+  const untouched = { cloudLinked: false, lastBackupAt: null };
+
+  it.each([
+    ['signing out', signOut],
+    ['another sign-in', switchAccount],
+  ])('an upload finishing after %s links nothing', async (_name, change) => {
+    upload.mockImplementationOnce(async () => {
+      change();
+      return {};
+    });
+    await backup.uploadBackup();
+    expect(useAuthStore.getState()).toMatchObject(untouched);
+    // So the next account to sign in is still asked about its own backup.
+    useAuthStore.getState().setAuth('theirs', other);
+    stored = { accounts: [account('cloud')] };
+    await expect(backup.uploadBackup()).rejects.toMatchObject({ kind: 'exists' });
+  });
+
+  it('a restore still decrypting takes on no key once another account is signed in', async () => {
+    stored = await encrypted('correct horse', { accounts: [account('cloud')] });
+    const answer = stored;
+    vi.mocked(api.getLatestBackup).mockImplementationOnce((async () => {
+      switchAccount();
+      return answer;
+    }) as never);
+    await expect(backup.fetchCloudBackup(null, 'correct horse')).rejects.toThrow('account changed');
+    expect(useBackupCryptoStore.getState()).toMatchObject({ config: null, sessionKey: null });
+  });
+
+  it('nothing is sent or asked when the account changes during the check', async () => {
+    for (const latest of [null, { accounts: [account('cloud')] }]) {
+      useAuthStore.getState().setAuth('jwt', { id: 1, name: 'T', email: 't@example.test' });
+      vi.mocked(api.getLatestBackup).mockImplementationOnce((async () => {
+        switchAccount();
+        if (latest === null) throw new ApiError('No backups', 404);
+        return latest;
+      }) as never);
+      await expect(backup.uploadBackup()).rejects.toThrow('account changed');
+    }
+    expect(upload).not.toHaveBeenCalled();
+    expect(conflict()).toBeNull();
+  });
+
+  it('a restore links only the account the backup came from', async () => {
+    stored = { accounts: [account('cloud')] };
+    const fetched = await backup.fetchCloudBackup(null);
+    switchAccount();
+    await backup.applyImport(fetched.data, 'replace', { fromCloud: true });
+    expect(useAuthStore.getState()).toMatchObject(untouched);
   });
 });
 

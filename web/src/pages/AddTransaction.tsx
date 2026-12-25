@@ -37,7 +37,14 @@ import {
   isCategoryValidForType,
   miscLast,
 } from '@/utils/calculations';
-import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH, cleanText, stripLeading } from '@/utils/validation';
+import {
+  DELETED_ELSEWHERE,
+  MAX_NAME_LENGTH,
+  MAX_NOTE_LENGTH,
+  cleanText,
+  isEditOfDeleted,
+  stripLeading,
+} from '@/utils/validation';
 import { matchAccountEnding, parseSharePayload } from '@/utils/shareTarget';
 import { formatCurrency, toLocalDateTimeInputValue, todayKey } from '@/utils/formatters';
 import { Button } from '@/components/ui/button';
@@ -95,7 +102,9 @@ const takesNewMoney = (type: TransactionType) => (a: Account) =>
 export default function AddTransaction({ asTemplate = false }: { asTemplate?: boolean }) {
   const navigate = useNavigate();
   // Duplicate and Record refund open this form from this form, which keeps the scroll position.
-  useEffect(() => window.scrollTo({ top: 0 }), []);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const transactions = useFinanceStore((s) => s.transactions);
@@ -416,6 +425,12 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
 
   const handleSubmit = (addAnother = false) => {
     if (submitting.current) return;
+    if (isEditOfDeleted(id, asTemplate ? editingTemplate : existing)) {
+      toast.error(DELETED_ELSEWHERE);
+      allowLeaving();
+      goBack();
+      return;
+    }
     const parsedAmount = parseFloat(amount);
     if (!parsedAmount || parsedAmount <= 0) {
       toast.error('Enter an amount');
@@ -564,10 +579,10 @@ export default function AddTransaction({ asTemplate = false }: { asTemplate?: bo
         </HeaderIconButton>
         <h1 className="text-base font-semibold">
           {asTemplate
-            ? editingTemplate
+            ? id
               ? 'Edit template'
               : 'Add template'
-            : existing
+            : id
               ? 'Edit transaction'
               : 'Add transaction'}
         </h1>

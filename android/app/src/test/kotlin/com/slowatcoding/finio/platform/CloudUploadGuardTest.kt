@@ -35,6 +35,7 @@ class CloudUploadGuardTest {
         OkHttpClient.Builder().addInterceptor { chain ->
             val upload = chain.request().url.encodedPath == "/backup/upload"
             if (upload) uploads++
+            account = accountAfterReply
             val code = if (upload) 200 else if (status != 200) status else if (stored == null) 404 else 200
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(code).message("")
                 .body((if (upload) "{}" else stored ?: "{}").toResponseBody("application/json".toMediaType())).build()
@@ -55,15 +56,21 @@ class CloudUploadGuardTest {
     private var overSalt: String? = null
     private var conflict: CloudConflict? = null
     private var expired = false
+    private var account: Int? = 1
+    /** Who is signed in once the server has answered. */
+    private var accountAfterReply: Int? = 1
     private val session = object : CloudBackupSession {
         override suspend fun token() = "jwt"
+        override suspend fun userId() = account
         override suspend fun lastBackupAt() = lastBackup
-        override suspend fun setLastBackupAt(iso: String) { lastBackup = iso; linked = true }
+        override suspend fun setLastBackupAt(userId: Int?, iso: String) {
+            if (userId == account) { lastBackup = iso; linked = true }
+        }
         override suspend fun isCloudLinked() = linked
         override suspend fun plaintextOverSalt() = overSalt
         override suspend fun onCloudConflict(conflict: CloudConflict) { this@CloudUploadGuardTest.conflict = conflict }
         override suspend fun isSessionExpired() = expired
-        override suspend fun markSessionExpired() { expired = true }
+        override suspend fun markSessionExpired(token: String) { expired = true }
         override suspend fun encryption(): CloudEncryption = CloudEncryption.Off
     }
 
@@ -112,6 +119,42 @@ class CloudUploadGuardTest {
         overSalt = "c2FsdA"
         upload()
         assertEquals(1, uploads)
+    }
+
+    @Test fun sendsAndAsksNothingWhenTheAccountChangesDuringTheCheck() {
+        accountAfterReply = 2
+        for (latest in listOf(null, """{}""")) {
+            account = 1
+            stored = latest
+            assertThrows(IllegalStateException::class.java) { upload() }
+        }
+        assertEquals(0, uploads)
+        assertNull(conflict)
+        assertFalse(linked)
+    }
+
+    @Test fun anUploadFinishingAfterSignOutLinksNothing() {
+        linked = true
+        lastBackup = "2026-01-01T00:00:00.000Z"
+        overSalt = null
+        stored = null
+        // Encryption is off, so the check runs first; sign out only once the upload is answered.
+        var replies = 0
+        accountAfterReply = 1
+        val session = session
+        val late = FinioApi(
+            "http://server.test",
+            OkHttpClient.Builder().addInterceptor { chain ->
+                val upload = chain.request().url.encodedPath == "/backup/upload"
+                if (upload) account = null
+                replies++
+                Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (upload) 200 else 404)
+                    .message("").body("{}".toResponseBody("application/json".toMediaType())).build()
+            }.build(),
+        )
+        runBlocking { AutoBackup.uploadBackup(source, session, late) }
+        assertEquals(2, replies)
+        assertEquals("2026-01-01T00:00:00.000Z", lastBackup)
     }
 
     @Test fun doesNotUploadWhenItCannotCheck() {

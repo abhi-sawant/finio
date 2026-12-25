@@ -1,34 +1,25 @@
 # Sync, receipts and subcategories — plan for F12, F9 and F10
 
-Status: **future scope. Nothing here is built or scheduled.** Written 22 December 2026, after F1–F8 and F11,
-and set aside the same day.
+Status: **F12, sync, is built** (24 December 2026): [spec/sync.md](../spec/sync.md) and
+[spec/sync-ui.md](../spec/sync-ui.md) describe it and win over sections 1–3 here, which are kept for the
+reasoning. **F9 and F10 are not built or scheduled.** Sync is for one person's own devices only;
+households and shared ledgers are not planned.
 
-## If this is picked up again
-
-A review on 22 December 2026 suggested a smaller scope than the full plan below. These are suggestions, not
-decisions:
+## If F9 or F10 is picked up
 
 - **F9 doesn't need sync.** A photo never changes once added, so there is nothing to merge. Start with
   photos on the device plus the zip export, and say clearly that unexported photos are lost with the device.
   An encrypted cloud copy, using the backup key, can follow.
-- **F12 is only worth it for someone who edits on more than one device.** Households aren't wanted for now.
-  Without them, one encrypted, compressed file per user with a version number could replace the row tables,
-  key pairs, invites and ledger switcher: download, merge on the device, upload, and repeat if the version
-  moved. Measure the file size on a realistic ledger first. Still needed: the three-way merge, shared ids for
-  automatic rows (3.6), the deletion guards (3.4), keeping unknown fields (3.7) and a remembered key.
 - **F10 is optional.** Its gain is a combined total and budget over several categories. Separate categories
   or a label with its own budget come close today. Build it only if that total is missed.
 
-Suggested order: F9 on the device, F12 phase 0, single-person sync if needed, cloud copy of photos, then F10
-if wanted.
+Suggested order: F9 on the device, the cloud copy of photos, then F10 if wanted.
 
 ## The full plan
 
-The original order, with households included:
-
-1. **F12 — real sync**, first between one person's devices, then shared with a household.
+1. **F12 — real sync** between one person's devices.
 2. **F9 — receipt photos**, which need sync's encrypted storage.
-3. **F10 — subcategories and account groups**, which need sync's rule for unknown fields.
+3. **F10 — subcategories**, and account groups, which need sync's rule for unknown fields.
 
 Read [CLAUDE.md](../CLAUDE.md), [spec/backup-format.md](../spec/backup-format.md) and this file before
 starting. How to begin the session is at the end.
@@ -37,20 +28,18 @@ starting. How to begin the session is at the end.
 
 ## 1. Decisions to make before writing code
 
-Each has a recommendation. The first three change the design, so settle them first.
+Each has a recommendation. The first two change the design, so settle them first.
 
 | # | Question | Recommendation | Why |
 | - | -------- | -------------- | --- |
 | 1 | May a device remember the sync key? Today the backup key is in memory only, and "remember the key on this device" was rejected. | **Yes, for sync only.** Web: a non-extractable `CryptoKey` in IndexedDB. Android: wrapped by a Keystore key. | Sync that stops at every restart until a passphrase is typed isn't sync. The finance data already sits unencrypted on the same device, so a thief of the device gains old versions and later changes, not a first look. Backups can keep the stricter rule. |
-| 2 | One shared ledger per household, or a private ledger plus a shared one? | **Separate ledgers with a switcher.** Everyone keeps a personal one; a household is another. | Hiding some accounts inside one ledger breaks it: a transfer from a hidden account is half visible and no total adds up. Separate ledgers need no change to the money code. The cost: no transfers between ledgers. |
-| 3 | Is encryption optional for sync? | **No, always on.** | A household's server copy would otherwise be readable by whoever runs the server. It also leaves one code path. |
-| 4 | What may a member do? | **Owner** (invite, remove, delete the ledger) and **member** (read and edit everything). | A read-only role can come later as a server check. |
-| 5 | Do daily cloud backups stay? | **Yes, unchanged.** | Sync spreads mistakes to every device within seconds. Backups are what undoes that. |
-| 6 | Must self-hosters upgrade? | **No.** The app asks the server what it supports and hides sync if it can't. | Self-hosted servers are updated by hand. |
+| 2 | Is encryption optional for sync? | **No, always on.** | The server copy would otherwise be readable by whoever runs the server. It also leaves one code path. |
+| 3 | Do daily cloud backups stay? | **Yes, unchanged.** | Sync spreads mistakes to every device within seconds. Backups are what undoes that. |
+| 4 | Must self-hosters upgrade? | **No.** The app asks the server what it supports and hides sync if it can't. | Self-hosted servers are updated by hand. |
 
 ---
 
-## 2. What exists today
+## 2. What existed before sync
 
 | Piece | Where | What it means for sync |
 | ----- | ----- | ---------------------- |
@@ -70,12 +59,12 @@ Each has a recommendation. The first three change the design, so settle them fir
 
 ### 3.1 In one paragraph
 
-Each ledger is a *space* on the server: a table of encrypted rows, one per record, latest version only.
-The server gives every accepted write the next number in that space. A device remembers the last number it
-has seen and, for each row, the version it last agreed on with the server (its *base*). To sync, it pulls
-everything newer, three-way merges row by row, then pushes what differs from the base. If somebody else
-wrote a row first, the server refuses that row and returns the current version, and the device merges again.
-No device clock decides anything.
+The server keeps a table of encrypted rows per user, one per record, latest version only. It gives every
+accepted write the next number in that user's sequence. A device remembers the last number it has seen and,
+for each row, the version it last agreed on with the server (its *base*). To sync, it pulls everything newer,
+three-way merges row by row, then pushes what differs from the base. If another device wrote a row first, the
+server refuses that row and returns the current version, and the device merges again. No device clock decides
+anything.
 
 ### 3.2 Alternatives considered
 
@@ -88,69 +77,59 @@ No device clock decides anything.
 
 ### 3.3 Server
 
-New tables, to add to `schema.sql` with an upgrade note like the one for 3.5.0:
+New tables, to add to `schema.sql` with an upgrade note like the one for 3.5.0. `users` and `backups` don't
+change.
 
 ```sql
-spaces         (id CHAR(36) PK, owner_id, kind ENUM('personal','household'), seq BIGINT, key_epoch INT,
-                min_schema INT, purged_seq BIGINT, bytes_used BIGINT, created_at)
-space_members  (space_id, user_id, role ENUM('owner','member'), wrapped_key TEXT, wrap_kind, joined_at,
-                PRIMARY KEY (space_id, user_id))
-space_rows     (space_id, row_key CHAR(43), seq BIGINT, key_epoch INT, iv, ciphertext MEDIUMBLOB,
-                deleted TINYINT, updated_by, updated_at,
-                PRIMARY KEY (space_id, row_key), UNIQUE KEY (space_id, seq))
-space_invites  (id CHAR(36) PK, space_id, created_by, wrapped_key, expires_at, used_at)
-user_keys      (user_id PK, public_key, wrapped_private_key, salt, iterations)
+sync_state (user_id PK, seq BIGINT, min_schema INT, purged_seq BIGINT, bytes_used BIGINT,
+            wrapped_key TEXT, salt, iterations, created_at)
+sync_rows  (user_id, row_key CHAR(43), seq BIGINT, iv, ciphertext MEDIUMBLOB, deleted TINYINT, updated_at,
+            PRIMARY KEY (user_id, row_key), UNIQUE KEY (user_id, seq))
 ```
 
-- **Numbering.** One transaction per push: `SELECT seq FROM spaces WHERE id = ? FOR UPDATE`, give each
-  accepted row the next number, save the new `seq`, commit. The lock is what stops a reader seeing 12 before
-  11 exists and then never fetching 11.
-- **Row keys.** `row_key = base64url(HMAC-SHA256(space MAC key, collection + ":" + id))`. Default ids such
-  as `cat-1` would otherwise show the server what a row is. The collection and real id go inside the
-  ciphertext.
+- **Numbering.** One transaction per push: `SELECT seq FROM sync_state WHERE user_id = ? FOR UPDATE`, give
+  each accepted row the next number, save the new `seq`, commit. The lock is what stops a reader seeing 12
+  before 11 exists and then never fetching 11.
+- **Row keys.** `row_key = base64url(HMAC-SHA256(MAC key, collection + ":" + id))`. Default ids such as
+  `cat-1` would otherwise show the server what a row is. The collection and real id go inside the ciphertext.
 - **Tombstones** (deleted rows) stay 180 days. Purging raises `purged_seq`; a device asking from before it
   gets `410` and does a full pull.
 
 | Method + path | Purpose | Limit (per user) |
 | ------------- | ------- | ---------------- |
 | `GET /capabilities` | `{ sync: 1, blobs: 0, … }`; public, so by IP. An older server answers 404: no sync | 60 / min |
-| `GET /spaces`, `POST /spaces`, `DELETE /spaces/{id}` | List, create, delete (owner) | 60 / min, 5 / hour, 5 / hour |
-| `GET /spaces/{id}/rows?since=&limit=` | Changes after a number, 500 at a time, plus the head number | 120 / min |
-| `POST /spaces/{id}/rows` | `[{ rowKey, baseSeq, epoch, iv, ciphertext, deleted }]`, up to 500 rows or 1 MB. Answers `accepted` and `conflicts` (with the current rows) | 60 / min |
-| `POST /spaces/{id}/invites`, `GET /invites/{id}`, `POST /invites/{id}/accept` | Sharing | 10 / hour, 20 / hour, 10 / hour |
-| `GET` / `DELETE /spaces/{id}/members[/{userId}]` | See, remove, leave | 60 / min |
-| `POST /spaces/{id}/rotate` | New key epoch, with the key wrapped for each remaining member | 5 / hour |
-| `GET` / `PUT /user/keys` | Key pair and wrapped personal key | 30 / min |
+| `GET /sync`, `PUT /sync` | Read the state and wrapped key; set up sync or change the wrapped key | 30 / min |
+| `DELETE /sync` | Turn sync off and delete the server copy | 5 / hour |
+| `GET /sync/rows?since=&limit=` | Changes after a number, 500 at a time, plus the head number | 120 / min |
+| `POST /sync/rows` | `[{ rowKey, baseSeq, iv, ciphertext, deleted }]`, up to 500 rows or 1 MB. Answers `accepted` and `conflicts` (with the current rows) | 60 / min |
 
-- Check membership **inside** every handler, in one shared helper: a JWT only proves who somebody is.
-  Answer 404, not 403, for a space they aren't in.
-- Keep the double size check used for backups, and a quota per space (suggest 50 MB of rows).
+- Every query is filtered by the `user_id` from the JWT, never one from the request.
+- Keep the double size check used for backups, and a quota per user (suggest 50 MB of rows).
 - `AuthMiddleware` keeps working. "Sign out this device" would need a device table; it can wait.
-- Deleting an account (`DELETE /user/me`) deletes personal spaces. If the user owns a household with other
-  members, make them transfer or delete it first.
+- Deleting an account (`DELETE /user/me`) deletes both tables' rows.
 
 ### 3.4 Client: finding what changed
 
 **Don't add "dirty" flags to the store's actions.** There are too many, and one forgotten flag is a
 silently lost change. Work it out instead: *pending changes = current state compared with the base*.
 
-Per space, in IndexedDB on the web (`finio-sync`) and in one file on Android (`finio-sync.json`):
+In IndexedDB on the web (`finio-sync`) and in one file on Android (`finio-sync.json`):
 
 ```
-{ spaceId, epoch, lastSeq, linkId, base: { rowKey → { collection, id, json, seq } } }
+{ userId, lastSeq, linkId, base: { rowKey → { collection, id, json, seq } } }
 ```
 
 The base roughly doubles stored data, so on the web it must not go in `localStorage`.
 
 **The danger to design out.** A row in the base but not in the state reads as "deleted here". If the ledger
 is lost (site data cleared, unreadable file, Reset to defaults) while the base survives, the device would
-delete everything for everybody. Three guards, all required:
+delete everything on every device. Three guards, all required:
 
 1. `linkId` is a random id kept both in the persisted ledger and in the sync file. If they differ or one is
    missing, throw the base away and pull from zero, as a new device would.
 2. Never push deletions of more than 20 rows *and* a quarter of any collection without asking.
 3. "Reset to defaults" and restoring a backup in replace mode ask first: *this device only* (stop syncing
-   here) or *everyone*.
+   here) or *every device*.
 
 **One sync at a time.** Web: `navigator.locks.request('finio-sync', …)`, because every open tab would
 otherwise sync. Android: one coroutine `Mutex` shared by the app and the worker.
@@ -202,7 +181,7 @@ device. With random ids, rent due on the 1st would be posted once per phone.
 - For such an id **a tombstone wins over a new copy**, or a rent payment deleted on one phone returns from
   the other. This is the one exception to "an edit outlives a delete".
 - Rows posted before the change keep their ids.
-- The day is the device's local day. Two members in different time zones may disagree for a few hours; the
+- The day is the device's local day. Two devices in different time zones may disagree for a few hours; the
   shared id makes that harmless.
 
 ### 3.7 Versions
@@ -213,7 +192,7 @@ Users update at different times, so an old app will meet rows from a new one.
 - **Keep what you don't understand.** The validators drop unknown keys, which is right for a file but
   destroys a newer app's fields once the row is pushed back. The base keeps the raw JSON; before pushing,
   copy its unknown keys into the outgoing row. Test this with a made-up field.
-- For a change old apps can't safely live with, raise the space's `min_schema`. Older apps then stop syncing
+- For a change old apps can't safely live with, raise the account's `min_schema`. Older apps then stop syncing
   and say "Update Finio to keep syncing". They keep working offline.
 
 ### 3.8 What is synced
@@ -221,51 +200,46 @@ Users update at different times, so an old app will meet rows from a new one.
 | Synced | Not synced |
 | ------ | ---------- |
 | All 14 collections in a backup | `Account.balance`, `lastLocalBackupAt` |
-| Per space: `monthStartDay`, `weekStartsOn`, `trackingMode` (they change the figures) | Per device: `theme`, `amoledDark`, `hideAmounts`, `userName`, `autoLocalBackup`, every `notify*`, `onboardedAt` |
+| `monthStartDay`, `weekStartsOn`, `trackingMode` (they change the figures) | Per device: `theme`, `amoledDark`, `hideAmounts`, `userName`, `autoLocalBackup`, every `notify*`, `onboardedAt` |
 | | App lock, unhide PIN, backup encryption, visual theme, unsaved drafts |
 
-A settings row per space holds the three shared settings. Say in the UI that they apply to everyone.
+A settings row holds the three shared settings. Say in the UI that they apply to every device.
 
-### 3.9 Keys and sharing
+### 3.9 Keys
 
 ```
-passphrase ──PBKDF2──▶ user key ──wraps──▶ private key (P-256), personal space key
-                                           household space key ◀──wrapped for each member's public key
-space key ──HKDF──▶ encryption key (AES-256-GCM) + MAC key (row keys)
+passphrase ──PBKDF2──▶ user key ──wraps──▶ sync key (random)
+sync key ──HKDF──▶ encryption key (AES-256-GCM) + MAC key (row keys)
 ```
 
-- **P-256 ECDH, not X25519.** `minSdk` is 26, and Android's own X25519 only arrived in API 31. P-256 is in
-  WebCrypto and on every supported Android. HKDF is a few lines over HMAC on the JVM. Record test vectors as
-  a golden fixture, as `backupCrypto` does.
-- **Bind the context.** AES-GCM additional data = space id, row key, epoch and the deleted flag. Without it
-  the server could swap two rows unnoticed.
-- **Invite.** The link is `https://<app>/join#<inviteId>.<secret>`. Browsers never send the part after `#`,
-  so the server can't read the secret. It unwraps the space key *and* authenticates the public keys both
-  sides exchange, so a dishonest server can't slip in its own. One use, 24 hours, shown as a link and a QR
-  code. Tell people to send it privately.
-- **Removing a member.** The server refuses them at once. An owner's device then makes a new space key,
-  wraps it for everyone left, and re-encrypts rows in the background (epoch + 1). Say plainly that they keep
-  whatever their device already holds.
-- **Forgotten passphrase.** Any device still signed in can set a new one. With no device left, the server
-  copy is lost, as with backups today. Offer a recovery code at set-up.
-- **What the server still sees:** who shares with whom, how many rows, their rough size, and when they
-  change. The privacy policy must say so.
+- HKDF is a few lines over HMAC on the JVM. Record test vectors as a golden fixture, as `backupCrypto` does.
+- **Bind the context.** AES-GCM additional data = user id, row key and the deleted flag. Without it the server
+  could swap two rows unnoticed.
+- **A new device** signs in and asks for the passphrase, which unwraps the sync key.
+- **One passphrase for backups and sync.** With backup encryption already on, set-up asks for the current
+  backup passphrase (not the account password) and checks it on the device against the stored verifier before
+  anything is uploaded. Existing backups are not changed or re-encrypted. The sync key stays its own random
+  key, and the passphrase itself is never stored.
+- **Changing the passphrase** changes it for both: it rewraps the sync key and new backups use it. Older
+  backups still need the passphrase they were made with.
+- **Forgotten passphrase.** Any device still syncing can set a new one. With no device left, the server copy
+  is lost, as with backups today. Older encrypted backups stay locked either way. Offer a recovery code at
+  set-up.
+- **What the server still sees:** how many rows, their rough size, and when they change. The privacy policy
+  must say so.
 - Get this section reviewed separately before release (`/security-review` at least).
 
 ### 3.10 What the user sees
 
-- **Settings → Cloud: "Sync this ledger".** Asks for the passphrase, or sets one. Shows "Up to date · 2
-  minutes ago", "Syncing…", "Offline, 3 changes waiting" or what is wrong. No spinner over the app: every
-  change is local first.
-- **Second device with data of its own**: *Combine both* (merge), *Use the synced ledger* or *Not now*. It
+- **Settings → Cloud: "Sync this device".** Asks for the backup passphrase, or sets one (3.9). Shows "Up to
+  date · 2 minutes ago", "Syncing…", "Offline, 3 changes waiting" or what is wrong. No spinner over the app:
+  every change is local first.
+- **Backup encryption is off:** set-up offers to turn it on with the same passphrase, ticked by default, and
+  says why: readable backups on the server leave the data readable however sync is encrypted. Readable
+  backups already there stay until they expire (the newest 10 are always kept) or are deleted, so offer to
+  delete them once an encrypted one has uploaded.
+- **Second device with data of its own**: *Combine both* (merge), *Use the synced data* or *Not now*. It
   replaces `CloudConflictDialog` for sync users. Keep a safety copy first, as imports do, with Undo.
-- **Household**: create, invite, members, leave. A ledger switcher sits in the page header once there is
-  more than one.
-- **Several ledgers on a device** means one persisted blob per space, and a store that can be re-pointed.
-  Reminders, the widget and share targets each need to know which ledger they mean:
-  reminders cover all of them, the others use the last one opened.
-- An optional "added by" on a transaction in a household. It lives in the synced envelope, not on
-  `Transaction`, so backups don't change.
 
 ### 3.11 Phases
 
@@ -275,10 +249,9 @@ Each phase can be released on its own. Commit per phase.
 | ----- | -------- | --------- |
 | 0. Groundwork | Shared ids for automatic rows (3.6), field groups, a pure `mergeLedger(base, theirs, ours)` on both clients with fixtures | Fixtures pass on both; `financeStorage.ts` uses the same merge |
 | 1. Server | Tables, routes, limits, quotas, purge | Tested against a real MySQL, including two pushes at once; upgrade note written |
-| 2. Crypto | Key pair, wrapping, row encryption, remembered key | A row encrypted by either client opens on the other, from fixtures |
-| 3. One person, several devices | Sync engine, set-up, status, second-device flow | The scenarios in 3.12 pass web ↔ phone |
-| 4. Household | Invites, members, rotation, ledger switcher | The same scenarios pass with two accounts; a removed member gets nothing new |
-| 5. Finish | Privacy policy, README, `SETUP_GUIDE.txt`, sync chapter in `spec/`, onboarding "I use Finio on another device" | Docs match the build |
+| 2. Crypto | Key wrapping, row encryption, remembered key | A row encrypted by either client opens on the other, from fixtures |
+| 3. Sync | Sync engine, set-up, status, second-device flow | The scenarios in 3.12 pass web ↔ phone |
+| 4. Finish | Privacy policy, README, `SETUP_GUIDE.txt`, sync chapter in `spec/`, onboarding "I use Finio on another device" | Docs match the build |
 
 Phase 0 changes logic already in use. Ship it first and alone.
 
@@ -296,10 +269,10 @@ than all the hand-written ones, so write it in phase 0 beside the merge.
 3. Rent falls due while both are offline. It is posted once.
 4. Delete an account on one device while adding a transaction to it on the other.
 5. Clear the browser's site data, sign in again. Nothing is deleted anywhere.
-6. Reset to defaults and restore a backup, on "this device" and on "everyone".
+6. Reset to defaults and restore a backup, on "this device" and on "every device".
 7. Kill the app mid-push. No duplicates.
 8. 10,000 transactions on first sync, on a slow connection.
-9. An older app and a newer one on the same ledger.
+9. An older app and a newer one syncing the same data.
 10. Change the password (`token_version`) and the passphrase while another device is offline.
 
 ### 3.13 Traps
@@ -342,7 +315,7 @@ its row; merge it as a set by `id`.
 | ----- | --- |
 | Web | IndexedDB `finio-attachments`. Call `navigator.storage.persist()` on the first photo and handle a full disk. |
 | Android | `filesDir/attachments/<id>`. Camera through `ACTION_IMAGE_CAPTURE` and the existing FileProvider, so no camera permission; the photo picker for existing pictures. Wrap both in `launchPicker` / `PickerPause`, or "Lock immediately" interrupts them. |
-| Cloud | `PUT` / `GET` / `DELETE /spaces/{id}/blobs/{blobId}`, stored as files beside backups, encrypted with the space key and the blob id as additional data. Suggest 5 MB a file and 250 MB a space. |
+| Cloud | `PUT` / `GET` / `DELETE /sync/blobs/{blobId}`, stored as files beside backups, encrypted with the sync key and the blob id as additional data. Suggest 5 MB a file and 250 MB a user. |
 
 ### Rules
 
@@ -431,8 +404,8 @@ agree, and a version 2 app opens a version 3 file without losing money.
 
 Suggested first message:
 
-> Read docs/sync-receipts-subcategories.md, starting with "If this is picked up again". Settle the scope with
-> me, then the decisions in section 1 that still apply, before building anything.
+> Read docs/sync-receipts-subcategories.md, starting with "If F9 or F10 is picked up", and spec/sync.md.
+> Settle the scope with me before building anything.
 
 Working rules that held for A–F and still apply:
 

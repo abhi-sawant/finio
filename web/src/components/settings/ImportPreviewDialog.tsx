@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import { applyImport } from '@/services/backup';
+import { isSyncOn, turnOffSync } from '@/services/sync';
+import { withSyncScope } from '@/services/syncScope';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -51,7 +53,13 @@ export function ImportPreviewDialog({
     if (!preview || busy) return;
     setBusy(true);
     try {
-      await applyImport(preview.backup.data, mode, { fromCloud: preview.fromCloud });
+      const apply = () => applyImport(preview.backup.data, mode, { fromCloud: preview.fromCloud });
+      if (firstRun) {
+        // Nothing done while setting up reaches other devices.
+        if (isSyncOn()) await turnOffSync();
+        await apply();
+      } else if (mode === 'merge') await apply();
+      else if (!(await withSyncScope(apply))) return;
       toast.success(
         firstRun
           ? 'Backup restored'

@@ -19,7 +19,13 @@ import {
   isCategoryValidForType,
   miscLast,
 } from '@/utils/calculations';
-import { MAX_NAME_LENGTH, cleanText, stripLeading } from '@/utils/validation';
+import {
+  DELETED_ELSEWHERE,
+  MAX_NAME_LENGTH,
+  cleanText,
+  isEditOfDeleted,
+  stripLeading,
+} from '@/utils/validation';
 import { formatCurrency, formatShortDate, localDayKey, todayKey } from '@/utils/formatters';
 import { CategoryPicker } from '@/components/categories/CategoryPicker';
 import { Button } from '@/components/ui/button';
@@ -189,6 +195,11 @@ export default function AddLoan() {
 
   const handleSubmit = () => {
     if (submitting.current) return;
+    if (isEditOfDeleted(id, existing)) {
+      toast.error(DELETED_ELSEWHERE);
+      leave();
+      return;
+    }
     if (name.trim() === '') return void toast.error('Enter a loan name');
     if (parsedPrincipal <= 0) {
       return void toast.error(running ? 'Enter what you still owe' : 'Enter the loan amount');
@@ -267,7 +278,7 @@ export default function AddLoan() {
         <HeaderIconButton onClick={() => navigate(-1)} aria-label="Back">
           <ArrowLeft />
         </HeaderIconButton>
-        <h1 className="text-base font-semibold">{existing ? 'Edit loan' : 'Add loan'}</h1>
+        <h1 className="text-base font-semibold">{id ? 'Edit loan' : 'Add loan'}</h1>
         {existing ? (
           <HeaderIconButton onClick={handleDelete} aria-label="Delete loan" tone="destructive">
             <Trash2 />

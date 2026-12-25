@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.slowatcoding.finio.core.format.formatShortDate
 import com.slowatcoding.finio.di.appContainer
+import com.slowatcoding.finio.platform.sync.attention
 import com.slowatcoding.finio.ui.common.collectFinanceState
 import com.slowatcoding.finio.ui.components.FinioCard
 import com.slowatcoding.finio.ui.components.FinioDivider
@@ -42,6 +43,8 @@ fun SettingsScreen(nav: FinioNavigator) {
     val auth by container.auth.state.collectAsStateWithLifecycle()
     val lock by container.appLock.state.collectAsStateWithLifecycle()
     val state by collectFinanceState()
+    val sync by container.sync.coordinator.state.collectAsStateWithLifecycle()
+    val syncNeedsAttention = auth.isSignedIn && sync.attention(auth.sessionExpired) != null
     val settings = state.settings
     val user = auth.user
     val lastBackupAt = auth.lastBackupAt
@@ -49,7 +52,11 @@ fun SettingsScreen(nav: FinioNavigator) {
     val categories = listOf(
         SettingsCategoryEntry(
             "account", LucideIcons.Cloud, "Cloud account",
-            if (!auth.token.isNullOrEmpty() && user != null) user.email else "Not signed in",
+            when {
+                syncNeedsAttention -> "Sync needs your attention"
+                !auth.token.isNullOrEmpty() && user != null -> user.email
+                else -> "Not signed in"
+            },
         ),
         SettingsCategoryEntry(
             "backup", LucideIcons.DatabaseBackup, "Backup & data",

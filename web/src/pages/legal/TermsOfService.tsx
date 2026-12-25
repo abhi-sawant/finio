@@ -30,8 +30,8 @@ export default function TermsOfService() {
       <Main className="rail:max-w-2xl">
         <div className="card-elevated space-y-6 rounded-md p-5">
           <p className="text-muted-foreground text-xs">
-            Last updated: 13 August 2026. These terms cover the hosted Finio app and its optional
-            cloud backup service. See the{' '}
+            Last updated: 24 December 2026. These terms cover the hosted Finio app and its optional
+            cloud backup and sync services. See the{' '}
             <Link to="/privacy" className="text-primary underline-offset-4 hover:underline">
               Privacy Policy
             </Link>{' '}
@@ -46,11 +46,12 @@ export default function TermsOfService() {
 
           <Section title="2. The service">
             Finio is a personal finance tracker. Cloud backup is an optional add-on that stores a
-            copy of your data on a server so you can restore it on another device; it is not
-            required for the app to work. Finio does not connect to your bank, does not initiate or
-            process payments, and does not provide investment or financial advice — it is a
-            record-keeping tool, and any totals, forecasts, or insights it shows are informational
-            estimates based only on the data you entered.
+            copy of your data on a server so you can restore it on another device. Sync, also
+            optional, keeps your devices up to date through end-to-end encrypted records on the
+            server. Neither is required for the app to work. Finio does not connect to your bank,
+            does not initiate or process payments, and does not provide investment or financial
+            advice — it is a record-keeping tool, and any totals, forecasts, or insights it shows
+            are informational estimates based only on the data you entered.
           </Section>
 
           <Section title="3. Your account">
@@ -59,7 +60,7 @@ export default function TermsOfService() {
               <li>Providing a working email address and keeping your password confidential.</li>
               <li>
                 Everything entered under your account, and for setting a passphrase you can remember
-                if you enable encrypted backups — it cannot be recovered if lost.
+                if you enable encrypted backups or sync — it cannot be recovered if lost.
               </li>
               <li>Notifying us if you believe your account has been compromised.</li>
             </ul>
@@ -67,8 +68,8 @@ export default function TermsOfService() {
 
           <Section title="4. Your data">
             You own the data you put into Finio. We don't claim any rights over it, we don't use it
-            for anything other than providing the backup/restore feature you asked for, and you can
-            export or delete it at any time (see the{' '}
+            for anything other than providing the backup, restore and sync features you asked for,
+            and you can export or delete it at any time (see the{' '}
             <Link to="/privacy" className="text-primary underline-offset-4 hover:underline">
               Privacy Policy
             </Link>{' '}
@@ -88,8 +89,8 @@ export default function TermsOfService() {
           </Section>
 
           <Section title="6. Availability and no warranty">
-            The hosted service, including cloud backup, is provided free of charge, "as is" and "as
-            available," without warranties of any kind. We don't guarantee uninterrupted
+            The hosted service, including cloud backup and sync, is provided free of charge, "as is"
+            and "as available," without warranties of any kind. We don't guarantee uninterrupted
             availability, and while backups are retained on a rolling basis, they are a convenience
             feature, not a guaranteed archival service — keep your own local export of anything you
             can't afford to lose.
@@ -104,8 +105,8 @@ export default function TermsOfService() {
 
           <Section title="8. Termination">
             You may stop using the service and delete your account at any time from Settings, which
-            permanently removes your account and all associated backups. We may suspend or terminate
-            accounts used in violation of section 5.
+            permanently removes your account, all associated backups and all synced data. We may
+            suspend or terminate accounts used in violation of section 5.
           </Section>
 
           <Section title="9. Self-hosted deployments">

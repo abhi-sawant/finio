@@ -80,7 +80,8 @@ export function CloudConflictDialog() {
     run(async () => {
       if (hasData) return upload(true);
       // Nothing to upload yet; later backups may go ahead without asking again.
-      useAuthStore.getState().markCloudLinked();
+      const { user, markCloudLinked } = useAuthStore.getState();
+      markCloudLinked(user?.id);
       dismiss();
     });
 

@@ -9,6 +9,7 @@ import com.slowatcoding.finio.core.importing.validateBackup
 import com.slowatcoding.finio.core.js.nowInstant
 import com.slowatcoding.finio.core.js.toIso
 import com.slowatcoding.finio.core.model.BackupCryptoConfig
+import com.slowatcoding.finio.core.store.takesOnBackupKey
 import com.slowatcoding.finio.di.AppContainer
 import com.slowatcoding.finio.platform.api.BackupListEntry
 import com.slowatcoding.finio.platform.backup.AutoBackup
@@ -41,7 +42,13 @@ object CloudRestore {
      * and local config is seeded from the envelope's salt/iterations when it doesn't match —
      * which is what makes a restore on a brand-new device self-healing.
      */
-    suspend fun decodeBackupResponse(container: AppContainer, raw: JsonElement, passphrase: String?): JsonElement {
+    suspend fun decodeBackupResponse(
+        container: AppContainer,
+        raw: JsonElement,
+        owner: Int?,
+        passphrase: String?,
+        adopt: Boolean = false,
+    ): JsonElement {
         val envelope = decodeEnvelope(raw) ?: return raw
         val crypto = container.backupCrypto
 
@@ -57,11 +64,25 @@ object CloudRestore {
             throw IllegalStateException("Incorrect passphrase")
         }
 
-        if (cached == null) {
+        // Never back to an earlier passphrase just because an old backup under it was restored.
+        val takeOn = takesOnBackupKey(
+            cached = cached != null,
+            adopt = adopt,
+            configSalt = crypto.current.config?.salt,
+            envelopeSalt = envelope.salt,
+            syncLinked = container.financeStore.current.syncLink != null,
+            passphraseChanged = crypto.current.passphraseChanged,
+        )
+        if (takeOn) {
+            val verifier = if (crypto.current.config?.salt == envelope.salt) {
+                null
+            } else {
+                withContext(Dispatchers.Default) { createVerifier(key) }
+            }
+            // Another account may have signed in while this was decrypting: not its passphrase.
+            check(container.auth.isSignedInAs(owner)) { "The signed-in account changed. Try again." }
             crypto.setSessionKey(key, envelope.salt)
-            val config = crypto.current.config
-            if (config == null || config.salt != envelope.salt) {
-                val verifier = withContext(Dispatchers.Default) { createVerifier(key) }
+            if (verifier != null) {
                 crypto.setConfig(
                     BackupCryptoConfig(
                         enabled = true,
@@ -83,15 +104,17 @@ object CloudRestore {
      */
     suspend fun fetchCloudBackup(container: AppContainer, date: String?, passphrase: String? = null): ValidatedBackup {
         val token = container.requireToken()
+        container.cloudBackupOwner = container.auth.current.user?.id
         val res = if (date == null) container.api.getLatestBackup(token) else container.api.getBackup(token, date)
-        val decoded = decodeBackupResponse(container, res, passphrase)
+        val decoded = decodeBackupResponse(container, res, container.cloudBackupOwner, passphrase)
         return withContext(Dispatchers.Default) { validateBackup(decoded) }
     }
 
     /** Takes on the account's encryption (passphrase, salt, key) without touching local data. */
     suspend fun adoptCloudEncryption(container: AppContainer, passphrase: String) {
+        val owner = container.auth.current.user?.id
         val latest = AutoBackup.fetchLatestRaw(container.api, container.requireToken()) ?: return
-        decodeBackupResponse(container, latest, passphrase)
+        decodeBackupResponse(container, latest, owner, passphrase, adopt = true)
     }
 
     /** Records that readable uploads are fine although the account's latest backup is encrypted. */

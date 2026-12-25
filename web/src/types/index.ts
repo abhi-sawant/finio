@@ -1,3 +1,5 @@
+import type { PulledRecord, RecordRef, SyncBase } from '@/sync/merge';
+
 export type AccountType = 'savings' | 'cash' | 'credit' | 'fd' | 'rd' | 'investment';
 export type TransactionType = 'expense' | 'income' | 'transfer';
 export type CategoryType = 'expense' | 'income' | 'both';
@@ -527,6 +529,13 @@ export interface ImportPayload {
 
 export type ImportMode = 'replace' | 'merge';
 
+/** Ties a ledger to its sync base (spec/sync.md section 3). Never part of a backup. */
+export interface SyncLink {
+  linkId: string;
+  /** Goes up each time a sync changes the ledger or gets a push accepted. */
+  gen: number;
+}
+
 export interface FinanceStore {
   accounts: Account[];
   transactions: Transaction[];
@@ -547,6 +556,21 @@ export interface FinanceStore {
   /** ISO date (YYYY-MM-DD) of the last automatic local backup download, or null. */
   lastLocalBackupAt: string | null;
   setLastLocalBackupAt: (date: string) => void;
+  /** Null while sync is off on this device. */
+  syncLink: SyncLink | null;
+  setSyncLink: (link: SyncLink | null) => void;
+  /** Records that a push was accepted. */
+  bumpSyncGen: () => void;
+  /** Merges pulled records into the ledger as it is now, in one step. */
+  applySync: (
+    pulled: PulledRecord[],
+    base: SyncBase,
+    /**
+     * `replace` ("Use the synced data"): what is here goes, in the same write. `joining`: the first
+     * pull of a join, which also takes the order of categories and labels.
+     */
+    options?: { replace?: boolean; joining?: boolean },
+  ) => { base: SyncBase; conflicts: RecordRef[]; changed: boolean };
 
   addAccount: (account: Omit<Account, 'id' | 'createdAt' | 'openingBalance'>) => string;
   updateAccount: (id: string, updates: Partial<Omit<Account, 'id'>>) => void;

@@ -87,6 +87,13 @@ class UserController
         $stmt->execute([$userId]);
         $updated = $stmt->fetch();
 
+        // As in refresh: a reset or deletion that landed since the middleware looked must not hand
+        // the old session a token that works.
+        $expected = $params['auth_token_version'] + (empty($body['new_password']) ? 0 : 1);
+        if (!$updated || (int)$updated['token_version'] !== $expected) {
+            json_error('Session expired. Please log in again.', 401);
+        }
+
         $token = jwt_create(
             (int)$updated['id'],
             $updated['email'],

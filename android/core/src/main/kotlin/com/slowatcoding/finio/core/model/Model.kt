@@ -450,6 +450,14 @@ data class ImportPayload(
     val accountsMissingOpeningBalance: Set<String> = emptySet(),
 )
 
+/** Ties a ledger to its sync base (spec/sync.md section 3). Never part of a backup. */
+@Serializable
+data class SyncLink(
+    val linkId: String,
+    /** Goes up each time a sync changes the ledger or gets a push accepted. */
+    val gen: Long,
+)
+
 /** The persisted finance data — the web's `finio-storage` state minus actions. */
 @Serializable
 data class FinanceState(
@@ -470,6 +478,8 @@ data class FinanceState(
     val settings: Settings = Settings(),
     /** ISO date (YYYY-MM-DD) of the last automatic local backup, or null. */
     val lastLocalBackupAt: String? = null,
+    /** Null while sync is off on this device. */
+    val syncLink: SyncLink? = null,
 )
 
 /** The `@SerialName` of an enum constant — its spelling in JSON and in the web code. */

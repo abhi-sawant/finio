@@ -110,7 +110,7 @@ private val ACCOUNT_TYPES = listOf(
     AccountTypeOption(AccountType.Credit, "Credit card", "credit-card", LucideIcons.CreditCard),
 )
 
-private enum class Step { Name, Mode, Account, Balance, Restore }
+private enum class Step { Name, Mode, Account, Balance, Restore, AnotherDevice }
 
 private data class ModeOption(val value: TrackingMode, val title: String, val description: String)
 
@@ -169,9 +169,24 @@ private fun OnboardingWizard(nav: FinioNavigator) {
     // Transactions-only mode keeps no balances, so it never asks for one.
     // Signed in before setting up: they went to get their cloud backup.
     val auth by appContainer().auth.state.collectAsStateWithLifecycle()
-    LaunchedEffect(auth.token) { if (!auth.token.isNullOrEmpty()) step = Step.Restore }
+    // Unless they signed in for "I use Finio on another device": the step is in saved state.
+    // Keyed on who is signed in, not on the token: renewing it must not move the user.
+    LaunchedEffect(auth.isSignedIn, auth.user?.id) { if (auth.isSignedIn && step != Step.AnotherDevice) step = Step.Restore }
 
-    val steps = (Step.entries - Step.Restore).filter { it != Step.Balance || trackingMode != TrackingMode.Transactions }
+    // "I use Finio on another device" is offered only when the server has sync.
+    val availability = appContainer().sync.availability
+    val syncAvailable by availability.state.collectAsStateWithLifecycle()
+    LaunchedEffect(step == Step.Name) { if (step == Step.Name) availability.refresh() }
+
+    // Sync turned on here only counts if that path is finished. Left half-way (Back, or the app was
+    // closed), it goes off before anything else is set up, or sample data would reach every device.
+    val coordinator = appContainer().sync.coordinator
+    val syncState by coordinator.state.collectAsStateWithLifecycle()
+    LaunchedEffect(step != Step.AnotherDevice, syncState.fileOn) {
+        if (step != Step.AnotherDevice && syncState.fileOn) coordinator.turnOff()
+    }
+
+    val steps = (Step.entries - Step.Restore - Step.AnotherDevice).filter { it != Step.Balance || trackingMode != TrackingMode.Transactions }
     val trimmedName = cleanText(name, MAX_NAME_LENGTH)
     val trimmedAccountName = cleanText(accountName, MAX_NAME_LENGTH)
 
@@ -231,7 +246,7 @@ private fun OnboardingWizard(nav: FinioNavigator) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             // Progress
-            if (step != Step.Restore) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (step != Step.Restore && step != Step.AnotherDevice) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 steps.forEach { s ->
                     Box(
                         Modifier
@@ -282,6 +297,25 @@ private fun OnboardingWizard(nav: FinioNavigator) {
                         ButtonIcon(LucideIcons.History, tint = colors.primary)
                         Text("I have a backup", color = colors.primary, maxLines = 1)
                     }
+                    if (syncAvailable == true) {
+                        FinioButton(
+                            onClick = {
+                                focusManager.clearFocus(force = true)
+                                step = Step.AnotherDevice
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            variant = ButtonVariant.Ghost,
+                            size = ButtonSize.Sm,
+                        ) {
+                            ButtonIcon(LucideIcons.Smartphone, tint = colors.primary)
+                            Text("I use Finio on another device", color = colors.primary, maxLines = 1)
+                        }
+                    }
+                }
+
+                Step.AnotherDevice -> StepColumn {
+                    Heading("Get your data", "Sign in, then enter your passphrase. Your data downloads to this device.")
+                    AnotherDeviceStep(name = trimmedName, onSignIn = { nav.navigate(Routes.Login) }, onBack = { step = Step.Name })
                 }
 
                 Step.Restore -> StepColumn {

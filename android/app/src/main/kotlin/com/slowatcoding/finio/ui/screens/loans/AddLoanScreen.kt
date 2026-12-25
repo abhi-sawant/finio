@@ -44,7 +44,9 @@ import com.slowatcoding.finio.core.model.LoanRateChange
 import com.slowatcoding.finio.core.model.TransactionType
 import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.store.NewLoan
+import com.slowatcoding.finio.core.util.DELETED_ELSEWHERE
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
+import com.slowatcoding.finio.core.util.isEditOfDeleted
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.jsTrim
 import com.slowatcoding.finio.core.util.stripLeading
@@ -206,8 +208,8 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
 
     // A new loan whose first EMI date is already behind us: by default those EMIs were paid
     // outside Finio; the switch posts them as real expenses instead (same choice FD/RD offer).
-    val pastEmis = remember(existing == null, schedule) {
-        if (existing != null) return@remember null
+    val pastEmis = remember(loanId, schedule) {
+        if (loanId != null) return@remember null
         val now = nowInstant()
         schedule.filter { !iso(it.date).isAfter(now) }.takeIf { it.isNotEmpty() }
             ?.let { due -> PastEmis(due.size, roundMoney(due.sumOf { it.emi })) }
@@ -216,6 +218,11 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
 
     fun handleSubmit() {
         if (submitting) return
+        if (isEditOfDeleted(loanId, existing)) {
+            toast.error(DELETED_ELSEWHERE)
+            nav.back()
+            return
+        }
         if (jsTrim(name).isEmpty()) {
             toast.error("Enter a loan name")
             return
@@ -314,14 +321,14 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
 
     FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav, onBack = requestLeave)
-        ScreenTitle(if (existing != null) "Edit loan" else "Add loan")
+        ScreenTitle(if (loanId != null) "Edit loan" else "Add loan")
         if (existing != null) {
             HeaderIconButton(LucideIcons.Trash2, "Delete loan", onClick = ::handleDelete, tone = HeaderIconTone.Destructive)
         } else {
             HeaderIconSpacer()
         }
     }) {
-        if (existing == null) {
+        if (loanId == null) {
             FormPills(
                 options = listOf(false to "New loan", true to "I already have it"),
                 selected = running,
@@ -524,7 +531,7 @@ fun AddLoanScreen(nav: FinioNavigator, loanId: String?) {
         }
 
         FinioButton(
-            if (existing != null) "Update loan" else "Add loan",
+            if (loanId != null) "Update loan" else "Add loan",
             ::handleSubmit,
             Modifier.fillMaxWidth(),
             size = ButtonSize.Lg,

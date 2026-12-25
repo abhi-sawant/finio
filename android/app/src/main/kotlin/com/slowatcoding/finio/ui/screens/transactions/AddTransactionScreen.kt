@@ -96,9 +96,11 @@ import com.slowatcoding.finio.core.share.matchAccountEnding
 import com.slowatcoding.finio.core.store.NewTemplate
 import com.slowatcoding.finio.core.store.NewTransaction
 import com.slowatcoding.finio.core.store.withUndo
+import com.slowatcoding.finio.core.util.DELETED_ELSEWHERE
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.MAX_NOTE_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
+import com.slowatcoding.finio.core.util.isEditOfDeleted
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
 import com.slowatcoding.finio.ui.common.collectFinanceState
@@ -462,6 +464,14 @@ fun AddTransactionScreen(
 
     fun handleSubmit(addAnother: Boolean = false) {
         if (submitting[0]) return
+        // The form keeps the row as it was opened, so ask the store whether it is still there.
+        val editedId = if (asTemplate) templateId else transactionId
+        val row: Any? = if (asTemplate) store.current.templates.find { it.id == editedId } else store.current.transactions.find { it.id == editedId }
+        if (isEditOfDeleted(editedId, row)) {
+            toast.error(DELETED_ELSEWHERE)
+            goBack()
+            return
+        }
         val parsedAmount = parseFloatJs(amount)
         if (parsedAmount.isNaN() || parsedAmount <= 0) {
             toast.error("Enter an amount")

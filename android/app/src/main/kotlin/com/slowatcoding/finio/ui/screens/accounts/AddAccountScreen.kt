@@ -53,7 +53,9 @@ import com.slowatcoding.finio.core.money.roundMoney
 import com.slowatcoding.finio.core.store.DepositUpdate
 import com.slowatcoding.finio.core.store.NewAccount
 import com.slowatcoding.finio.core.store.NewDeposit
+import com.slowatcoding.finio.core.util.DELETED_ELSEWHERE
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
+import com.slowatcoding.finio.core.util.isEditOfDeleted
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
 import com.slowatcoding.finio.ui.common.BackButton
@@ -228,6 +230,11 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
 
     val handleSubmit = submit@{
         if (submitting) return@submit
+        if (isEditOfDeleted(accountId, existing)) {
+            toast.error(DELETED_ELSEWHERE)
+            nav.back()
+            return@submit
+        }
         if (name.isBlank()) {
             showNameError("Enter a name")
             return@submit
@@ -310,7 +317,7 @@ fun AddAccountScreen(nav: FinioNavigator, accountId: String?) {
 
     FinioScreen(maxWidth = FormMaxWidth, header = {
         BackButton(nav, onBack = requestLeave)
-        ScreenTitle(if (initial != null) "Edit account" else "Add account")
+        ScreenTitle(if (accountId != null) "Edit account" else "Add account")
         if (initial != null) {
             HeaderIconButton(LucideIcons.Trash2, "Delete", onClick = handleDelete, tone = HeaderIconTone.Destructive)
         } else {

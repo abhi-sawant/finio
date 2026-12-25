@@ -693,6 +693,24 @@ function parseSettings(value: unknown): Settings | undefined {
   };
 }
 
+/** The row rules of each collection, also used for rows pulled by sync. */
+export const ROW_PARSERS: Record<ImportEntity, RowParser<{ id: string }>> = {
+  accounts: parseAccount,
+  transactions: parseTransaction,
+  categories: parseCategory,
+  labels: parseLabel,
+  budgets: parseBudget,
+  recurring: parseRecurring,
+  templates: parseTemplate,
+  goals: parseGoal,
+  goalContributions: parseGoalContribution,
+  people: parsePerson,
+  debtEntries: parseDebtEntry,
+  netWorthSnapshots: parseNetWorthSnapshot,
+  loans: parseLoan,
+  loanPrepayments: parseLoanPrepayment,
+};
+
 interface CollectResult<T> {
   rows?: T[];
   report: EntityReport;

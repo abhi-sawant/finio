@@ -5,9 +5,10 @@
 
 WHAT YOU WILL HAVE AT THE END:
   • A live API at https://api.yourdomain.com
-  • MySQL database with two tables (users, backups)
+  • MySQL database with four tables (users, backups, sync_state, sync_rows)
   • Full auth: register, email verify, login, forgot/reset password
   • Backup storage: one JSON file per user per day
+  • Sync between one person's devices: encrypted rows in the database
   • Everything running on your existing MilesWeb shared hosting plan
 
 TIME NEEDED: ~45 minutes
@@ -60,7 +61,8 @@ TIME NEEDED: ~45 minutes
    Click "Go" (or "Import") at the bottom.
 
 6. You should see a green success message.
-   In the left sidebar, you will now see two tables: users and backups.
+   In the left sidebar, you will now see four tables: users, backups, sync_state
+   and sync_rows.
 
 UPGRADING from 3.5.0 or earlier? Do not import the schema again. Instead, open
 the "SQL" tab and run this BEFORE uploading the new PHP files, or sign-up and
@@ -69,6 +71,32 @@ password reset will fail:
      ALTER TABLE users
        ADD COLUMN otp_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER otp_expires,
        ADD COLUMN reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER reset_token_expires;
+
+UPGRADING from 4.0.0 or earlier (adds sync)? Run this SQL BEFORE uploading the
+new PHP files: open schema.sql, copy the two statements that create sync_state
+and sync_rows (at the end of the file) into the "SQL" tab and run them. Then
+upload public/index.php and src/controllers/SyncController.php. Without the
+tables the apps do not offer sync; backups work as before. Your config.php needs
+no change: the sync limit is 50 MB per user unless you add 'sync_quota_mb'.
+
+UPGRADING from 4.0.0 or earlier (sessions no longer expire while the apps are in
+use)? Upload these five PHP files. No SQL and no config.php change is needed:
+
+     public/index.php
+     src/helpers.php
+     src/controllers/AuthController.php
+     src/controllers/UserController.php
+     src/middleware/AuthMiddleware.php
+
+index.php and the sync controller go together: if src/controllers/SyncController.php
+is not on the server yet, follow the sync upgrade above first.
+
+A session now ends after 185 days (six months) without use. 'access_expiry' and
+'refresh_expiry' in config.php are no longer read; delete them or leave them.
+Add 'session_idle_days' (a top-level entry) only to change the 185. A sign-in
+made before this upgrade keeps its old expiry until an app renews it, which it
+does when opened and the sign-in is more than a day old. One that runs out before
+that needs signing in once more.
 
 ================================================================================
   STEP 3 — Create a subdomain for the API
@@ -223,6 +251,7 @@ METHOD A: Using cPanel File Manager (easiest, no software needed)
          controllers/
            AuthController.php
            BackupController.php
+           SyncController.php
            UserController.php
          middleware/
            AuthMiddleware.php
@@ -410,6 +439,7 @@ SOLUTION: This is the rate limiter — check that ~/finio-ratelimit exists and
       controllers/
         AuthController.php
         BackupController.php
+        SyncController.php
         UserController.php
       middleware/
         AuthMiddleware.php
@@ -425,7 +455,7 @@ SOLUTION: This is the rate limiter — check that ~/finio-ratelimit exists and
 BASE URL: https://api.yourdomain.com
 
 POST   /auth/register          body: { name, email, password }
-POST   /auth/verify-otp        body: { email, otp }
+POST   /auth/verify-otp        body: { email, otp, password }
 POST   /auth/resend-otp        body: { email }
 POST   /auth/login             body: { email, password } → { token, user }
 POST   /auth/forgot-password   body: { email }
@@ -433,6 +463,8 @@ POST   /auth/reset-password    body: { email, otp, password }
 
 All routes below require:  Authorization: Bearer <token>
 
+POST   /auth/refresh           → { token, user }  a new token for a session in
+                                  use; 401 when expired or revoked
 POST   /backup/upload          body: <raw store JSON>
 GET    /backup/latest          → raw store JSON
 GET    /backup/list            → { backups: [{backup_date, file_size, created_at}] }
@@ -442,5 +474,21 @@ DELETE /backup/{date}
 GET    /user/me                → { user: {id, name, email, created_at} }
 PUT    /user/me                body: { name?, current_password?, new_password? }
 DELETE /user/me                body: { password }  ← permanent account deletion
+
+Sync between one person's devices (the full contract is spec/sync.md). The server
+only ever sees encrypted rows. GET /capabilities needs no token.
+
+GET    /capabilities           → { sync: 1 }  (404: this server has no sync)
+GET    /sync                   → { seq, purgedSeq, minSchema, bytesUsed, keyId,
+                                  wrappedKey, salt, iterations, version }, or 404
+PUT    /sync                   body: { keyId, wrappedKey, salt, iterations,
+                                  expectedVersion }  → as GET; 409 if out of date
+DELETE /sync                   removes the server copy
+GET    /sync/rows?since=&from=&limit=
+                               → { rows, head, hasMore, keyId }; 410: pull again
+                                  from the start
+POST   /sync/rows              body: { keyId, schema, minSchema?, rows }
+                                  → { accepted, conflicts, head }; 409 other key,
+                                  413 too large or storage full, 426 update the app
 
 ================================================================================

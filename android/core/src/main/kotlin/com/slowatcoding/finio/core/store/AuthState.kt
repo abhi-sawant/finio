@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
+import java.util.concurrent.atomic.AtomicInteger
 
 // Port of web/src/store/useAuthStore.ts (`finio-auth`): the cloud account's JWT, profile and the
 // last successful cloud backup. Optional — the app works signed out. Never part of a backup.
@@ -77,9 +78,56 @@ class AuthState(private val persist: (PersistedAuth) -> Unit = {}) {
 
     fun clearAuth() = update { it.copy(token = null, user = null, lastBackupAt = null, cloudLinked = false, sessionExpired = false) }
 
-    fun markSessionExpired() = update { it.copy(sessionExpired = true) }
+    private val passwordChanges = AtomicInteger()
 
-    fun setLastBackupAt(date: String) = update { it.copy(lastBackupAt = date, cloudLinked = true) }
+    /** Runs [change] with 401s ignored: the other requests are about to get new tokens. */
+    suspend fun <T> duringPasswordChange(change: suspend () -> T): T {
+        passwordChanges.incrementAndGet()
+        try {
+            return change()
+        } finally {
+            passwordChanges.decrementAndGet()
+        }
+    }
 
-    fun markCloudLinked() = update { it.copy(cloudLinked = true) }
+    fun markSessionExpired() = update { if (passwordChanges.get() > 0) it else it.copy(sessionExpired = true) }
+
+    /** The server rejected [used]: says nothing about a token that has replaced it since. */
+    fun markSessionExpired(used: String) = update {
+        if (it.token == used && passwordChanges.get() == 0) it.copy(sessionExpired = true) else it
+    }
+
+    /**
+     * Stores the token renewed from [sent]. Ignored once that is no longer the session: signed out,
+     * expired, another account or a newer token.
+     */
+    fun renewToken(sent: String, token: String, user: AuthUser) = update {
+        if (it.token != sent || it.sessionExpired || it.user?.id != user.id) it else it.copy(token = token, user = user)
+    }
+
+    /**
+     * Stores the answer to a name or password change sent with [sent]. Ignored once signed out or
+     * signed in to another account. A password change's token replaces any other; a name change's
+     * only the one it was sent with.
+     */
+    fun applyProfileUpdate(sent: String, token: String, user: AuthUser, newPassword: Boolean) = update {
+        when {
+            !it.isSignedIn || it.user?.id != user.id -> it
+            newPassword -> it.copy(token = token, user = user, sessionExpired = false)
+            it.sessionExpired -> it
+            else -> it.copy(token = if (it.token == sent) token else it.token, user = user)
+        }
+    }
+
+    /** True while [userId] is the signed-in account. */
+    fun isSignedInAs(userId: Int?): Boolean = current.isSignedInAs(userId)
+
+    private fun AuthUiState.isSignedInAs(userId: Int?) = isSignedIn && user?.id == userId
+
+    // Both take the account the work was for, and do nothing once another or none is signed in.
+
+    fun setLastBackupAt(userId: Int?, date: String) =
+        update { if (it.isSignedInAs(userId)) it.copy(lastBackupAt = date, cloudLinked = true) else it }
+
+    fun markCloudLinked(userId: Int?) = update { if (it.isSignedInAs(userId)) it.copy(cloudLinked = true) else it }
 }

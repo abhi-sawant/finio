@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getNetWorth, getTotalAccountBalance } from '@/utils/calculations';
 import { defaultSettings } from '@/data/defaultData';
+import { indiaDate, sharedId } from '@/utils/sharedId';
 import type { Account, ImportPayload, RecurringTransaction, Transaction } from '@/types';
 
 // The store creates its persist middleware at import time, so localStorage has to exist
@@ -1938,6 +1939,54 @@ describe('deposits', () => {
     expect(accounts.find((a) => a.id === id)?.balance).toBe(20000);
   });
 
+  it.each([
+    [false, ['income', 'transfer']],
+    [true, []],
+  ])('matures a deposit closed by hand (sync on: %s) as %j', (synced, types) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(day('2026-10-01')));
+    const bank = useFinanceStore.getState().addAccount({
+      name: 'Bank',
+      type: 'savings',
+      color: '#000',
+      icon: 'landmark',
+      balance: 100000,
+    });
+    const id = useFinanceStore.getState().addDeposit({
+      type: 'fd',
+      name: 'FD',
+      color: '#000',
+      deductPast: true,
+      terms: {
+        amount: 100000,
+        interestRate: 7,
+        startDate: day('2026-10-01'),
+        maturityDate: day('2027-10-01'),
+        linkedAccountId: bank,
+      },
+    });
+    useFinanceStore.getState().addTransaction({
+      type: 'transfer',
+      amount: 100000,
+      accountId: id,
+      toAccountId: bank,
+      categoryId: 'cat-22',
+      date: day('2026-10-01'),
+      note: 'Closed',
+      labels: [],
+    });
+    useFinanceStore.getState().setAccountArchived(id, true);
+    useFinanceStore.getState().setSyncLink(synced ? { linkId: 'l', gen: 0 } : null);
+    vi.setSystemTime(new Date(day('2027-10-02')));
+    expect(
+      useFinanceStore
+        .getState()
+        .processMaturities()
+        .map((t) => t.type),
+    ).toEqual(types);
+    useFinanceStore.getState().setSyncLink(null);
+  });
+
   it('pays out a matured FD exactly once and archives it', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(day('2026-10-01')));
@@ -2385,5 +2434,86 @@ describe('a loan on the bank’s own terms', () => {
     );
     const posted = useFinanceStore.getState().processRecurring();
     expect(posted.map((t) => t.amount)).toEqual([4750, 4750, 5000, 5000]);
+  });
+});
+
+describe('sync', () => {
+  const store = () => useFinanceStore.getState();
+  const today = () => new Date().toISOString();
+
+  beforeEach(() => {
+    store().resetToDefaults();
+    store().setSyncLink(null);
+  });
+
+  function addRule() {
+    const accountId = store().addAccount({
+      name: 'Bank',
+      type: 'savings',
+      color: '#000',
+      icon: 'landmark',
+      balance: 1000,
+    });
+    const goalId = store().addGoal({ name: 'G', icon: 'target', color: '#000', targetAmount: 1 });
+    const ruleId = store().addRecurring({
+      type: 'expense',
+      amount: 100,
+      accountId,
+      categoryId: 'cat-1',
+      note: '',
+      labels: [],
+      frequency: 'yearly',
+      startDate: today(),
+      goalId,
+    });
+    return { accountId, ruleId };
+  }
+
+  it('gives rule postings a shared id and never posts one twice', () => {
+    const { ruleId } = addRule();
+    const [posted] = store().processRecurring();
+    const day = indiaDate(new Date(posted.date));
+    expect(posted.id).toBe(sharedId(`rule:${ruleId}:${day}`));
+    expect(store().goalContributions[0].id).toBe(sharedId(`rule-contribution:${ruleId}:${day}`));
+
+    // As if the row had arrived from another device before this one ran the rule.
+    useFinanceStore.setState((s) => ({
+      recurring: s.recurring.map((r) => ({ ...r, occurrenceCount: 0, lastRunDate: null })),
+    }));
+    expect(store().processRecurring()).toEqual([]);
+    expect(store().transactions).toHaveLength(1);
+    expect(store().goalContributions).toHaveLength(1);
+    expect(store().accounts[0].balance).toBe(900);
+    expect(store().recurring[0].occurrenceCount).toBe(1);
+  });
+
+  it('applies a pull in one step, keeps balances right and bumps the link', () => {
+    const { accountId } = addRule();
+    store().setSyncLink({ linkId: 'L', gen: 1 });
+    const data = {
+      id: 'remote',
+      type: 'expense',
+      amount: 40,
+      accountId,
+      categoryId: 'cat-1',
+      date: today(),
+      note: '',
+      labels: [],
+      createdAt: today(),
+    };
+    const pulled = [{ s: 1, c: 'transactions', id: 'remote', seq: 1, deleted: false, data }];
+
+    const result = store().applySync(pulled, {});
+    expect(result.changed).toBe(true);
+    expect(result.base['transactions:remote'].seq).toBe(1);
+    expect(store().accounts[0].balance).toBe(960);
+    expect(store().syncLink).toEqual({ linkId: 'L', gen: 2 });
+
+    expect(store().applySync(pulled, result.base).changed).toBe(false);
+    expect(store().syncLink?.gen).toBe(2);
+
+    store().importData({ transactions: [] }, { mode: 'replace' });
+    store().resetToDefaults();
+    expect(store().syncLink).toEqual({ linkId: 'L', gen: 2 });
   });
 });

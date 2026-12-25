@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   cleanText,
   firstFreeScope,
+  greetingName,
+  isEditOfDeleted,
   isPastDay,
   isRangeInverted,
   isValidEmail,
@@ -53,5 +55,23 @@ describe('firstFreeScope', () => {
     expect(firstFreeScope(['a', 'b'], new Set())).toBe('a');
     expect(firstFreeScope(['a', 'b'], new Set(['a']))).toBe('b');
     expect(firstFreeScope(['a'], new Set(['a']))).toBeNull();
+  });
+});
+
+describe('greetingName', () => {
+  it("takes what was typed, then the account's name, then 'there'", () => {
+    expect(greetingName(' Asha ', 'Account')).toBe('Asha');
+    expect(greetingName('', 'Asha Rao')).toBe('Asha Rao');
+    expect(greetingName('  ', '  ')).toBe('there');
+    expect(greetingName('', undefined)).toBe('there');
+  });
+});
+
+describe('isEditOfDeleted', () => {
+  it('is an edit route whose row has gone, never a new one', () => {
+    expect(isEditOfDeleted('a1', undefined)).toBe(true);
+    expect(isEditOfDeleted('a1', null)).toBe(true);
+    expect(isEditOfDeleted('a1', { id: 'a1' })).toBe(false);
+    expect(isEditOfDeleted(undefined, null)).toBe(false);
   });
 });

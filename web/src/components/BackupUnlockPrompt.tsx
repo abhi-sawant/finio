@@ -14,6 +14,8 @@ import { deriveEncryptionKey, verifyPassphraseAgainstConfig } from '@/utils/back
 import { shouldPromptForBackupUnlock } from '@/utils/backupPrompt';
 import { getErrorMessage } from '@/utils/errors';
 import { todayKey } from '@/utils/formatters';
+import { useSyncStore } from '@/store/useSyncStore';
+import { openPassphraseEntry } from '@/services/passphraseEntry';
 
 /**
  * Greets the user with the backup-passphrase prompt on the first app open of each day, then
@@ -38,7 +40,15 @@ export function BackupUnlockPrompt() {
 
   // In the store rather than local state, like `UnhidePinDialogs`: the effect below decides
   // from external state and may only write to external state.
-  const open = useBackupCryptoStore((s) => s.unlockPromptOpen);
+  // Never over a sync dialog, and not for a passphrase that has since been changed.
+  const syncDialog = useSyncStore((s) => s.dialog !== null);
+  const stale = useBackupCryptoStore((s) => s.passphraseStale);
+  // Nor once a sync dialog has unlocked backups in the meantime.
+  const unlocked = useBackupCryptoStore(
+    (s) => !!s.sessionKey && s.sessionKeySalt === s.config?.salt,
+  );
+  const open =
+    useBackupCryptoStore((s) => s.unlockPromptOpen) && !syncDialog && !stale && !unlocked;
   const [passphrase, setPassphrase] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -68,7 +78,8 @@ export function BackupUnlockPrompt() {
     // Stamped when shown, not when answered: a reload or a dismissal must not bring it back
     // until tomorrow.
     useBackupCryptoStore.getState().setLastUnlockPromptDate(todayKey());
-    useBackupCryptoStore.getState().setUnlockPromptOpen(true);
+    if (useBackupCryptoStore.getState().passphraseStale) void openPassphraseEntry();
+    else useBackupCryptoStore.getState().setUnlockPromptOpen(true);
   }, [ready]);
 
   const close = () => {

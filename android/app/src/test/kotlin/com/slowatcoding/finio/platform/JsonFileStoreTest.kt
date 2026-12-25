@@ -87,6 +87,28 @@ class JsonFileStoreTest {
         scope.cancel()
     }
 
+    @Test fun writesTheCurrentValueOnlyWhenItIsNotAlreadyOnDisk() = runBlocking {
+        val store = JsonFileStore(tmp.root, "d.json")
+        val scope = CoroutineScope(SupervisorJob())
+        val writer = DebouncedJsonWriter(store, scope, delayMs = 10_000)
+        var current = Box(1)
+        var encoded = 0
+        suspend fun save() = writer.writeCurrent({ current }) { encoded++; """{"n":${it.n}}""" }
+        assertTrue(save())
+        assertTrue(save())
+        assertEquals(1, encoded)
+        current = Box(2)
+        assertTrue(save())
+        assertEquals("""{"n":2}""", store.readText())
+        // Something queued and written since: what is on disk is no longer known.
+        writer.schedule { """{"n":9}""" }
+        writer.flush()
+        assertTrue(save())
+        assertEquals("""{"n":2}""", store.readText())
+        assertEquals(3, encoded)
+        scope.cancel()
+    }
+
     @Test fun debouncedWriterWritesAfterTheDelay() = runBlocking {
         val store = JsonFileStore(tmp.root, "d.json")
         val scope = CoroutineScope(SupervisorJob())

@@ -106,7 +106,7 @@ fun CloudConflictDialog() {
             upload(replaceCloud = true)
         } else {
             // Nothing to upload yet; later backups may go ahead without asking again.
-            container.auth.markCloudLinked()
+            container.auth.markCloudLinked(container.auth.current.user?.id)
             dismiss()
         }
     }

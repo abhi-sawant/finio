@@ -13,6 +13,7 @@ import com.slowatcoding.finio.ui.components.ScreenTitle
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
+import com.slowatcoding.finio.ui.screens.sync.SyncSection
 
 private val categoryTitles = linkedMapOf(
     "account" to "Cloud account",
@@ -42,7 +43,10 @@ fun SettingsCategoryScreen(nav: FinioNavigator, category: String) {
         }
     }) {
         when (category) {
-            "account" -> CloudAccountSection(nav)
+            "account" -> {
+                CloudAccountSection(nav)
+                SyncSection(nav)
+            }
             "backup" -> BackupSection(nav)
             "profile" -> ProfileSection()
             "security" -> {

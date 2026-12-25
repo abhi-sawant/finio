@@ -111,3 +111,28 @@ describe('separation from the finance store', () => {
     expect(settingsKeys.filter((key) => /salt|cipher|verifier|passphrase/i.test(key))).toEqual([]);
   });
 });
+
+describe('a passphrase changed on another device', () => {
+  const stale = () => useBackupCryptoStore.getState().passphraseStale;
+
+  it('is marked only while encryption is on, and persisted', () => {
+    useBackupCryptoStore.getState().clearConfig();
+    useBackupCryptoStore.getState().markPassphraseStale();
+    expect(stale()).toBe(false);
+    useBackupCryptoStore.getState().setConfig(config());
+    useBackupCryptoStore.getState().markPassphraseStale();
+    expect(persisted().passphraseStale).toBe(true);
+  });
+
+  it('is cleared by entering a passphrase again, or turning encryption off', () => {
+    for (const clear of [
+      () => useBackupCryptoStore.getState().setConfig(config()),
+      () => useBackupCryptoStore.getState().clearConfig(),
+    ]) {
+      useBackupCryptoStore.getState().setConfig(config());
+      useBackupCryptoStore.getState().markPassphraseStale();
+      clear();
+      expect(stale()).toBe(false);
+    }
+  });
+});

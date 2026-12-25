@@ -62,6 +62,7 @@ android/
 │       ├── period/     Period (financial months, monthStartDay, weekStartsOn), DateExtras
 │       ├── statement/  StatementFile (CSV, .xls, .xlsx reader), StatementImport
 │       ├── loan/ deposit/ rules/ (JsRegex) importing/ (ImportValidation)
+│       ├── sync/       Device sync (spec/sync.md): Records, Merge, Crypto, Engine (ports), StoreLedger
 │       ├── notify/     Notifications (selection), NotificationSchedule (pure builder)
 │       ├── backup/     BackupPayload (collectBackupPayload), BackupMeta
 │       ├── crypto/     PinCrypto, BackupCrypto (AES-GCM envelope), JsJson
@@ -70,17 +71,21 @@ android/
 │       ├── update/     AppUpdate (is a newer release out)
 │       ├── format/     Formatters (formatCurrency, formatShortDate…)
 │       ├── data/       DefaultData, ColorPalette, SampleData (deterministic onboarding dataset)
-│       └── js/ money/ id/ util/   JS-faithful dates/numbers, roundMoney, ids, Validation, Errors, ChartTable
+│       └── js/ money/ id/ util/   JS-faithful dates/numbers, roundMoney, ids, Validation, Session, Errors, ChartTable
 └── app/
     └── com.slowatcoding.finio
-        ├── FinioApp.kt          Application: builds the AppContainer, implements AutoBackupHost
+        ├── FinioApp.kt          Application: builds the AppContainer, implements AutoBackupHost and SyncHost
         ├── MainActivity.kt      FragmentActivity: parses intents → LaunchTarget, setContent { FinioRoot }
         ├── di/AppContainer.kt   Manual DI + hydration, persistence, auto-lock, the foreground pass
+        ├── di/AppSync.kt        The one sync engine and what feeds it (triggers, worker, toast)
         ├── platform/            Android I/O behind small seams (all written before the UI)
         │   ├── storage/   JsonFileStore (atomic JSON files = web localStorage keys), DebouncedJsonWriter,
         │   │              VisualThemeStore, RecentsPrivacyStore
         │   ├── update/    UpdateChecker (GitHub releases)
-        │   ├── api/       FinioApi (OkHttp, typed endpoints)
+        │   ├── sync/      HttpSyncTransport, FileSyncStorage + KeystoreKeyCipher, SyncCoordinator (when to
+        │   │              run, backoff; no Android imports), status and record text, SyncWorker,
+        │   │              NetworkWatcher, SyncAvailability
+        │   ├── api/       FinioApi (OkHttp, typed endpoints, reports every 401), SessionRefresh
         │   ├── backup/    AutoBackup (+ policy, workers, scheduler, host contracts)
         │   ├── files/     BackupFolder (SAF), Documents, ShareExport, BackupRotation
         │   ├── lock/      BiometricUnlock, AppLifecycleWatcher, PickerPause, BackgroundedAtStore, SecureWindowEffect
@@ -94,6 +99,46 @@ android/
             ├── common/      Screen helpers (store access, money, header parts, guards, loaders, menus)
             └── screens/<feature>/<Name>Screen.kt   One file per web page
 ```
+
+---
+
+## Device sync
+
+Contract: [spec/sync.md](../spec/sync.md) and [spec/sync-ui.md](../spec/sync-ui.md) (strings verbatim).
+`core/sync` holds the engine; `:app` supplies its ports.
+
+- **Screens call `container.sync.flows` or `.coordinator`, never the engine**, so the status follows.
+  An engine call made from a screen goes through `coordinator.perform`. When one throws, the device may
+  already be linked: read `coordinator.state.on` again.
+- **One `SyncEngine` per process**, shared by the app and `SyncWorker` (unique `finio-sync`, 15 min,
+  needs a network, scheduled only while linked), so its mutex covers both. The worker waits for hydration.
+- **Files**: `finio-sync.json` and `finio-sync-key.json` are written atomically and have **no `.bak`**:
+  an older sync base would be worse than none. The key is sealed with a Keystore key (`finio-sync-key`);
+  one that can't be opened reads as no key, and sync asks for the passphrase. `finio-sync-server.json`
+  remembers whether the server has sync. None of it is in `Settings` or a backup.
+- **The ledger is saved at once** (`DebouncedJsonWriter.writeCurrent`), which reports failure; the engine
+  must not record as synced what isn't on disk. It also saves before every push: a row the server has
+  and the ledger lost would read as a deletion. The engine asks on every run, so `writeCurrent` writes
+  nothing when that same state is already on disk, and `FileSyncStorage` skips an unchanged sync file.
+- **`NetworkWatcher` needs `ACCESS_NETWORK_STATE`** (declared in the manifest) to sync when the network
+  returns.
+- **A process a worker started has had no screen.** `SyncCoordinator` counts its first `onVisible` as a
+  return, so opening the app syncs at once.
+- **No automatic run before onboarding is done** (web `ready()`). Turning sync off cancels the requests
+  in the air first, so it never waits out a hung network.
+- **Dialogs** live in `SyncFlows` (so they survive a lock) and are drawn by `SyncDialogs()` in FinioRoot,
+  in the shell and onboarding branches. While one is open no automatic run starts.
+- **Anything that replaces the ledger** (reset, replace import, undo import) goes through
+  `flows.whereToApply { }`.
+- **Restoring an old cloud backup keeps the backup passphrase** while sync is on
+  (`takesOnBackupKey`); only `adoptCloudEncryption` switches it regardless.
+- **`PersistedBackupCrypto.passphraseChanged`** (changed on another device) hides the cached backup key
+  until the new passphrase is entered.
+- A run with no sync file or key makes no request. With sync never turned on, the app asks only
+  `/capabilities` by itself (the Cloud account page and the onboarding name step); `GET /sync` follows only
+  when the user asks for something that needs it (turning sync on, getting synced data, deleting the account).
+- `LocalBackendSyncTest` runs two devices against the local backend:
+  `FINIO_LIVE_SYNC=1 ./gradlew :app:testDebugUnitTest --tests '*LocalBackendSyncTest' --rerun`.
 
 ---
 
@@ -130,11 +175,15 @@ android/
 - **Stopped backups** show a band on Home: the pure `backupWarning()` (`AutoBackupPolicy.kt`) covers an
   expired login, a missing backup folder and seven days without a finished backup. It only speaks up
   for kinds of backup the user turned on.
+- **Session renewal** (web `useSessionRefresh`): `onForeground` calls `refreshSessionIfDue`, locked or
+  not. Workers never do, so a phone nobody opens is signed out in time.
 - **The foreground pass** (web `Layout.tsx` effects, same order): `processRecurring` (Undo toast) →
   `processMaturities` (toast) → `captureNetWorthSnapshots` → `refreshReminders()` → update check →
   cloud + local auto backups → the daily unlock prompt. Runs on cold start **and** on every return to the foreground, but only once the
   gates are down (hydrated, unlocked, onboarded) — on the web it lives in `Layout`, which only
-  mounts behind them. It also runs when the day changes while the app is open (`AppContainer.today`,
+  mounts behind them. A worker starts the process too, and the pass runs there as well, **except with sync
+  on** (`screenReady`, `AutoBackupPolicy.kt`): then it waits for the screen, so nothing is posted before the
+  other devices have been heard from. It also runs when the day changes while the app is open (`AppContainer.today`,
   driven by a clock receiver registered only in the foreground).
 - **Daily unlock prompt** (web `BackupUnlockPrompt`): the backup key is memory-only, so every process
   start is locked and the silent upload skips. `AppContainer.maybePromptBackupUnlock()` runs at the end
@@ -222,7 +271,9 @@ opening, so the keyboard never pops back when their popup closes.
 (`Routes.Settings` — names collide with core types). The web's `location.state` payloads are route
 args (`Routes.VerifyOtp(email)`). Edit routes are already
 wrapped in `EditGuard` by the NavHost (a stale id replaces itself with the list, checked once at
-entry) — a screen that deletes its own entity just calls `nav.back()`.
+entry) — a screen that deletes its own entity just calls `nav.back()`. A sync can delete the row under
+an open edit form, so a form decides edit or add from the route id, never from whether the row is found,
+and on save checks `isEditOfDeleted()` (core `util/Validation.kt`) so the deleted row isn't made again.
 
 **Toasts.** `toast.success("Saved")`, `toast.error(getErrorMessage(e, "Something went wrong"))` (global, Sonner-like, from
 `ui/components/FinioToast.kt`). Every destructive or automatic change offers Undo:
@@ -266,6 +317,7 @@ used first with the rest behind "More"; pass them core `frequentCategoryIds` / `
 | `autoBackupIfNeeded` / local download backups     | `AutoBackup` + `CloudAutoBackupWorker` / `LocalAutoBackupWorker` into a SAF folder            |
 | `CloudConflictDialog`, `safetyCopy.ts`, `applyImport` | `AppContainer.cloudConflict` + `CloudConflictDialog`; `applyImport`/`undoLastImport` on `AppContainer`, copy in `finio-before-import.json` |
 | `financeStorage.ts` (two windows, full storage)  | Not needed: one process, one file                                                            |
+| `syncDb.ts`, `syncTransport.ts`, `sync/controller.ts` | `FileSyncStorage`, `HttpSyncTransport`, `SyncCoordinator`                               |
 | File System Access API folder                    | Storage Access Framework tree URI (`BackupFolder`)                                           |
 | `<input type=file>` / downloads                  | `Documents` (SAF open/create) / `ShareExport` (FileProvider share sheet)                     |
 | Sonner `<Toaster>`                               | `toast` + `FinioToastHost` (root of FinioRoot)                                               |

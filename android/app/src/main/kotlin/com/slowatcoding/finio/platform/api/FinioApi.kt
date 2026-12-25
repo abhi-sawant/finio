@@ -19,7 +19,7 @@ import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
 /*
- * Port of web/src/services/api.ts — the optional cloud-backup API. Same 14 endpoints, same
+ * Port of web/src/services/api.ts — the optional cloud-backup API. Same 15 endpoints, same
  * request bodies, same error semantics:
  *
  *  - a non-2xx response throws [ApiException] whose message is the body's `error` string when
@@ -80,6 +80,8 @@ private data class PasswordBody(val password: String)
 class FinioApi(
     baseUrl: String = BuildConfig.API_URL,
     private val client: OkHttpClient = defaultClient(),
+    /** Told the token the server turned down with a 401, as the web's `apiFetch` marks it. */
+    private val onUnauthorized: (String) -> Unit = {},
 ) {
     private val baseUrl = baseUrl.trimEnd('/')
 
@@ -109,6 +111,10 @@ class FinioApi(
             "/auth/reset-password",
             encode(ResetPasswordBody.serializer(), ResetPasswordBody(email, otp, password)),
         )
+
+    /** A new token for a session in use. 404 on a server from before it. */
+    suspend fun refreshSession(token: String): LoginResult =
+        decode(LoginResult.serializer(), apiFetch("/auth/refresh", "POST", token, "{}"))
 
     // ---- backups -----------------------------------------------------------------------------
 
@@ -164,6 +170,7 @@ class FinioApi(
 
         client.newCall(builder.build()).execute().use { res ->
             val text = res.body.string()
+            if (res.code == 401 && !token.isNullOrEmpty()) onUnauthorized(token)
             interpretResponse(res.code, res.isSuccessful, text)
         }
     }

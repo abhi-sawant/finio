@@ -29,6 +29,7 @@ import com.slowatcoding.finio.core.store.PersistedAppLock
 import com.slowatcoding.finio.core.store.PersistedAuth
 import com.slowatcoding.finio.core.store.PersistedUnhidePin
 import com.slowatcoding.finio.core.store.UnhidePinState
+import com.slowatcoding.finio.core.sync.storeLedger
 import com.slowatcoding.finio.core.store.isUnhideProtected
 import com.slowatcoding.finio.core.store.PersistedBackupCrypto
 import com.slowatcoding.finio.core.store.decodePersisted
@@ -40,6 +41,10 @@ import com.slowatcoding.finio.core.format.todayKey
 import com.slowatcoding.finio.core.util.getErrorMessage
 import com.slowatcoding.finio.platform.api.ApiException
 import com.slowatcoding.finio.platform.backup.AutoBackup
+import com.slowatcoding.finio.platform.api.refreshSessionIfDue
+import com.slowatcoding.finio.platform.backup.foregroundPassDue
+import com.slowatcoding.finio.platform.backup.screenReadiness
+import com.slowatcoding.finio.platform.backup.screenReady
 import com.slowatcoding.finio.platform.backup.shouldPromptForBackupUnlock
 import com.slowatcoding.finio.platform.backup.AutoBackupScheduler
 import com.slowatcoding.finio.platform.backup.BackupDataSource
@@ -93,6 +98,9 @@ import android.content.Intent
 import android.content.Context
 import android.content.BroadcastReceiver
 
+/** The copy behind "Undo last import" could not be written, so nothing was replaced. */
+class SafetyCopyException(message: String) : Exception(message)
+
 /** How long edits must pause before the reminders are rebuilt. */
 private const val REMINDER_SYNC_DELAY_MS = 1_000L
 
@@ -120,7 +128,8 @@ private const val WIDGET_SYNC_DELAY_MS = 500L
  *    from the background, but only once the gates have lifted (hydrated, unlocked, onboarded) —
  *    on the web it lives in `Layout`, which only mounts behind those gates, and running it under
  *    the lock screen would put an amount-bearing toast over it.
- *    It also runs when the day changes while the app is open.
+ *    It also runs when the day changes while the app is open. A process a worker started runs it too,
+ *    except with sync on: there it waits for the screen ([screenReady]).
  *  - **Reminders** are rebuilt shortly after every change to the data they are made from, so one
  *    never announces something already done.
  *  - **Launch targets** — a share, shortcut or notification click is parked in
@@ -212,7 +221,23 @@ class AppContainer(private val app: Application) {
     )
 
     /** The optional PHP backend. */
-    val api = FinioApi()
+    val api = FinioApi(onUnauthorized = { auth.markSessionExpired(it) })
+
+    // ---- Sync between devices ---------------------------------------------------------------
+
+    /** Lazy: it needs the safety-copy file declared below. */
+    val sync: AppSync by lazy { AppSync(app, this, storeLedger(financeStore, ::keepSafetyCopy, ::saveLedgerNow)) }
+
+    private suspend fun keepSafetyCopy() = withContext(Dispatchers.IO) {
+        try {
+            safetyCopyFile.writeText(encodePersisted(financeStore.current))
+        } catch (_: java.io.IOException) {
+            throw SafetyCopyException("Couldn't save a copy of your current data, so nothing was changed")
+        }
+    }
+
+    /** Nothing is written when the ledger is already on disk: sync asks on every run, mostly for nothing. */
+    private suspend fun saveLedgerNow(): Boolean = financeWriter.writeCurrent({ financeStore.current }, ::encodePersisted)
 
     // ---- Launch targets ---------------------------------------------------------------------
 
@@ -274,6 +299,7 @@ class AppContainer(private val app: Application) {
         watchForWidgetChanges()
         AppLifecycleWatcher(onBackground = ::onBackground, onForeground = ::onForeground).install()
         watchGatesForForegroundPass()
+        sync.start()
     }
 
     /** Suspend until the finance store has hydrated (workers may start before it has). */
@@ -317,6 +343,8 @@ class AppContainer(private val app: Application) {
     // ---- Lifecycle (web useAutoLock + Layout's visibility listener) -------------------------
 
     private fun onBackground() {
+        _onScreen.value = false
+        sync.coordinator.onHidden()
         if (unhidePin.current.config?.autoHideOnExit == true) setAmountsHidden(true)
         val lockState = appLock.current
         val config = lockState.config
@@ -350,6 +378,9 @@ class AppContainer(private val app: Application) {
     }
 
     private fun onForeground() {
+        // Opening the app is use, locked or not, so it renews the cloud session. Nothing waits for it,
+        // and the workers never do it: a phone nobody opens should still be signed out in time.
+        scope.launch { refreshSessionIfDue(auth) { api.refreshSession(it) } }
         updateToday()
         watchClock(true)
         val lockState = appLock.current
@@ -364,9 +395,16 @@ class AppContainer(private val app: Application) {
             appLock.lock()
         }
         foregroundPassPending.value = true
+        _onScreen.value = true
+        sync.coordinator.onVisible()
     }
 
     // ---- The foreground pass (web Layout.tsx effects) ---------------------------------------
+
+    private val _onScreen = MutableStateFlow(false)
+
+    /** True while the app is in the foreground. */
+    val onScreen: StateFlow<Boolean> = _onScreen.asStateFlow()
 
     /** True from process start and after every return to the foreground, until the pass runs. */
     private val foregroundPassPending = MutableStateFlow(true)
@@ -377,9 +415,12 @@ class AppContainer(private val app: Application) {
                 financeStore.isHydrated,
                 appLock.state.map { it.isReady && !it.isLocked }.distinctUntilChanged(),
                 financeStore.state.map { it.settings.onboardedAt != null }.distinctUntilChanged(),
+                screenReadiness(onScreen, financeStore.state.map { it.syncLink != null }.distinctUntilChanged()),
                 foregroundPassPending,
-            ) { hydrated, unlocked, onboarded, pending -> hydrated && unlocked && onboarded && pending }
-                .filter { it }
+                ::foregroundPassDue,
+            )
+                // Asked again of the values as they are: the ledger's link can reach the flow after `hydrated` does.
+                .filter { it && screenReady(onScreen.value, financeStore.current.syncLink != null) }
                 .collect {
                     foregroundPassPending.value = false
                     runForegroundPass()
@@ -388,6 +429,27 @@ class AppContainer(private val app: Application) {
     }
 
     private fun runForegroundPass() {
+        runDueWork()
+
+        checkForUpdate()
+
+        AutoBackupScheduler.ensureScheduled(app)
+        autoCloudBackup()
+        scope.launch { runCatching { autoLocalBackup() } }
+        maybePromptBackupUnlock()
+    }
+
+    /**
+     * Sync brought something in, which may make something due (web `afterChange`). Only with the app on
+     * screen and open: it posts and says so. Otherwise the next foreground pass does it.
+     */
+    fun runDueWorkIfOnScreen() {
+        val lock = appLock.current
+        if (onScreen.value && lock.isReady && !lock.isLocked && financeStore.current.settings.onboardedAt != null) runDueWork()
+    }
+
+    /** Everything that falls due with time (web `runDueWork`). Safe to repeat. */
+    private fun runDueWork() {
         // Recurring rules post silently; the Undo toast doubles as the "recurring inbox".
         val generated = financeStore.processRecurring()
         if (generated.isNotEmpty()) {
@@ -421,13 +483,6 @@ class AppContainer(private val app: Application) {
         financeStore.captureNetWorthSnapshots()
 
         scope.launch { refreshReminders() }
-
-        checkForUpdate()
-
-        AutoBackupScheduler.ensureScheduled(app)
-        autoCloudBackup()
-        scope.launch { runCatching { autoLocalBackup() } }
-        maybePromptBackupUnlock()
     }
 
     /** The daily file backup, if it is due. Also run as soon as a folder is chosen. */
@@ -453,6 +508,9 @@ class AppContainer(private val app: Application) {
 
     // ---- Import, with a way back (web `applyImport` / `undoLastImport`) -----------------------
 
+    /** The account the last fetched cloud backup belongs to. */
+    var cloudBackupOwner: Int? = null
+
     private val safetyCopyFile = JsonFileStore(dir, StoreFiles.SAFETY_COPY)
 
     /** When the copy behind "Undo last import" was made, or null when there is nothing to undo. */
@@ -471,12 +529,12 @@ class AppContainer(private val app: Application) {
                 try {
                     safetyCopyFile.writeText(encodePersisted(before))
                 } catch (_: java.io.IOException) {
-                    throw IllegalStateException("Couldn't save a copy of your current data, so nothing was changed")
+                    throw SafetyCopyException("Couldn't save a copy of your current data, so nothing was changed")
                 }
             }
         }
         financeStore.importData(data, mode)
-        if (fromCloud) auth.markCloudLinked()
+        if (fromCloud) auth.markCloudLinked(cloudBackupOwner)
         // The pending reminder schedule points at the budgets and rules that were just replaced.
         refreshReminders()
     }
@@ -528,6 +586,8 @@ class AppContainer(private val app: Application) {
      */
     private fun maybePromptBackupUnlock() {
         scope.launch {
+            // Never over a sync dialog.
+            if (sync.flows.dialog.value != null) return@launch
             val crypto = backupCrypto.current
             val config = crypto.config
             val login = auth.current
@@ -544,7 +604,9 @@ class AppContainer(private val app: Application) {
             if (!show) return@launch
             // Stamped when shown, not when answered: dismissing must not bring it back until tomorrow.
             backupCrypto.setLastUnlockPromptDate(todayKey())
-            _backupUnlockPrompt.value = true
+            // Changed on another device: the old passphrase is not what to ask for.
+            if (backupCrypto.current.passphraseChanged) sync.flows.enterNewPassphrase(thenBackUp = true)
+            else _backupUnlockPrompt.value = true
         }
     }
 
@@ -746,7 +808,9 @@ class AppContainer(private val app: Application) {
 
         override suspend fun lastBackupAt(): String? = auth.current.lastBackupAt
 
-        override suspend fun setLastBackupAt(iso: String) = auth.setLastBackupAt(iso)
+        override suspend fun userId(): Int? = auth.current.takeIf { it.isSignedIn }?.user?.id
+
+        override suspend fun setLastBackupAt(userId: Int?, iso: String) = auth.setLastBackupAt(userId, iso)
 
         override suspend fun isCloudLinked(): Boolean = auth.current.cloudLinked
 
@@ -758,7 +822,7 @@ class AppContainer(private val app: Application) {
 
         override suspend fun isSessionExpired(): Boolean = auth.current.sessionExpired
 
-        override suspend fun markSessionExpired() = auth.markSessionExpired()
+        override suspend fun markSessionExpired(token: String) = auth.markSessionExpired(token)
 
         override suspend fun encryption(): CloudEncryption {
             val config = backupCrypto.current.config

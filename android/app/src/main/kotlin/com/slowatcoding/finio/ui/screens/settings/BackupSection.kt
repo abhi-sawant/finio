@@ -84,6 +84,7 @@ import com.slowatcoding.finio.ui.components.toast
 import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
+import com.slowatcoding.finio.ui.screens.sync.SyncDialog
 import com.slowatcoding.finio.ui.theme.FinioShapes
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
@@ -136,8 +137,14 @@ fun BackupSection(nav: FinioNavigator) {
 
     val cryptoConfig = crypto.config
     val cryptoEnabled = cryptoConfig?.enabled == true
+    // Changed on another device (sync said so): the old passphrase is not the one to ask for.
+    val passphraseChanged = cryptoEnabled && crypto.passphraseChanged
     // Enabled, but the in-memory key hasn't been (re-)entered this session.
-    val cryptoLocked = cryptoEnabled && crypto.sessionKeySalt != cryptoConfig?.salt
+    val cryptoLocked = cryptoEnabled && (passphraseChanged || crypto.sessionKeySalt != cryptoConfig?.salt)
+    val sync = container.sync
+    val syncState by sync.coordinator.state.collectAsStateWithLifecycle()
+    val syncOn = token != null && syncState.on
+    LaunchedEffect(token) { if (token != null) sync.coordinator.refresh() }
 
     var cryptoDialog by remember { mutableStateOf<CryptoDialogKind?>(null) }
     var cryptoPhase by remember { mutableStateOf(CryptoPhase.Enter) }
@@ -191,13 +198,15 @@ fun BackupSection(nav: FinioNavigator) {
                 confirmLabel = "Undo import",
             )
             if (!confirmed) return@launch
-            try {
-                container.undoLastImport()
-                toast.success("Import undone")
-            } catch (e: Exception) {
-                toast.error(getErrorMessage(e, "Couldn't undo the import"))
+            sync.flows.whereToApply {
+                try {
+                    container.undoLastImport()
+                    toast.success("Import undone")
+                } catch (e: Exception) {
+                    toast.error(getErrorMessage(e, "Couldn't undo the import"))
+                }
+                undoFrom = container.safetyCopySavedAt()
             }
-            undoFrom = container.safetyCopySavedAt()
         }
     }
 
@@ -223,20 +232,26 @@ fun BackupSection(nav: FinioNavigator) {
                 confirmLabel = "Reset everything",
             )
             if (confirmed) {
-                store.resetToDefaults()
-                // "Erased" has to include the copy kept for undoing an import.
-                container.clearSafetyCopy()
-                undoFrom = null
-                // The reminder schedule and fired ledger live outside the store — without this a
-                // reminder would fire for a budget that no longer exists.
-                container.disableReminders()
-                container.refreshReminders()
-                toast.success("Reset complete")
+                sync.flows.whereToApply {
+                    store.resetToDefaults()
+                    // "Erased" has to include the copy kept for undoing an import.
+                    container.clearSafetyCopy()
+                    undoFrom = null
+                    // The reminder schedule and fired ledger live outside the store — without this a
+                    // reminder would fire for a budget that no longer exists.
+                    container.disableReminders()
+                    container.refreshReminders()
+                    toast.success("Reset complete")
+                }
             }
         }
     }
 
     fun openCryptoDialog(which: CryptoDialogKind) {
+        // Whatever would ask for the old passphrase asks for the new one instead.
+        if (passphraseChanged && which != CryptoDialogKind.Set) return sync.flows.enterNewPassphrase()
+        if (syncOn && which == CryptoDialogKind.Set) return sync.flows.open(SyncDialog.BackupWithSyncPassphrase)
+        if (syncOn && which == CryptoDialogKind.Change) return sync.flows.open(SyncDialog.ChangePassphrase)
         passphraseEntry = ""
         firstPassphrase = ""
         passphraseError = null
@@ -262,6 +277,7 @@ fun BackupSection(nav: FinioNavigator) {
     }
 
     fun handleCloudBackup() {
+        if (passphraseChanged) return sync.flows.enterNewPassphrase(thenBackUp = true)
         if (cryptoLocked) {
             openCryptoDialog(CryptoDialogKind.Unlock)
             return
@@ -523,7 +539,8 @@ fun BackupSection(nav: FinioNavigator) {
                     SettingsRow(
                         LucideIcons.LockKeyhole,
                         "Cloud backup locked",
-                        subtitle = "Tap to enter your passphrase and resume automatic backups",
+                        subtitle = if (passphraseChanged) "Your passphrase was changed on another device. Enter the new one."
+                        else "Tap to enter your passphrase and resume automatic backups",
                         tone = RowTone.Warning,
                         onClick = { openCryptoDialog(CryptoDialogKind.Unlock) },
                     )
@@ -633,7 +650,7 @@ fun BackupSection(nav: FinioNavigator) {
             description = when {
                 dialog == CryptoDialogKind.Disable ->
                     "Enter your current passphrase to turn off encryption. Future backups will be plaintext; existing " +
-                        "encrypted backups still need this passphrase to restore."
+                        "encrypted backups still need this passphrase to restore." + if (syncOn) " Sync stays encrypted." else ""
                 dialog == CryptoDialogKind.Unlock ->
                     "Enter your backup passphrase to resume automatic cloud backups for this session."
                 cryptoPhase == CryptoPhase.Current -> "Enter your current passphrase first."
@@ -841,9 +858,9 @@ internal fun ImportPreviewDialog(
     var busy by remember { mutableStateOf(false) }
     fun runImport(mode: ImportMode) {
         if (busy) return
-        busy = true
-        // The container's scope: leaving the screen must not stop an import half-way.
-        container.scope.launch {
+        val import: suspend () -> Unit = import@{
+            if (busy) return@import
+            busy = true
             try {
                 container.applyImport(p.validated.data, mode, p.fromCloud)
                 toast.success(
@@ -861,6 +878,10 @@ internal fun ImportPreviewDialog(
                 busy = false
             }
         }
+        // Replacing also reaches the other devices when sync is on; merging only adds. The
+        // container's scope either way: leaving the screen must not stop an import half-way.
+        if (mode == ImportMode.Replace) container.sync.flows.whereToApply(import)
+        else container.scope.launch { import() }
     }
 
     val colors = FinioTheme.colors

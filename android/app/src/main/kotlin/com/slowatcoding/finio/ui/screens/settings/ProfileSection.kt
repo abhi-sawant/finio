@@ -44,6 +44,7 @@ import com.slowatcoding.finio.core.period.periodRange
 import com.slowatcoding.finio.core.util.MAX_NAME_LENGTH
 import com.slowatcoding.finio.core.util.cleanText
 import com.slowatcoding.finio.core.util.stripLeading
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.slowatcoding.finio.di.appContainer
 import com.slowatcoding.finio.platform.api.UpdateProfileRequest
 import com.slowatcoding.finio.ui.common.collectFinanceState
@@ -67,6 +68,8 @@ private val themes = listOf(
     SelectOption(Theme.Dark, "Dark"),
 )
 
+private const val SYNCED_SETTING = "Applies to every synced device."
+
 private fun weekStartName(day: Int) = if (day == 0) "Sunday" else "Monday"
 
 private val monthStartDays = (MIN_MONTH_START_DAY..MAX_MONTH_START_DAY).toList()
@@ -78,6 +81,8 @@ private val monthStartDays = (MIN_MONTH_START_DAY..MAX_MONTH_START_DAY).toList()
 @Composable
 fun ProfileSection() {
     val container = appContainer()
+    val sync by container.sync.coordinator.state.collectAsStateWithLifecycle()
+    val syncOn = sync.on
     val store = financeStore()
     val state by collectFinanceState()
     val settings = state.settings
@@ -106,7 +111,7 @@ fun ProfileSection() {
         scope.launch {
             try {
                 val res = container.api.updateProfile(token, UpdateProfileRequest(name = trimmed))
-                container.auth.setAuth(res.token, res.user.toStoreUser())
+                container.auth.applyProfileUpdate(token, res.token, res.user.toStoreUser(), newPassword = false)
             } catch (_: Exception) {
                 // local save succeeded; backend sync failed silently
             }
@@ -187,7 +192,8 @@ fun ProfileSection() {
         FinioDivider()
         SwitchField(
             title = "Transactions only",
-            description = "Record income and spending without tracking account balances. Turning it off asks for your current balances",
+            description = "Record income and spending without tracking account balances. Turning it off asks for your current balances" +
+                if (syncOn) "\n$SYNCED_SETTING" else "",
             checked = settings.trackingMode == TrackingMode.Transactions,
             onCheckedChange = { on ->
                 if (on) store.updateSettings { it.copy(trackingMode = TrackingMode.Transactions) }
@@ -199,7 +205,12 @@ fun ProfileSection() {
             modifier = Modifier.padding(16.dp),
         )
         FinioDivider()
-        SettingsValueRow(LucideIcons.CalendarRange, "Month starts on", subtitle = "Current cycle: $currentCycleLabel") {
+        SettingsValueRow(
+            LucideIcons.CalendarRange,
+            "Month starts on",
+            subtitle = "Current cycle: $currentCycleLabel" + if (syncOn) "\n$SYNCED_SETTING" else "",
+            wrapSubtitle = syncOn,
+        ) {
             // A grid beats a 28-item dropdown here — every day is one tap away.
             PillButton(
                 formatOrdinal(monthStartDay),
@@ -208,7 +219,12 @@ fun ProfileSection() {
             )
         }
         FinioDivider()
-        SettingsValueRow(LucideIcons.CalendarDays, "Week starts on", subtitle = "Used by calendars and weekly budgets") {
+        SettingsValueRow(
+            LucideIcons.CalendarDays,
+            "Week starts on",
+            subtitle = "Used by calendars and weekly budgets" + if (syncOn) "\n$SYNCED_SETTING" else "",
+            wrapSubtitle = syncOn,
+        ) {
             PillButton(
                 weekStartName(weekStartsOn),
                 onClick = { showWeekStartPicker = true },

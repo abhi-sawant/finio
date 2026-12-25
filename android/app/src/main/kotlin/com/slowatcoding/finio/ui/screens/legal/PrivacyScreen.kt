@@ -17,7 +17,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
         nav,
         "Privacy Policy",
         AnnotatedString(
-            "Last updated: 22 December 2026. This policy covers the hosted Finio app and the optional cloud backup " +
+            "Last updated: 25 December 2026. This policy covers the hosted Finio app and the optional cloud backup " +
                 "service. If you are using a self-hosted deployment, the person or organization operating that server " +
                 "— not us — controls your data; ask them for their policy.",
         ),
@@ -33,7 +33,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
         }
 
         LegalSection("2. What we collect if you create a cloud account") {
-            LegalParagraph("Cloud backup is optional. If you register for one, we collect:")
+            LegalParagraph("Cloud backup and sync are optional. If you register for them, we collect:")
             LegalList(
                 "Your name and email address, to create and identify your account.",
                 "A one-time password (OTP) sent to your email to verify it and to support password resets.",
@@ -42,6 +42,9 @@ fun PrivacyScreen(nav: FinioNavigator) {
                     "encrypted envelope and cannot read its contents. If you leave encryption off, the backup is your " +
                     "finance data in plain JSON, and our server operators can technically access it — treat that " +
                     "setting as a real trust decision.",
+                "Sync data. If you turn on sync, each record is encrypted on your device before it is sent, and we " +
+                    "cannot read it. We can see how many encrypted records there are, their size and when they change. " +
+                    "We also keep your sync key, locked with your passphrase, which we never receive.",
             )
         }
 
@@ -61,7 +64,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
         LegalSection("4. Why we process this data") {
             LegalParagraph(
                 "We process account and backup data to provide the service you asked for: creating your account, " +
-                    "authenticating you, and storing and restoring your backups. We don't rely on this data for " +
+                    "authenticating you, and storing, restoring and syncing your data. We don't rely on this data for " +
                     "marketing or send you anything beyond transactional emails (OTPs, password resets, and " +
                     "account-related notices).",
             )
@@ -74,7 +77,11 @@ fun PrivacyScreen(nav: FinioNavigator) {
                     "window) and older backups are deleted automatically. OTP and password-reset codes expire within " +
                     "minutes and are not reused.",
             )
-            LegalParagraph("Deleting your account immediately and permanently deletes every backup tied to it.")
+            LegalParagraph(
+                "Synced data is kept until you delete your account. Reset sync replaces it. Turning sync off on a " +
+                    "device does not delete it. The marks left by deleted records are kept for at least 180 days and removed at a later sync.",
+            )
+            LegalParagraph("Deleting your account immediately and permanently deletes every backup and all synced data tied to it.")
         }
 
         LegalSection("6. Your rights") {
@@ -94,7 +101,8 @@ fun PrivacyScreen(nav: FinioNavigator) {
                     appendStrong("Erasure")
                     append(
                         " — delete your cloud account from Settings; this immediately deletes your account record and " +
-                            "every backup on the server. Deleting the app or its data removes everything stored locally.",
+                            "every backup and all synced data on the server. Deleting the app or its data removes " +
+                            "everything stored locally.",
                     )
                 },
                 buildAnnotatedString {
@@ -103,7 +111,7 @@ fun PrivacyScreen(nav: FinioNavigator) {
                 },
                 buildAnnotatedString {
                     appendStrong("Objection / restriction")
-                    append(" — stop using cloud backup at any time; the app keeps working fully offline.")
+                    append(" — stop using cloud backup or sync at any time; the app keeps working fully offline.")
                 },
                 AnnotatedString("You also have the right to lodge a complaint with your local data protection supervisory authority."),
             )
@@ -111,10 +119,15 @@ fun PrivacyScreen(nav: FinioNavigator) {
 
         LegalSection("7. Security") {
             LegalParagraph(
-                "Passwords are hashed with bcrypt, authentication uses short-lived signed tokens (JWT), and cloud " +
-                    "backups can be end-to-end encrypted with a passphrase only you know — we never see it and cannot " +
+                "Passwords are hashed with bcrypt and authentication uses signed tokens (JWT). A sign-in is renewed " +
+                    "while you use the app and ends after about six months (185 days) without use; changing or resetting " +
+                    "your password, or deleting your account, ends every earlier sign-in at once. Cloud backups can be end-to-end encrypted with a passphrase only you know — we never see it and cannot " +
                     "recover it if you lose it. No screen lock or encryption feature makes the app immune to a " +
                     "compromised device; it reduces risk, it doesn't eliminate it.",
+            )
+            LegalParagraph(
+                "Sync is always end-to-end encrypted. A device with sync on keeps the key, so it can sync without " +
+                    "asking; the passphrase itself is never stored.",
             )
         }
 

@@ -41,3 +41,20 @@ export function isRangeInverted(from: string, to: string): boolean {
 export function firstFreeScope(candidates: string[], used: Set<string>): string | null {
   return candidates.find((c) => !used.has(c)) ?? null;
 }
+
+export const DELETED_ELSEWHERE = 'This was deleted elsewhere, so nothing was saved';
+
+/**
+ * An edit form whose row has gone since it opened (a sync, another window). Saving it as new would
+ * bring back what was deleted.
+ */
+export function isEditOfDeleted(routeId: string | undefined, row: unknown): boolean {
+  return !!routeId && !row;
+}
+
+/** What the app calls the user: what they typed, else their cloud account's name, else "there". */
+export function greetingName(typed: string, accountName?: string | null): string {
+  return (
+    cleanText(typed, MAX_NAME_LENGTH) || cleanText(accountName ?? '', MAX_NAME_LENGTH) || 'there'
+  );
+}

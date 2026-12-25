@@ -25,6 +25,9 @@ import { StorageFullDialog } from '@/components/StorageFullDialog';
 import { useReminderSync } from '@/hooks/useReminderSync';
 import { useStoreSync } from '@/hooks/useStoreSync';
 import { useUpdatePrompt } from '@/hooks/useUpdatePrompt';
+import { useSync } from '@/hooks/useSync';
+import { useSessionRefresh } from '@/hooks/useSessionRefresh';
+import { SyncDialogs } from '@/components/sync/SyncDialogs';
 
 const Onboarding = lazy(() =>
   import('@/components/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })),
@@ -251,6 +254,7 @@ function AppShell() {
       <BackupUnlockPrompt />
       <CloudConflictDialog />
       <StorageFullDialog />
+      <SyncDialogs />
       <Toaster
         // Above the bottom bar and the + (or a form's save bar), never over a page's title.
         position="bottom-center"
@@ -283,6 +287,8 @@ export default function App() {
   useAutoHide();
   useStoreSync();
   useReminderSync();
+  useSync();
+  useSessionRefresh();
   useUpdatePrompt();
   return (
     <ErrorBoundary>

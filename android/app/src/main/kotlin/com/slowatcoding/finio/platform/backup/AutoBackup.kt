@@ -81,6 +81,10 @@ object AutoBackup {
             if (e.status == 404) null else throw e
         }
 
+    /** An upload that outlived its sign-in must not send, or ask about, anything. */
+    private suspend fun assertSameAccount(session: CloudBackupSession, userId: Int?) =
+        check(session.userId() == userId) { "The signed-in account changed. Nothing was uploaded." }
+
     /**
      * Two uploads must never happen silently: a device's first one over a backup it has never seen
      * (a new phone would replace the real data with an almost empty app), and a readable one to an
@@ -92,6 +96,7 @@ object AutoBackup {
         token: String,
         replaceCloud: Boolean,
     ) {
+        val userId = session.userId()
         // `lastBackupAt` alone means a device that was backing up before `cloudLinked` existed.
         val firstUpload = !replaceCloud && !session.isCloudLinked() && session.lastBackupAt() == null
         val plaintext = session.encryption() == CloudEncryption.Off
@@ -104,18 +109,19 @@ object AutoBackup {
             cloudSalt != null && cloudSalt != session.plaintextOverSalt() -> CloudConflictKind.Encrypted
             else -> return
         }
+        assertSameAccount(session, userId)
         session.onCloudConflict(CloudConflict(kind, replaceCloud))
         throw CloudConflictError(kind)
     }
 
-    /** Runs [block], flagging the login as gone if the server answers 401. */
-    private suspend fun <T> flaggingExpiry(session: CloudBackupSession, block: suspend () -> T): T =
+    /** Runs [block], flagging the login as gone if the server answers 401 to [token]. */
+    private suspend fun <T> flaggingExpiry(session: CloudBackupSession, token: String, block: suspend () -> T): T =
         try {
             block()
         } catch (e: ApiException) {
             // A 401 means the login is gone (expired, or revoked by a password change). Flag it so
             // backups don't keep failing silently — the UI and the worker both surface it.
-            if (e.status == 401) session.markSessionExpired()
+            if (e.status == 401) session.markSessionExpired(token)
             throw e
         }
 
@@ -133,8 +139,9 @@ object AutoBackup {
         now: Instant = Instant.now(),
         replaceCloud: Boolean = false,
     ): String {
+        val userId = session.userId()
         val token = session.token() ?: throw IllegalStateException("Not signed in")
-        flaggingExpiry(session) { assertUploadIsSafe(session, api, token, replaceCloud) }
+        flaggingExpiry(session, token) { assertUploadIsSafe(session, api, token, replaceCloud) }
         val payload = source.payload()
         val body: String = when (val enc = session.encryption()) {
             CloudEncryption.Off -> Json.encodeToString(JsonObject.serializer(), payload)
@@ -146,9 +153,10 @@ object AutoBackup {
                 EnvelopeJson.encodeToString(BackupEnvelope.serializer(), envelope)
             }
         }
-        flaggingExpiry(session) { api.uploadBackup(token, body) }
+        assertSameAccount(session, userId)
+        flaggingExpiry(session, token) { api.uploadBackup(token, body) }
         val stamp = now.toIso()
-        session.setLastBackupAt(stamp)
+        session.setLastBackupAt(userId, stamp)
         return stamp
     }
 
@@ -192,7 +200,7 @@ object AutoBackup {
             val lastBackupAt = session.lastBackupAt()
             if (token != null && !locked && !hasData && lastBackupAt == null && !session.isCloudLinked()) {
                 // Nothing to upload, but a new device that just signed in should be offered its backup.
-                flaggingExpiry(session) { assertUploadIsSafe(session, api, token, replaceCloud = false) }
+                flaggingExpiry(session, token) { assertUploadIsSafe(session, api, token, replaceCloud = false) }
             }
             val run = shouldRunCloudBackup(
                 hasToken = token != null,

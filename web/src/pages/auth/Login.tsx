@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router';
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useIsMounted } from '@/hooks/useIsMounted';
 import { getErrorMessage } from '@/utils/errors';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import { AuthShell } from './AuthShell';
 export default function Login() {
   const navigate = useNavigate();
   const setAuth = useAuthStore((s) => s.setAuth);
+  const isMounted = useIsMounted();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,6 +35,8 @@ export default function Login() {
     setLoading(true);
     try {
       const result = await api.login(email.trim(), password);
+      // Leaving the screen gave up on this sign-in.
+      if (!isMounted()) return;
       setAuth(result.token, result.user);
       toast.success('Logged in successfully');
       navigate('/', { replace: true });

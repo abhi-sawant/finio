@@ -676,3 +676,26 @@ fun transactionsToCsv(
     }
     return (listOf(header) + rows).joinToString("\n")
 }
+
+/**
+ * Reassigns a category + splits pair (a transaction's or a template's) off a deleted category to
+ * [fallbackId]. Two split entries landing on the same category merge (summing their amounts), and a
+ * merge that collapses to one entry folds back into a plain `categoryId`.
+ */
+fun reassignTransactionCategory(
+    categoryId: String,
+    splits: List<TransactionSplit>?,
+    deletedId: String,
+    fallbackId: String,
+): Pair<String, List<TransactionSplit>?> {
+    if (!splits.isNullOrEmpty()) {
+        val merged = LinkedHashMap<String, Double>()
+        for (split in splits) {
+            val id = if (split.categoryId == deletedId) fallbackId else split.categoryId
+            merged[id] = (merged[id] ?: 0.0) + split.amount
+        }
+        val next = merged.map { (id, amount) -> TransactionSplit(id, amount) }
+        return if (next.size == 1) next[0].categoryId to null else categoryId to next
+    }
+    return (if (categoryId == deletedId) fallbackId else categoryId) to splits
+}

@@ -40,10 +40,18 @@ function request_body(): array
 
 // ── JWT helpers ───────────────────────────────────────────────────────────────
 
+/**
+ * Days a session lasts without use. The apps renew their token through POST /auth/refresh, so this
+ * is the idle limit, not the age of a sign-in. 185 is six months at their longest (184 days) plus
+ * the day an app waits before it renews.
+ */
+const SESSION_IDLE_DAYS = 185;
+
 function jwt_create(int $userId, string $email, string $name, int $tokenVersion = 0): string
 {
-    $secret  = Config::get('jwt')['secret'];
-    $expiry  = Config::get('jwt')['access_expiry'];
+    $secret = Config::get('jwt')['secret'];
+    $days   = (int)Config::get('session_idle_days', SESSION_IDLE_DAYS);
+    $expiry = ($days > 0 ? $days : SESSION_IDLE_DAYS) * 24 * 60 * 60;
 
     $payload = [
         'iss'   => Config::get('app_url'),

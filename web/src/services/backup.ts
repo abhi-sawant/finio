@@ -1,5 +1,5 @@
 import { useFinanceStore } from '@/store/useFinanceStore';
-import { useAuthStore } from '@/store/useAuthStore';
+import { isSignedInAs, useAuthStore } from '@/store/useAuthStore';
 import { useBackupCryptoStore } from '@/store/useBackupCryptoStore';
 import { api, ApiError } from './api';
 import {
@@ -145,6 +145,11 @@ export async function exportLocalBackup(): Promise<void> {
   await saveLocalBackup(filename, JSON.stringify(data, null, 2), { allowPrompt: true });
 }
 
+function isPassphraseStale(): boolean {
+  const { config, passphraseStale } = useBackupCryptoStore.getState();
+  return !!config?.enabled && passphraseStale;
+}
+
 /** True when the cached session key can encrypt/decrypt for the currently configured salt. */
 function hasUsableSessionKey(salt: string): CryptoKey | null {
   const { sessionKey, sessionKeySalt } = useBackupCryptoStore.getState();
@@ -161,13 +166,20 @@ async function fetchLatestRaw(token: string): Promise<unknown> {
   }
 }
 
+/** An upload that outlived its sign-in must not send, or ask about, anything. */
+function assertSameAccount(userId: number | undefined): void {
+  if (!isSignedInAs(userId)) {
+    throw new Error('The signed-in account changed. Nothing was uploaded.');
+  }
+}
+
 /**
  * Two uploads must never happen silently: a device's first one over a backup it has never seen
  * (a new phone would replace the real data with an almost empty app), and a readable one to an
  * account whose backups another device encrypts. Any failure to check also stops the upload.
  */
 async function assertUploadIsSafe(token: string, replaceCloud: boolean): Promise<void> {
-  const { cloudLinked, lastBackupAt } = useAuthStore.getState();
+  const { user, cloudLinked, lastBackupAt } = useAuthStore.getState();
   const { config, plaintextOverSalt } = useBackupCryptoStore.getState();
   // `lastBackupAt` alone means a device that was backing up before `cloudLinked` existed.
   const firstUpload = !replaceCloud && !cloudLinked && !lastBackupAt;
@@ -183,14 +195,19 @@ async function assertUploadIsSafe(token: string, replaceCloud: boolean): Promise
     kind = 'encrypted';
   }
   if (!kind) return;
+  assertSameAccount(user?.id);
   useCloudConflictStore.setState({ kind, replaceCloud });
   throw new CloudConflictError(kind);
 }
 
+const STALE_PASSPHRASE =
+  'Cloud backup is locked — your passphrase was changed on another device. Enter the new one.';
+
 /** `replaceCloud`: the user has seen that the account holds a backup and chose this device's data. */
 export async function uploadBackup({ replaceCloud = false } = {}): Promise<string> {
-  const { token } = useAuthStore.getState();
+  const { token, user } = useAuthStore.getState();
   if (!token) throw new Error('Not signed in');
+  if (isPassphraseStale()) throw new Error(STALE_PASSPHRASE);
 
   await assertUploadIsSafe(token, replaceCloud);
 
@@ -207,13 +224,15 @@ export async function uploadBackup({ replaceCloud = false } = {}): Promise<strin
       iv,
       ciphertext,
     });
+    assertSameAccount(user?.id);
     await api.uploadBackup(token, envelope);
   } else {
+    assertSameAccount(user?.id);
     await api.uploadBackup(token, payload);
   }
 
   const now = new Date().toISOString();
-  useAuthStore.getState().setLastBackupAt(now);
+  useAuthStore.getState().setLastBackupAt(user?.id, now);
   return now;
 }
 
@@ -228,7 +247,12 @@ export async function uploadBackup({ replaceCloud = false } = {}): Promise<strin
  * restore self-healing: a new device has nothing local to go on but the passphrase and the
  * envelope it just fetched.
  */
-async function decodeBackupResponse(raw: unknown, passphrase?: string): Promise<unknown> {
+async function decodeBackupResponse(
+  raw: unknown,
+  owner: number | undefined,
+  passphrase?: string,
+  adopt = false,
+): Promise<unknown> {
   if (!isEncryptedEnvelope(raw)) return raw;
 
   const cached = hasUsableSessionKey(raw.salt);
@@ -247,11 +271,16 @@ async function decodeBackupResponse(raw: unknown, passphrase?: string): Promise<
     throw new Error('Incorrect passphrase');
   }
 
-  if (!cached) {
+  const current = useBackupCryptoStore.getState().config;
+  // With sync on there is one passphrase, and an old backup may still be under an earlier one:
+  // restoring it must not switch this device's backups back to that.
+  const takeOn = adopt || (useFinanceStore.getState().syncLink === null && !isPassphraseStale());
+  if (!cached && (takeOn || current?.salt === raw.salt)) {
+    const verifier = current?.salt === raw.salt ? null : await createVerifier(key);
+    // Another account may have signed in while this was decrypting: not its passphrase.
+    if (!isSignedInAs(owner)) throw new Error('The signed-in account changed. Try again.');
     useBackupCryptoStore.getState().setSessionKey(key, raw.salt);
-    const { config } = useBackupCryptoStore.getState();
-    if (!config || config.salt !== raw.salt) {
-      const verifier = await createVerifier(key);
+    if (verifier) {
       useBackupCryptoStore.getState().setConfig({
         enabled: true,
         salt: raw.salt,
@@ -266,6 +295,9 @@ async function decodeBackupResponse(raw: unknown, passphrase?: string): Promise<
   return plaintext;
 }
 
+/** The account the last fetched cloud backup belongs to. */
+let fetchedFor: number | undefined;
+
 /**
  * Downloads, decrypts and validates a cloud backup without applying it: the caller shows the
  * same preview as for a file, then calls `applyImport`. `date` null means the latest.
@@ -274,17 +306,38 @@ export async function fetchCloudBackup(
   date: string | null,
   passphrase?: string,
 ): Promise<ValidatedBackup> {
-  const { token } = useAuthStore.getState();
+  const { token, user } = useAuthStore.getState();
   if (!token) throw new Error('Not signed in');
+  fetchedFor = user?.id;
   const res = await (date === null ? api.getLatestBackup(token) : api.getBackup(token, date));
-  return validateBackup(await decodeBackupResponse(res, passphrase));
+  return validateBackup(await decodeBackupResponse(res, user?.id, passphrase));
 }
 
 /** Takes on the account's encryption (passphrase, salt, key) without touching local data. */
 export async function adoptCloudEncryption(passphrase: string): Promise<void> {
-  const { token } = useAuthStore.getState();
+  const { token, user } = useAuthStore.getState();
   if (!token) throw new Error('Not signed in');
-  await decodeBackupResponse(await fetchLatestRaw(token), passphrase);
+  await decodeBackupResponse(await fetchLatestRaw(token), user?.id, passphrase, true);
+}
+
+/** True when the account's newest backup is an encrypted one. */
+export async function isLatestBackupEncrypted(): Promise<boolean> {
+  const { token } = useAuthStore.getState();
+  if (!token) return false;
+  return isEncryptedEnvelope(await fetchLatestRaw(token));
+}
+
+/** The dates of the stored backups anyone with the server could read. */
+export async function readableBackupDates(): Promise<string[]> {
+  const { token } = useAuthStore.getState();
+  if (!token) return [];
+  const { backups } = await api.listBackups(token);
+  const dates: string[] = [];
+  for (const { backup_date } of backups) {
+    const raw = await api.getBackup(token, backup_date);
+    if (!isEncryptedEnvelope(raw)) dates.push(backup_date);
+  }
+  return dates;
 }
 
 /** Records that readable uploads are fine although the account's latest backup is encrypted. */
@@ -319,7 +372,7 @@ export async function applyImport(
     }
   }
   useFinanceStore.getState().importData(data, { mode });
-  if (fromCloud) useAuthStore.getState().markCloudLinked();
+  if (fromCloud) useAuthStore.getState().markCloudLinked(fetchedFor);
   // The pending schedule points at the budgets and rules that were just replaced.
   void refreshNotificationSchedule();
 }
@@ -426,6 +479,7 @@ export async function autoBackupIfNeeded(): Promise<void> {
   // pick this back up. Same best-effort spirit as autoLocalBackupIfNeeded's catch-all below.
   const { config: cryptoConfig } = useBackupCryptoStore.getState();
   if (cryptoConfig?.enabled && !hasUsableSessionKey(cryptoConfig.salt)) return;
+  if (isPassphraseStale()) return;
 
   if (!hasBackupData()) {
     // Nothing to upload, but a new device that just signed in should be offered its backup.

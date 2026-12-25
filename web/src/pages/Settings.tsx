@@ -12,6 +12,8 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useAppLockStore } from '@/store/useAppLockStore';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { formatShortDate } from '@/utils/formatters';
+import { useSyncStatus } from '@/hooks/useSyncStatus';
+import { useSyncStore } from '@/store/useSyncStore';
 import Header from '@/components/ui/header';
 import Main from '@/components/ui/main';
 
@@ -29,13 +31,20 @@ export default function Settings() {
   const lastBackupAt = useAuthStore((s) => s.lastBackupAt);
   const lockEnabled = useAppLockStore((s) => s.config?.enabled ?? false);
   const settings = useFinanceStore((s) => s.settings);
+  const syncNeedsAttention = useSyncStatus().attention;
+  const synced = useSyncStore((s) => s.linked);
 
   const categories: Category[] = [
     {
       to: '/settings/account',
       icon: Cloud,
       title: 'Cloud account',
-      status: token && user ? user.email : 'Not signed in',
+      status:
+        synced && syncNeedsAttention
+          ? 'Sync needs your attention'
+          : token && user
+            ? user.email
+            : 'Not signed in',
     },
     {
       to: '/settings/backup',
