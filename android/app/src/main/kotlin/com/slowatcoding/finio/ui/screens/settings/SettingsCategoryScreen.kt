@@ -17,7 +17,7 @@ import com.slowatcoding.finio.ui.screens.sync.SyncSection
 
 private val categoryTitles = linkedMapOf(
     "account" to "Cloud account",
-    "backup" to "Backup & data",
+    "backup" to "Backup & sync",
     "profile" to "Profile & preferences",
     "security" to "Security",
     "notifications" to "Notifications",
@@ -43,11 +43,11 @@ fun SettingsCategoryScreen(nav: FinioNavigator, category: String) {
         }
     }) {
         when (category) {
-            "account" -> {
-                CloudAccountSection(nav)
+            "account" -> CloudAccountSection(nav)
+            "backup" -> {
                 SyncSection(nav)
+                BackupSection(nav)
             }
-            "backup" -> BackupSection(nav)
             "profile" -> ProfileSection()
             "security" -> {
                 AppLockSection()

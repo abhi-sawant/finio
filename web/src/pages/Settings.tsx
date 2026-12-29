@@ -39,20 +39,18 @@ export default function Settings() {
       to: '/settings/account',
       icon: Cloud,
       title: 'Cloud account',
-      status:
-        synced && syncNeedsAttention
-          ? 'Sync needs your attention'
-          : token && user
-            ? user.email
-            : 'Not signed in',
+      status: token && user ? user.email : 'Not signed in',
     },
     {
       to: '/settings/backup',
       icon: DatabaseBackup,
-      title: 'Backup & data',
-      status: lastBackupAt
-        ? `Last cloud backup ${formatShortDate(lastBackupAt)}`
-        : 'Export, import, restore',
+      title: 'Backup & sync',
+      status:
+        synced && syncNeedsAttention
+          ? 'Sync needs your attention'
+          : [synced && 'Sync on', lastBackupAt && `Last backup ${formatShortDate(lastBackupAt)}`]
+              .filter(Boolean)
+              .join(' · ') || 'Export, import, restore',
     },
     {
       to: '/settings/profile',

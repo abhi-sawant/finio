@@ -1,4 +1,4 @@
-/** Setting the backup passphrase, shared by Backup & data and sync (one passphrase). */
+/** Setting the backup passphrase, shared by Backup & sync and the sync dialogs (one passphrase). */
 import { useBackupCryptoStore } from '@/store/useBackupCryptoStore';
 import {
   BACKUP_KEY_ITERATIONS,

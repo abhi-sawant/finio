@@ -53,14 +53,20 @@ fun SettingsScreen(nav: FinioNavigator) {
         SettingsCategoryEntry(
             "account", LucideIcons.Cloud, "Cloud account",
             when {
-                syncNeedsAttention -> "Sync needs your attention"
                 !auth.token.isNullOrEmpty() && user != null -> user.email
                 else -> "Not signed in"
             },
         ),
         SettingsCategoryEntry(
-            "backup", LucideIcons.DatabaseBackup, "Backup & data",
-            if (lastBackupAt != null) "Last cloud backup ${formatShortDate(lastBackupAt)}" else "Export, import, restore",
+            "backup", LucideIcons.DatabaseBackup, "Backup & sync",
+            if (syncNeedsAttention) {
+                "Sync needs your attention"
+            } else {
+                listOfNotNull(
+                    "Sync on".takeIf { auth.isSignedIn && sync.on },
+                    lastBackupAt?.let { "Last backup ${formatShortDate(it)}" },
+                ).joinToString(" · ").ifEmpty { "Export, import, restore" }
+            },
         ),
         SettingsCategoryEntry(
             "profile", LucideIcons.SlidersHorizontal, "Profile & preferences",

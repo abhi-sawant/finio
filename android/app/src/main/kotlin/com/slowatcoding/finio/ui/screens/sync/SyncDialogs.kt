@@ -182,7 +182,7 @@ private fun TurnOnDialog(flows: SyncFlows, state: SyncDialogState, dialog: SyncD
     }
 }
 
-internal const val FORGOT_TEXT = "On a device that is still syncing, open Settings, Cloud account and choose Reset sync. " +
+internal const val FORGOT_TEXT = "On a device that is still syncing, open Settings, Backup & sync and choose Reset sync. " +
     "If no device is syncing, you can only delete the cloud account, which also deletes its backups."
 
 @Composable
@@ -229,7 +229,7 @@ private fun JoinDialog(flows: SyncFlows, state: SyncDialogState, dialog: SyncDia
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!dialog.combining) {
                 Wide(if (state.busy) "Syncing…" else "Use the synced data", { flows.join("use") }, !state.busy)
-                Note("Recommended. What is on this device is replaced. A copy is kept, and you can undo from Backup & data.")
+                Note("Recommended. What is on this device is replaced. A copy is kept, and you can undo from Backup & sync.")
                 SecretDialogError(state.error)
                 Wide("Combine both", { flows.showCombine(true) }, !state.busy, ButtonVariant.Secondary)
                 Wide("Not now", { flows.notNow() }, !state.busy, ButtonVariant.Ghost)

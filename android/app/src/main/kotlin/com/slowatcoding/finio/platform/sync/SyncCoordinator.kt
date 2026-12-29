@@ -39,7 +39,7 @@ enum class SyncTrigger { Change, Timer, Worker, Return, Reconnect, AppStart, Man
 /** How the last run failed, when it did. */
 enum class SyncFailure { Offline, Busy, Full, Unauthorized, Other }
 
-/** The states that toast once per app start, and mark the Cloud account row. */
+/** The states that toast once per app start, and mark the Backup & sync row. */
 enum class SyncAttention { Expired, Join, ConfirmDeletions, Locked, KeyChanged, Removed, Update, Storage, Full }
 
 data class SyncState(

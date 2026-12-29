@@ -22,10 +22,10 @@ function useAttentionToast(ready: boolean) {
   useEffect(() => {
     if (!attention || !ready) return;
     useSyncStore.setState({ attention: null });
-    if (pathname === '/settings/account') return;
+    if (pathname === '/settings/backup') return;
     toast('Sync needs your attention', {
       id: 'sync-attention',
-      action: { label: 'Open', onClick: () => navigate('/settings/account') },
+      action: { label: 'Open', onClick: () => navigate('/settings/backup') },
     });
   }, [attention, ready, pathname, navigate]);
 }

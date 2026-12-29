@@ -369,7 +369,7 @@ JWT's user.
 
 ## 8. What the user sees
 
-In Settings → Cloud account, under **Sync** (hidden when `/capabilities` says no and sync is off here,
+In Settings → Backup & sync, under **Sync** (hidden when `/capabilities` says no and sync is off here,
 explained when signed out). A `404` from `GET /sync` is only shown as *the synced data was deleted* after
 `/capabilities` still says yes: a server rolled back to an older version answers `404` too.
 

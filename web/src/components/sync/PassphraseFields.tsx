@@ -55,7 +55,7 @@ export function ForgotPassphrase() {
       </button>
       {shown && (
         <p className="text-muted-foreground text-xs">
-          On a device that is still syncing, open Settings, Cloud account and choose Reset sync. If
+          On a device that is still syncing, open Settings, Backup & sync and choose Reset sync. If
           no device is syncing, you can only delete the cloud account, which also deletes its
           backups.
         </p>

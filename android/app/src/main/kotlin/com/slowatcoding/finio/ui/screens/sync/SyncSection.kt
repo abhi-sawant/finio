@@ -20,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -40,6 +39,7 @@ import com.slowatcoding.finio.ui.icons.LucideIcons
 import com.slowatcoding.finio.ui.navigation.FinioNavigator
 import com.slowatcoding.finio.ui.navigation.Routes
 import com.slowatcoding.finio.ui.screens.settings.RowTone
+import com.slowatcoding.finio.ui.screens.settings.SettingsGroup
 import com.slowatcoding.finio.ui.screens.settings.SettingsRow
 import com.slowatcoding.finio.ui.theme.FinioTheme
 import com.slowatcoding.finio.ui.theme.FinioType
@@ -47,7 +47,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 
-/** The "Sync" section under the cloud account (spec/sync-ui.md sections 1 to 3). */
+/** The "Sync" section of Backup & sync (spec/sync-ui.md sections 1 to 3). */
 @Composable
 fun SyncSection(nav: FinioNavigator) {
     val container = appContainer()
@@ -60,8 +60,8 @@ fun SyncSection(nav: FinioNavigator) {
     val scope = rememberCoroutineScope()
 
     DisposableEffect(sync) {
-        sync.cloudPageOpen = true
-        onDispose { sync.cloudPageOpen = false }
+        sync.syncPageOpen = true
+        onDispose { sync.syncPageOpen = false }
     }
     LaunchedEffect(auth.token) {
         sync.availability.refresh()
@@ -100,8 +100,10 @@ fun SyncSection(nav: FinioNavigator) {
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Sync", Modifier.semantics { heading() }, style = FinioType.bodyMedium, color = FinioTheme.colors.foreground)
+    SettingsGroup(
+        title = "Sync",
+        description = "Each change is sent within seconds, so your devices stay the same. Only the latest version is kept.",
+    ) {
         FinioCard(contentPadding = PaddingValues(0.dp)) {
             when {
                 !signedIn -> SettingsRow(

@@ -206,7 +206,7 @@ fun CloudAccountSection(nav: FinioNavigator) {
             SettingsRow(
                 LucideIcons.LogIn,
                 "Sign in",
-                subtitle = "Back up and restore your data",
+                subtitle = "For cloud backup and sync",
                 chevron = true,
                 onClick = { nav.navigate(Routes.Login) },
             )

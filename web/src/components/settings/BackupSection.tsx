@@ -52,6 +52,7 @@ import { checkSyncPassphrase, fetchSyncState } from '@/services/sync';
 import { withSyncScope } from '@/services/syncScope';
 import { openPassphraseEntry } from '@/services/passphraseEntry';
 import { setBackupPassphrase } from '@/services/backupPassphrase';
+import { SettingsGroup } from './SettingsGroup';
 import { useSyncStore } from '@/store/useSyncStore';
 import { syncErrorMessage } from '@/sync/errors';
 import { WrongPassphraseError } from '@/sync/engine';
@@ -498,91 +499,96 @@ export function BackupSection() {
 
   return (
     <>
-      {/* Cloud Backup */}
+      {/* Cloud backup */}
       {token && (
-        <div className="card-elevated divide-border divide-y rounded-md">
-          <button
-            onClick={handleCloudBackup}
-            disabled={backingUp}
-            className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors disabled:opacity-60"
-          >
-            <CloudUpload size={18} className="text-muted-foreground" />
-            <div className="flex-1 text-left">
-              <span className="block text-sm font-medium">
-                {backingUp ? 'Backing up…' : 'Back up to cloud'}
-              </span>
-              {lastBackupAt && (
-                <span className="text-muted-foreground text-xs">
-                  Last: {`${formatShortDate(lastBackupAt)}, ${formatTime(lastBackupAt)}`}
+        <SettingsGroup
+          title="Cloud backup"
+          description="A full copy saved about once a day, so you can go back to an earlier day."
+        >
+          <div className="card-elevated divide-border divide-y rounded-md">
+            <button
+              onClick={handleCloudBackup}
+              disabled={backingUp}
+              className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors disabled:opacity-60"
+            >
+              <CloudUpload size={18} className="text-muted-foreground" />
+              <div className="flex-1 text-left">
+                <span className="block text-sm font-medium">
+                  {backingUp ? 'Backing up…' : 'Back up now'}
                 </span>
+                <span className="text-muted-foreground text-xs">
+                  {lastBackupAt
+                    ? `Last backup: ${formatShortDate(lastBackupAt)}, ${formatTime(lastBackupAt)}`
+                    : 'No backup from this device yet'}
+                </span>
+              </div>
+            </button>
+            <button
+              onClick={handleCloudRestore}
+              disabled={restoring}
+              className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors disabled:opacity-60"
+            >
+              <Cloud size={18} className="text-muted-foreground" />
+              <span className="text-sm font-medium">
+                {restoring ? 'Restoring…' : 'Restore from cloud'}
+              </span>
+            </button>
+            <button
+              onClick={openBackupHistory}
+              className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+            >
+              <History size={18} className="text-muted-foreground" />
+              <span className="text-sm font-medium">Backup history</span>
+            </button>
+          </div>
+
+          {/* Backup encryption */}
+          {isBackupCryptoSupported() && (
+            <div className="card-elevated divide-border divide-y rounded-md">
+              <SwitchField
+                className="p-4"
+                icon={<ShieldCheck size={18} className="text-muted-foreground shrink-0" />}
+                title="Encrypt cloud backups"
+                description="Encrypt backups with a passphrase before they leave this device. Finio never sees it and can't recover it if you forget it."
+                checked={cryptoEnabled}
+                onCheckedChange={handleToggleBackupEncryption}
+              />
+
+              {cryptoEnabled && (
+                <>
+                  {cryptoLocked && (
+                    <button
+                      onClick={() =>
+                        passphraseStale ? void openPassphraseEntry() : openCryptoDialog('unlock')
+                      }
+                      className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+                    >
+                      <LockKeyhole size={18} className="text-warning shrink-0" />
+                      <div className="flex-1 text-left">
+                        <p className="text-sm font-medium">Cloud backup locked</p>
+                        <p className="text-muted-foreground text-xs">
+                          {passphraseStale
+                            ? 'Your passphrase was changed on another device. Enter the new one.'
+                            : 'Tap to enter your passphrase and resume automatic backups'}
+                        </p>
+                      </div>
+                    </button>
+                  )}
+                  <button
+                    onClick={handleChangePassphrase}
+                    className="hover:bg-muted/50 flex w-full items-center justify-between p-4 transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      <KeyRound size={18} className="text-muted-foreground" />
+                      <span className="text-sm font-medium">Change passphrase</span>
+                    </div>
+                    <ChevronRight size={16} className="text-muted-foreground" />
+                  </button>
+                </>
               )}
             </div>
-          </button>
-          <button
-            onClick={handleCloudRestore}
-            disabled={restoring}
-            className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors disabled:opacity-60"
-          >
-            <Cloud size={18} className="text-muted-foreground" />
-            <span className="text-sm font-medium">
-              {restoring ? 'Restoring…' : 'Restore from cloud'}
-            </span>
-          </button>
-          <button
-            onClick={openBackupHistory}
-            className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
-          >
-            <History size={18} className="text-muted-foreground" />
-            <span className="text-sm font-medium">Backup history</span>
-          </button>
-        </div>
-      )}
-
-      {/* Backup Encryption */}
-      {token && isBackupCryptoSupported() && (
-        <div className="card-elevated divide-border divide-y rounded-md">
-          <SwitchField
-            className="p-4"
-            icon={<ShieldCheck size={18} className="text-muted-foreground shrink-0" />}
-            title="Encrypt cloud backups"
-            description="Encrypt backups with a passphrase before they leave this device. Finio never sees it and can't recover it if you forget it."
-            checked={cryptoEnabled}
-            onCheckedChange={handleToggleBackupEncryption}
-          />
-
-          {cryptoEnabled && (
-            <>
-              {cryptoLocked && (
-                <button
-                  onClick={() =>
-                    passphraseStale ? void openPassphraseEntry() : openCryptoDialog('unlock')
-                  }
-                  className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
-                >
-                  <LockKeyhole size={18} className="text-warning shrink-0" />
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-medium">Cloud backup locked</p>
-                    <p className="text-muted-foreground text-xs">
-                      {passphraseStale
-                        ? 'Your passphrase was changed on another device. Enter the new one.'
-                        : 'Tap to enter your passphrase and resume automatic backups'}
-                    </p>
-                  </div>
-                </button>
-              )}
-              <button
-                onClick={handleChangePassphrase}
-                className="hover:bg-muted/50 flex w-full items-center justify-between p-4 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <KeyRound size={18} className="text-muted-foreground" />
-                  <span className="text-sm font-medium">Change passphrase</span>
-                </div>
-                <ChevronRight size={16} className="text-muted-foreground" />
-              </button>
-            </>
           )}
-        </div>
+        </SettingsGroup>
       )}
 
       {/* One dialog for set / change / disable / unlock — same phase machine as the app lock
@@ -684,109 +690,116 @@ export function BackupSection() {
       </SecretDialogShell>
 
       {/* Data */}
-      <div className="card-elevated divide-border divide-y rounded-md">
-        <SwitchField
-          className="p-4"
-          icon={<HardDrive size={18} className="text-muted-foreground shrink-0" />}
-          title="Auto-download daily backup"
-          description="Download a backup JSON once per day when the app opens"
-          checked={settings.autoLocalBackup}
-          onCheckedChange={(autoLocalBackup) => updateSettings({ autoLocalBackup })}
-        />
-        {isFolderPickerSupported() && (
-          <div className="flex items-center gap-3 p-4">
-            <Folder size={18} className="text-muted-foreground shrink-0" />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Backup folder</p>
-              <p className="text-muted-foreground text-xs">
-                {backupFolderName
-                  ? `Saving to "${backupFolderName}" · keeps latest 10`
-                  : 'Not connected — backups use the default Downloads folder'}
-              </p>
+      <SettingsGroup
+        title="On this device"
+        description="Backup files you keep yourself, and tools for the data on this device."
+      >
+        <div className="card-elevated divide-border divide-y rounded-md">
+          <SwitchField
+            className="p-4"
+            icon={<HardDrive size={18} className="text-muted-foreground shrink-0" />}
+            title="Auto-download daily backup"
+            description="Download a backup JSON once per day when the app opens"
+            checked={settings.autoLocalBackup}
+            onCheckedChange={(autoLocalBackup) => updateSettings({ autoLocalBackup })}
+          />
+          {isFolderPickerSupported() && (
+            <div className="flex items-center gap-3 p-4">
+              <Folder size={18} className="text-muted-foreground shrink-0" />
+              <div className="flex-1">
+                <p className="text-sm font-medium">Backup folder</p>
+                <p className="text-muted-foreground text-xs">
+                  {backupFolderName
+                    ? `Saving to "${backupFolderName}" · keeps latest 10`
+                    : 'Not connected — backups use the default Downloads folder'}
+                </p>
+              </div>
+              <button
+                onClick={
+                  backupFolderName
+                    ? handleDisconnectBackupFolder
+                    : () => setShowFolderSetupInfo(true)
+                }
+                className="bg-muted hover:bg-muted/70 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+              >
+                {backupFolderName ? 'Disconnect' : 'Choose folder'}
+              </button>
             </div>
-            <button
-              onClick={
-                backupFolderName ? handleDisconnectBackupFolder : () => setShowFolderSetupInfo(true)
-              }
-              className="bg-muted hover:bg-muted/70 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-            >
-              {backupFolderName ? 'Disconnect' : 'Choose folder'}
-            </button>
-          </div>
-        )}
+          )}
 
-        <Dialog open={showFolderSetupInfo} onOpenChange={setShowFolderSetupInfo}>
-          <DialogContent className="bg-card mx-auto w-11/12">
-            <DialogHeader>
-              <DialogTitle>Set up backup folder</DialogTitle>
-              <DialogDescription>
-                In the folder picker that opens next, create a new folder named{' '}
-                <strong className="text-foreground">"Finio"</strong> inside your Downloads folder,
-                then select it. This is the recommended setup — it keeps backups organized in one
-                place and lets Finio automatically keep only the 10 most recent, deleting older ones
-                for you.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex gap-2">
-              <Button onClick={handleChooseBackupFolder} size="lg" className="flex-1">
-                Continue
-              </Button>
-              <Button variant="secondary" onClick={() => setShowFolderSetupInfo(false)} size="lg">
-                Cancel
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-        <button
-          onClick={handleExport}
-          className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
-        >
-          <Download size={18} className="text-muted-foreground" />
-          <span className="text-sm font-medium">Export data (JSON)</span>
-        </button>
-        <button
-          onClick={handleImport}
-          className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
-        >
-          <Upload size={18} className="text-muted-foreground" />
-          <span className="text-sm font-medium">Import data</span>
-        </button>
-        {undoFrom && (
+          <Dialog open={showFolderSetupInfo} onOpenChange={setShowFolderSetupInfo}>
+            <DialogContent className="bg-card mx-auto w-11/12">
+              <DialogHeader>
+                <DialogTitle>Set up backup folder</DialogTitle>
+                <DialogDescription>
+                  In the folder picker that opens next, create a new folder named{' '}
+                  <strong className="text-foreground">"Finio"</strong> inside your Downloads folder,
+                  then select it. This is the recommended setup — it keeps backups organized in one
+                  place and lets Finio automatically keep only the 10 most recent, deleting older
+                  ones for you.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="flex gap-2">
+                <Button onClick={handleChooseBackupFolder} size="lg" className="flex-1">
+                  Continue
+                </Button>
+                <Button variant="secondary" onClick={() => setShowFolderSetupInfo(false)} size="lg">
+                  Cancel
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           <button
-            onClick={handleUndoImport}
+            onClick={handleExport}
             className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
           >
-            <Undo2 size={18} className="text-muted-foreground shrink-0" />
-            <div className="flex-1 text-left">
-              <p className="text-sm font-medium">Undo last import</p>
-              <p className="text-muted-foreground text-xs">
-                Go back to your data from {formatShortDate(undoFrom)}, {formatTime(undoFrom)}
-              </p>
-            </div>
+            <Download size={18} className="text-muted-foreground" />
+            <span className="text-sm font-medium">Export data (JSON)</span>
           </button>
-        )}
-        {settings.trackingMode !== 'transactions' && (
           <button
-            onClick={handleReconcile}
+            onClick={handleImport}
             className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
           >
-            <Scale size={18} className="text-muted-foreground shrink-0" />
-            <div className="flex-1 text-left">
-              <p className="text-sm font-medium">Reconcile balances</p>
-              <p className="text-muted-foreground text-xs">
-                Rebuild every account balance from its opening balance and transactions
-              </p>
-            </div>
+            <Upload size={18} className="text-muted-foreground" />
+            <span className="text-sm font-medium">Import data</span>
           </button>
-        )}
-        <button
-          onClick={handleReset}
-          className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
-        >
-          <RotateCcw size={18} className="text-destructive" />
-          <span className="text-destructive text-sm font-medium">Reset to defaults</span>
-        </button>
-      </div>
+          {undoFrom && (
+            <button
+              onClick={handleUndoImport}
+              className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+            >
+              <Undo2 size={18} className="text-muted-foreground shrink-0" />
+              <div className="flex-1 text-left">
+                <p className="text-sm font-medium">Undo last import</p>
+                <p className="text-muted-foreground text-xs">
+                  Go back to your data from {formatShortDate(undoFrom)}, {formatTime(undoFrom)}
+                </p>
+              </div>
+            </button>
+          )}
+          {settings.trackingMode !== 'transactions' && (
+            <button
+              onClick={handleReconcile}
+              className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+            >
+              <Scale size={18} className="text-muted-foreground shrink-0" />
+              <div className="flex-1 text-left">
+                <p className="text-sm font-medium">Reconcile balances</p>
+                <p className="text-muted-foreground text-xs">
+                  Rebuild every account balance from its opening balance and transactions
+                </p>
+              </div>
+            </button>
+          )}
+          <button
+            onClick={handleReset}
+            className="hover:bg-muted/50 flex w-full items-center gap-3 p-4 transition-colors"
+          >
+            <RotateCcw size={18} className="text-destructive" />
+            <span className="text-destructive text-sm font-medium">Reset to defaults</span>
+          </button>
+        </div>
+      </SettingsGroup>
 
       <ImportPreviewDialog
         preview={preview}

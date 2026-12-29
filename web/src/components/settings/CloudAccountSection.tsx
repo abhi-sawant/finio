@@ -18,7 +18,6 @@ import {
 import { useConfirm } from '@/components/ui/use-confirm';
 import { fetchSyncState, isSyncOn, syncStatus, turnOffSync } from '@/services/sync';
 import { count } from '@/sync/status';
-import { SyncSection } from './SyncSection';
 
 export function CloudAccountSection() {
   const navigate = useNavigate();
@@ -174,15 +173,13 @@ export function CloudAccountSection() {
               <LogIn size={18} className="text-muted-foreground shrink-0" aria-hidden="true" />
               <div className="text-left">
                 <p className="text-sm font-medium">Sign in</p>
-                <p className="text-muted-foreground text-xs">Back up and restore your data</p>
+                <p className="text-muted-foreground text-xs">For cloud backup and sync</p>
               </div>
             </div>
             <ChevronRight size={16} className="text-muted-foreground" />
           </button>
         )}
       </div>
-
-      <SyncSection />
 
       {/* Change password */}
       <Dialog

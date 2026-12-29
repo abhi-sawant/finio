@@ -29,6 +29,7 @@ import { useSyncStore } from '@/store/useSyncStore';
 import { syncErrorMessage } from '@/sync/errors';
 import { ACTION_LABELS, count, type StatusAction } from '@/sync/status';
 import { cn } from '@/lib/utils';
+import { SettingsGroup } from './SettingsGroup';
 
 function Row({
   icon: Icon,
@@ -68,18 +69,18 @@ function Row({
 
 function Card({ children }: { children: ReactNode }) {
   return (
-    <section className="space-y-2" aria-labelledby="sync-heading">
-      <h2 id="sync-heading" className="px-1 text-base font-semibold">
-        Sync
-      </h2>
+    <SettingsGroup
+      title="Sync"
+      description="Each change is sent within seconds, so your devices stay the same. Only the latest version is kept."
+    >
       <div className="card-elevated divide-border divide-y overflow-hidden rounded-md">
         {children}
       </div>
-    </section>
+    </SettingsGroup>
   );
 }
 
-/** Settings → Cloud account → Sync (spec/sync-ui.md sections 1 to 3). */
+/** Settings → Backup & sync → Sync (spec/sync-ui.md sections 1 to 3). */
 export function SyncSection() {
   const navigate = useNavigate();
   const confirm = useConfirm();

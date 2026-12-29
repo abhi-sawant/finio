@@ -116,9 +116,9 @@ class AppSync(private val app: Application, private val container: AppContainer,
 
     val flows = SyncFlows(container, this)
 
-    /** True while the Cloud account page is on screen: it says what the attention toast would. */
+    /** True while the Backup & sync page is on screen: it says what the attention toast would. */
     @Volatile
-    var cloudPageOpen = false
+    var syncPageOpen = false
 
     fun start() {
         availability.hydrate()
@@ -195,10 +195,10 @@ class AppSync(private val app: Application, private val container: AppContainer,
                 .collect { attention ->
                     if (attention == null) return@collect
                     coordinator.attentionShown()
-                    if (cloudPageOpen) return@collect
+                    if (syncPageOpen) return@collect
                     toast.warning(
                         "Sync needs your attention",
-                        action = ToastAction("Open") { container.offerLaunch(LaunchTarget.Route("/settings/account")) },
+                        action = ToastAction("Open") { container.offerLaunch(LaunchTarget.Route("/settings/backup")) },
                     )
                 }
         }

@@ -9,13 +9,13 @@ copy on the server), **record** (a row of any kind).
 
 ## 1. Where it lives
 
-No new route. Everything is in **Settings → Cloud account**, in a **Sync** section under the account card,
-built from the existing parts (settings rows in one card, `SecretDialogShell`, `FinioDialog`, `useConfirm`,
-toasts). Sync runs from the app layer, never from a screen, so leaving a screen never stops it.
+No new route. Everything is in **Settings → Backup & sync** (`/settings/backup`), in a **Sync** section at
+the top, above **Cloud backup** and **On this device** (section 6), built from the existing parts (settings
+rows in one card, `SecretDialogShell`, `FinioDialog`, `useConfirm`, toasts). Sync runs from the app layer, never from a screen, so leaving a screen never stops it.
 
 | # | Screen | New or changed |
 | - | ------ | -------------- |
-| 1 | Sync section (Cloud account) | new |
+| 1 | Sync section (Backup & sync) | new |
 | 2 | Turn on sync dialog | new |
 | 3 | Enter passphrase dialog | new |
 | 4 | This device has its own data dialog (two steps) | new |
@@ -25,11 +25,11 @@ toasts). Sync runs from the app layer, never from a screen, so leaving a screen 
 | 8 | This device or every device dialog | new |
 | 9 | Delete readable backups confirm | new |
 | 10 | Onboarding: I use Finio on another device | new step |
-| 11 | Backup & data, Profile & preferences, backup unlock prompt, sign out, delete account, privacy policy | wording and rules |
+| 11 | Backup & sync, Profile & preferences, backup unlock prompt, sign out, delete account, privacy policy | wording and rules |
 
 ### Is sync available?
 
-`GET /capabilities`, asked when the Cloud account page or the onboarding name step opens: **yes**
+`GET /capabilities`, asked when the Backup & sync page or the onboarding name step opens: **yes**
 (`sync: 1`), **no** (`404`), or **unknown** (no answer, any other error). A yes or no is remembered per server
 address (outside `Settings`); unknown keeps the last one.
 
@@ -44,7 +44,8 @@ Before showing `removed`, ask `/capabilities` again: on **no**, show the server 
 
 ## 2. The Sync section
 
-Heading **Sync**.
+Heading **Sync**, with this line under it in every state: *Each change is sent within seconds, so your devices
+stay the same. Only the latest version is kept.*
 
 **Signed out** (availability yes): one row, **Sync between your devices**, subtitle *Sign in to use sync.*
 Opens sign-in.
@@ -70,8 +71,9 @@ A failed read is an error toast and nothing opens.
 other devices keep syncing, and the synced data stays on the server.* When changes are waiting, add first:
 *{n} changes haven't synced yet.* Button **Turn off**. Then `turnOff()`; toast *Sync is off on this device*.
 
-The Cloud account row on the Settings index keeps its email, and reads *Sync needs your attention* while a
-state with "attention" below holds.
+The Backup & sync row on the Settings index reads *Sync needs your attention* while a state with "attention"
+below holds. Otherwise it joins with " · " whichever apply: *Sync on*, *Last backup {date}*; with neither,
+*Export, import, restore*.
 
 ## 3. Status line and states
 
@@ -102,7 +104,7 @@ Silent results: `off` and `signedOut` (show the off or signed-out rows), `aborte
 (open dialog 3 with the text in section 5). `ok` with `changed` shows no toast.
 
 **Attention toast.** When an automatic run first enters an attention state (once per state per app start),
-toast *Sync needs your attention* with action **Open** (to Cloud account). Automatic runs never open a
+toast *Sync needs your attention* with action **Open** (to Backup & sync). Automatic runs never open a
 dialog. Not shown while that page is open. Toasts and dialogs wait for the app lock and onboarding.
 
 The last result is kept in memory; nothing about sync goes into `Settings` or a backup.
@@ -171,7 +173,7 @@ your passphrase**. Field *Passphrase*. Text: *Enter the passphrase you chose whe
 **Syncing…**). Wrong: *Incorrect passphrase*.
 
 Under the field, a text button **Forgot passphrase?** shows: *On a device that is still syncing, open
-Settings, Cloud account and choose Reset sync. If no device is syncing, you can only delete the cloud account,
+Settings, Backup & sync and choose Reset sync. If no device is syncing, you can only delete the cloud account,
 which also deletes its backups.*
 
 Result `join` opens dialog 4; `removed` closes it and shows that state; `ok` toasts *Sync is on*.
@@ -185,7 +187,7 @@ Shown for `join`. Backdrop taps do nothing; Escape or Back means **Not now**.
 
 Step 1. Title **This device has its own data**. Text: *Choose what to do with it.*
 - **Use the synced data** (primary), note: *Recommended. What is on this device is replaced. A copy is kept,
-  and you can undo from Backup & data.*
+  and you can undo from Backup & sync.*
 - **Combine both** (secondary) goes to step 2.
 - **Not now** (ghost): `turnOff()`; sync stays off on this device.
 
@@ -228,7 +230,7 @@ the latest 50.
 
 ### 7. Change passphrase, Reset sync
 
-While sync is on, **Change passphrase** in Sync and in Backup & data open the same dialog. Fields *Current
+While sync is on, **Change passphrase** under Sync and under Cloud backup open the same dialog. Fields *Current
 passphrase*, *New passphrase*, *Confirm new passphrase*. Text: *Your other devices will ask for the new
 passphrase before they back up again. Devices already syncing keep syncing. To stop them, use Reset sync.*
 Button **Change passphrase** (working: **Changing…**). Errors: *Incorrect passphrase*; `409`: *The passphrase
@@ -265,7 +267,7 @@ With sync off, all three flows are exactly as today.
 
 **Passphrase changed elsewhere.** A persisted flag beside the backup encryption config (never in
 `Settings`), set when the engine calls `passphraseChanged()` or returns `keyChanged`, only while backup
-encryption is on. While set: no backup is uploaded; Backup & data shows the locked row as **Cloud backup
+encryption is on. While set: no backup is uploaded; Backup & sync shows the locked row as **Cloud backup
 locked**, *Your passphrase was changed on another device. Enter the new one.*; every action that would ask for
 the old backup passphrase (back up, change, turn off, the daily unlock prompt) opens dialog 3 instead, which
 checks against the synced data. If there is no synced data any more, it opens **Set a backup passphrase**
@@ -277,7 +279,16 @@ joining.
 
 The daily unlock prompt never opens over a sync dialog.
 
-**Backup & data, sync on:**
+**Backup & sync** has three headed sections, each with one line saying what it is for, so sync and backup are
+not taken for each other:
+
+| Heading | Line | Holds |
+| ------- | ---- | ----- |
+| **Sync** | *Each change is sent within seconds, so your devices stay the same. Only the latest version is kept.* | section 2 |
+| **Cloud backup** (signed in only) | *A full copy saved about once a day, so you can go back to an earlier day.* | **Back up now** (*Last backup: {date}, {time}*, or *No backup from this device yet*), **Restore from cloud**, **Backup history**, **Encrypt cloud backups** |
+| **On this device** | *Backup files you keep yourself, and tools for the data on this device.* | daily backup file, backup folder, export, import, undo last import, reconcile, reset |
+
+**Backup & sync, sync on:**
 - Turning encryption on asks for one field, *Sync passphrase*, with the text *Backups use the same passphrase
   as sync.*, checked against the synced data.
 - The turn-off text ends with *Sync stays encrypted.*
@@ -304,7 +315,7 @@ passphrase. Your data downloads to this device.*
   Android: saved state), so signing in comes back here, not to the restore step.
 - Signed in: button **Continue** reads `GET /sync`. Synced data: the passphrase field of dialog 3 (same
   button, errors and **Forgot passphrase?**). None: *Sync isn't turned on for this account. Turn it on under
-  Settings, Cloud account on your other device, then try again.* with **Try again**.
+  Settings, Backup & sync on your other device, then try again.* with **Try again**.
 - **Back** returns to the name step.
 
 On `ok`: set `userName` (typed name, else the signed-in account's name, else "there") and `onboardedAt`

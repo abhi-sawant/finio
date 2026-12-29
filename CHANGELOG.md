@@ -3,6 +3,23 @@
 Finio follows [Semantic Versioning](https://semver.org). The repo-root `VERSION` file is the single
 source of truth for both clients; see "Releasing" in [CLAUDE.md](CLAUDE.md).
 
+## 5.0.2 — 2026-12-29
+
+Sync and backup are now in one place, with clearer wording. How they work has not changed. The backup
+format is unchanged ([spec/backup-format.md](spec/backup-format.md)), and there is nothing to update on
+your own server.
+
+### Changed
+
+- **Sync has moved to Settings, Backup & sync** (it was under Cloud account, and the page was called
+  Backup & data). The page has three parts, each saying what it is for: Sync keeps your devices the same
+  within seconds, Cloud backup saves a full copy about once a day so you can go back to an earlier day,
+  and On this device holds backup files and data tools.
+- The time under **Back up now** (previously "Back up to cloud") now reads "Last backup", so it is not
+  mistaken for the last sync. It says so when this device has not made a backup yet.
+- The Backup & sync row in Settings shows whether sync is on, when the last backup was made, and when sync
+  needs your attention.
+
 ## 5.0.1 — 2026-12-25
 
 A new look, Sphatik. The backup format is unchanged ([spec/backup-format.md](spec/backup-format.md)),

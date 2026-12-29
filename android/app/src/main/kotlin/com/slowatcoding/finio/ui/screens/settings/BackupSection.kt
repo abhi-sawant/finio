@@ -492,117 +492,128 @@ fun BackupSection(nav: FinioNavigator) {
 
     // ---- Cloud backup ------------------------------------------------------------------------
     if (token != null) {
-        FinioCard(contentPadding = PaddingValues(0.dp)) {
-            if (auth.sessionExpired) {
+        SettingsGroup(
+            title = "Cloud backup",
+            description = "A full copy saved about once a day, so you can go back to an earlier day.",
+        ) {
+            FinioCard(contentPadding = PaddingValues(0.dp)) {
+                if (auth.sessionExpired) {
+                    SettingsRow(
+                        LucideIcons.AlertTriangle,
+                        "Session expired — backups paused",
+                        subtitle = "Tap to sign in again and resume cloud backup",
+                        onClick = { nav.navigate(Routes.Login) },
+                    )
+                    FinioDivider()
+                }
                 SettingsRow(
-                    LucideIcons.AlertTriangle,
-                    "Session expired — backups paused",
-                    subtitle = "Tap to sign in again and resume cloud backup",
-                    onClick = { nav.navigate(Routes.Login) },
+                    LucideIcons.CloudUpload,
+                    if (backingUp) "Backing up…" else "Back up now",
+                    subtitle = lastBackupAt?.let { "Last backup: ${formatShortDate(it)}, ${formatTime(it)}" }
+                        ?: "No backup from this device yet",
+                    enabled = !backingUp,
+                    onClick = ::handleCloudBackup,
                 )
                 FinioDivider()
-            }
-            SettingsRow(
-                LucideIcons.CloudUpload,
-                if (backingUp) "Backing up…" else "Back up to cloud",
-                subtitle = lastBackupAt?.let { "Last: ${formatShortDate(it)}, ${formatTime(it)}" },
-                enabled = !backingUp,
-                onClick = ::handleCloudBackup,
-            )
-            FinioDivider()
-            SettingsRow(
-                LucideIcons.Cloud,
-                if (restoring) "Restoring…" else "Restore from cloud",
-                enabled = !restoring,
-                onClick = ::handleCloudRestore,
-            )
-            FinioDivider()
-            SettingsRow(LucideIcons.History, "Backup history", onClick = ::openBackupHistory)
-        }
-    }
-
-    // ---- Backup encryption -------------------------------------------------------------------
-    if (token != null && isBackupCryptoSupported()) {
-        FinioCard(contentPadding = PaddingValues(0.dp)) {
-            SwitchField(
-                title = "Encrypt cloud backups",
-                description = "Encrypt backups with a passphrase before they leave this device. Finio never sees it " +
-                    "and can't recover it if you forget it.",
-                checked = cryptoEnabled,
-                onCheckedChange = { next -> openCryptoDialog(if (next) CryptoDialogKind.Set else CryptoDialogKind.Disable) },
-                icon = { Icon(LucideIcons.ShieldCheck, null, Modifier.size(18.dp), tint = colors.mutedForeground) },
-                modifier = Modifier.padding(16.dp),
-            )
-            if (cryptoEnabled) {
-                if (cryptoLocked) {
-                    FinioDivider()
-                    SettingsRow(
-                        LucideIcons.LockKeyhole,
-                        "Cloud backup locked",
-                        subtitle = if (passphraseChanged) "Your passphrase was changed on another device. Enter the new one."
-                        else "Tap to enter your passphrase and resume automatic backups",
-                        tone = RowTone.Warning,
-                        onClick = { openCryptoDialog(CryptoDialogKind.Unlock) },
-                    )
-                }
+                SettingsRow(
+                    LucideIcons.Cloud,
+                    if (restoring) "Restoring…" else "Restore from cloud",
+                    enabled = !restoring,
+                    onClick = ::handleCloudRestore,
+                )
                 FinioDivider()
-                SettingsRow(LucideIcons.KeyRound, "Change passphrase", chevron = true, onClick = { openCryptoDialog(CryptoDialogKind.Change) })
+                SettingsRow(LucideIcons.History, "Backup history", onClick = ::openBackupHistory)
+            }
+
+            // ---- Backup encryption -------------------------------------------------------------------
+            if (isBackupCryptoSupported()) {
+                FinioCard(contentPadding = PaddingValues(0.dp)) {
+                    SwitchField(
+                        title = "Encrypt cloud backups",
+                        description = "Encrypt backups with a passphrase before they leave this device. Finio never sees it " +
+                            "and can't recover it if you forget it.",
+                        checked = cryptoEnabled,
+                        onCheckedChange = { next -> openCryptoDialog(if (next) CryptoDialogKind.Set else CryptoDialogKind.Disable) },
+                        icon = { Icon(LucideIcons.ShieldCheck, null, Modifier.size(18.dp), tint = colors.mutedForeground) },
+                        modifier = Modifier.padding(16.dp),
+                    )
+                    if (cryptoEnabled) {
+                        if (cryptoLocked) {
+                            FinioDivider()
+                            SettingsRow(
+                                LucideIcons.LockKeyhole,
+                                "Cloud backup locked",
+                                subtitle = if (passphraseChanged) "Your passphrase was changed on another device. Enter the new one."
+                                else "Tap to enter your passphrase and resume automatic backups",
+                                tone = RowTone.Warning,
+                                onClick = { openCryptoDialog(CryptoDialogKind.Unlock) },
+                            )
+                        }
+                        FinioDivider()
+                        SettingsRow(LucideIcons.KeyRound, "Change passphrase", chevron = true, onClick = { openCryptoDialog(CryptoDialogKind.Change) })
+                    }
+                }
             }
         }
     }
 
     // ---- Data --------------------------------------------------------------------------------
-    FinioCard(contentPadding = PaddingValues(0.dp)) {
-        SwitchField(
-            // Android: no browser download to fall back on, so the daily file goes to the folder below.
-            title = "Auto-save daily backup",
-            description = "Save a backup JSON to your backup folder once per day when the app opens",
-            checked = settings.autoLocalBackup,
-            onCheckedChange = { next -> store.updateSettings { it.copy(autoLocalBackup = next) } },
-            icon = { Icon(LucideIcons.HardDrive, null, Modifier.size(18.dp), tint = colors.mutedForeground) },
-            modifier = Modifier.padding(16.dp),
-        )
-        FinioDivider()
-        SettingsValueRow(
-            LucideIcons.Folder,
-            "Backup folder",
-            subtitle = backupFolderName?.let { name ->
-                val last = state.lastLocalBackupAt?.let { " · last ${formatShortDate(it)}" } ?: ""
-                "Saving to \"$name\" · keeps latest 10$last"
+    SettingsGroup(
+        title = "On this device",
+        description = "Backup files you keep yourself, and tools for the data on this device.",
+    ) {
+        FinioCard(contentPadding = PaddingValues(0.dp)) {
+            SwitchField(
+                // Android: no browser download to fall back on, so the daily file goes to the folder below.
+                title = "Auto-save daily backup",
+                description = "Save a backup JSON to your backup folder once per day when the app opens",
+                checked = settings.autoLocalBackup,
+                onCheckedChange = { next -> store.updateSettings { it.copy(autoLocalBackup = next) } },
+                icon = { Icon(LucideIcons.HardDrive, null, Modifier.size(18.dp), tint = colors.mutedForeground) },
+                modifier = Modifier.padding(16.dp),
+            )
+            FinioDivider()
+            SettingsValueRow(
+                LucideIcons.Folder,
+                "Backup folder",
+                subtitle = backupFolderName?.let { name ->
+                    val last = state.lastLocalBackupAt?.let { " · last ${formatShortDate(it)}" } ?: ""
+                    "Saving to \"$name\" · keeps latest 10$last"
+                }
+                    ?: "Not connected — choose a folder for daily backups",
+                wrapSubtitle = true,
+            ) {
+                PillButton(
+                    if (backupFolderName != null) "Disconnect" else "Choose folder",
+                    onClick = { if (backupFolderName != null) handleDisconnectBackupFolder() else showFolderSetupInfo = true },
+                    small = true,
+                )
             }
-                ?: "Not connected — choose a folder for daily backups",
-            wrapSubtitle = true,
-        ) {
-            PillButton(
-                if (backupFolderName != null) "Disconnect" else "Choose folder",
-                onClick = { if (backupFolderName != null) handleDisconnectBackupFolder() else showFolderSetupInfo = true },
-                small = true,
-            )
-        }
-        FinioDivider()
-        SettingsRow(LucideIcons.Download, "Export data (JSON)", onClick = handleExport)
-        FinioDivider()
-        SettingsRow(LucideIcons.Upload, "Import data", onClick = pickImport)
-        undoFrom?.let { savedAt ->
             FinioDivider()
-            SettingsRow(
-                LucideIcons.History,
-                "Undo last import",
-                subtitle = "Go back to your data from ${formatShortDate(savedAt)}, ${formatTime(savedAt)}",
-                onClick = { handleUndoImport(savedAt) },
-            )
-        }
-        if (settings.trackingMode != TrackingMode.Transactions) {
+            SettingsRow(LucideIcons.Download, "Export data (JSON)", onClick = handleExport)
             FinioDivider()
-            SettingsRow(
-                LucideIcons.Scale,
-                "Reconcile balances",
-                subtitle = "Rebuild every account balance from its opening balance and transactions",
-                onClick = ::handleReconcile,
-            )
+            SettingsRow(LucideIcons.Upload, "Import data", onClick = pickImport)
+            undoFrom?.let { savedAt ->
+                FinioDivider()
+                SettingsRow(
+                    LucideIcons.History,
+                    "Undo last import",
+                    subtitle = "Go back to your data from ${formatShortDate(savedAt)}, ${formatTime(savedAt)}",
+                    onClick = { handleUndoImport(savedAt) },
+                )
+            }
+            if (settings.trackingMode != TrackingMode.Transactions) {
+                FinioDivider()
+                SettingsRow(
+                    LucideIcons.Scale,
+                    "Reconcile balances",
+                    subtitle = "Rebuild every account balance from its opening balance and transactions",
+                    onClick = ::handleReconcile,
+                )
+            }
+            FinioDivider()
+            SettingsRow(LucideIcons.RotateCcw, "Reset to defaults", tone = RowTone.Destructive, onClick = ::handleReset)
         }
-        FinioDivider()
-        SettingsRow(LucideIcons.RotateCcw, "Reset to defaults", tone = RowTone.Destructive, onClick = ::handleReset)
     }
 
     // ---- Dialogs -----------------------------------------------------------------------------

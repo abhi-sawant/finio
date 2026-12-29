@@ -102,7 +102,7 @@ src/
 │   │   └── accounts/ReconcileAccountDialog.tsx  # Per-account statement reconciliation (see gotchas)
 │   ├── layout/                # Layout.tsx (bottom tabs + FAB), DesktopShell.tsx, Sidebar.tsx (rail/full), navItems.ts
 │   ├── sync/                  # Every sync dialog (../spec/sync-ui.md), mounted once by SyncDialogs.tsx
-│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, UnhidePin, CloudAccount, Sync, Backup, ImportPreviewDialog, VisualThemePicker, SwitchToFullDialog
+│   ├── settings/              # Settings-page sections: Profile, Notifications, AppLock, UnhidePin, CloudAccount, Sync + Backup (one page), SettingsGroup (heading + one line), ImportPreviewDialog, VisualThemePicker, SwitchToFullDialog
 │   ├── ErrorBoundary.tsx      # Top-level crash boundary, above RouterProvider
 │   ├── BackupUnlockPrompt.tsx CloudConflictDialog.tsx StorageFullDialog.tsx UnhidePinDialogs.tsx  # Mounted once in App.tsx
 │   ├── HideAmountsToggle.tsx  # Eye/eye-off button in every data-bearing page header

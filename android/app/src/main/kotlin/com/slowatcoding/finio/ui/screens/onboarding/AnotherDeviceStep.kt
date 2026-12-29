@@ -35,7 +35,7 @@ import com.slowatcoding.finio.ui.theme.FinioType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private const val NOT_SET_UP = "Sync isn't turned on for this account. Turn it on under Settings, Cloud account " +
+private const val NOT_SET_UP = "Sync isn't turned on for this account. Turn it on under Settings, Backup & sync " +
     "on your other device, then try again."
 
 /**

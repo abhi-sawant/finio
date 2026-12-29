@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,6 +45,19 @@ import com.slowatcoding.finio.ui.theme.mix
 
 /** Which icon colour a row uses: muted (default), destructive (Sign out, Reset) or warning (locked). */
 enum class RowTone { Muted, Destructive, Warning }
+
+/** A headed part of a settings page, with one line saying what it is for (web `SettingsGroup`). */
+@Composable
+fun SettingsGroup(title: String, description: String, content: @Composable ColumnScope.() -> Unit) {
+    val colors = FinioTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(horizontal = 4.dp)) {
+            Text(title, Modifier.semantics { heading() }, style = FinioType.bodyMedium, color = colors.foreground)
+            Text(description, style = FinioType.caption, color = colors.mutedForeground)
+        }
+        content()
+    }
+}
 
 /**
  * A tappable settings row (`hover:bg-muted/50 flex w-full items-center gap-3 p-4`): an 18dp icon,

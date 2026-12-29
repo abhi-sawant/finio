@@ -111,7 +111,7 @@ export function DeviceStep({ name, onBack }: { name: string; onBack: () => void 
         <div className="space-y-3">
           {found === false && (
             <p className="text-sm" role="status">
-              {"Sync isn't"} turned on for this account. Turn it on under Settings, Cloud account on
+              {"Sync isn't"} turned on for this account. Turn it on under Settings, Backup & sync on
               your other device, then try again.
             </p>
           )}

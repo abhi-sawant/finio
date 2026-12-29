@@ -288,7 +288,7 @@ Finio gives you four ways to not lose your data, and you can use any combination
 ### Sync Between Your Devices
 
 Use Finio on your phone and laptop and keep them the same. Sync is optional, needs a free cloud account,
-and is turned on under **Settings → Cloud account**. Every record is encrypted on your device before
+and is turned on under **Settings → Backup & sync**. Every record is encrypted on your device before
 it is sent, with a key protected by your passphrase.
 
 - A change is sent a few seconds after you make it, and another device that is open picks it up within

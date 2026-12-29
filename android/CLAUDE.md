@@ -135,7 +135,7 @@ Contract: [spec/sync.md](../spec/sync.md) and [spec/sync-ui.md](../spec/sync-ui.
 - **`PersistedBackupCrypto.passphraseChanged`** (changed on another device) hides the cached backup key
   until the new passphrase is entered.
 - A run with no sync file or key makes no request. With sync never turned on, the app asks only
-  `/capabilities` by itself (the Cloud account page and the onboarding name step); `GET /sync` follows only
+  `/capabilities` by itself (the Backup & sync page and the onboarding name step); `GET /sync` follows only
   when the user asks for something that needs it (turning sync on, getting synced data, deleting the account).
 - `LocalBackendSyncTest` runs two devices against the local backend:
   `FINIO_LIVE_SYNC=1 ./gradlew :app:testDebugUnitTest --tests '*LocalBackendSyncTest' --rerun`.
